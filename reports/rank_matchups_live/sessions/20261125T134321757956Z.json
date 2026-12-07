@@ -1,0 +1,14 @@
+{
+  "session_id": "20261125T134321757956Z",
+  "stop_reason": "idle",
+  "processed_this_session": 0,
+  "fresh_snapshots": 0,
+  "http_attempts": 4,
+  "request_budget": 10000,
+  "counts": {
+    "accepted": 1607,
+    "rejected": 70,
+    "accepted_observations": 16070,
+    "seeds": 45700
+  }
+}

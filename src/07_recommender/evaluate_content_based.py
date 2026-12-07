@@ -5,7 +5,7 @@ import sys
 import numpy as np
 import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / '06_machine_learning'))
-from draft_model import load_pivoted_draft_data, POSITIONS
+from draft_model import load_pivoted_draft_data
 from validation import split_groups, fingerprint
 from content_based import ContentBasedRecommender
 

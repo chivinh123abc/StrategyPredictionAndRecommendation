@@ -1,7 +1,6 @@
 """Regenerate plots only from persisted independent test manifests."""
 from pathlib import Path
 import json
-import sys
 import numpy as np
 import pandas as pd
 import matplotlib

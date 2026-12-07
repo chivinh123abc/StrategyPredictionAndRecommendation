@@ -1,0 +1,7 @@
+test_review_only_auto_ban_is_blocked_even_with_pick_test_flag_and_manual_is_allowed (test_ui_api.DraftApiTests.test_review_only_auto_ban_is_blocked_even_with_pick_test_flag_and_manual_is_allowed) ... ok
+test_ban_history_is_separate_descriptive_pool_and_filters_unavailable (test_ui_api.DraftApiTests.test_ban_history_is_separate_descriptive_pool_and_filters_unavailable) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 15.345s
+
+OK

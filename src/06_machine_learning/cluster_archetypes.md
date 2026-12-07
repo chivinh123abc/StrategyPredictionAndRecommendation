@@ -1,5 +1,7 @@
 # BÁO CÁO KHOA HỌC: PHÂN CỤM K-MEANS & PCA NHẬN DIỆN 4 TRƯỜNG PHÁI ĐỘI HÌNH LMHT (TASK 3.4)
 
+**Tài liệu lịch sử.** Từ 29/11/2026, lệnh train/predict dùng các thông số cơ bản của toàn danh mục và model `team_base_stats_kmeans.pkl`. Các trường phái chuyên gia, tệp model và hình nêu bên dưới thuộc phiên bản cũ. [Phương pháp và bằng chứng hiện hành](../../reports/champion_scope/REPORT.md).
+
 ## THÔNG TIN TỔNG QUAN
 - **Dự án:** Hệ Thống Trợ Lý Phân Tích Cấm/Chọn (Ban/Pick AI), Dự Đoán Thắng Thua Sớm 2 Giai Đoạn & Đối Chiếu Chiến Thuật Đấu Giải (Pro Play) vs Đấu Xếp Hạng (Solo Queue) - LMHT.
 - **Học phần:** Nhập môn Khoa học Dữ liệu - PTIT (Giảng viên: TS. Thái Tuyết Hải).

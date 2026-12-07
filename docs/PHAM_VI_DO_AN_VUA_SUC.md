@@ -2,6 +2,10 @@
 
 # Phạm vi đồ án vừa sức môn học
 
+**Cập nhật 29/11/2026.** Hệ phân cụm hiện dùng thông số cơ bản của cả danh mục, xuất mô hình riêng; K-Means với vector chuyên gia nêu ở các mốc cũ được lưu để đối chiếu. Quyết định triển khai ban/pick xét cả lượt, tướng và độ phủ. [Rà soát toàn dự án](../reports/champion_scope/REPORT.md).
+
+**Bổ sung do user giao 27/11/2026:** đưa Rank lên UI qua [workspace đối đầu](UI_RANK.md), tái sử dụng snapshot/aggregate hiện có, có lọc/sắp thống kê/CI/export. Đây là NV-25 được yêu cầu tường minh, không tự mở rộng thành model hoặc full Rank draft optimizer. Phạm vi legacy/contextual cho Pro và các giới hạn nghiên cứu bên dưới giữ nguyên.
+
 **Bổ sung sau yêu cầu so sánh:** đã có một công thức thử `simple` với ba tín hiệu dễ giải thích, được so với current trên cùng pool và chạy BO5. Simple giảm Recall@5 test từ49.375% xuống42.5%, nên chưa thay mặc định. Xem [bảng giữ/bỏ, kết quả và lệnh demo](TINH_GIAN_DIEM_RECOMMENDER.md), sổ26/MR-23/NV-20. Đây là phép thử được user giao, không phải tự thêm một chiến lược ban hoặc framework mới.
 
 Mốc rà soát:24/11/2026, theo yêu cầu giữ dự án vừa phải, vận dụng các chương đã học và một số mở rộng cần thiết. Tài liệu này là hướng dẫn đọc và giới hạn phát triển hiện hành; các báo cáo nghiên cứu cũ vẫn giữ để truy vết.

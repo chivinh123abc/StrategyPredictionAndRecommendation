@@ -1,0 +1,1082 @@
+{
+  "kind": {
+    "pooled/ban": {
+      "turns": 707,
+      "hits": 171,
+      "recall": 0.24186704384724186,
+      "macro": 0.06433189151127809,
+      "coverage": 0.9363507779349364
+    },
+    "pooled/pick": {
+      "turns": 706,
+      "hits": 179,
+      "recall": 0.2535410764872521,
+      "macro": 0.10962261669847809,
+      "coverage": 0.9362606232294618
+    },
+    "recent/ban": {
+      "turns": 707,
+      "hits": 244,
+      "recall": 0.3451202263083451,
+      "macro": 0.09845756006461118,
+      "coverage": 0.8783592644978784
+    },
+    "recent/pick": {
+      "turns": 706,
+      "hits": 256,
+      "recall": 0.3626062322946176,
+      "macro": 0.1774097812351929,
+      "coverage": 0.876770538243626
+    },
+    "tiebreak/ban": {
+      "turns": 707,
+      "hits": 243,
+      "recall": 0.3437057991513437,
+      "macro": 0.1006317241551488,
+      "coverage": 0.8783592644978784
+    },
+    "tiebreak/pick": {
+      "turns": 706,
+      "hits": 257,
+      "recall": 0.3640226628895184,
+      "macro": 0.17854854561408887,
+      "coverage": 0.876770538243626
+    }
+  },
+  "kind/league": {
+    "pooled/ban/EWC": {
+      "turns": 103,
+      "hits": 49,
+      "recall": 0.47572815533980584,
+      "macro": 0.13,
+      "coverage": 0.7766990291262136
+    },
+    "pooled/ban/LCK": {
+      "turns": 187,
+      "hits": 63,
+      "recall": 0.33689839572192515,
+      "macro": 0.08752834467120182,
+      "coverage": 0.9946524064171123
+    },
+    "pooled/ban/LCP": {
+      "turns": 102,
+      "hits": 31,
+      "recall": 0.30392156862745096,
+      "macro": 0.16147586980920312,
+      "coverage": 0.8725490196078431
+    },
+    "pooled/ban/LPL": {
+      "turns": 246,
+      "hits": 24,
+      "recall": 0.0975609756097561,
+      "macro": 0.04828738512949039,
+      "coverage": 0.9878048780487805
+    },
+    "pooled/ban/MSI": {
+      "turns": 20,
+      "hits": 0,
+      "recall": 0.0,
+      "macro": 0.0,
+      "coverage": 0.9
+    },
+    "pooled/ban/WLDS": {
+      "turns": 49,
+      "hits": 4,
+      "recall": 0.08163265306122448,
+      "macro": 0.0625,
+      "coverage": 0.9387755102040817
+    },
+    "pooled/pick/EWC": {
+      "turns": 103,
+      "hits": 46,
+      "recall": 0.44660194174757284,
+      "macro": 0.2676917989417989,
+      "coverage": 0.7766990291262136
+    },
+    "pooled/pick/LCK": {
+      "turns": 187,
+      "hits": 33,
+      "recall": 0.17647058823529413,
+      "macro": 0.1111111111111111,
+      "coverage": 0.9893048128342246
+    },
+    "pooled/pick/LCP": {
+      "turns": 101,
+      "hits": 41,
+      "recall": 0.40594059405940597,
+      "macro": 0.21984126984126987,
+      "coverage": 0.900990099009901
+    },
+    "pooled/pick/LPL": {
+      "turns": 246,
+      "hits": 48,
+      "recall": 0.1951219512195122,
+      "macro": 0.08560794044665013,
+      "coverage": 0.991869918699187
+    },
+    "pooled/pick/MSI": {
+      "turns": 20,
+      "hits": 1,
+      "recall": 0.05,
+      "macro": 0.08333333333333333,
+      "coverage": 0.85
+    },
+    "pooled/pick/WLDS": {
+      "turns": 49,
+      "hits": 10,
+      "recall": 0.20408163265306123,
+      "macro": 0.11764705882352941,
+      "coverage": 0.8979591836734694
+    },
+    "recent/ban/EWC": {
+      "turns": 103,
+      "hits": 49,
+      "recall": 0.47572815533980584,
+      "macro": 0.13,
+      "coverage": 0.7766990291262136
+    },
+    "recent/ban/LCK": {
+      "turns": 187,
+      "hits": 74,
+      "recall": 0.39572192513368987,
+      "macro": 0.11255941770647651,
+      "coverage": 0.9572192513368984
+    },
+    "recent/ban/LCP": {
+      "turns": 102,
+      "hits": 31,
+      "recall": 0.30392156862745096,
+      "macro": 0.16147586980920312,
+      "coverage": 0.8725490196078431
+    },
+    "recent/ban/LPL": {
+      "turns": 246,
+      "hits": 75,
+      "recall": 0.3048780487804878,
+      "macro": 0.07326007326007325,
+      "coverage": 0.926829268292683
+    },
+    "recent/ban/MSI": {
+      "turns": 20,
+      "hits": 9,
+      "recall": 0.45,
+      "macro": 0.2545454545454545,
+      "coverage": 0.6
+    },
+    "recent/ban/WLDS": {
+      "turns": 49,
+      "hits": 6,
+      "recall": 0.12244897959183673,
+      "macro": 0.09027777777777778,
+      "coverage": 0.673469387755102
+    },
+    "recent/pick/EWC": {
+      "turns": 103,
+      "hits": 48,
+      "recall": 0.46601941747572817,
+      "macro": 0.2788525132275132,
+      "coverage": 0.7669902912621359
+    },
+    "recent/pick/LCK": {
+      "turns": 187,
+      "hits": 62,
+      "recall": 0.3315508021390374,
+      "macro": 0.18927493324045047,
+      "coverage": 0.93048128342246
+    },
+    "recent/pick/LCP": {
+      "turns": 101,
+      "hits": 41,
+      "recall": 0.40594059405940597,
+      "macro": 0.21984126984126987,
+      "coverage": 0.900990099009901
+    },
+    "recent/pick/LPL": {
+      "turns": 246,
+      "hits": 80,
+      "recall": 0.3252032520325203,
+      "macro": 0.1586888657648283,
+      "coverage": 0.9308943089430894
+    },
+    "recent/pick/MSI": {
+      "turns": 20,
+      "hits": 6,
+      "recall": 0.3,
+      "macro": 0.17500000000000002,
+      "coverage": 0.45
+    },
+    "recent/pick/WLDS": {
+      "turns": 49,
+      "hits": 19,
+      "recall": 0.3877551020408163,
+      "macro": 0.34523809523809523,
+      "coverage": 0.7551020408163265
+    },
+    "tiebreak/ban/EWC": {
+      "turns": 103,
+      "hits": 49,
+      "recall": 0.47572815533980584,
+      "macro": 0.13,
+      "coverage": 0.7766990291262136
+    },
+    "tiebreak/ban/LCK": {
+      "turns": 187,
+      "hits": 75,
+      "recall": 0.40106951871657753,
+      "macro": 0.11617980525543552,
+      "coverage": 0.9572192513368984
+    },
+    "tiebreak/ban/LCP": {
+      "turns": 102,
+      "hits": 31,
+      "recall": 0.30392156862745096,
+      "macro": 0.16147586980920312,
+      "coverage": 0.8725490196078431
+    },
+    "tiebreak/ban/LPL": {
+      "turns": 246,
+      "hits": 74,
+      "recall": 0.3008130081300813,
+      "macro": 0.07252747252747252,
+      "coverage": 0.926829268292683
+    },
+    "tiebreak/ban/MSI": {
+      "turns": 20,
+      "hits": 7,
+      "recall": 0.35,
+      "macro": 0.19393939393939394,
+      "coverage": 0.6
+    },
+    "tiebreak/ban/WLDS": {
+      "turns": 49,
+      "hits": 7,
+      "recall": 0.14285714285714285,
+      "macro": 0.0992063492063492,
+      "coverage": 0.673469387755102
+    },
+    "tiebreak/pick/EWC": {
+      "turns": 103,
+      "hits": 47,
+      "recall": 0.4563106796116505,
+      "macro": 0.27290013227513227,
+      "coverage": 0.7669902912621359
+    },
+    "tiebreak/pick/LCK": {
+      "turns": 187,
+      "hits": 62,
+      "recall": 0.3315508021390374,
+      "macro": 0.18834900731452453,
+      "coverage": 0.93048128342246
+    },
+    "tiebreak/pick/LCP": {
+      "turns": 101,
+      "hits": 41,
+      "recall": 0.40594059405940597,
+      "macro": 0.21984126984126987,
+      "coverage": 0.900990099009901
+    },
+    "tiebreak/pick/LPL": {
+      "turns": 246,
+      "hits": 82,
+      "recall": 0.3333333333333333,
+      "macro": 0.1664845646895595,
+      "coverage": 0.9308943089430894
+    },
+    "tiebreak/pick/MSI": {
+      "turns": 20,
+      "hits": 6,
+      "recall": 0.3,
+      "macro": 0.17500000000000002,
+      "coverage": 0.45
+    },
+    "tiebreak/pick/WLDS": {
+      "turns": 49,
+      "hits": 19,
+      "recall": 0.3877551020408163,
+      "macro": 0.34523809523809523,
+      "coverage": 0.7551020408163265
+    }
+  },
+  "kind/patch": {
+    "pooled/ban/16.01": {
+      "turns": 62,
+      "hits": 3,
+      "recall": 0.04838709677419355,
+      "macro": 0.09615384615384615,
+      "coverage": 0.9516129032258065
+    },
+    "pooled/ban/16.02": {
+      "turns": 57,
+      "hits": 7,
+      "recall": 0.12280701754385964,
+      "macro": 0.08055555555555555,
+      "coverage": 0.9473684210526315
+    },
+    "pooled/ban/16.03": {
+      "turns": 32,
+      "hits": 3,
+      "recall": 0.09375,
+      "macro": 0.09393939393939393,
+      "coverage": 0.96875
+    },
+    "pooled/ban/16.06": {
+      "turns": 10,
+      "hits": 3,
+      "recall": 0.3,
+      "macro": 0.2,
+      "coverage": 1.0
+    },
+    "pooled/ban/16.07": {
+      "turns": 59,
+      "hits": 7,
+      "recall": 0.11864406779661017,
+      "macro": 0.05870445344129554,
+      "coverage": 0.9322033898305084
+    },
+    "pooled/ban/16.08": {
+      "turns": 70,
+      "hits": 29,
+      "recall": 0.4142857142857143,
+      "macro": 0.10674603174603176,
+      "coverage": 0.8857142857142857
+    },
+    "pooled/ban/16.09": {
+      "turns": 80,
+      "hits": 45,
+      "recall": 0.5625,
+      "macro": 0.13958333333333334,
+      "coverage": 0.95
+    },
+    "pooled/ban/16.10": {
+      "turns": 59,
+      "hits": 37,
+      "recall": 0.6271186440677966,
+      "macro": 0.1452991452991453,
+      "coverage": 0.9830508474576272
+    },
+    "pooled/ban/16.11": {
+      "turns": 17,
+      "hits": 12,
+      "recall": 0.7058823529411765,
+      "macro": 0.375,
+      "coverage": 0.8235294117647058
+    },
+    "pooled/ban/16.13": {
+      "turns": 48,
+      "hits": 10,
+      "recall": 0.20833333333333334,
+      "macro": 0.1216931216931217,
+      "coverage": 0.8125
+    },
+    "pooled/ban/16.14": {
+      "turns": 46,
+      "hits": 3,
+      "recall": 0.06521739130434782,
+      "macro": 0.10714285714285714,
+      "coverage": 0.9565217391304348
+    },
+    "pooled/ban/16.15": {
+      "turns": 56,
+      "hits": 2,
+      "recall": 0.03571428571428571,
+      "macro": 0.028293545534924844,
+      "coverage": 0.9821428571428571
+    },
+    "pooled/ban/16.16": {
+      "turns": 45,
+      "hits": 4,
+      "recall": 0.08888888888888889,
+      "macro": 0.03125,
+      "coverage": 0.9777777777777777
+    },
+    "pooled/ban/16.17": {
+      "turns": 15,
+      "hits": 0,
+      "recall": 0.0,
+      "macro": 0.0,
+      "coverage": 0.9333333333333333
+    },
+    "pooled/ban/16.20": {
+      "turns": 46,
+      "hits": 4,
+      "recall": 0.08695652173913043,
+      "macro": 0.07142857142857142,
+      "coverage": 0.9347826086956522
+    },
+    "pooled/ban/16.22": {
+      "turns": 5,
+      "hits": 2,
+      "recall": 0.4,
+      "macro": 0.3333333333333333,
+      "coverage": 0.8
+    },
+    "pooled/pick/16.01": {
+      "turns": 61,
+      "hits": 21,
+      "recall": 0.3442622950819672,
+      "macro": 0.21296296296296294,
+      "coverage": 0.9180327868852459
+    },
+    "pooled/pick/16.02": {
+      "turns": 57,
+      "hits": 26,
+      "recall": 0.45614035087719296,
+      "macro": 0.23452380952380955,
+      "coverage": 0.9824561403508771
+    },
+    "pooled/pick/16.03": {
+      "turns": 32,
+      "hits": 19,
+      "recall": 0.59375,
+      "macro": 0.4625,
+      "coverage": 1.0
+    },
+    "pooled/pick/16.06": {
+      "turns": 10,
+      "hits": 4,
+      "recall": 0.4,
+      "macro": 0.2,
+      "coverage": 1.0
+    },
+    "pooled/pick/16.07": {
+      "turns": 59,
+      "hits": 14,
+      "recall": 0.23728813559322035,
+      "macro": 0.2469387755102041,
+      "coverage": 0.9322033898305084
+    },
+    "pooled/pick/16.08": {
+      "turns": 70,
+      "hits": 23,
+      "recall": 0.32857142857142857,
+      "macro": 0.3254901960784314,
+      "coverage": 0.9
+    },
+    "pooled/pick/16.09": {
+      "turns": 80,
+      "hits": 19,
+      "recall": 0.2375,
+      "macro": 0.18088447500212207,
+      "coverage": 0.9125
+    },
+    "pooled/pick/16.10": {
+      "turns": 59,
+      "hits": 14,
+      "recall": 0.23728813559322035,
+      "macro": 0.21043956043956044,
+      "coverage": 0.9661016949152542
+    },
+    "pooled/pick/16.11": {
+      "turns": 17,
+      "hits": 6,
+      "recall": 0.35294117647058826,
+      "macro": 0.28787878787878785,
+      "coverage": 0.8823529411764706
+    },
+    "pooled/pick/16.13": {
+      "turns": 48,
+      "hits": 11,
+      "recall": 0.22916666666666666,
+      "macro": 0.08412698412698412,
+      "coverage": 0.8333333333333334
+    },
+    "pooled/pick/16.14": {
+      "turns": 46,
+      "hits": 2,
+      "recall": 0.043478260869565216,
+      "macro": 0.03214285714285715,
+      "coverage": 0.9565217391304348
+    },
+    "pooled/pick/16.15": {
+      "turns": 56,
+      "hits": 4,
+      "recall": 0.07142857142857142,
+      "macro": 0.06282051282051282,
+      "coverage": 1.0
+    },
+    "pooled/pick/16.16": {
+      "turns": 45,
+      "hits": 5,
+      "recall": 0.1111111111111111,
+      "macro": 0.1212121212121212,
+      "coverage": 1.0
+    },
+    "pooled/pick/16.17": {
+      "turns": 15,
+      "hits": 1,
+      "recall": 0.06666666666666667,
+      "macro": 0.1111111111111111,
+      "coverage": 1.0
+    },
+    "pooled/pick/16.20": {
+      "turns": 46,
+      "hits": 9,
+      "recall": 0.1956521739130435,
+      "macro": 0.11764705882352941,
+      "coverage": 0.8913043478260869
+    },
+    "pooled/pick/16.22": {
+      "turns": 5,
+      "hits": 1,
+      "recall": 0.2,
+      "macro": 0.25,
+      "coverage": 0.6
+    },
+    "recent/ban/16.01": {
+      "turns": 62,
+      "hits": 9,
+      "recall": 0.14516129032258066,
+      "macro": 0.1217948717948718,
+      "coverage": 0.9032258064516129
+    },
+    "recent/ban/16.02": {
+      "turns": 57,
+      "hits": 13,
+      "recall": 0.22807017543859648,
+      "macro": 0.21666666666666667,
+      "coverage": 0.9122807017543859
+    },
+    "recent/ban/16.03": {
+      "turns": 32,
+      "hits": 8,
+      "recall": 0.25,
+      "macro": 0.19696969696969696,
+      "coverage": 0.9375
+    },
+    "recent/ban/16.06": {
+      "turns": 10,
+      "hits": 3,
+      "recall": 0.3,
+      "macro": 0.2,
+      "coverage": 0.8
+    },
+    "recent/ban/16.07": {
+      "turns": 59,
+      "hits": 18,
+      "recall": 0.3050847457627119,
+      "macro": 0.12246963562753035,
+      "coverage": 0.8813559322033898
+    },
+    "recent/ban/16.08": {
+      "turns": 70,
+      "hits": 30,
+      "recall": 0.42857142857142855,
+      "macro": 0.10912698412698413,
+      "coverage": 0.8857142857142857
+    },
+    "recent/ban/16.09": {
+      "turns": 80,
+      "hits": 45,
+      "recall": 0.5625,
+      "macro": 0.13958333333333334,
+      "coverage": 0.95
+    },
+    "recent/ban/16.10": {
+      "turns": 59,
+      "hits": 37,
+      "recall": 0.6271186440677966,
+      "macro": 0.1452991452991453,
+      "coverage": 0.9491525423728814
+    },
+    "recent/ban/16.11": {
+      "turns": 17,
+      "hits": 12,
+      "recall": 0.7058823529411765,
+      "macro": 0.375,
+      "coverage": 0.8235294117647058
+    },
+    "recent/ban/16.13": {
+      "turns": 48,
+      "hits": 19,
+      "recall": 0.3958333333333333,
+      "macro": 0.20238095238095238,
+      "coverage": 0.6875
+    },
+    "recent/ban/16.14": {
+      "turns": 46,
+      "hits": 16,
+      "recall": 0.34782608695652173,
+      "macro": 0.15601503759398497,
+      "coverage": 0.8260869565217391
+    },
+    "recent/ban/16.15": {
+      "turns": 56,
+      "hits": 16,
+      "recall": 0.2857142857142857,
+      "macro": 0.042440318302387266,
+      "coverage": 0.9642857142857143
+    },
+    "recent/ban/16.16": {
+      "turns": 45,
+      "hits": 7,
+      "recall": 0.15555555555555556,
+      "macro": 0.0546875,
+      "coverage": 0.9333333333333333
+    },
+    "recent/ban/16.17": {
+      "turns": 15,
+      "hits": 5,
+      "recall": 0.3333333333333333,
+      "macro": 0.2727272727272727,
+      "coverage": 0.8666666666666667
+    },
+    "recent/ban/16.20": {
+      "turns": 46,
+      "hits": 4,
+      "recall": 0.08695652173913043,
+      "macro": 0.031746031746031744,
+      "coverage": 0.6739130434782609
+    },
+    "recent/ban/16.22": {
+      "turns": 5,
+      "hits": 2,
+      "recall": 0.4,
+      "macro": 0.3333333333333333,
+      "coverage": 0.8
+    },
+    "recent/pick/16.01": {
+      "turns": 61,
+      "hits": 26,
+      "recall": 0.4262295081967213,
+      "macro": 0.33564814814814814,
+      "coverage": 0.9016393442622951
+    },
+    "recent/pick/16.02": {
+      "turns": 57,
+      "hits": 29,
+      "recall": 0.5087719298245614,
+      "macro": 0.3416666666666666,
+      "coverage": 0.9824561403508771
+    },
+    "recent/pick/16.03": {
+      "turns": 32,
+      "hits": 20,
+      "recall": 0.625,
+      "macro": 0.625,
+      "coverage": 0.96875
+    },
+    "recent/pick/16.06": {
+      "turns": 10,
+      "hits": 4,
+      "recall": 0.4,
+      "macro": 0.2,
+      "coverage": 0.8
+    },
+    "recent/pick/16.07": {
+      "turns": 59,
+      "hits": 17,
+      "recall": 0.288135593220339,
+      "macro": 0.2683673469387755,
+      "coverage": 0.864406779661017
+    },
+    "recent/pick/16.08": {
+      "turns": 70,
+      "hits": 25,
+      "recall": 0.35714285714285715,
+      "macro": 0.31563599798893915,
+      "coverage": 0.8285714285714286
+    },
+    "recent/pick/16.09": {
+      "turns": 80,
+      "hits": 23,
+      "recall": 0.2875,
+      "macro": 0.2824250912486206,
+      "coverage": 0.9
+    },
+    "recent/pick/16.10": {
+      "turns": 59,
+      "hits": 22,
+      "recall": 0.3728813559322034,
+      "macro": 0.29505494505494506,
+      "coverage": 0.9152542372881356
+    },
+    "recent/pick/16.11": {
+      "turns": 17,
+      "hits": 8,
+      "recall": 0.47058823529411764,
+      "macro": 0.3333333333333333,
+      "coverage": 0.8235294117647058
+    },
+    "recent/pick/16.13": {
+      "turns": 48,
+      "hits": 17,
+      "recall": 0.3541666666666667,
+      "macro": 0.2031746031746032,
+      "coverage": 0.6666666666666666
+    },
+    "recent/pick/16.14": {
+      "turns": 46,
+      "hits": 9,
+      "recall": 0.1956521739130435,
+      "macro": 0.1392857142857143,
+      "coverage": 0.8695652173913043
+    },
+    "recent/pick/16.15": {
+      "turns": 56,
+      "hits": 17,
+      "recall": 0.30357142857142855,
+      "macro": 0.18205128205128204,
+      "coverage": 0.9285714285714286
+    },
+    "recent/pick/16.16": {
+      "turns": 45,
+      "hits": 17,
+      "recall": 0.37777777777777777,
+      "macro": 0.3181818181818182,
+      "coverage": 1.0
+    },
+    "recent/pick/16.17": {
+      "turns": 15,
+      "hits": 3,
+      "recall": 0.2,
+      "macro": 0.16666666666666666,
+      "coverage": 0.8666666666666667
+    },
+    "recent/pick/16.20": {
+      "turns": 46,
+      "hits": 18,
+      "recall": 0.391304347826087,
+      "macro": 0.35049019607843135,
+      "coverage": 0.7608695652173914
+    },
+    "recent/pick/16.22": {
+      "turns": 5,
+      "hits": 1,
+      "recall": 0.2,
+      "macro": 0.25,
+      "coverage": 0.6
+    },
+    "tiebreak/ban/16.01": {
+      "turns": 62,
+      "hits": 10,
+      "recall": 0.16129032258064516,
+      "macro": 0.1282051282051282,
+      "coverage": 0.9032258064516129
+    },
+    "tiebreak/ban/16.02": {
+      "turns": 57,
+      "hits": 11,
+      "recall": 0.19298245614035087,
+      "macro": 0.19166666666666668,
+      "coverage": 0.9122807017543859
+    },
+    "tiebreak/ban/16.03": {
+      "turns": 32,
+      "hits": 8,
+      "recall": 0.25,
+      "macro": 0.19696969696969696,
+      "coverage": 0.9375
+    },
+    "tiebreak/ban/16.06": {
+      "turns": 10,
+      "hits": 3,
+      "recall": 0.3,
+      "macro": 0.2,
+      "coverage": 0.8
+    },
+    "tiebreak/ban/16.07": {
+      "turns": 59,
+      "hits": 18,
+      "recall": 0.3050847457627119,
+      "macro": 0.12246963562753035,
+      "coverage": 0.8813559322033898
+    },
+    "tiebreak/ban/16.08": {
+      "turns": 70,
+      "hits": 30,
+      "recall": 0.42857142857142855,
+      "macro": 0.10912698412698413,
+      "coverage": 0.8857142857142857
+    },
+    "tiebreak/ban/16.09": {
+      "turns": 80,
+      "hits": 45,
+      "recall": 0.5625,
+      "macro": 0.13958333333333334,
+      "coverage": 0.95
+    },
+    "tiebreak/ban/16.10": {
+      "turns": 59,
+      "hits": 37,
+      "recall": 0.6271186440677966,
+      "macro": 0.1452991452991453,
+      "coverage": 0.9491525423728814
+    },
+    "tiebreak/ban/16.11": {
+      "turns": 17,
+      "hits": 12,
+      "recall": 0.7058823529411765,
+      "macro": 0.375,
+      "coverage": 0.8235294117647058
+    },
+    "tiebreak/ban/16.13": {
+      "turns": 48,
+      "hits": 17,
+      "recall": 0.3541666666666667,
+      "macro": 0.18386243386243384,
+      "coverage": 0.6875
+    },
+    "tiebreak/ban/16.14": {
+      "turns": 46,
+      "hits": 16,
+      "recall": 0.34782608695652173,
+      "macro": 0.15601503759398497,
+      "coverage": 0.8260869565217391
+    },
+    "tiebreak/ban/16.15": {
+      "turns": 56,
+      "hits": 17,
+      "recall": 0.30357142857142855,
+      "macro": 0.04509283819628647,
+      "coverage": 0.9642857142857143
+    },
+    "tiebreak/ban/16.16": {
+      "turns": 45,
+      "hits": 7,
+      "recall": 0.15555555555555556,
+      "macro": 0.0546875,
+      "coverage": 0.9333333333333333
+    },
+    "tiebreak/ban/16.17": {
+      "turns": 15,
+      "hits": 5,
+      "recall": 0.3333333333333333,
+      "macro": 0.2727272727272727,
+      "coverage": 0.8666666666666667
+    },
+    "tiebreak/ban/16.20": {
+      "turns": 46,
+      "hits": 5,
+      "recall": 0.10869565217391304,
+      "macro": 0.0419501133786848,
+      "coverage": 0.6739130434782609
+    },
+    "tiebreak/ban/16.22": {
+      "turns": 5,
+      "hits": 2,
+      "recall": 0.4,
+      "macro": 0.3333333333333333,
+      "coverage": 0.8
+    },
+    "tiebreak/pick/16.01": {
+      "turns": 61,
+      "hits": 26,
+      "recall": 0.4262295081967213,
+      "macro": 0.33564814814814814,
+      "coverage": 0.9016393442622951
+    },
+    "tiebreak/pick/16.02": {
+      "turns": 57,
+      "hits": 29,
+      "recall": 0.5087719298245614,
+      "macro": 0.3416666666666666,
+      "coverage": 0.9824561403508771
+    },
+    "tiebreak/pick/16.03": {
+      "turns": 32,
+      "hits": 20,
+      "recall": 0.625,
+      "macro": 0.625,
+      "coverage": 0.96875
+    },
+    "tiebreak/pick/16.06": {
+      "turns": 10,
+      "hits": 4,
+      "recall": 0.4,
+      "macro": 0.2,
+      "coverage": 0.8
+    },
+    "tiebreak/pick/16.07": {
+      "turns": 59,
+      "hits": 17,
+      "recall": 0.288135593220339,
+      "macro": 0.2683673469387755,
+      "coverage": 0.864406779661017
+    },
+    "tiebreak/pick/16.08": {
+      "turns": 70,
+      "hits": 24,
+      "recall": 0.34285714285714286,
+      "macro": 0.3091000502765209,
+      "coverage": 0.8285714285714286
+    },
+    "tiebreak/pick/16.09": {
+      "turns": 80,
+      "hits": 23,
+      "recall": 0.2875,
+      "macro": 0.2824250912486206,
+      "coverage": 0.9
+    },
+    "tiebreak/pick/16.10": {
+      "turns": 59,
+      "hits": 20,
+      "recall": 0.3389830508474576,
+      "macro": 0.2565934065934066,
+      "coverage": 0.9152542372881356
+    },
+    "tiebreak/pick/16.11": {
+      "turns": 17,
+      "hits": 8,
+      "recall": 0.47058823529411764,
+      "macro": 0.3333333333333333,
+      "coverage": 0.8235294117647058
+    },
+    "tiebreak/pick/16.13": {
+      "turns": 48,
+      "hits": 16,
+      "recall": 0.3333333333333333,
+      "macro": 0.16984126984126982,
+      "coverage": 0.6666666666666666
+    },
+    "tiebreak/pick/16.14": {
+      "turns": 46,
+      "hits": 10,
+      "recall": 0.21739130434782608,
+      "macro": 0.15357142857142855,
+      "coverage": 0.8695652173913043
+    },
+    "tiebreak/pick/16.15": {
+      "turns": 56,
+      "hits": 17,
+      "recall": 0.30357142857142855,
+      "macro": 0.18205128205128204,
+      "coverage": 0.9285714285714286
+    },
+    "tiebreak/pick/16.16": {
+      "turns": 45,
+      "hits": 20,
+      "recall": 0.4444444444444444,
+      "macro": 0.36363636363636365,
+      "coverage": 1.0
+    },
+    "tiebreak/pick/16.17": {
+      "turns": 15,
+      "hits": 4,
+      "recall": 0.26666666666666666,
+      "macro": 0.19444444444444445,
+      "coverage": 0.8666666666666667
+    },
+    "tiebreak/pick/16.20": {
+      "turns": 46,
+      "hits": 18,
+      "recall": 0.391304347826087,
+      "macro": 0.35049019607843135,
+      "coverage": 0.7608695652173914
+    },
+    "tiebreak/pick/16.22": {
+      "turns": 5,
+      "hits": 1,
+      "recall": 0.2,
+      "macro": 0.25,
+      "coverage": 0.6
+    }
+  },
+  "kind/rare": {
+    "pooled/ban/False": {
+      "turns": 382,
+      "hits": 151,
+      "recall": 0.39528795811518325,
+      "macro": 0.15664616402116402,
+      "coverage": 1.0
+    },
+    "pooled/ban/True": {
+      "turns": 325,
+      "hits": 20,
+      "recall": 0.06153846153846154,
+      "macro": 0.03734618015874516,
+      "coverage": 0.8615384615384616
+    },
+    "pooled/pick/False": {
+      "turns": 410,
+      "hits": 151,
+      "recall": 0.36829268292682926,
+      "macro": 0.2162504667418807,
+      "coverage": 1.0
+    },
+    "pooled/pick/True": {
+      "turns": 296,
+      "hits": 28,
+      "recall": 0.0945945945945946,
+      "macro": 0.10544850033496399,
+      "coverage": 0.847972972972973
+    },
+    "recent/ban/False": {
+      "turns": 382,
+      "hits": 219,
+      "recall": 0.5732984293193717,
+      "macro": 0.2108552604802605,
+      "coverage": 1.0
+    },
+    "recent/ban/True": {
+      "turns": 325,
+      "hits": 25,
+      "recall": 0.07692307692307693,
+      "macro": 0.04798532330646955,
+      "coverage": 0.7353846153846154
+    },
+    "recent/pick/False": {
+      "turns": 410,
+      "hits": 219,
+      "recall": 0.5341463414634147,
+      "macro": 0.378875603753207,
+      "coverage": 1.0
+    },
+    "recent/pick/True": {
+      "turns": 296,
+      "hits": 37,
+      "recall": 0.125,
+      "macro": 0.12659211416472463,
+      "coverage": 0.706081081081081
+    },
+    "tiebreak/ban/False": {
+      "turns": 382,
+      "hits": 220,
+      "recall": 0.5759162303664922,
+      "macro": 0.25306756206756204,
+      "coverage": 1.0
+    },
+    "tiebreak/ban/True": {
+      "turns": 325,
+      "hits": 23,
+      "recall": 0.07076923076923076,
+      "macro": 0.046009038721489315,
+      "coverage": 0.7353846153846154
+    },
+    "tiebreak/pick/False": {
+      "turns": 410,
+      "hits": 220,
+      "recall": 0.5365853658536586,
+      "macro": 0.38236491921183197,
+      "coverage": 1.0
+    },
+    "tiebreak/pick/True": {
+      "turns": 296,
+      "hits": 37,
+      "recall": 0.125,
+      "macro": 0.12659211416472463,
+      "coverage": 0.706081081081081
+    }
+  },
+  "samples_by_year_kind": {
+    "2017/ban": 495,
+    "2017/pick": 493,
+    "2018/ban": 631,
+    "2018/pick": 631,
+    "2019/ban": 607,
+    "2019/pick": 606,
+    "2020/ban": 569,
+    "2020/pick": 565,
+    "2021/ban": 649,
+    "2021/pick": 647,
+    "2022/ban": 658,
+    "2022/pick": 657,
+    "2023/ban": 576,
+    "2023/pick": 576,
+    "2024/ban": 566,
+    "2024/pick": 566,
+    "2025/ban": 716,
+    "2025/pick": 716,
+    "2026/ban": 707,
+    "2026/pick": 706
+  }
+}

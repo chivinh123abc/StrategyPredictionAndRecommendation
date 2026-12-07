@@ -12,7 +12,7 @@ import pandas as pd
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path[:0]=[str(ROOT/'src'),str(ROOT/'src/07_recommender'),str(ROOT/'src/01_data_pipeline')]
-from matchup_evidence import pro_observations,SourceView,compare_sources,available_before,read_rank_snapshot,normalize_rank,MatchupExplanations,format_evidence
+from matchup_evidence import pro_observations,SourceView,compare_sources,available_before,read_rank_snapshot,normalize_rank
 from rank_data_contract import ChampionCatalog
 from evaluate_contextual_evidence import LaneRankEvidence,prospective_partitions,freeze_records
 from draft_advisor import DraftAdvisor

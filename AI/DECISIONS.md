@@ -1,3 +1,42 @@
+## ADR-052 — Định danh, hồ sơ đội hình và nghiệm thu toàn tướng (29/11/2026)
+
+Dùng chung số liệu và quy tắc theo mục tiêu phân tích, dấu hiệu thiếu dữ liệu và độ phủ. Đổi bộ đặc trưng phân cụm đồng nghĩa dùng model riêng. Ca cụ thể tiếp tục dùng để hồi quy; lựa chọn phương pháp xét các nhóm và trung bình đều theo tướng. [Quyết định và thực nghiệm](../reports/champion_scope/REPORT.md).
+
+## ADR-051 — Pool bằng chứng ban riêng và nghiệm thu chung theo tướng (2026-11-28)
+
+Kết quả:108query/12series/47tướng/6patch, trialmicro37,96%→44,44%, macro31,89%→35,44%, series7tốt4bằng1kém. Gate pha2macro35,71%→35,12% FAIL nên không tích hợp ranking, không sửa gate hoặc đổi hệ số sau kết quả. Evidence/API/UI/metrics vẫn áp dụng riêng không tác động score. [Report](../reports/general_draft_20261128/REPORT.md).
+
+Không dùng eligibility pick làm điều kiện duy nhất để tra cứu tướng cần xem xét ban. `BanHistory` lấy đúng patch từ snapshot trước cutoff, đếm game có ban tổng/pha1/pha2; pool evidence dùng ngưỡng min_games hiện có, loại unavailable/protected, chỉ lọc role khi có quan sát. Không tạo contextual utility/WR/role giả cho ban-only. API/UI cho xem pool độc lập và lịch sử mọi recommendation, đánh dấu ngoài pool contextual; chỉ là evidence, không đổi v5ranking hoặc auto gate. `draft_quality` bổ sung micro+macro theo tất cả target có quan sát và nhóm region/patch/phase/time/support. Một thử reciprocal-rank union không tune, protocol nhiều vùng/hai pha, không gate theo tên tướng; chỉ được tích hợp ranking khi qua gate chung và hồi quy. Chẩn đoán mọi champ không có nghĩa cam kết mọi tướng tăng, hoặc suy ra ban tối ưu từ hành vi Pro. [Protocol](../reports/general_draft_20261128/protocol.json). Không thêm model/framework/DB schema, không trộn Rank vào Pro.
+
+## ADR-050 — Evidence tier cho ban ngoài cặp đã mất (2026-11-28)
+
+Export user chứng minh v4 vẫn auto ban Ashe sau Seraphine ở ván2turn5. Raw base không phải sức mạnh độc lập vì20/21history thuộc cặp và0mẫu counterpart hợp lệ còn lại. Giữ raw arithmetic v4, thêm tier khi blocked supported share≥60% và usable partner games<5, áp dụng trên mọi role đóng góp enemy base loss; chỉ role khác đủ mẫu/loss riêng mới cứu. Tái sử dụng min_games/dependency threshold có sẵn, không fit penalty theo tên. Auto ban review-only dừng ở API/CLI, test pick không bypass; manual vẫn cho phép. Đây là policy chưa chứng minh tối ưu/tăng thắng, không kết luận tướng yếu. Fixture thật và baseline source/output v4 giữ tại [report](../reports/ban_repro_20261128/REPORT.md); API identity v5, lịch sử không tự viết lại.
+
+## ADR-049 — Giữ nền và tính cặp một lần cấp đội (2026-11-27, lịch sử v4)
+
+User yêu cầu áp dụng phương án phù hợp nhất với dự án. Chọn base utility + available pair option utility thay v3 giảm trực tiếp điểm nền. Không thêm model/weight fit hoặc search. Dùng min điểm nền/min lift hai chiều cho cặp đủ mẫu, top-k capacity cố định; đo marginal loss một lần cấp đội và self-cost. Đối tác đã mất không tạo lại pair loss, nền vẫn còn. Không cộng future pair bonus khi đã có bot/sup ally vì composition đã chấm. Đây là policy tự thiết kế chưa chứng minh tối ưu/tăng thắng; chọn theo bất biến nghiệp vụ, truy vết và phạm vi. Cache key thêm first_side; source/output v3 được giữ và replay với planner mới từng trạng thái. [Report](../reports/ban_pair_marginal_20261127/REPORT.md), MR-25 v4.
+
+## ADR-048 — Phản ánh mất đối tác trong contextual ban (2026-11-27, lịch sử v3)
+
+User đồng ý sửa ưu tiên ban sau khi một nửa cặp đã mất. Tái sử dụng pair evidence cho bot/sup và phân bổ bounded association `(n/N)(1−1/L)` ở cặp đủ mẫu/L>1. Phần mất khả dụng giảm pool utility, không xóa ứng viên hoặc gán mức giảm theo tên. Đây là policy tự thiết kế chưa chứng minh hiệu quả; không coi allocation là sức mạnh thực. Không áp dụng khi role đối tác đã có ally để tránh chấm composition hai lần. Tính lại cả hai pool sau giả định ban để tránh ban dư hai nửa cặp; giữ fixed capacity, self-denial và ngưỡng bằng chứng. Contextual v3/identity mới, trace/UI có điểm gốc/điều chỉnh. Baseline 8 trạng thái giữ trước sửa; 30 trạng thái pick bảo vệ scope. [Report](../reports/ban_pair_availability_20261127/REPORT.md).
+
+
+## ADR-047 — Bot linh hoạt và giải thích khối chọn (2026-11-27)
+
+User yêu cầu xét AP bot và lấy cặp mạnh khi còn mở. Giữ role dựa trên quan sát, thêm chỉ định vị trí tay, không đồng nhất bot với xạ thủ. Tách first pick khỏi Blue/Red. Dùng lịch pick thật và pair evidence hiện có để giải thích cơ hội lấy cặp; không hardcode Ashe–Seraphine, không suy Tier1 hoặc cân bằng AD/AP từ sát thương tổng. Chưa đổi điểm ưu tiên vì chưa có đánh giá chiến thuật đa tình huống; baseline 30 trạng thái trước/sau bảo vệ ranking hiện tại. Đây là bổ sung giải thích/UI, không phải chứng minh chính sách chọn cặp tối ưu. API identity version thay đổi; phiên cũ có thể cần tạo lại. [Minh chứng và giới hạn](../reports/ap_bot_priority_20261127/REPORT.md).
+
+## ADR-046 — Workspace Rank từ dữ liệu hiện có (2026-11-27)
+
+User yêu cầu đưa Rank lên UI. Chọn workspace thống kê riêng với bộ lọc, kèo cụ thể/tổng quan role, chi tiết CI và xuất bảng. Tái sử dụng aggregate/Wilson/Student-t, không thêm mô hình hoặc composite score chưa đánh giá. Thứ tự theo metric quan sát giảm dần, ties theo n/tên. Tổng quan gộp observations gốc thay vì trung bình winrate theo kèo. Ngưỡng hiển thị và ngưỡng evidence tách riêng để không nâng n=1 thành đủ mẫu. Pro và Rank giữ nguồn và nghiệp vụ riêng, full draft Rank chưa thực hiện. API gắn content identity, không xuất danh tính tài khoản. Xem [UI_RANK.md](../docs/UI_RANK.md).
+
+## ADR-045 — Hoàn thiện trên kho hiện có và chốt nguồn giải thích (2026-11-27)
+
+User yêu cầu dùng hơn2.000trận đang có, không đợi10.000. Chốt SQLite backup riêng cho báo cáo/runtime giải thích, public bảng độ phủ và manifest; không gộp vào1.009trận canonical hoặc tự đổi model/điểm Pro. Mọi endpoint tính toán dùng chung guard; identity chứa Rank/catalog/Pro và cấu hình. Phiên cũ có thể409 và cần xuất inputs/tạo phiên mới. SQL4 tính ngưỡng theo số đo; SQL5 cố định Blue để thống nhất đơn vị trận. Kiểm định Snowball abstain khi không áp dụng được, không suy nguyên nhân/tương đương. Đây là sửa độ đúng và truy vết, không thêm chiến lược/model hay chứng minh tăng thắng. Hành vi hiển thị Wilson đúng theo runtime hiện tại, không đổi ranking cho khớp tài liệu cũ. Chi tiết [guide](../docs/HOAN_THIEN_TREN_DU_LIEU_HIEN_CO.md).
+
+## ADR-044 — General bot pair dependency & phase-split safety (`bot_reservation_v2`, 2026-11-24)
+
+Accepted theo phản hồi user về case Blue cấm Seraphine + chọn Jarvan IV nhưng Red vẫn gợi ý Ashe thay vì cặp Lucian–Milio còn nguyên, và yêu cầu bảo vệ chia AD/SP qua 2 phase mà không làm phức tạp dự án hay sai lệch tướng khác. Gỡ điều kiện chỉ chạy khi địch lộ đủ `bot`+`sup` trong `pair_reservation.py`; định nghĩa tổng quát `partner_dependency_share` (tỷ trọng trận lịch sử đi cùng các đối tác đạt `n >= 5, effective_lift >= 1`, ngưỡng `0.60`). Tướng phụ thuộc cặp mất toàn bộ đối tác hợp lệ bị hạ bậc `partner_pool_wiped` (`tier=2`) ngay cả ở Phase 1; ở cuối Phase 1 (`budget = 2`) ưu tiên `secure_now` (`tier=0`) khi đã có 1 nửa cặp và hạ `at_risk` (`tier=2`) khi mới chọn tướng phụ thuộc cặp chỉ còn `<= 2` đối tác, giữ nguyên `tier=1` cho tướng linh hoạt (`< 60%`). Đối chứng 520 trạng thái WLDS cho kết quả tăng Recall@5 ở cả validation (`0.5350 → 0.5500`) và test (`0.5094 → 0.5250`), không đổi raw score, không thêm search tree hay hardcode.
+
 ## ADR-043 — Compact UI, observed free-role placement and exposed-lane review (2026-11-24)
 
 Accepted theo 3 yêu cầu của user và follow-up case Renekton. UI: setup trên đầu, hai khu chọn song song, inspector dưới; native Drag & Drop cùng đội kèm menu accessible, không thêm framework mới. Manual `free_role` dựa vào `role_counts` trong Pro scope giảm dần, bỏ slot đã có tướng, chỉ nhận role đã quan sát và server tính lại. Contextual guard MR-12 kiểm trực tiếp đối thủ cùng role đã lộ (`n < 5`) mà không chờ đủ 5 tướng địch. Khi lọc cùng role hoặc mọi role trống đều đã lộ đối thủ, xếp hạng bằng Wilson lower bound trước raw score (giữ thứ tự ưu tiên pair guard / wishlist / lớp đủ mẫu); không đưa GD vào feature. Đây là policy tự thiết kế, không nhận là thuật toán trong môn hay counter tối ưu. Renekton `2/2` có `n` nhỏ và CI chồng lấn; cùng prefix: Gnar (`n=6`) đứng 1, Renekton đứng 2, Galio (`n=0`) xuống cuối. CLI nhiều ván bắt buộc truyền `first_picks`, bỏ legacy alternating fallback. 178 tests / 5 Edge / build / BO5 all-Blue PASS, source không đổi, sổ mục 30 (NV-24), outputs `reports/ui_lane_revision/`; chất lượng độc lập chưa được chứng minh.
@@ -318,3 +357,13 @@ Tài liệu ghi nhận tất cả các quyết định kiến trúc, công ngh�
 ---
 
 ADR-017 (2026-11-23): Ưu tiên tính kiểm chứng. Điểm quy tắc không là xác suất; không công bố uplift nhân quả. Dùng shared domain cleaning, không fit outlier bounds trên toàn dữ liệu. Huấn luyện XGBoost CUDA; validation chọn model, calibration chọn shrinkage xác suất, test chỉ dùng đánh giá. Rank không có event time phải công khai grouped holdout.
+
+- 06/12/2026. Đã thêm tùy chọn giữ phương án qua pha cấm và thống kê số đối tác còn mở. Đối chứng 114 lượt WLDS, Top 5 60 → 59, giữ mặc định cũ. Xem reports/partner_ban_windows/ và sổ kiến thức.
+
+- 06/12/2026. Phiên web mới dùng số mũ phối hợp 1,5 khi chấm pick, có thể tắt. Đối chứng trước/sau ở reports/own_composition/, Top 1 tăng 6/555 lượt trên Worlds 16.20.
+
+- Thử riêng trọng số ghép bot/sup 1,25. Bổ sung replay phân nhóm lượt ghép cặp; mức cải thiện nhỏ, giữ mặc định Pro Draft. Xem reports/lane_partner_weight/.
+
+- Áp dụng hệ số 1,25 cho quan hệ chung đường khi bật ưu tiên đội hình ở web Pro và phiên bản hóa snapshot. Đánh giá Worlds và hai patch LCK ở reports/pro_draft_overall/REPORT.md.
+
+- 07/12/2026. Pro Draft mới tự chọn series cho sáu lượt cấm đầu, contextual cho phần còn lại. Đã giản lược thiết lập UI, dọn mã và file kiểm thử tạm; chi tiết trong sổ kiến thức và docs/UI_REACT_TYPESCRIPT.md.

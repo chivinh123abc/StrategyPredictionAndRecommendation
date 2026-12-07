@@ -1,0 +1,729 @@
+{
+  "db_sha256": "20e3d9739b271283f35a1ba33f345e3593bafe4e31212906d35939d91b2f740c",
+  "pro_games": 3000,
+  "raw_pro_games": 3000,
+  "date_min": "2025-05-10 08:12:35",
+  "date_max": "2026-11-14 23:18:11",
+  "champion_ban_game_counts": {
+    "Ashe": 262,
+    "Seraphine": 171
+  },
+  "both_banned_games": 4,
+  "same_team_games": 1,
+  "different_teams_games": 3,
+  "raw_clean_case_ids_match": true,
+  "scope_counts": [
+    {
+      "league": "EWC",
+      "patch": "15.13",
+      "games": 33,
+      "both_banned_games": 0,
+      "same_team_games": 0
+    },
+    {
+      "league": "EWC",
+      "patch": "16.07",
+      "games": 13,
+      "both_banned_games": 0,
+      "same_team_games": 0
+    },
+    {
+      "league": "EWC",
+      "patch": "16.08",
+      "games": 47,
+      "both_banned_games": 0,
+      "same_team_games": 0
+    },
+    {
+      "league": "EWC",
+      "patch": "16.09",
+      "games": 67,
+      "both_banned_games": 0,
+      "same_team_games": 0
+    },
+    {
+      "league": "EWC",
+      "patch": "16.1",
+      "games": 24,
+      "both_banned_games": 0,
+      "same_team_games": 0
+    },
+    {
+      "league": "EWC",
+      "patch": "16.11",
+      "games": 30,
+      "both_banned_games": 0,
+      "same_team_games": 0
+    },
+    {
+      "league": "EWC",
+      "patch": "16.13",
+      "games": 51,
+      "both_banned_games": 0,
+      "same_team_games": 0
+    },
+    {
+      "league": "LCK",
+      "patch": "15.09",
+      "games": 33,
+      "both_banned_games": 0,
+      "same_team_games": 0
+    },
+    {
+      "league": "LCK",
+      "patch": "15.1",
+      "games": 53,
+      "both_banned_games": 0,
+      "same_team_games": 0
+    },
+    {
+      "league": "LCK",
+      "patch": "15.11",
+      "games": 18,
+      "both_banned_games": 0,
+      "same_team_games": 0
+    },
+    {
+      "league": "LCK",
+      "patch": "15.14",
+      "games": 46,
+      "both_banned_games": 0,
+      "same_team_games": 0
+    },
+    {
+      "league": "LCK",
+      "patch": "15.15",
+      "games": 48,
+      "both_banned_games": 0,
+      "same_team_games": 0
+    },
+    {
+      "league": "LCK",
+      "patch": "15.16",
+      "games": 51,
+      "both_banned_games": 0,
+      "same_team_games": 0
+    },
+    {
+      "league": "LCK",
+      "patch": "15.17",
+      "games": 61,
+      "both_banned_games": 0,
+      "same_team_games": 0
+    },
+    {
+      "league": "LCK",
+      "patch": "16.01",
+      "games": 51,
+      "both_banned_games": 0,
+      "same_team_games": 0
+    },
+    {
+      "league": "LCK",
+      "patch": "16.02",
+      "games": 33,
+      "both_banned_games": 0,
+      "same_team_games": 0
+    },
+    {
+      "league": "LCK",
+      "patch": "16.03",
+      "games": 41,
+      "both_banned_games": 0,
+      "same_team_games": 0
+    },
+    {
+      "league": "LCK",
+      "patch": "16.06",
+      "games": 21,
+      "both_banned_games": 0,
+      "same_team_games": 0
+    },
+    {
+      "league": "LCK",
+      "patch": "16.07",
+      "games": 45,
+      "both_banned_games": 1,
+      "same_team_games": 0
+    },
+    {
+      "league": "LCK",
+      "patch": "16.08",
+      "games": 44,
+      "both_banned_games": 0,
+      "same_team_games": 0
+    },
+    {
+      "league": "LCK",
+      "patch": "16.09",
+      "games": 45,
+      "both_banned_games": 0,
+      "same_team_games": 0
+    },
+    {
+      "league": "LCK",
+      "patch": "16.1",
+      "games": 49,
+      "both_banned_games": 0,
+      "same_team_games": 0
+    },
+    {
+      "league": "LCK",
+      "patch": "16.11",
+      "games": 20,
+      "both_banned_games": 0,
+      "same_team_games": 0
+    },
+    {
+      "league": "LCK",
+      "patch": "16.14",
+      "games": 24,
+      "both_banned_games": 0,
+      "same_team_games": 0
+    },
+    {
+      "league": "LCK",
+      "patch": "16.15",
+      "games": 49,
+      "both_banned_games": 0,
+      "same_team_games": 0
+    },
+    {
+      "league": "LCK",
+      "patch": "16.16",
+      "games": 80,
+      "both_banned_games": 0,
+      "same_team_games": 0
+    },
+    {
+      "league": "LCP",
+      "patch": "15.09",
+      "games": 9,
+      "both_banned_games": 0,
+      "same_team_games": 0
+    },
+    {
+      "league": "LCP",
+      "patch": "15.1",
+      "games": 58,
+      "both_banned_games": 0,
+      "same_team_games": 0
+    },
+    {
+      "league": "LCP",
+      "patch": "15.14",
+      "games": 10,
+      "both_banned_games": 0,
+      "same_team_games": 0
+    },
+    {
+      "league": "LCP",
+      "patch": "15.15",
+      "games": 19,
+      "both_banned_games": 0,
+      "same_team_games": 0
+    },
+    {
+      "league": "LCP",
+      "patch": "15.16",
+      "games": 28,
+      "both_banned_games": 0,
+      "same_team_games": 0
+    },
+    {
+      "league": "LCP",
+      "patch": "15.17",
+      "games": 31,
+      "both_banned_games": 0,
+      "same_team_games": 0
+    },
+    {
+      "league": "LCP",
+      "patch": "15.19",
+      "games": 18,
+      "both_banned_games": 0,
+      "same_team_games": 0
+    },
+    {
+      "league": "LCP",
+      "patch": "16.01",
+      "games": 30,
+      "both_banned_games": 0,
+      "same_team_games": 0
+    },
+    {
+      "league": "LCP",
+      "patch": "16.02",
+      "games": 40,
+      "both_banned_games": 0,
+      "same_team_games": 0
+    },
+    {
+      "league": "LCP",
+      "patch": "16.03",
+      "games": 32,
+      "both_banned_games": 0,
+      "same_team_games": 0
+    },
+    {
+      "league": "LCP",
+      "patch": "16.07",
+      "games": 19,
+      "both_banned_games": 0,
+      "same_team_games": 0
+    },
+    {
+      "league": "LCP",
+      "patch": "16.08",
+      "games": 19,
+      "both_banned_games": 0,
+      "same_team_games": 0
+    },
+    {
+      "league": "LCP",
+      "patch": "16.09",
+      "games": 19,
+      "both_banned_games": 0,
+      "same_team_games": 0
+    },
+    {
+      "league": "LCP",
+      "patch": "16.1",
+      "games": 44,
+      "both_banned_games": 0,
+      "same_team_games": 0
+    },
+    {
+      "league": "LCP",
+      "patch": "16.14",
+      "games": 26,
+      "both_banned_games": 0,
+      "same_team_games": 0
+    },
+    {
+      "league": "LCP",
+      "patch": "16.15",
+      "games": 32,
+      "both_banned_games": 0,
+      "same_team_games": 0
+    },
+    {
+      "league": "LCP",
+      "patch": "16.16",
+      "games": 22,
+      "both_banned_games": 0,
+      "same_team_games": 0
+    },
+    {
+      "league": "LCP",
+      "patch": "16.22",
+      "games": 18,
+      "both_banned_games": 0,
+      "same_team_games": 0
+    },
+    {
+      "league": "LPL",
+      "patch": "15.09",
+      "games": 62,
+      "both_banned_games": 0,
+      "same_team_games": 0
+    },
+    {
+      "league": "LPL",
+      "patch": "15.1",
+      "games": 15,
+      "both_banned_games": 0,
+      "same_team_games": 0
+    },
+    {
+      "league": "LPL",
+      "patch": "15.11",
+      "games": 56,
+      "both_banned_games": 0,
+      "same_team_games": 0
+    },
+    {
+      "league": "LPL",
+      "patch": "15.14",
+      "games": 83,
+      "both_banned_games": 0,
+      "same_team_games": 0
+    },
+    {
+      "league": "LPL",
+      "patch": "15.15",
+      "games": 81,
+      "both_banned_games": 0,
+      "same_team_games": 0
+    },
+    {
+      "league": "LPL",
+      "patch": "15.16",
+      "games": 63,
+      "both_banned_games": 0,
+      "same_team_games": 0
+    },
+    {
+      "league": "LPL",
+      "patch": "15.17",
+      "games": 58,
+      "both_banned_games": 0,
+      "same_team_games": 0
+    },
+    {
+      "league": "LPL",
+      "patch": "16.01",
+      "games": 75,
+      "both_banned_games": 0,
+      "same_team_games": 0
+    },
+    {
+      "league": "LPL",
+      "patch": "16.02",
+      "games": 85,
+      "both_banned_games": 0,
+      "same_team_games": 0
+    },
+    {
+      "league": "LPL",
+      "patch": "16.03",
+      "games": 54,
+      "both_banned_games": 0,
+      "same_team_games": 0
+    },
+    {
+      "league": "LPL",
+      "patch": "16.07",
+      "games": 59,
+      "both_banned_games": 0,
+      "same_team_games": 0
+    },
+    {
+      "league": "LPL",
+      "patch": "16.08",
+      "games": 49,
+      "both_banned_games": 0,
+      "same_team_games": 0
+    },
+    {
+      "league": "LPL",
+      "patch": "16.09",
+      "games": 63,
+      "both_banned_games": 2,
+      "same_team_games": 1
+    },
+    {
+      "league": "LPL",
+      "patch": "16.1",
+      "games": 68,
+      "both_banned_games": 0,
+      "same_team_games": 0
+    },
+    {
+      "league": "LPL",
+      "patch": "16.14",
+      "games": 63,
+      "both_banned_games": 0,
+      "same_team_games": 0
+    },
+    {
+      "league": "LPL",
+      "patch": "16.15",
+      "games": 67,
+      "both_banned_games": 0,
+      "same_team_games": 0
+    },
+    {
+      "league": "LPL",
+      "patch": "16.16",
+      "games": 42,
+      "both_banned_games": 0,
+      "same_team_games": 0
+    },
+    {
+      "league": "LPL",
+      "patch": "16.17",
+      "games": 49,
+      "both_banned_games": 0,
+      "same_team_games": 0
+    },
+    {
+      "league": "MSI",
+      "patch": "15.13",
+      "games": 80,
+      "both_banned_games": 0,
+      "same_team_games": 0
+    },
+    {
+      "league": "MSI",
+      "patch": "16.13",
+      "games": 71,
+      "both_banned_games": 0,
+      "same_team_games": 0
+    },
+    {
+      "league": "WLDs",
+      "patch": "15.17",
+      "games": 12,
+      "both_banned_games": 0,
+      "same_team_games": 0
+    },
+    {
+      "league": "WLDs",
+      "patch": "15.2",
+      "games": 84,
+      "both_banned_games": 0,
+      "same_team_games": 0
+    },
+    {
+      "league": "WLDs",
+      "patch": "16.17",
+      "games": 12,
+      "both_banned_games": 0,
+      "same_team_games": 0
+    },
+    {
+      "league": "WLDs",
+      "patch": "16.2",
+      "games": 98,
+      "both_banned_games": 1,
+      "same_team_games": 0
+    }
+  ],
+  "cases": [
+    {
+      "gameid": "LOLTMNT01_365803",
+      "date": "2026-04-16 09:01:02",
+      "league": "LCK",
+      "patch": "16.07",
+      "same_team": false,
+      "bans": [
+        {
+          "champion": "Ashe",
+          "team": "Gen.G",
+          "side": "Blue",
+          "ban_number": 2,
+          "phase": 1
+        },
+        {
+          "champion": "Seraphine",
+          "team": "HANJIN BRION",
+          "side": "Red",
+          "ban_number": 5,
+          "phase": 2
+        }
+      ],
+      "teams": [
+        {
+          "teamname": "Gen.G",
+          "side": "Blue",
+          "firstPick": 0.0,
+          "result": 1,
+          "ban1": "Orianna",
+          "ban2": "Ashe",
+          "ban3": "Rumble",
+          "ban4": "Tristana",
+          "ban5": "Sivir",
+          "pick1": "Yunara",
+          "pick2": "Nocturne",
+          "pick3": "Anivia",
+          "pick4": "Gnar",
+          "pick5": "Alistar"
+        },
+        {
+          "teamname": "HANJIN BRION",
+          "side": "Red",
+          "firstPick": 1.0,
+          "result": 0,
+          "ban1": "Bard",
+          "ban2": "Varus",
+          "ban3": "Karma",
+          "ban4": "Nautilus",
+          "ban5": "Seraphine",
+          "pick1": "Pantheon",
+          "pick2": "Lulu",
+          "pick3": "Ryze",
+          "pick4": "Xayah",
+          "pick5": "Ambessa"
+        }
+      ]
+    },
+    {
+      "gameid": "13257-13257_game_3",
+      "date": "2026-05-06 10:59:19",
+      "league": "LPL",
+      "patch": "16.09",
+      "same_team": false,
+      "bans": [
+        {
+          "champion": "Ashe",
+          "team": "Team WE",
+          "side": "Blue",
+          "ban_number": 5,
+          "phase": 2
+        },
+        {
+          "champion": "Seraphine",
+          "team": "Invictus Gaming",
+          "side": "Red",
+          "ban_number": 1,
+          "phase": 1
+        }
+      ],
+      "teams": [
+        {
+          "teamname": "Team WE",
+          "side": "Blue",
+          "firstPick": 0.0,
+          "result": 1,
+          "ban1": "Orianna",
+          "ban2": "Milio",
+          "ban3": "Varus",
+          "ban4": "Jhin",
+          "ban5": "Ashe",
+          "pick1": "Akali",
+          "pick2": "Pantheon",
+          "pick3": "K'Sante",
+          "pick4": "Sivir",
+          "pick5": "Braum"
+        },
+        {
+          "teamname": "Invictus Gaming",
+          "side": "Red",
+          "firstPick": 1.0,
+          "result": 0,
+          "ban1": "Seraphine",
+          "ban2": "Karma",
+          "ban3": "Rumble",
+          "ban4": "Nautilus",
+          "ban5": "Caitlyn",
+          "pick1": "Annie",
+          "pick2": "Xin Zhao",
+          "pick3": "Renekton",
+          "pick4": "Kai'Sa",
+          "pick5": "Alistar"
+        }
+      ]
+    },
+    {
+      "gameid": "13259-13259_game_2",
+      "date": "2026-05-07 10:10:59",
+      "league": "LPL",
+      "patch": "16.09",
+      "same_team": true,
+      "bans": [
+        {
+          "champion": "Ashe",
+          "team": "Team WE",
+          "side": "Blue",
+          "ban_number": 1,
+          "phase": 1
+        },
+        {
+          "champion": "Seraphine",
+          "team": "Team WE",
+          "side": "Blue",
+          "ban_number": 5,
+          "phase": 2
+        }
+      ],
+      "teams": [
+        {
+          "teamname": "Team WE",
+          "side": "Blue",
+          "firstPick": 0.0,
+          "result": 1,
+          "ban1": "Ashe",
+          "ban2": "Varus",
+          "ban3": "Lucian",
+          "ban4": "Nautilus",
+          "ban5": "Seraphine",
+          "pick1": "Bard",
+          "pick2": "Ryze",
+          "pick3": "Lee Sin",
+          "pick4": "Caitlyn",
+          "pick5": "K'Sante"
+        },
+        {
+          "teamname": "Weibo Gaming",
+          "side": "Red",
+          "firstPick": 1.0,
+          "result": 0,
+          "ban1": "Karma",
+          "ban2": "Vi",
+          "ban3": "Xin Zhao",
+          "ban4": "Jhin",
+          "ban5": "Sivir",
+          "pick1": "Ezreal",
+          "pick2": "Pantheon",
+          "pick3": "Annie",
+          "pick4": "Neeko",
+          "pick5": "Renekton"
+        }
+      ]
+    },
+    {
+      "gameid": "LOLTMNT02_480113",
+      "date": "2026-10-16 22:47:30",
+      "league": "WLDs",
+      "patch": "16.2",
+      "same_team": false,
+      "bans": [
+        {
+          "champion": "Seraphine",
+          "team": "FURIA",
+          "side": "Blue",
+          "ban_number": 4,
+          "phase": 2
+        },
+        {
+          "champion": "Ashe",
+          "team": "Cloud9",
+          "side": "Red",
+          "ban_number": 1,
+          "phase": 1
+        }
+      ],
+      "teams": [
+        {
+          "teamname": "FURIA",
+          "side": "Blue",
+          "firstPick": 0.0,
+          "result": 1,
+          "ban1": "Nocturne",
+          "ban2": "Cassiopeia",
+          "ban3": "Locke",
+          "ban4": "Seraphine",
+          "ban5": "Gnar",
+          "pick1": "Sivir",
+          "pick2": "Karma",
+          "pick3": "Cho'Gath",
+          "pick4": "Viktor",
+          "pick5": "Volibear"
+        },
+        {
+          "teamname": "Cloud9",
+          "side": "Red",
+          "firstPick": 1.0,
+          "result": 0,
+          "ban1": "Ashe",
+          "ban2": "Xayah",
+          "ban3": "Jayce",
+          "ban4": "Vayne",
+          "ban5": "Varus",
+          "pick1": "Ezreal",
+          "pick2": "Naafiri",
+          "pick3": "Orianna",
+          "pick4": "Renekton",
+          "pick5": "Alistar"
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Inventory of bans, not a causal test of advantage.",
+    "ban1..3 and ban4..5 identify phase, not verified VOD action times.",
+    "Team picks retain dataset order; do not infer the exact revealed lineup at ban5.",
+    "Selected corpus is not all professional play; patch, role and matchup context differ."
+  ]
+}

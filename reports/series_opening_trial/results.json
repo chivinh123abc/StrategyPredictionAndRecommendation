@@ -1,0 +1,7464 @@
+{
+  "validation_queries": [
+    {
+      "game": "LOLTMNT02_480078",
+      "series_id": "WLDS:LOLTMNT02_480078",
+      "target": "Seraphine",
+      "turn": 1,
+      "support": 2,
+      "current": 5,
+      "slot": 1,
+      "team_slot": 1,
+      "series": 1,
+      "series_slot": 1
+    },
+    {
+      "game": "LOLTMNT02_480078",
+      "series_id": "WLDS:LOLTMNT02_480078",
+      "target": "Nocturne",
+      "turn": 2,
+      "support": 1,
+      "current": 0,
+      "slot": 0,
+      "team_slot": 0,
+      "series": 0,
+      "series_slot": 0
+    },
+    {
+      "game": "LOLTMNT02_480078",
+      "series_id": "WLDS:LOLTMNT02_480078",
+      "target": "Skarner",
+      "turn": 3,
+      "support": 0,
+      "current": 0,
+      "slot": 0,
+      "team_slot": 0,
+      "series": 0,
+      "series_slot": 0
+    },
+    {
+      "game": "LOLTMNT02_480078",
+      "series_id": "WLDS:LOLTMNT02_480078",
+      "target": "Cassiopeia",
+      "turn": 4,
+      "support": 0,
+      "current": 0,
+      "slot": 0,
+      "team_slot": 0,
+      "series": 0,
+      "series_slot": 0
+    },
+    {
+      "game": "LOLTMNT02_480078",
+      "series_id": "WLDS:LOLTMNT02_480078",
+      "target": "K'Sante",
+      "turn": 5,
+      "support": 0,
+      "current": 0,
+      "slot": 0,
+      "team_slot": 0,
+      "series": 0,
+      "series_slot": 0
+    },
+    {
+      "game": "LOLTMNT02_480078",
+      "series_id": "WLDS:LOLTMNT02_480078",
+      "target": "Karma",
+      "turn": 6,
+      "support": 0,
+      "current": 0,
+      "slot": 0,
+      "team_slot": 0,
+      "series": 0,
+      "series_slot": 0
+    },
+    {
+      "game": "LOLTMNT02_480094",
+      "series_id": "WLDS:LOLTMNT02_480078",
+      "target": "Maokai",
+      "turn": 1,
+      "support": 0,
+      "current": 0,
+      "slot": 0,
+      "team_slot": 0,
+      "series": 0,
+      "series_slot": 0
+    },
+    {
+      "game": "LOLTMNT02_480094",
+      "series_id": "WLDS:LOLTMNT02_480078",
+      "target": "Seraphine",
+      "turn": 2,
+      "support": 3,
+      "current": 3,
+      "slot": 1,
+      "team_slot": 1,
+      "series": 1,
+      "series_slot": 1
+    },
+    {
+      "game": "LOLTMNT02_480094",
+      "series_id": "WLDS:LOLTMNT02_480078",
+      "target": "Nocturne",
+      "turn": 3,
+      "support": 2,
+      "current": 0,
+      "slot": 0,
+      "team_slot": 0,
+      "series": 0,
+      "series_slot": 0
+    },
+    {
+      "game": "LOLTMNT02_480094",
+      "series_id": "WLDS:LOLTMNT02_480078",
+      "target": "Ezreal",
+      "turn": 4,
+      "support": 0,
+      "current": 5,
+      "slot": 6,
+      "team_slot": 6,
+      "series": 6,
+      "series_slot": 6
+    },
+    {
+      "game": "LOLTMNT02_480094",
+      "series_id": "WLDS:LOLTMNT02_480078",
+      "target": "Vi",
+      "turn": 5,
+      "support": 0,
+      "current": 19,
+      "slot": 19,
+      "team_slot": 19,
+      "series": 19,
+      "series_slot": 19
+    },
+    {
+      "game": "LOLTMNT02_480094",
+      "series_id": "WLDS:LOLTMNT02_480078",
+      "target": "Pantheon",
+      "turn": 6,
+      "support": 0,
+      "current": 0,
+      "slot": 0,
+      "team_slot": 0,
+      "series": 0,
+      "series_slot": 0
+    },
+    {
+      "game": "LOLTMNT02_480113",
+      "series_id": "WLDS:LOLTMNT02_480078",
+      "target": "Ashe",
+      "turn": 1,
+      "support": 0,
+      "current": 0,
+      "slot": 0,
+      "team_slot": 0,
+      "series": 0,
+      "series_slot": 0
+    },
+    {
+      "game": "LOLTMNT02_480113",
+      "series_id": "WLDS:LOLTMNT02_480078",
+      "target": "Nocturne",
+      "turn": 2,
+      "support": 1,
+      "current": 0,
+      "slot": 0,
+      "team_slot": 0,
+      "series": 0,
+      "series_slot": 0
+    },
+    {
+      "game": "LOLTMNT02_480113",
+      "series_id": "WLDS:LOLTMNT02_480078",
+      "target": "Xayah",
+      "turn": 3,
+      "support": 0,
+      "current": 0,
+      "slot": 0,
+      "team_slot": 0,
+      "series": 0,
+      "series_slot": 0
+    },
+    {
+      "game": "LOLTMNT02_480113",
+      "series_id": "WLDS:LOLTMNT02_480078",
+      "target": "Cassiopeia",
+      "turn": 4,
+      "support": 0,
+      "current": 0,
+      "slot": 0,
+      "team_slot": 0,
+      "series": 0,
+      "series_slot": 0
+    },
+    {
+      "game": "LOLTMNT02_480113",
+      "series_id": "WLDS:LOLTMNT02_480078",
+      "target": "Jayce",
+      "turn": 5,
+      "support": 0,
+      "current": 5,
+      "slot": 6,
+      "team_slot": 6,
+      "series": 7,
+      "series_slot": 6
+    },
+    {
+      "game": "LOLTMNT02_480113",
+      "series_id": "WLDS:LOLTMNT02_480078",
+      "target": "Locke",
+      "turn": 6,
+      "support": 0,
+      "current": 0,
+      "slot": 0,
+      "team_slot": 0,
+      "series": 0,
+      "series_slot": 0
+    },
+    {
+      "game": "LOLTMNT02_480123",
+      "series_id": "WLDS:LOLTMNT02_480078",
+      "target": "Nocturne",
+      "turn": 1,
+      "support": 5,
+      "current": 0,
+      "slot": 0,
+      "team_slot": 0,
+      "series": 0,
+      "series_slot": 0
+    },
+    {
+      "game": "LOLTMNT02_480123",
+      "series_id": "WLDS:LOLTMNT02_480078",
+      "target": "Seraphine",
+      "turn": 2,
+      "support": 3,
+      "current": 3,
+      "slot": 1,
+      "team_slot": 1,
+      "series": 1,
+      "series_slot": 1
+    },
+    {
+      "game": "LOLTMNT02_480123",
+      "series_id": "WLDS:LOLTMNT02_480078",
+      "target": "Yone",
+      "turn": 3,
+      "support": 0,
+      "current": 4,
+      "slot": 5,
+      "team_slot": 5,
+      "series": 6,
+      "series_slot": 5
+    },
+    {
+      "game": "LOLTMNT02_480123",
+      "series_id": "WLDS:LOLTMNT02_480078",
+      "target": "Galio",
+      "turn": 4,
+      "support": 0,
+      "current": 4,
+      "slot": 4,
+      "team_slot": 4,
+      "series": 5,
+      "series_slot": 4
+    },
+    {
+      "game": "LOLTMNT02_480123",
+      "series_id": "WLDS:LOLTMNT02_480078",
+      "target": "Jayce",
+      "turn": 5,
+      "support": 0,
+      "current": 15,
+      "slot": 15,
+      "team_slot": 15,
+      "series": 17,
+      "series_slot": 16
+    },
+    {
+      "game": "LOLTMNT02_480123",
+      "series_id": "WLDS:LOLTMNT02_480078",
+      "target": "Skarner",
+      "turn": 6,
+      "support": 1,
+      "current": 0,
+      "slot": 0,
+      "team_slot": 0,
+      "series": 0,
+      "series_slot": 0
+    },
+    {
+      "game": "LOLTMNT02_481268",
+      "series_id": "WLDS:LOLTMNT02_481268",
+      "target": "Nocturne",
+      "turn": 1,
+      "support": 6,
+      "current": 0,
+      "slot": 0,
+      "team_slot": 0,
+      "series": 0,
+      "series_slot": 0
+    },
+    {
+      "game": "LOLTMNT02_481268",
+      "series_id": "WLDS:LOLTMNT02_481268",
+      "target": "Karma",
+      "turn": 2,
+      "support": 0,
+      "current": 0,
+      "slot": 0,
+      "team_slot": 0,
+      "series": 0,
+      "series_slot": 0
+    },
+    {
+      "game": "LOLTMNT02_481268",
+      "series_id": "WLDS:LOLTMNT02_481268",
+      "target": "Pyke",
+      "turn": 3,
+      "support": 0,
+      "current": 0,
+      "slot": 0,
+      "team_slot": 0,
+      "series": 0,
+      "series_slot": 0
+    },
+    {
+      "game": "LOLTMNT02_481268",
+      "series_id": "WLDS:LOLTMNT02_481268",
+      "target": "Vi",
+      "turn": 4,
+      "support": 0,
+      "current": 5,
+      "slot": 11,
+      "team_slot": 11,
+      "series": 11,
+      "series_slot": 11
+    },
+    {
+      "game": "LOLTMNT02_481268",
+      "series_id": "WLDS:LOLTMNT02_481268",
+      "target": "Lee Sin",
+      "turn": 5,
+      "support": 1,
+      "current": 2,
+      "slot": 2,
+      "team_slot": 2,
+      "series": 2,
+      "series_slot": 2
+    },
+    {
+      "game": "LOLTMNT02_481268",
+      "series_id": "WLDS:LOLTMNT02_481268",
+      "target": "Olaf",
+      "turn": 6,
+      "support": 0,
+      "current": 10,
+      "slot": 10,
+      "team_slot": 10,
+      "series": 10,
+      "series_slot": 10
+    },
+    {
+      "game": "LOLTMNT02_481282",
+      "series_id": "WLDS:LOLTMNT02_481268",
+      "target": "Akali",
+      "turn": 1,
+      "support": 0,
+      "current": 0,
+      "slot": 0,
+      "team_slot": 0,
+      "series": 0,
+      "series_slot": 0
+    },
+    {
+      "game": "LOLTMNT02_481282",
+      "series_id": "WLDS:LOLTMNT02_481268",
+      "target": "Nocturne",
+      "turn": 2,
+      "support": 3,
+      "current": 0,
+      "slot": 0,
+      "team_slot": 0,
+      "series": 0,
+      "series_slot": 0
+    },
+    {
+      "game": "LOLTMNT02_481282",
+      "series_id": "WLDS:LOLTMNT02_481268",
+      "target": "Renata Glasc",
+      "turn": 3,
+      "support": 1,
+      "current": 3,
+      "slot": 2,
+      "team_slot": 1,
+      "series": 4,
+      "series_slot": 2
+    },
+    {
+      "game": "LOLTMNT02_481282",
+      "series_id": "WLDS:LOLTMNT02_481268",
+      "target": "Caitlyn",
+      "turn": 4,
+      "support": 4,
+      "current": 0,
+      "slot": 0,
+      "team_slot": 0,
+      "series": 0,
+      "series_slot": 0
+    },
+    {
+      "game": "LOLTMNT02_481282",
+      "series_id": "WLDS:LOLTMNT02_481268",
+      "target": "Olaf",
+      "turn": 5,
+      "support": 1,
+      "current": 8,
+      "slot": 2,
+      "team_slot": 2,
+      "series": 1,
+      "series_slot": 2
+    },
+    {
+      "game": "LOLTMNT02_481282",
+      "series_id": "WLDS:LOLTMNT02_481268",
+      "target": "Seraphine",
+      "turn": 6,
+      "support": 0,
+      "current": 1,
+      "slot": 3,
+      "team_slot": 3,
+      "series": 4,
+      "series_slot": 3
+    },
+    {
+      "game": "LOLTMNT02_481295",
+      "series_id": "WLDS:LOLTMNT02_481268",
+      "target": "Nocturne",
+      "turn": 1,
+      "support": 6,
+      "current": 0,
+      "slot": 0,
+      "team_slot": 0,
+      "series": 0,
+      "series_slot": 0
+    },
+    {
+      "game": "LOLTMNT02_481295",
+      "series_id": "WLDS:LOLTMNT02_481268",
+      "target": "Renata Glasc",
+      "turn": 2,
+      "support": 0,
+      "current": 4,
+      "slot": 6,
+      "team_slot": 6,
+      "series": 2,
+      "series_slot": 6
+    },
+    {
+      "game": "LOLTMNT02_481295",
+      "series_id": "WLDS:LOLTMNT02_481268",
+      "target": "Pyke",
+      "turn": 3,
+      "support": 0,
+      "current": 0,
+      "slot": 0,
+      "team_slot": 0,
+      "series": 0,
+      "series_slot": 0
+    },
+    {
+      "game": "LOLTMNT02_481295",
+      "series_id": "WLDS:LOLTMNT02_481268",
+      "target": "Olaf",
+      "turn": 4,
+      "support": 0,
+      "current": 5,
+      "slot": 6,
+      "team_slot": 6,
+      "series": 1,
+      "series_slot": 6
+    },
+    {
+      "game": "LOLTMNT02_481295",
+      "series_id": "WLDS:LOLTMNT02_481268",
+      "target": "Lee Sin",
+      "turn": 5,
+      "support": 1,
+      "current": 4,
+      "slot": 2,
+      "team_slot": 2,
+      "series": 1,
+      "series_slot": 1
+    },
+    {
+      "game": "LOLTMNT02_481295",
+      "series_id": "WLDS:LOLTMNT02_481268",
+      "target": "Pantheon",
+      "turn": 6,
+      "support": 1,
+      "current": 0,
+      "slot": 0,
+      "team_slot": 0,
+      "series": 0,
+      "series_slot": 0
+    },
+    {
+      "game": "LOLTMNT02_481308",
+      "series_id": "WLDS:LOLTMNT02_481268",
+      "target": "Renata Glasc",
+      "turn": 1,
+      "support": 0,
+      "current": 2,
+      "slot": 2,
+      "team_slot": 2,
+      "series": 2,
+      "series_slot": 2
+    },
+    {
+      "game": "LOLTMNT02_481308",
+      "series_id": "WLDS:LOLTMNT02_481268",
+      "target": "Nocturne",
+      "turn": 2,
+      "support": 3,
+      "current": 0,
+      "slot": 0,
+      "team_slot": 0,
+      "series": 0,
+      "series_slot": 0
+    },
+    {
+      "game": "LOLTMNT02_481308",
+      "series_id": "WLDS:LOLTMNT02_481268",
+      "target": "Akali",
+      "turn": 3,
+      "support": 0,
+      "current": 0,
+      "slot": 0,
+      "team_slot": 0,
+      "series": 0,
+      "series_slot": 0
+    },
+    {
+      "game": "LOLTMNT02_481308",
+      "series_id": "WLDS:LOLTMNT02_481268",
+      "target": "Lee Sin",
+      "turn": 4,
+      "support": 0,
+      "current": 3,
+      "slot": 3,
+      "team_slot": 3,
+      "series": 1,
+      "series_slot": 3
+    },
+    {
+      "game": "LOLTMNT02_481308",
+      "series_id": "WLDS:LOLTMNT02_481268",
+      "target": "Trundle",
+      "turn": 5,
+      "support": 0,
+      "current": 2,
+      "slot": 4,
+      "team_slot": 4,
+      "series": 4,
+      "series_slot": 4
+    },
+    {
+      "game": "LOLTMNT02_481308",
+      "series_id": "WLDS:LOLTMNT02_481268",
+      "target": "Karma",
+      "turn": 6,
+      "support": 1,
+      "current": 0,
+      "slot": 0,
+      "team_slot": 0,
+      "series": 0,
+      "series_slot": 0
+    },
+    {
+      "game": "LOLTMNT02_480507",
+      "series_id": "WLDS:LOLTMNT02_480507",
+      "target": "Nocturne",
+      "turn": 1,
+      "support": 8,
+      "current": 0,
+      "slot": 0,
+      "team_slot": 0,
+      "series": 0,
+      "series_slot": 0
+    },
+    {
+      "game": "LOLTMNT02_480507",
+      "series_id": "WLDS:LOLTMNT02_480507",
+      "target": "Syndra",
+      "turn": 2,
+      "support": 0,
+      "current": 2,
+      "slot": 7,
+      "team_slot": 7,
+      "series": 7,
+      "series_slot": 7
+    },
+    {
+      "game": "LOLTMNT02_480507",
+      "series_id": "WLDS:LOLTMNT02_480507",
+      "target": "Olaf",
+      "turn": 3,
+      "support": 1,
+      "current": 21,
+      "slot": 3,
+      "team_slot": 2,
+      "series": 3,
+      "series_slot": 3
+    },
+    {
+      "game": "LOLTMNT02_480507",
+      "series_id": "WLDS:LOLTMNT02_480507",
+      "target": "Rumble",
+      "turn": 4,
+      "support": 0,
+      "current": 9,
+      "slot": 14,
+      "team_slot": 14,
+      "series": 14,
+      "series_slot": 14
+    },
+    {
+      "game": "LOLTMNT02_480507",
+      "series_id": "WLDS:LOLTMNT02_480507",
+      "target": "Ezreal",
+      "turn": 5,
+      "support": 0,
+      "current": 12,
+      "slot": 16,
+      "team_slot": 16,
+      "series": 16,
+      "series_slot": 16
+    },
+    {
+      "game": "LOLTMNT02_480507",
+      "series_id": "WLDS:LOLTMNT02_480507",
+      "target": "Vi",
+      "turn": 6,
+      "support": 0,
+      "current": 3,
+      "slot": 7,
+      "team_slot": 7,
+      "series": 7,
+      "series_slot": 7
+    },
+    {
+      "game": "LOLTMNT02_480508",
+      "series_id": "WLDS:LOLTMNT02_480507",
+      "target": "Syndra",
+      "turn": 1,
+      "support": 0,
+      "current": 3,
+      "slot": 5,
+      "team_slot": 5,
+      "series": 1,
+      "series_slot": 5
+    },
+    {
+      "game": "LOLTMNT02_480508",
+      "series_id": "WLDS:LOLTMNT02_480507",
+      "target": "Olaf",
+      "turn": 2,
+      "support": 1,
+      "current": 4,
+      "slot": 2,
+      "team_slot": 2,
+      "series": 1,
+      "series_slot": 2
+    },
+    {
+      "game": "LOLTMNT02_480508",
+      "series_id": "WLDS:LOLTMNT02_480507",
+      "target": "Renata Glasc",
+      "turn": 3,
+      "support": 2,
+      "current": 16,
+      "slot": 2,
+      "team_slot": 1,
+      "series": 4,
+      "series_slot": 2
+    },
+    {
+      "game": "LOLTMNT02_480508",
+      "series_id": "WLDS:LOLTMNT02_480507",
+      "target": "Vi",
+      "turn": 4,
+      "support": 1,
+      "current": 1,
+      "slot": 1,
+      "team_slot": 3,
+      "series": 2,
+      "series_slot": 1
+    },
+    {
+      "game": "LOLTMNT02_480508",
+      "series_id": "WLDS:LOLTMNT02_480507",
+      "target": "Nautilus",
+      "turn": 5,
+      "support": 0,
+      "current": 4,
+      "slot": 9,
+      "team_slot": 9,
+      "series": 10,
+      "series_slot": 9
+    },
+    {
+      "game": "LOLTMNT02_480508",
+      "series_id": "WLDS:LOLTMNT02_480507",
+      "target": "Nocturne",
+      "turn": 6,
+      "support": 0,
+      "current": 0,
+      "slot": 0,
+      "team_slot": 0,
+      "series": 0,
+      "series_slot": 0
+    },
+    {
+      "game": "LOLTMNT02_480511",
+      "series_id": "WLDS:LOLTMNT02_480507",
+      "target": "Renata Glasc",
+      "turn": 1,
+      "support": 1,
+      "current": 12,
+      "slot": 2,
+      "team_slot": 2,
+      "series": 2,
+      "series_slot": 3
+    },
+    {
+      "game": "LOLTMNT02_480511",
+      "series_id": "WLDS:LOLTMNT02_480507",
+      "target": "Olaf",
+      "turn": 2,
+      "support": 1,
+      "current": 3,
+      "slot": 3,
+      "team_slot": 2,
+      "series": 1,
+      "series_slot": 1
+    },
+    {
+      "game": "LOLTMNT02_480511",
+      "series_id": "WLDS:LOLTMNT02_480507",
+      "target": "Syndra",
+      "turn": 3,
+      "support": 0,
+      "current": 5,
+      "slot": 6,
+      "team_slot": 6,
+      "series": 1,
+      "series_slot": 6
+    },
+    {
+      "game": "LOLTMNT02_480511",
+      "series_id": "WLDS:LOLTMNT02_480507",
+      "target": "Vi",
+      "turn": 4,
+      "support": 1,
+      "current": 1,
+      "slot": 1,
+      "team_slot": 2,
+      "series": 1,
+      "series_slot": 1
+    },
+    {
+      "game": "LOLTMNT02_480511",
+      "series_id": "WLDS:LOLTMNT02_480507",
+      "target": "Jax",
+      "turn": 5,
+      "support": 0,
+      "current": 0,
+      "slot": 0,
+      "team_slot": 0,
+      "series": 0,
+      "series_slot": 0
+    },
+    {
+      "game": "LOLTMNT02_480511",
+      "series_id": "WLDS:LOLTMNT02_480507",
+      "target": "Nocturne",
+      "turn": 6,
+      "support": 0,
+      "current": 0,
+      "slot": 0,
+      "team_slot": 0,
+      "series": 0,
+      "series_slot": 0
+    },
+    {
+      "game": "LOLTMNT02_482269",
+      "series_id": "WLDS:LOLTMNT02_482269",
+      "target": "Nocturne",
+      "turn": 1,
+      "support": 9,
+      "current": 0,
+      "slot": 0,
+      "team_slot": 0,
+      "series": 0,
+      "series_slot": 0
+    },
+    {
+      "game": "LOLTMNT02_482269",
+      "series_id": "WLDS:LOLTMNT02_482269",
+      "target": "Vi",
+      "turn": 2,
+      "support": 1,
+      "current": 2,
+      "slot": 3,
+      "team_slot": 3,
+      "series": 3,
+      "series_slot": 3
+    },
+    {
+      "game": "LOLTMNT02_482269",
+      "series_id": "WLDS:LOLTMNT02_482269",
+      "target": "Syndra",
+      "turn": 3,
+      "support": 1,
+      "current": 3,
+      "slot": 4,
+      "team_slot": 4,
+      "series": 4,
+      "series_slot": 4
+    },
+    {
+      "game": "LOLTMNT02_482269",
+      "series_id": "WLDS:LOLTMNT02_482269",
+      "target": "Lee Sin",
+      "turn": 4,
+      "support": 1,
+      "current": 6,
+      "slot": 4,
+      "team_slot": 4,
+      "series": 4,
+      "series_slot": 4
+    },
+    {
+      "game": "LOLTMNT02_482269",
+      "series_id": "WLDS:LOLTMNT02_482269",
+      "target": "Galio",
+      "turn": 5,
+      "support": 0,
+      "current": 0,
+      "slot": 0,
+      "team_slot": 0,
+      "series": 0,
+      "series_slot": 0
+    },
+    {
+      "game": "LOLTMNT02_482269",
+      "series_id": "WLDS:LOLTMNT02_482269",
+      "target": "Cassiopeia",
+      "turn": 6,
+      "support": 2,
+      "current": 0,
+      "slot": 0,
+      "team_slot": 0,
+      "series": 0,
+      "series_slot": 0
+    },
+    {
+      "game": "LOLTMNT02_483314",
+      "series_id": "WLDS:LOLTMNT02_483314",
+      "target": "Cassiopeia",
+      "turn": 1,
+      "support": 0,
+      "current": 0,
+      "slot": 0,
+      "team_slot": 0,
+      "series": 0,
+      "series_slot": 0
+    },
+    {
+      "game": "LOLTMNT02_483314",
+      "series_id": "WLDS:LOLTMNT02_483314",
+      "target": "Olaf",
+      "turn": 2,
+      "support": 3,
+      "current": 1,
+      "slot": 2,
+      "team_slot": 2,
+      "series": 2,
+      "series_slot": 2
+    },
+    {
+      "game": "LOLTMNT02_483314",
+      "series_id": "WLDS:LOLTMNT02_483314",
+      "target": "Qiyana",
+      "turn": 3,
+      "support": 0,
+      "current": 1,
+      "slot": 6,
+      "team_slot": 6,
+      "series": 6,
+      "series_slot": 6
+    },
+    {
+      "game": "LOLTMNT02_483314",
+      "series_id": "WLDS:LOLTMNT02_483314",
+      "target": "Vi",
+      "turn": 4,
+      "support": 3,
+      "current": 1,
+      "slot": 1,
+      "team_slot": 1,
+      "series": 1,
+      "series_slot": 1
+    },
+    {
+      "game": "LOLTMNT02_483314",
+      "series_id": "WLDS:LOLTMNT02_483314",
+      "target": "Akali",
+      "turn": 5,
+      "support": 2,
+      "current": 28,
+      "slot": 3,
+      "team_slot": 3,
+      "series": 3,
+      "series_slot": 3
+    },
+    {
+      "game": "LOLTMNT02_483314",
+      "series_id": "WLDS:LOLTMNT02_483314",
+      "target": "Jayce",
+      "turn": 6,
+      "support": 0,
+      "current": 26,
+      "slot": 26,
+      "team_slot": 26,
+      "series": 26,
+      "series_slot": 26
+    },
+    {
+      "game": "LOLTMNT02_483342",
+      "series_id": "WLDS:LOLTMNT02_483342",
+      "target": "Galio",
+      "turn": 1,
+      "support": 0,
+      "current": 0,
+      "slot": 0,
+      "team_slot": 0,
+      "series": 0,
+      "series_slot": 0
+    },
+    {
+      "game": "LOLTMNT02_483342",
+      "series_id": "WLDS:LOLTMNT02_483342",
+      "target": "Vi",
+      "turn": 2,
+      "support": 2,
+      "current": 2,
+      "slot": 3,
+      "team_slot": 3,
+      "series": 3,
+      "series_slot": 3
+    },
+    {
+      "game": "LOLTMNT02_483342",
+      "series_id": "WLDS:LOLTMNT02_483342",
+      "target": "Nocturne",
+      "turn": 3,
+      "support": 3,
+      "current": 0,
+      "slot": 0,
+      "team_slot": 0,
+      "series": 0,
+      "series_slot": 0
+    },
+    {
+      "game": "LOLTMNT02_483342",
+      "series_id": "WLDS:LOLTMNT02_483342",
+      "target": "Rumble",
+      "turn": 4,
+      "support": 1,
+      "current": 9,
+      "slot": 7,
+      "team_slot": 7,
+      "series": 7,
+      "series_slot": 7
+    },
+    {
+      "game": "LOLTMNT02_483342",
+      "series_id": "WLDS:LOLTMNT02_483342",
+      "target": "Qiyana",
+      "turn": 5,
+      "support": 1,
+      "current": 26,
+      "slot": 11,
+      "team_slot": 11,
+      "series": 11,
+      "series_slot": 11
+    },
+    {
+      "game": "LOLTMNT02_483342",
+      "series_id": "WLDS:LOLTMNT02_483342",
+      "target": "Cassiopeia",
+      "turn": 6,
+      "support": 3,
+      "current": 0,
+      "slot": 0,
+      "team_slot": 0,
+      "series": 0,
+      "series_slot": 0
+    },
+    {
+      "game": "LOLTMNT02_482292",
+      "series_id": "WLDS:LOLTMNT02_482292",
+      "target": "Jayce",
+      "turn": 1,
+      "support": 0,
+      "current": 1,
+      "slot": 8,
+      "team_slot": 8,
+      "series": 8,
+      "series_slot": 8
+    },
+    {
+      "game": "LOLTMNT02_482292",
+      "series_id": "WLDS:LOLTMNT02_482292",
+      "target": "Vi",
+      "turn": 2,
+      "support": 3,
+      "current": 3,
+      "slot": 3,
+      "team_slot": 2,
+      "series": 3,
+      "series_slot": 3
+    },
+    {
+      "game": "LOLTMNT02_482292",
+      "series_id": "WLDS:LOLTMNT02_482292",
+      "target": "Rumble",
+      "turn": 3,
+      "support": 0,
+      "current": 26,
+      "slot": 28,
+      "team_slot": 28,
+      "series": 28,
+      "series_slot": 28
+    },
+    {
+      "game": "LOLTMNT02_482292",
+      "series_id": "WLDS:LOLTMNT02_482292",
+      "target": "Qiyana",
+      "turn": 4,
+      "support": 0,
+      "current": 4,
+      "slot": 9,
+      "team_slot": 9,
+      "series": 9,
+      "series_slot": 9
+    },
+    {
+      "game": "LOLTMNT02_482292",
+      "series_id": "WLDS:LOLTMNT02_482292",
+      "target": "Syndra",
+      "turn": 5,
+      "support": 0,
+      "current": 2,
+      "slot": 11,
+      "team_slot": 11,
+      "series": 11,
+      "series_slot": 11
+    },
+    {
+      "game": "LOLTMNT02_482292",
+      "series_id": "WLDS:LOLTMNT02_482292",
+      "target": "Cassiopeia",
+      "turn": 6,
+      "support": 4,
+      "current": 0,
+      "slot": 0,
+      "team_slot": 0,
+      "series": 0,
+      "series_slot": 0
+    },
+    {
+      "game": "LOLTMNT02_482304",
+      "series_id": "WLDS:LOLTMNT02_482304",
+      "target": "Locke",
+      "turn": 1,
+      "support": 1,
+      "current": 9,
+      "slot": 4,
+      "team_slot": 4,
+      "series": 4,
+      "series_slot": 4
+    },
+    {
+      "game": "LOLTMNT02_482304",
+      "series_id": "WLDS:LOLTMNT02_482304",
+      "target": "Lucian",
+      "turn": 2,
+      "support": 0,
+      "current": 5,
+      "slot": 10,
+      "team_slot": 10,
+      "series": 10,
+      "series_slot": 10
+    },
+    {
+      "game": "LOLTMNT02_482304",
+      "series_id": "WLDS:LOLTMNT02_482304",
+      "target": "Nocturne",
+      "turn": 3,
+      "support": 4,
+      "current": 0,
+      "slot": 0,
+      "team_slot": 0,
+      "series": 0,
+      "series_slot": 0
+    },
+    {
+      "game": "LOLTMNT02_482304",
+      "series_id": "WLDS:LOLTMNT02_482304",
+      "target": "Karma",
+      "turn": 4,
+      "support": 0,
+      "current": 29,
+      "slot": 30,
+      "team_slot": 30,
+      "series": 30,
+      "series_slot": 30
+    },
+    {
+      "game": "LOLTMNT02_482304",
+      "series_id": "WLDS:LOLTMNT02_482304",
+      "target": "Draven",
+      "turn": 5,
+      "support": 0,
+      "current": 0,
+      "slot": 0,
+      "team_slot": 0,
+      "series": 0,
+      "series_slot": 0
+    },
+    {
+      "game": "LOLTMNT02_482304",
+      "series_id": "WLDS:LOLTMNT02_482304",
+      "target": "Caitlyn",
+      "turn": 6,
+      "support": 1,
+      "current": 0,
+      "slot": 0,
+      "team_slot": 0,
+      "series": 0,
+      "series_slot": 0
+    },
+    {
+      "game": "LOLTMNT02_482313",
+      "series_id": "WLDS:LOLTMNT02_482313",
+      "target": "Akali",
+      "turn": 1,
+      "support": 1,
+      "current": 29,
+      "slot": 7,
+      "team_slot": 7,
+      "series": 7,
+      "series_slot": 7
+    },
+    {
+      "game": "LOLTMNT02_482313",
+      "series_id": "WLDS:LOLTMNT02_482313",
+      "target": "Orianna",
+      "turn": 2,
+      "support": 2,
+      "current": 16,
+      "slot": 4,
+      "team_slot": 4,
+      "series": 4,
+      "series_slot": 4
+    },
+    {
+      "game": "LOLTMNT02_482313",
+      "series_id": "WLDS:LOLTMNT02_482313",
+      "target": "Vi",
+      "turn": 3,
+      "support": 0,
+      "current": 34,
+      "slot": 34,
+      "team_slot": 34,
+      "series": 34,
+      "series_slot": 34
+    },
+    {
+      "game": "LOLTMNT02_482313",
+      "series_id": "WLDS:LOLTMNT02_482313",
+      "target": "Ezreal",
+      "turn": 4,
+      "support": 1,
+      "current": 2,
+      "slot": 4,
+      "team_slot": 4,
+      "series": 4,
+      "series_slot": 4
+    },
+    {
+      "game": "LOLTMNT02_482313",
+      "series_id": "WLDS:LOLTMNT02_482313",
+      "target": "Cassiopeia",
+      "turn": 5,
+      "support": 0,
+      "current": 0,
+      "slot": 0,
+      "team_slot": 0,
+      "series": 0,
+      "series_slot": 0
+    },
+    {
+      "game": "LOLTMNT02_482313",
+      "series_id": "WLDS:LOLTMNT02_482313",
+      "target": "Renata Glasc",
+      "turn": 6,
+      "support": 0,
+      "current": 14,
+      "slot": 17,
+      "team_slot": 17,
+      "series": 17,
+      "series_slot": 17
+    },
+    {
+      "game": "LOLTMNT02_482325",
+      "series_id": "WLDS:LOLTMNT02_482325",
+      "target": "Nocturne",
+      "turn": 1,
+      "support": 10,
+      "current": 0,
+      "slot": 0,
+      "team_slot": 0,
+      "series": 0,
+      "series_slot": 0
+    },
+    {
+      "game": "LOLTMNT02_482325",
+      "series_id": "WLDS:LOLTMNT02_482325",
+      "target": "Bard",
+      "turn": 2,
+      "support": 0,
+      "current": 0,
+      "slot": 0,
+      "team_slot": 0,
+      "series": 0,
+      "series_slot": 0
+    },
+    {
+      "game": "LOLTMNT02_482325",
+      "series_id": "WLDS:LOLTMNT02_482325",
+      "target": "Cassiopeia",
+      "turn": 3,
+      "support": 0,
+      "current": 0,
+      "slot": 0,
+      "team_slot": 0,
+      "series": 0,
+      "series_slot": 0
+    },
+    {
+      "game": "LOLTMNT02_482325",
+      "series_id": "WLDS:LOLTMNT02_482325",
+      "target": "Vi",
+      "turn": 4,
+      "support": 4,
+      "current": 3,
+      "slot": 1,
+      "team_slot": 1,
+      "series": 1,
+      "series_slot": 1
+    },
+    {
+      "game": "LOLTMNT02_482325",
+      "series_id": "WLDS:LOLTMNT02_482325",
+      "target": "Poppy",
+      "turn": 5,
+      "support": 0,
+      "current": 0,
+      "slot": 0,
+      "team_slot": 0,
+      "series": 0,
+      "series_slot": 0
+    },
+    {
+      "game": "LOLTMNT02_482325",
+      "series_id": "WLDS:LOLTMNT02_482325",
+      "target": "Qiyana",
+      "turn": 6,
+      "support": 2,
+      "current": 3,
+      "slot": 1,
+      "team_slot": 1,
+      "series": 1,
+      "series_slot": 1
+    },
+    {
+      "game": "LOLTMNT02_482335",
+      "series_id": "WLDS:LOLTMNT02_482335",
+      "target": "Syndra",
+      "turn": 1,
+      "support": 1,
+      "current": 24,
+      "slot": 9,
+      "team_slot": 9,
+      "series": 9,
+      "series_slot": 9
+    },
+    {
+      "game": "LOLTMNT02_482335",
+      "series_id": "WLDS:LOLTMNT02_482335",
+      "target": "Vi",
+      "turn": 2,
+      "support": 4,
+      "current": 1,
+      "slot": 2,
+      "team_slot": 2,
+      "series": 2,
+      "series_slot": 2
+    },
+    {
+      "game": "LOLTMNT02_482335",
+      "series_id": "WLDS:LOLTMNT02_482335",
+      "target": "Renata Glasc",
+      "turn": 3,
+      "support": 3,
+      "current": 2,
+      "slot": 1,
+      "team_slot": 1,
+      "series": 1,
+      "series_slot": 1
+    },
+    {
+      "game": "LOLTMNT02_482335",
+      "series_id": "WLDS:LOLTMNT02_482335",
+      "target": "Qiyana",
+      "turn": 4,
+      "support": 1,
+      "current": 4,
+      "slot": 5,
+      "team_slot": 5,
+      "series": 5,
+      "series_slot": 5
+    },
+    {
+      "game": "LOLTMNT02_482335",
+      "series_id": "WLDS:LOLTMNT02_482335",
+      "target": "Olaf",
+      "turn": 5,
+      "support": 2,
+      "current": 29,
+      "slot": 5,
+      "team_slot": 5,
+      "series": 5,
+      "series_slot": 5
+    },
+    {
+      "game": "LOLTMNT02_482335",
+      "series_id": "WLDS:LOLTMNT02_482335",
+      "target": "Cassiopeia",
+      "turn": 6,
+      "support": 5,
+      "current": 0,
+      "slot": 0,
+      "team_slot": 0,
+      "series": 0,
+      "series_slot": 0
+    },
+    {
+      "game": "LOLTMNT02_482539",
+      "series_id": "WLDS:LOLTMNT02_482539",
+      "target": "Akali",
+      "turn": 1,
+      "support": 2,
+      "current": 37,
+      "slot": 6,
+      "team_slot": 7,
+      "series": 6,
+      "series_slot": 6
+    },
+    {
+      "game": "LOLTMNT02_482539",
+      "series_id": "WLDS:LOLTMNT02_482539",
+      "target": "Olaf",
+      "turn": 2,
+      "support": 4,
+      "current": 1,
+      "slot": 3,
+      "team_slot": 1,
+      "series": 3,
+      "series_slot": 3
+    },
+    {
+      "game": "LOLTMNT02_482539",
+      "series_id": "WLDS:LOLTMNT02_482539",
+      "target": "Ezreal",
+      "turn": 3,
+      "support": 0,
+      "current": 3,
+      "slot": 11,
+      "team_slot": 11,
+      "series": 11,
+      "series_slot": 11
+    },
+    {
+      "game": "LOLTMNT02_482539",
+      "series_id": "WLDS:LOLTMNT02_482539",
+      "target": "Qiyana",
+      "turn": 4,
+      "support": 2,
+      "current": 8,
+      "slot": 3,
+      "team_slot": 3,
+      "series": 3,
+      "series_slot": 3
+    },
+    {
+      "game": "LOLTMNT02_482539",
+      "series_id": "WLDS:LOLTMNT02_482539",
+      "target": "Vi",
+      "turn": 5,
+      "support": 1,
+      "current": 33,
+      "slot": 12,
+      "team_slot": 12,
+      "series": 12,
+      "series_slot": 12
+    },
+    {
+      "game": "LOLTMNT02_482539",
+      "series_id": "WLDS:LOLTMNT02_482539",
+      "target": "Cassiopeia",
+      "turn": 6,
+      "support": 6,
+      "current": 0,
+      "slot": 0,
+      "team_slot": 0,
+      "series": 0,
+      "series_slot": 0
+    },
+    {
+      "game": "LOLTMNT02_482559",
+      "series_id": "WLDS:LOLTMNT02_482559",
+      "target": "Lucian",
+      "turn": 1,
+      "support": 0,
+      "current": 33,
+      "slot": 35,
+      "team_slot": 35,
+      "series": 35,
+      "series_slot": 35
+    },
+    {
+      "game": "LOLTMNT02_482559",
+      "series_id": "WLDS:LOLTMNT02_482559",
+      "target": "Ezreal",
+      "turn": 2,
+      "support": 1,
+      "current": 1,
+      "slot": 6,
+      "team_slot": 6,
+      "series": 6,
+      "series_slot": 6
+    },
+    {
+      "game": "LOLTMNT02_482559",
+      "series_id": "WLDS:LOLTMNT02_482559",
+      "target": "Rumble",
+      "turn": 3,
+      "support": 1,
+      "current": 1,
+      "slot": 6,
+      "team_slot": 6,
+      "series": 6,
+      "series_slot": 6
+    },
+    {
+      "game": "LOLTMNT02_482559",
+      "series_id": "WLDS:LOLTMNT02_482559",
+      "target": "Vi",
+      "turn": 4,
+      "support": 5,
+      "current": 5,
+      "slot": 1,
+      "team_slot": 1,
+      "series": 1,
+      "series_slot": 1
+    },
+    {
+      "game": "LOLTMNT02_482559",
+      "series_id": "WLDS:LOLTMNT02_482559",
+      "target": "Nocturne",
+      "turn": 5,
+      "support": 0,
+      "current": 6,
+      "slot": 17,
+      "team_slot": 17,
+      "series": 17,
+      "series_slot": 17
+    },
+    {
+      "game": "LOLTMNT02_482559",
+      "series_id": "WLDS:LOLTMNT02_482559",
+      "target": "Anivia",
+      "turn": 6,
+      "support": 0,
+      "current": 0,
+      "slot": 0,
+      "team_slot": 0,
+      "series": 0,
+      "series_slot": 0
+    },
+    {
+      "game": "LOLTMNT02_482570",
+      "series_id": "WLDS:LOLTMNT02_482570",
+      "target": "Olaf",
+      "turn": 1,
+      "support": 0,
+      "current": 31,
+      "slot": 36,
+      "team_slot": 36,
+      "series": 36,
+      "series_slot": 36
+    },
+    {
+      "game": "LOLTMNT02_482570",
+      "series_id": "WLDS:LOLTMNT02_482570",
+      "target": "Vi",
+      "turn": 2,
+      "support": 5,
+      "current": 9,
+      "slot": 2,
+      "team_slot": 3,
+      "series": 2,
+      "series_slot": 2
+    },
+    {
+      "game": "LOLTMNT02_482570",
+      "series_id": "WLDS:LOLTMNT02_482570",
+      "target": "Jarvan IV",
+      "turn": 3,
+      "support": 0,
+      "current": 3,
+      "slot": 14,
+      "team_slot": 14,
+      "series": 14,
+      "series_slot": 14
+    },
+    {
+      "game": "LOLTMNT02_482570",
+      "series_id": "WLDS:LOLTMNT02_482570",
+      "target": "Seraphine",
+      "turn": 4,
+      "support": 1,
+      "current": 11,
+      "slot": 8,
+      "team_slot": 9,
+      "series": 8,
+      "series_slot": 8
+    },
+    {
+      "game": "LOLTMNT02_482570",
+      "series_id": "WLDS:LOLTMNT02_482570",
+      "target": "Galio",
+      "turn": 5,
+      "support": 1,
+      "current": 0,
+      "slot": 0,
+      "team_slot": 0,
+      "series": 0,
+      "series_slot": 0
+    },
+    {
+      "game": "LOLTMNT02_482570",
+      "series_id": "WLDS:LOLTMNT02_482570",
+      "target": "Syndra",
+      "turn": 6,
+      "support": 0,
+      "current": 1,
+      "slot": 11,
+      "team_slot": 11,
+      "series": 11,
+      "series_slot": 11
+    },
+    {
+      "game": "LOLTMNT02_483571",
+      "series_id": "WLDS:LOLTMNT02_483571",
+      "target": "Jayce",
+      "turn": 1,
+      "support": 1,
+      "current": 5,
+      "slot": 9,
+      "team_slot": 9,
+      "series": 9,
+      "series_slot": 9
+    },
+    {
+      "game": "LOLTMNT02_483571",
+      "series_id": "WLDS:LOLTMNT02_483571",
+      "target": "Ezreal",
+      "turn": 2,
+      "support": 2,
+      "current": 2,
+      "slot": 6,
+      "team_slot": 6,
+      "series": 6,
+      "series_slot": 6
+    },
+    {
+      "game": "LOLTMNT02_483571",
+      "series_id": "WLDS:LOLTMNT02_483571",
+      "target": "Vi",
+      "turn": 3,
+      "support": 1,
+      "current": 31,
+      "slot": 13,
+      "team_slot": 13,
+      "series": 13,
+      "series_slot": 13
+    },
+    {
+      "game": "LOLTMNT02_483571",
+      "series_id": "WLDS:LOLTMNT02_483571",
+      "target": "Nocturne",
+      "turn": 4,
+      "support": 2,
+      "current": 1,
+      "slot": 2,
+      "team_slot": 2,
+      "series": 2,
+      "series_slot": 2
+    },
+    {
+      "game": "LOLTMNT02_483571",
+      "series_id": "WLDS:LOLTMNT02_483571",
+      "target": "Qiyana",
+      "turn": 5,
+      "support": 2,
+      "current": 2,
+      "slot": 4,
+      "team_slot": 4,
+      "series": 4,
+      "series_slot": 4
+    },
+    {
+      "game": "LOLTMNT02_483571",
+      "series_id": "WLDS:LOLTMNT02_483571",
+      "target": "K'Sante",
+      "turn": 6,
+      "support": 0,
+      "current": 1,
+      "slot": 12,
+      "team_slot": 12,
+      "series": 12,
+      "series_slot": 12
+    },
+    {
+      "game": "LOLTMNT02_482587",
+      "series_id": "WLDS:LOLTMNT02_482587",
+      "target": "Olaf",
+      "turn": 1,
+      "support": 1,
+      "current": 32,
+      "slot": 12,
+      "team_slot": 12,
+      "series": 12,
+      "series_slot": 12
+    },
+    {
+      "game": "LOLTMNT02_482587",
+      "series_id": "WLDS:LOLTMNT02_482587",
+      "target": "Syndra",
+      "turn": 2,
+      "support": 1,
+      "current": 5,
+      "slot": 6,
+      "team_slot": 6,
+      "series": 6,
+      "series_slot": 6
+    },
+    {
+      "game": "LOLTMNT02_482587",
+      "series_id": "WLDS:LOLTMNT02_482587",
+      "target": "Galio",
+      "turn": 3,
+      "support": 0,
+      "current": 16,
+      "slot": 24,
+      "team_slot": 24,
+      "series": 24,
+      "series_slot": 24
+    },
+    {
+      "game": "LOLTMNT02_482587",
+      "series_id": "WLDS:LOLTMNT02_482587",
+      "target": "Rumble",
+      "turn": 4,
+      "support": 2,
+      "current": 15,
+      "slot": 7,
+      "team_slot": 7,
+      "series": 7,
+      "series_slot": 7
+    },
+    {
+      "game": "LOLTMNT02_482587",
+      "series_id": "WLDS:LOLTMNT02_482587",
+      "target": "Vi",
+      "turn": 5,
+      "support": 2,
+      "current": 36,
+      "slot": 6,
+      "team_slot": 6,
+      "series": 6,
+      "series_slot": 6
+    },
+    {
+      "game": "LOLTMNT02_482587",
+      "series_id": "WLDS:LOLTMNT02_482587",
+      "target": "Jayce",
+      "turn": 6,
+      "support": 1,
+      "current": 9,
+      "slot": 9,
+      "team_slot": 9,
+      "series": 9,
+      "series_slot": 9
+    },
+    {
+      "game": "LOLTMNT02_482599",
+      "series_id": "WLDS:LOLTMNT02_482599",
+      "target": "Jayce",
+      "turn": 1,
+      "support": 2,
+      "current": 24,
+      "slot": 6,
+      "team_slot": 6,
+      "series": 6,
+      "series_slot": 6
+    },
+    {
+      "game": "LOLTMNT02_482599",
+      "series_id": "WLDS:LOLTMNT02_482599",
+      "target": "Vi",
+      "turn": 2,
+      "support": 6,
+      "current": 5,
+      "slot": 1,
+      "team_slot": 1,
+      "series": 1,
+      "series_slot": 1
+    },
+    {
+      "game": "LOLTMNT02_482599",
+      "series_id": "WLDS:LOLTMNT02_482599",
+      "target": "Nocturne",
+      "turn": 3,
+      "support": 5,
+      "current": 2,
+      "slot": 1,
+      "team_slot": 2,
+      "series": 1,
+      "series_slot": 1
+    },
+    {
+      "game": "LOLTMNT02_482599",
+      "series_id": "WLDS:LOLTMNT02_482599",
+      "target": "Cassiopeia",
+      "turn": 4,
+      "support": 2,
+      "current": 7,
+      "slot": 5,
+      "team_slot": 5,
+      "series": 5,
+      "series_slot": 5
+    },
+    {
+      "game": "LOLTMNT02_482599",
+      "series_id": "WLDS:LOLTMNT02_482599",
+      "target": "Galio",
+      "turn": 5,
+      "support": 2,
+      "current": 20,
+      "slot": 6,
+      "team_slot": 1,
+      "series": 6,
+      "series_slot": 6
+    },
+    {
+      "game": "LOLTMNT02_482599",
+      "series_id": "WLDS:LOLTMNT02_482599",
+      "target": "Kalista",
+      "turn": 6,
+      "support": 0,
+      "current": 13,
+      "slot": 19,
+      "team_slot": 19,
+      "series": 19,
+      "series_slot": 19
+    },
+    {
+      "game": "LOLTMNT02_482606",
+      "series_id": "WLDS:LOLTMNT02_482606",
+      "target": "Syndra",
+      "turn": 1,
+      "support": 2,
+      "current": 2,
+      "slot": 6,
+      "team_slot": 6,
+      "series": 6,
+      "series_slot": 6
+    },
+    {
+      "game": "LOLTMNT02_482606",
+      "series_id": "WLDS:LOLTMNT02_482606",
+      "target": "Nocturne",
+      "turn": 2,
+      "support": 5,
+      "current": 6,
+      "slot": 2,
+      "team_slot": 2,
+      "series": 2,
+      "series_slot": 2
+    },
+    {
+      "game": "LOLTMNT02_482606",
+      "series_id": "WLDS:LOLTMNT02_482606",
+      "target": "Cassiopeia",
+      "turn": 3,
+      "support": 1,
+      "current": 13,
+      "slot": 7,
+      "team_slot": 1,
+      "series": 7,
+      "series_slot": 7
+    },
+    {
+      "game": "LOLTMNT02_482606",
+      "series_id": "WLDS:LOLTMNT02_482606",
+      "target": "Locke",
+      "turn": 4,
+      "support": 0,
+      "current": 8,
+      "slot": 18,
+      "team_slot": 18,
+      "series": 18,
+      "series_slot": 18
+    },
+    {
+      "game": "LOLTMNT02_482606",
+      "series_id": "WLDS:LOLTMNT02_482606",
+      "target": "Qiyana",
+      "turn": 5,
+      "support": 3,
+      "current": 34,
+      "slot": 5,
+      "team_slot": 5,
+      "series": 5,
+      "series_slot": 5
+    },
+    {
+      "game": "LOLTMNT02_482606",
+      "series_id": "WLDS:LOLTMNT02_482606",
+      "target": "Rumble",
+      "turn": 6,
+      "support": 0,
+      "current": 12,
+      "slot": 20,
+      "team_slot": 20,
+      "series": 20,
+      "series_slot": 20
+    },
+    {
+      "game": "LOLTMNT02_482620",
+      "series_id": "WLDS:LOLTMNT02_482620",
+      "target": "Cassiopeia",
+      "turn": 1,
+      "support": 1,
+      "current": 35,
+      "slot": 13,
+      "team_slot": 13,
+      "series": 13,
+      "series_slot": 13
+    },
+    {
+      "game": "LOLTMNT02_482620",
+      "series_id": "WLDS:LOLTMNT02_482620",
+      "target": "Renata Glasc",
+      "turn": 2,
+      "support": 1,
+      "current": 11,
+      "slot": 8,
+      "team_slot": 8,
+      "series": 8,
+      "series_slot": 8
+    },
+    {
+      "game": "LOLTMNT02_482620",
+      "series_id": "WLDS:LOLTMNT02_482620",
+      "target": "Vi",
+      "turn": 3,
+      "support": 2,
+      "current": 34,
+      "slot": 5,
+      "team_slot": 1,
+      "series": 5,
+      "series_slot": 5
+    },
+    {
+      "game": "LOLTMNT02_482620",
+      "series_id": "WLDS:LOLTMNT02_482620",
+      "target": "Qiyana",
+      "turn": 4,
+      "support": 3,
+      "current": 9,
+      "slot": 2,
+      "team_slot": 2,
+      "series": 2,
+      "series_slot": 2
+    },
+    {
+      "game": "LOLTMNT02_482620",
+      "series_id": "WLDS:LOLTMNT02_482620",
+      "target": "Nocturne",
+      "turn": 5,
+      "support": 1,
+      "current": 33,
+      "slot": 15,
+      "team_slot": 15,
+      "series": 15,
+      "series_slot": 15
+    },
+    {
+      "game": "LOLTMNT02_482620",
+      "series_id": "WLDS:LOLTMNT02_482620",
+      "target": "Galio",
+      "turn": 6,
+      "support": 0,
+      "current": 4,
+      "slot": 16,
+      "team_slot": 16,
+      "series": 16,
+      "series_slot": 16
+    },
+    {
+      "game": "LOLTMNT02_483687",
+      "series_id": "WLDS:LOLTMNT02_483687",
+      "target": "Syndra",
+      "turn": 1,
+      "support": 3,
+      "current": 3,
+      "slot": 2,
+      "team_slot": 3,
+      "series": 2,
+      "series_slot": 2
+    },
+    {
+      "game": "LOLTMNT02_483687",
+      "series_id": "WLDS:LOLTMNT02_483687",
+      "target": "Jayce",
+      "turn": 2,
+      "support": 0,
+      "current": 24,
+      "slot": 27,
+      "team_slot": 27,
+      "series": 27,
+      "series_slot": 27
+    },
+    {
+      "game": "LOLTMNT02_483687",
+      "series_id": "WLDS:LOLTMNT02_483687",
+      "target": "Orianna",
+      "turn": 3,
+      "support": 0,
+      "current": 3,
+      "slot": 16,
+      "team_slot": 16,
+      "series": 16,
+      "series_slot": 16
+    },
+    {
+      "game": "LOLTMNT02_483687",
+      "series_id": "WLDS:LOLTMNT02_483687",
+      "target": "Cassiopeia",
+      "turn": 4,
+      "support": 3,
+      "current": 5,
+      "slot": 4,
+      "team_slot": 5,
+      "series": 4,
+      "series_slot": 4
+    },
+    {
+      "game": "LOLTMNT02_483687",
+      "series_id": "WLDS:LOLTMNT02_483687",
+      "target": "Vi",
+      "turn": 5,
+      "support": 3,
+      "current": 33,
+      "slot": 6,
+      "team_slot": 6,
+      "series": 6,
+      "series_slot": 6
+    },
+    {
+      "game": "LOLTMNT02_483687",
+      "series_id": "WLDS:LOLTMNT02_483687",
+      "target": "Jhin",
+      "turn": 6,
+      "support": 0,
+      "current": 2,
+      "slot": 16,
+      "team_slot": 16,
+      "series": 16,
+      "series_slot": 16
+    },
+    {
+      "game": "LOLTMNT02_482761",
+      "series_id": "WLDS:LOLTMNT02_482761",
+      "target": "Olaf",
+      "turn": 1,
+      "support": 2,
+      "current": 7,
+      "slot": 8,
+      "team_slot": 8,
+      "series": 8,
+      "series_slot": 8
+    },
+    {
+      "game": "LOLTMNT02_482761",
+      "series_id": "WLDS:LOLTMNT02_482761",
+      "target": "Qiyana",
+      "turn": 2,
+      "support": 0,
+      "current": 34,
+      "slot": 35,
+      "team_slot": 35,
+      "series": 35,
+      "series_slot": 35
+    },
+    {
+      "game": "LOLTMNT02_482761",
+      "series_id": "WLDS:LOLTMNT02_482761",
+      "target": "Galio",
+      "turn": 3,
+      "support": 1,
+      "current": 6,
+      "slot": 10,
+      "team_slot": 10,
+      "series": 10,
+      "series_slot": 10
+    },
+    {
+      "game": "LOLTMNT02_482761",
+      "series_id": "WLDS:LOLTMNT02_482761",
+      "target": "Lee Sin",
+      "turn": 4,
+      "support": 2,
+      "current": 3,
+      "slot": 5,
+      "team_slot": 7,
+      "series": 5,
+      "series_slot": 5
+    },
+    {
+      "game": "LOLTMNT02_482761",
+      "series_id": "WLDS:LOLTMNT02_482761",
+      "target": "Renata Glasc",
+      "turn": 5,
+      "support": 0,
+      "current": 8,
+      "slot": 20,
+      "team_slot": 20,
+      "series": 20,
+      "series_slot": 20
+    },
+    {
+      "game": "LOLTMNT02_482761",
+      "series_id": "WLDS:LOLTMNT02_482761",
+      "target": "Vi",
+      "turn": 6,
+      "support": 1,
+      "current": 2,
+      "slot": 6,
+      "team_slot": 7,
+      "series": 6,
+      "series_slot": 6
+    }
+  ],
+  "validation": {
+    "current": {
+      "all": {
+        "n": 174,
+        "champions": 37,
+        "micro": 0.08045977011494253,
+        "macro": 0.04771557271557272,
+        "top5": 0.3793103448275862,
+        "coverage": 0.7068965517241379
+      },
+      "sparse": {
+        "n": 161,
+        "champions": 37,
+        "micro": 0.08695652173913043,
+        "macro": 0.04947447447447447,
+        "top5": 0.391304347826087,
+        "coverage": 0.7329192546583851
+      },
+      "turns": [
+        {
+          "n": 29,
+          "champions": 13,
+          "micro": 0.034482758620689655,
+          "macro": 0.02564102564102564,
+          "top5": 0.2413793103448276,
+          "coverage": 0.6206896551724138
+        },
+        {
+          "n": 29,
+          "champions": 13,
+          "micro": 0.13793103448275862,
+          "macro": 0.08974358974358974,
+          "top5": 0.5862068965517241,
+          "coverage": 0.7931034482758621
+        },
+        {
+          "n": 29,
+          "champions": 17,
+          "micro": 0.06896551724137931,
+          "macro": 0.08823529411764706,
+          "top5": 0.3793103448275862,
+          "coverage": 0.6896551724137931
+        },
+        {
+          "n": 29,
+          "champions": 13,
+          "micro": 0.13793103448275862,
+          "macro": 0.11538461538461539,
+          "top5": 0.5517241379310345,
+          "coverage": 0.896551724137931
+        },
+        {
+          "n": 29,
+          "champions": 18,
+          "micro": 0,
+          "macro": 0,
+          "top5": 0.2413793103448276,
+          "coverage": 0.7586206896551724
+        },
+        {
+          "n": 29,
+          "champions": 20,
+          "micro": 0.10344827586206896,
+          "macro": 0.15,
+          "top5": 0.27586206896551724,
+          "coverage": 0.4827586206896552
+        }
+      ]
+    },
+    "slot": {
+      "all": {
+        "n": 174,
+        "champions": 37,
+        "micro": 0.06896551724137931,
+        "macro": 0.030995280995280993,
+        "top5": 0.3103448275862069,
+        "coverage": 0.7068965517241379
+      },
+      "sparse": {
+        "n": 161,
+        "champions": 37,
+        "micro": 0.055900621118012424,
+        "macro": 0.027927927927927927,
+        "top5": 0.30434782608695654,
+        "coverage": 0.7329192546583851
+      },
+      "turns": [
+        {
+          "n": 29,
+          "champions": 13,
+          "micro": 0.034482758620689655,
+          "macro": 0.07692307692307693,
+          "top5": 0.20689655172413793,
+          "coverage": 0.6206896551724138
+        },
+        {
+          "n": 29,
+          "champions": 13,
+          "micro": 0.10344827586206896,
+          "macro": 0.08974358974358974,
+          "top5": 0.4827586206896552,
+          "coverage": 0.7931034482758621
+        },
+        {
+          "n": 29,
+          "champions": 17,
+          "micro": 0.06896551724137931,
+          "macro": 0.034313725490196074,
+          "top5": 0.27586206896551724,
+          "coverage": 0.6896551724137931
+        },
+        {
+          "n": 29,
+          "champions": 13,
+          "micro": 0.1724137931034483,
+          "macro": 0.06410256410256411,
+          "top5": 0.5517241379310345,
+          "coverage": 0.896551724137931
+        },
+        {
+          "n": 29,
+          "champions": 18,
+          "micro": 0,
+          "macro": 0,
+          "top5": 0.27586206896551724,
+          "coverage": 0.7586206896551724
+        },
+        {
+          "n": 29,
+          "champions": 20,
+          "micro": 0.034482758620689655,
+          "macro": 0.05,
+          "top5": 0.06896551724137931,
+          "coverage": 0.4827586206896552
+        }
+      ]
+    },
+    "team_slot": {
+      "all": {
+        "n": 174,
+        "champions": 37,
+        "micro": 0.08620689655172414,
+        "macro": 0.04192406692406692,
+        "top5": 0.3160919540229885,
+        "coverage": 0.7068965517241379
+      },
+      "sparse": {
+        "n": 161,
+        "champions": 37,
+        "micro": 0.08074534161490683,
+        "macro": 0.04031531531531531,
+        "top5": 0.3105590062111801,
+        "coverage": 0.7329192546583851
+      },
+      "turns": [
+        {
+          "n": 29,
+          "champions": 13,
+          "micro": 0.034482758620689655,
+          "macro": 0.07692307692307693,
+          "top5": 0.20689655172413793,
+          "coverage": 0.6206896551724138
+        },
+        {
+          "n": 29,
+          "champions": 13,
+          "micro": 0.13793103448275862,
+          "macro": 0.10897435897435898,
+          "top5": 0.4827586206896552,
+          "coverage": 0.7931034482758621
+        },
+        {
+          "n": 29,
+          "champions": 17,
+          "micro": 0.1724137931034483,
+          "macro": 0.10784313725490197,
+          "top5": 0.3103448275862069,
+          "coverage": 0.6896551724137931
+        },
+        {
+          "n": 29,
+          "champions": 13,
+          "micro": 0.10344827586206896,
+          "macro": 0.038461538461538464,
+          "top5": 0.5172413793103449,
+          "coverage": 0.896551724137931
+        },
+        {
+          "n": 29,
+          "champions": 18,
+          "micro": 0.034482758620689655,
+          "macro": 0.018518518518518517,
+          "top5": 0.3103448275862069,
+          "coverage": 0.7586206896551724
+        },
+        {
+          "n": 29,
+          "champions": 20,
+          "micro": 0.034482758620689655,
+          "macro": 0.05,
+          "top5": 0.06896551724137931,
+          "coverage": 0.4827586206896552
+        }
+      ]
+    },
+    "series": {
+      "all": {
+        "n": 174,
+        "champions": 37,
+        "micro": 0.10919540229885058,
+        "macro": 0.054933504933504934,
+        "top5": 0.3218390804597701,
+        "coverage": 0.7068965517241379
+      },
+      "sparse": {
+        "n": 161,
+        "champions": 37,
+        "micro": 0.09937888198757763,
+        "macro": 0.05165165165165165,
+        "top5": 0.3167701863354037,
+        "coverage": 0.7329192546583851
+      },
+      "turns": [
+        {
+          "n": 29,
+          "champions": 13,
+          "micro": 0.06896551724137931,
+          "macro": 0.09615384615384616,
+          "top5": 0.20689655172413793,
+          "coverage": 0.6206896551724138
+        },
+        {
+          "n": 29,
+          "champions": 13,
+          "micro": 0.1724137931034483,
+          "macro": 0.1282051282051282,
+          "top5": 0.5172413793103449,
+          "coverage": 0.7931034482758621
+        },
+        {
+          "n": 29,
+          "champions": 17,
+          "micro": 0.10344827586206896,
+          "macro": 0.06372549019607843,
+          "top5": 0.27586206896551724,
+          "coverage": 0.6896551724137931
+        },
+        {
+          "n": 29,
+          "champions": 13,
+          "micro": 0.20689655172413793,
+          "macro": 0.15384615384615385,
+          "top5": 0.5862068965517241,
+          "coverage": 0.896551724137931
+        },
+        {
+          "n": 29,
+          "champions": 18,
+          "micro": 0.06896551724137931,
+          "macro": 0.05555555555555555,
+          "top5": 0.27586206896551724,
+          "coverage": 0.7586206896551724
+        },
+        {
+          "n": 29,
+          "champions": 20,
+          "micro": 0.034482758620689655,
+          "macro": 0.05,
+          "top5": 0.06896551724137931,
+          "coverage": 0.4827586206896552
+        }
+      ]
+    },
+    "series_slot": {
+      "all": {
+        "n": 174,
+        "champions": 37,
+        "micro": 0.08045977011494253,
+        "macro": 0.03865293865293865,
+        "top5": 0.3103448275862069,
+        "coverage": 0.7068965517241379
+      },
+      "sparse": {
+        "n": 161,
+        "champions": 37,
+        "micro": 0.06832298136645963,
+        "macro": 0.03558558558558558,
+        "top5": 0.30434782608695654,
+        "coverage": 0.7329192546583851
+      },
+      "turns": [
+        {
+          "n": 29,
+          "champions": 13,
+          "micro": 0.034482758620689655,
+          "macro": 0.07692307692307693,
+          "top5": 0.20689655172413793,
+          "coverage": 0.6206896551724138
+        },
+        {
+          "n": 29,
+          "champions": 13,
+          "micro": 0.13793103448275862,
+          "macro": 0.10897435897435898,
+          "top5": 0.4827586206896552,
+          "coverage": 0.7931034482758621
+        },
+        {
+          "n": 29,
+          "champions": 17,
+          "micro": 0.06896551724137931,
+          "macro": 0.034313725490196074,
+          "top5": 0.27586206896551724,
+          "coverage": 0.6896551724137931
+        },
+        {
+          "n": 29,
+          "champions": 13,
+          "micro": 0.1724137931034483,
+          "macro": 0.06410256410256411,
+          "top5": 0.5517241379310345,
+          "coverage": 0.896551724137931
+        },
+        {
+          "n": 29,
+          "champions": 18,
+          "micro": 0.034482758620689655,
+          "macro": 0.027777777777777776,
+          "top5": 0.27586206896551724,
+          "coverage": 0.7586206896551724
+        },
+        {
+          "n": 29,
+          "champions": 20,
+          "micro": 0.034482758620689655,
+          "macro": 0.05,
+          "top5": 0.06896551724137931,
+          "coverage": 0.4827586206896552
+        }
+      ]
+    }
+  },
+  "selected": "series",
+  "test_queries": [
+    {
+      "game": "LOLTMNT02_483708",
+      "series_id": "WLDS:LOLTMNT02_483708",
+      "target": "Nocturne",
+      "turn": 1,
+      "support": 11,
+      "current": 38,
+      "series": 1
+    },
+    {
+      "game": "LOLTMNT02_483708",
+      "series_id": "WLDS:LOLTMNT02_483708",
+      "target": "Vi",
+      "turn": 2,
+      "support": 7,
+      "current": 2,
+      "series": 1
+    },
+    {
+      "game": "LOLTMNT02_483708",
+      "series_id": "WLDS:LOLTMNT02_483708",
+      "target": "Olaf",
+      "turn": 3,
+      "support": 2,
+      "current": 40,
+      "series": 7
+    },
+    {
+      "game": "LOLTMNT02_483708",
+      "series_id": "WLDS:LOLTMNT02_483708",
+      "target": "Jarvan IV",
+      "turn": 4,
+      "support": 1,
+      "current": 3,
+      "series": 9
+    },
+    {
+      "game": "LOLTMNT02_483708",
+      "series_id": "WLDS:LOLTMNT02_483708",
+      "target": "Locke",
+      "turn": 5,
+      "support": 0,
+      "current": 22,
+      "series": 30
+    },
+    {
+      "game": "LOLTMNT02_483708",
+      "series_id": "WLDS:LOLTMNT02_483708",
+      "target": "Syndra",
+      "turn": 6,
+      "support": 1,
+      "current": 5,
+      "series": 9
+    },
+    {
+      "game": "LOLTMNT02_483716",
+      "series_id": "WLDS:LOLTMNT02_483708",
+      "target": "Olaf",
+      "turn": 1,
+      "support": 3,
+      "current": 2,
+      "series": 5
+    },
+    {
+      "game": "LOLTMNT02_483716",
+      "series_id": "WLDS:LOLTMNT02_483708",
+      "target": "Nocturne",
+      "turn": 2,
+      "support": 6,
+      "current": 4,
+      "series": 1
+    },
+    {
+      "game": "LOLTMNT02_483716",
+      "series_id": "WLDS:LOLTMNT02_483708",
+      "target": "Renata Glasc",
+      "turn": 3,
+      "support": 4,
+      "current": 10,
+      "series": 4
+    },
+    {
+      "game": "LOLTMNT02_483716",
+      "series_id": "WLDS:LOLTMNT02_483708",
+      "target": "Rumble",
+      "turn": 4,
+      "support": 3,
+      "current": 28,
+      "series": 4
+    },
+    {
+      "game": "LOLTMNT02_483716",
+      "series_id": "WLDS:LOLTMNT02_483708",
+      "target": "Orianna",
+      "turn": 5,
+      "support": 1,
+      "current": 26,
+      "series": 12
+    },
+    {
+      "game": "LOLTMNT02_483716",
+      "series_id": "WLDS:LOLTMNT02_483708",
+      "target": "Lucian",
+      "turn": 6,
+      "support": 0,
+      "current": 8,
+      "series": 15
+    },
+    {
+      "game": "LOLTMNT02_482793",
+      "series_id": "WLDS:LOLTMNT02_482793",
+      "target": "Nocturne",
+      "turn": 1,
+      "support": 12,
+      "current": 3,
+      "series": 1
+    },
+    {
+      "game": "LOLTMNT02_482793",
+      "series_id": "WLDS:LOLTMNT02_482793",
+      "target": "Cassiopeia",
+      "turn": 2,
+      "support": 0,
+      "current": 11,
+      "series": 16
+    },
+    {
+      "game": "LOLTMNT02_482793",
+      "series_id": "WLDS:LOLTMNT02_482793",
+      "target": "Ezreal",
+      "turn": 3,
+      "support": 1,
+      "current": 34,
+      "series": 13
+    },
+    {
+      "game": "LOLTMNT02_482793",
+      "series_id": "WLDS:LOLTMNT02_482793",
+      "target": "Akali",
+      "turn": 4,
+      "support": 0,
+      "current": 5,
+      "series": 14
+    },
+    {
+      "game": "LOLTMNT02_482793",
+      "series_id": "WLDS:LOLTMNT02_482793",
+      "target": "Vi",
+      "turn": 5,
+      "support": 4,
+      "current": 34,
+      "series": 1
+    },
+    {
+      "game": "LOLTMNT02_482793",
+      "series_id": "WLDS:LOLTMNT02_482793",
+      "target": "Syndra",
+      "turn": 6,
+      "support": 2,
+      "current": 6,
+      "series": 2
+    },
+    {
+      "game": "LOLTMNT02_483730",
+      "series_id": "WLDS:LOLTMNT02_482793",
+      "target": "Jarvan IV",
+      "turn": 1,
+      "support": 0,
+      "current": 9,
+      "series": 18
+    },
+    {
+      "game": "LOLTMNT02_483730",
+      "series_id": "WLDS:LOLTMNT02_482793",
+      "target": "Cassiopeia",
+      "turn": 2,
+      "support": 0,
+      "current": 9,
+      "series": 3
+    },
+    {
+      "game": "LOLTMNT02_483730",
+      "series_id": "WLDS:LOLTMNT02_482793",
+      "target": "Ezreal",
+      "turn": 3,
+      "support": 1,
+      "current": 27,
+      "series": 3
+    },
+    {
+      "game": "LOLTMNT02_483730",
+      "series_id": "WLDS:LOLTMNT02_482793",
+      "target": "Syndra",
+      "turn": 4,
+      "support": 0,
+      "current": 7,
+      "series": 2
+    },
+    {
+      "game": "LOLTMNT02_483730",
+      "series_id": "WLDS:LOLTMNT02_482793",
+      "target": "Wukong",
+      "turn": 5,
+      "support": 0,
+      "current": 21,
+      "series": 29
+    },
+    {
+      "game": "LOLTMNT02_483730",
+      "series_id": "WLDS:LOLTMNT02_482793",
+      "target": "Orianna",
+      "turn": 6,
+      "support": 0,
+      "current": 7,
+      "series": 16
+    },
+    {
+      "game": "LOLTMNT02_482805",
+      "series_id": "WLDS:LOLTMNT02_482793",
+      "target": "Wukong",
+      "turn": 1,
+      "support": 0,
+      "current": 3,
+      "series": 2
+    },
+    {
+      "game": "LOLTMNT02_482805",
+      "series_id": "WLDS:LOLTMNT02_482793",
+      "target": "Cassiopeia",
+      "turn": 2,
+      "support": 0,
+      "current": 8,
+      "series": 2
+    },
+    {
+      "game": "LOLTMNT02_482805",
+      "series_id": "WLDS:LOLTMNT02_482793",
+      "target": "Jarvan IV",
+      "turn": 3,
+      "support": 1,
+      "current": 7,
+      "series": 2
+    },
+    {
+      "game": "LOLTMNT02_482805",
+      "series_id": "WLDS:LOLTMNT02_482793",
+      "target": "Syndra",
+      "turn": 4,
+      "support": 0,
+      "current": 3,
+      "series": 1
+    },
+    {
+      "game": "LOLTMNT02_482805",
+      "series_id": "WLDS:LOLTMNT02_482793",
+      "target": "Sivir",
+      "turn": 5,
+      "support": 0,
+      "current": 0,
+      "series": 0
+    },
+    {
+      "game": "LOLTMNT02_482805",
+      "series_id": "WLDS:LOLTMNT02_482793",
+      "target": "Lee Sin",
+      "turn": 6,
+      "support": 0,
+      "current": 4,
+      "series": 13
+    },
+    {
+      "game": "LOLTMNT02_483824",
+      "series_id": "WLDS:LOLTMNT02_483824",
+      "target": "K'Sante",
+      "turn": 1,
+      "support": 0,
+      "current": 6,
+      "series": 21
+    },
+    {
+      "game": "LOLTMNT02_483824",
+      "series_id": "WLDS:LOLTMNT02_483824",
+      "target": "Renata Glasc",
+      "turn": 2,
+      "support": 2,
+      "current": 8,
+      "series": 8
+    },
+    {
+      "game": "LOLTMNT02_483824",
+      "series_id": "WLDS:LOLTMNT02_483824",
+      "target": "Draven",
+      "turn": 3,
+      "support": 0,
+      "current": 0,
+      "series": 0
+    },
+    {
+      "game": "LOLTMNT02_483824",
+      "series_id": "WLDS:LOLTMNT02_483824",
+      "target": "Nocturne",
+      "turn": 4,
+      "support": 3,
+      "current": 4,
+      "series": 5
+    },
+    {
+      "game": "LOLTMNT02_483824",
+      "series_id": "WLDS:LOLTMNT02_483824",
+      "target": "Syndra",
+      "turn": 5,
+      "support": 1,
+      "current": 34,
+      "series": 18
+    },
+    {
+      "game": "LOLTMNT02_483824",
+      "series_id": "WLDS:LOLTMNT02_483824",
+      "target": "Cassiopeia",
+      "turn": 6,
+      "support": 7,
+      "current": 4,
+      "series": 1
+    },
+    {
+      "game": "LOLTMNT02_483840",
+      "series_id": "WLDS:LOLTMNT02_483840",
+      "target": "Locke",
+      "turn": 1,
+      "support": 2,
+      "current": 20,
+      "series": 7
+    },
+    {
+      "game": "LOLTMNT02_483840",
+      "series_id": "WLDS:LOLTMNT02_483840",
+      "target": "Renata Glasc",
+      "turn": 2,
+      "support": 3,
+      "current": 4,
+      "series": 7
+    },
+    {
+      "game": "LOLTMNT02_483840",
+      "series_id": "WLDS:LOLTMNT02_483840",
+      "target": "Nocturne",
+      "turn": 3,
+      "support": 6,
+      "current": 7,
+      "series": 1
+    },
+    {
+      "game": "LOLTMNT02_483840",
+      "series_id": "WLDS:LOLTMNT02_483840",
+      "target": "Vi",
+      "turn": 4,
+      "support": 6,
+      "current": 2,
+      "series": 1
+    },
+    {
+      "game": "LOLTMNT02_483840",
+      "series_id": "WLDS:LOLTMNT02_483840",
+      "target": "Camille",
+      "turn": 5,
+      "support": 0,
+      "current": 26,
+      "series": 37
+    },
+    {
+      "game": "LOLTMNT02_483840",
+      "series_id": "WLDS:LOLTMNT02_483840",
+      "target": "Qiyana",
+      "turn": 6,
+      "support": 3,
+      "current": 1,
+      "series": 2
+    },
+    {
+      "game": "LOLTMNT02_483861",
+      "series_id": "WLDS:LOLTMNT02_483861",
+      "target": "Syndra",
+      "turn": 1,
+      "support": 4,
+      "current": 5,
+      "series": 2
+    },
+    {
+      "game": "LOLTMNT02_483861",
+      "series_id": "WLDS:LOLTMNT02_483861",
+      "target": "Cassiopeia",
+      "turn": 2,
+      "support": 3,
+      "current": 7,
+      "series": 7
+    },
+    {
+      "game": "LOLTMNT02_483861",
+      "series_id": "WLDS:LOLTMNT02_483861",
+      "target": "Nocturne",
+      "turn": 3,
+      "support": 7,
+      "current": 3,
+      "series": 1
+    },
+    {
+      "game": "LOLTMNT02_483861",
+      "series_id": "WLDS:LOLTMNT02_483861",
+      "target": "Qiyana",
+      "turn": 4,
+      "support": 4,
+      "current": 3,
+      "series": 3
+    },
+    {
+      "game": "LOLTMNT02_483861",
+      "series_id": "WLDS:LOLTMNT02_483861",
+      "target": "Jayce",
+      "turn": 5,
+      "support": 2,
+      "current": 7,
+      "series": 7
+    },
+    {
+      "game": "LOLTMNT02_483861",
+      "series_id": "WLDS:LOLTMNT02_483861",
+      "target": "Vi",
+      "turn": 6,
+      "support": 2,
+      "current": 2,
+      "series": 1
+    },
+    {
+      "game": "LOLTMNT02_482893",
+      "series_id": "WLDS:LOLTMNT02_483861",
+      "target": "Syndra",
+      "turn": 1,
+      "support": 4,
+      "current": 1,
+      "series": 2
+    },
+    {
+      "game": "LOLTMNT02_482893",
+      "series_id": "WLDS:LOLTMNT02_483861",
+      "target": "Cassiopeia",
+      "turn": 2,
+      "support": 3,
+      "current": 8,
+      "series": 2
+    },
+    {
+      "game": "LOLTMNT02_482893",
+      "series_id": "WLDS:LOLTMNT02_483861",
+      "target": "Nocturne",
+      "turn": 3,
+      "support": 7,
+      "current": 1,
+      "series": 1
+    },
+    {
+      "game": "LOLTMNT02_482893",
+      "series_id": "WLDS:LOLTMNT02_483861",
+      "target": "Qiyana",
+      "turn": 4,
+      "support": 4,
+      "current": 1,
+      "series": 2
+    },
+    {
+      "game": "LOLTMNT02_482893",
+      "series_id": "WLDS:LOLTMNT02_483861",
+      "target": "Jayce",
+      "turn": 5,
+      "support": 2,
+      "current": 8,
+      "series": 1
+    },
+    {
+      "game": "LOLTMNT02_482893",
+      "series_id": "WLDS:LOLTMNT02_483861",
+      "target": "Olaf",
+      "turn": 6,
+      "support": 1,
+      "current": 8,
+      "series": 7
+    },
+    {
+      "game": "LOLTMNT02_482911",
+      "series_id": "WLDS:LOLTMNT02_482911",
+      "target": "Cassiopeia",
+      "turn": 1,
+      "support": 2,
+      "current": 42,
+      "series": 9
+    },
+    {
+      "game": "LOLTMNT02_482911",
+      "series_id": "WLDS:LOLTMNT02_482911",
+      "target": "Qiyana",
+      "turn": 2,
+      "support": 1,
+      "current": 33,
+      "series": 11
+    },
+    {
+      "game": "LOLTMNT02_482911",
+      "series_id": "WLDS:LOLTMNT02_482911",
+      "target": "Vi",
+      "turn": 3,
+      "support": 3,
+      "current": 8,
+      "series": 4
+    },
+    {
+      "game": "LOLTMNT02_482911",
+      "series_id": "WLDS:LOLTMNT02_482911",
+      "target": "Nautilus",
+      "turn": 4,
+      "support": 0,
+      "current": 26,
+      "series": 30
+    },
+    {
+      "game": "LOLTMNT02_482911",
+      "series_id": "WLDS:LOLTMNT02_482911",
+      "target": "Nocturne",
+      "turn": 5,
+      "support": 2,
+      "current": 5,
+      "series": 7
+    },
+    {
+      "game": "LOLTMNT02_482911",
+      "series_id": "WLDS:LOLTMNT02_482911",
+      "target": "Renata Glasc",
+      "turn": 6,
+      "support": 1,
+      "current": 10,
+      "series": 12
+    },
+    {
+      "game": "LOLTMNT02_483885",
+      "series_id": "WLDS:LOLTMNT02_482911",
+      "target": "Jarvan IV",
+      "turn": 1,
+      "support": 1,
+      "current": 8,
+      "series": 14
+    },
+    {
+      "game": "LOLTMNT02_483885",
+      "series_id": "WLDS:LOLTMNT02_482911",
+      "target": "Cassiopeia",
+      "turn": 2,
+      "support": 5,
+      "current": 7,
+      "series": 3
+    },
+    {
+      "game": "LOLTMNT02_483885",
+      "series_id": "WLDS:LOLTMNT02_482911",
+      "target": "Ezreal",
+      "turn": 3,
+      "support": 3,
+      "current": 1,
+      "series": 5
+    },
+    {
+      "game": "LOLTMNT02_483885",
+      "series_id": "WLDS:LOLTMNT02_482911",
+      "target": "Vi",
+      "turn": 4,
+      "support": 7,
+      "current": 2,
+      "series": 1
+    },
+    {
+      "game": "LOLTMNT02_483885",
+      "series_id": "WLDS:LOLTMNT02_482911",
+      "target": "Renata Glasc",
+      "turn": 5,
+      "support": 1,
+      "current": 26,
+      "series": 2
+    },
+    {
+      "game": "LOLTMNT02_483885",
+      "series_id": "WLDS:LOLTMNT02_482911",
+      "target": "Qiyana",
+      "turn": 6,
+      "support": 4,
+      "current": 6,
+      "series": 2
+    },
+    {
+      "game": "LOLTMNT02_486159",
+      "series_id": "WLDS:LOLTMNT02_486159",
+      "target": "Renata Glasc",
+      "turn": 1,
+      "support": 2,
+      "current": 44,
+      "series": 10
+    },
+    {
+      "game": "LOLTMNT02_486159",
+      "series_id": "WLDS:LOLTMNT02_486159",
+      "target": "Cassiopeia",
+      "turn": 2,
+      "support": 6,
+      "current": 2,
+      "series": 3
+    },
+    {
+      "game": "LOLTMNT02_486159",
+      "series_id": "WLDS:LOLTMNT02_486159",
+      "target": "Nocturne",
+      "turn": 3,
+      "support": 9,
+      "current": 41,
+      "series": 1
+    },
+    {
+      "game": "LOLTMNT02_486159",
+      "series_id": "WLDS:LOLTMNT02_486159",
+      "target": "Vi",
+      "turn": 4,
+      "support": 8,
+      "current": 3,
+      "series": 1
+    },
+    {
+      "game": "LOLTMNT02_486159",
+      "series_id": "WLDS:LOLTMNT02_486159",
+      "target": "Jayce",
+      "turn": 5,
+      "support": 4,
+      "current": 3,
+      "series": 1
+    },
+    {
+      "game": "LOLTMNT02_486159",
+      "series_id": "WLDS:LOLTMNT02_486159",
+      "target": "Ezreal",
+      "turn": 6,
+      "support": 0,
+      "current": 1,
+      "series": 20
+    },
+    {
+      "game": "LOLTMNT02_486172",
+      "series_id": "WLDS:LOLTMNT02_486159",
+      "target": "Renata Glasc",
+      "turn": 1,
+      "support": 2,
+      "current": 9,
+      "series": 3
+    },
+    {
+      "game": "LOLTMNT02_486172",
+      "series_id": "WLDS:LOLTMNT02_486159",
+      "target": "Cassiopeia",
+      "turn": 2,
+      "support": 6,
+      "current": 5,
+      "series": 2
+    },
+    {
+      "game": "LOLTMNT02_486172",
+      "series_id": "WLDS:LOLTMNT02_486159",
+      "target": "Jayce",
+      "turn": 3,
+      "support": 0,
+      "current": 2,
+      "series": 2
+    },
+    {
+      "game": "LOLTMNT02_486172",
+      "series_id": "WLDS:LOLTMNT02_486159",
+      "target": "Vi",
+      "turn": 4,
+      "support": 8,
+      "current": 5,
+      "series": 1
+    },
+    {
+      "game": "LOLTMNT02_486172",
+      "series_id": "WLDS:LOLTMNT02_486159",
+      "target": "Camille",
+      "turn": 5,
+      "support": 1,
+      "current": 10,
+      "series": 8
+    },
+    {
+      "game": "LOLTMNT02_486172",
+      "series_id": "WLDS:LOLTMNT02_486159",
+      "target": "Nocturne",
+      "turn": 6,
+      "support": 2,
+      "current": 2,
+      "series": 2
+    },
+    {
+      "game": "LOLTMNT02_486183",
+      "series_id": "WLDS:LOLTMNT02_486183",
+      "target": "Wukong",
+      "turn": 1,
+      "support": 1,
+      "current": 39,
+      "series": 17
+    },
+    {
+      "game": "LOLTMNT02_486183",
+      "series_id": "WLDS:LOLTMNT02_486183",
+      "target": "Syndra",
+      "turn": 2,
+      "support": 2,
+      "current": 9,
+      "series": 9
+    },
+    {
+      "game": "LOLTMNT02_486183",
+      "series_id": "WLDS:LOLTMNT02_486183",
+      "target": "Galio",
+      "turn": 3,
+      "support": 2,
+      "current": 10,
+      "series": 7
+    },
+    {
+      "game": "LOLTMNT02_486183",
+      "series_id": "WLDS:LOLTMNT02_486183",
+      "target": "Cassiopeia",
+      "turn": 4,
+      "support": 4,
+      "current": 4,
+      "series": 4
+    },
+    {
+      "game": "LOLTMNT02_486183",
+      "series_id": "WLDS:LOLTMNT02_486183",
+      "target": "Renata Glasc",
+      "turn": 5,
+      "support": 2,
+      "current": 1,
+      "series": 8
+    },
+    {
+      "game": "LOLTMNT02_486183",
+      "series_id": "WLDS:LOLTMNT02_486183",
+      "target": "Orianna",
+      "turn": 6,
+      "support": 1,
+      "current": 5,
+      "series": 12
+    },
+    {
+      "game": "LOLTMNT02_486186",
+      "series_id": "WLDS:LOLTMNT02_486183",
+      "target": "Syndra",
+      "turn": 1,
+      "support": 6,
+      "current": 9,
+      "series": 1
+    },
+    {
+      "game": "LOLTMNT02_486186",
+      "series_id": "WLDS:LOLTMNT02_486183",
+      "target": "Renata Glasc",
+      "turn": 2,
+      "support": 4,
+      "current": 1,
+      "series": 1
+    },
+    {
+      "game": "LOLTMNT02_486186",
+      "series_id": "WLDS:LOLTMNT02_486183",
+      "target": "Orianna",
+      "turn": 3,
+      "support": 1,
+      "current": 4,
+      "series": 2
+    },
+    {
+      "game": "LOLTMNT02_486186",
+      "series_id": "WLDS:LOLTMNT02_486183",
+      "target": "Cassiopeia",
+      "turn": 4,
+      "support": 4,
+      "current": 3,
+      "series": 4
+    },
+    {
+      "game": "LOLTMNT02_486186",
+      "series_id": "WLDS:LOLTMNT02_486183",
+      "target": "Jayce",
+      "turn": 5,
+      "support": 5,
+      "current": 6,
+      "series": 1
+    },
+    {
+      "game": "LOLTMNT02_486186",
+      "series_id": "WLDS:LOLTMNT02_486183",
+      "target": "Wukong",
+      "turn": 6,
+      "support": 0,
+      "current": 33,
+      "series": 2
+    },
+    {
+      "game": "LOLTMNT02_486192",
+      "series_id": "WLDS:LOLTMNT02_486183",
+      "target": "Akali",
+      "turn": 1,
+      "support": 3,
+      "current": 8,
+      "series": 6
+    },
+    {
+      "game": "LOLTMNT02_486192",
+      "series_id": "WLDS:LOLTMNT02_486183",
+      "target": "Syndra",
+      "turn": 2,
+      "support": 2,
+      "current": 7,
+      "series": 2
+    },
+    {
+      "game": "LOLTMNT02_486192",
+      "series_id": "WLDS:LOLTMNT02_486183",
+      "target": "Locke",
+      "turn": 3,
+      "support": 0,
+      "current": 8,
+      "series": 17
+    },
+    {
+      "game": "LOLTMNT02_486192",
+      "series_id": "WLDS:LOLTMNT02_486183",
+      "target": "Cassiopeia",
+      "turn": 4,
+      "support": 4,
+      "current": 4,
+      "series": 2
+    },
+    {
+      "game": "LOLTMNT02_486192",
+      "series_id": "WLDS:LOLTMNT02_486183",
+      "target": "Ryze",
+      "turn": 5,
+      "support": 0,
+      "current": 14,
+      "series": 20
+    },
+    {
+      "game": "LOLTMNT02_486192",
+      "series_id": "WLDS:LOLTMNT02_486183",
+      "target": "Renata Glasc",
+      "turn": 6,
+      "support": 2,
+      "current": 2,
+      "series": 3
+    },
+    {
+      "game": "LOLTMNT02_486299",
+      "series_id": "WLDS:LOLTMNT02_486299",
+      "target": "Jayce",
+      "turn": 1,
+      "support": 3,
+      "current": 7,
+      "series": 7
+    },
+    {
+      "game": "LOLTMNT02_486299",
+      "series_id": "WLDS:LOLTMNT02_486299",
+      "target": "Qiyana",
+      "turn": 2,
+      "support": 2,
+      "current": 3,
+      "series": 10
+    },
+    {
+      "game": "LOLTMNT02_486299",
+      "series_id": "WLDS:LOLTMNT02_486299",
+      "target": "Renata Glasc",
+      "turn": 3,
+      "support": 5,
+      "current": 1,
+      "series": 2
+    },
+    {
+      "game": "LOLTMNT02_486299",
+      "series_id": "WLDS:LOLTMNT02_486299",
+      "target": "Vi",
+      "turn": 4,
+      "support": 10,
+      "current": 4,
+      "series": 1
+    },
+    {
+      "game": "LOLTMNT02_486299",
+      "series_id": "WLDS:LOLTMNT02_486299",
+      "target": "Lee Sin",
+      "turn": 5,
+      "support": 3,
+      "current": 41,
+      "series": 2
+    },
+    {
+      "game": "LOLTMNT02_486299",
+      "series_id": "WLDS:LOLTMNT02_486299",
+      "target": "Nocturne",
+      "turn": 6,
+      "support": 3,
+      "current": 1,
+      "series": 2
+    },
+    {
+      "game": "LOLTMNT02_486309",
+      "series_id": "WLDS:LOLTMNT02_486299",
+      "target": "Renata Glasc",
+      "turn": 1,
+      "support": 4,
+      "current": 2,
+      "series": 1
+    },
+    {
+      "game": "LOLTMNT02_486309",
+      "series_id": "WLDS:LOLTMNT02_486299",
+      "target": "Qiyana",
+      "turn": 2,
+      "support": 2,
+      "current": 3,
+      "series": 3
+    },
+    {
+      "game": "LOLTMNT02_486309",
+      "series_id": "WLDS:LOLTMNT02_486299",
+      "target": "Ezreal",
+      "turn": 3,
+      "support": 4,
+      "current": 7,
+      "series": 4
+    },
+    {
+      "game": "LOLTMNT02_486309",
+      "series_id": "WLDS:LOLTMNT02_486299",
+      "target": "Vi",
+      "turn": 4,
+      "support": 10,
+      "current": 2,
+      "series": 1
+    },
+    {
+      "game": "LOLTMNT02_486309",
+      "series_id": "WLDS:LOLTMNT02_486299",
+      "target": "Jayce",
+      "turn": 5,
+      "support": 6,
+      "current": 2,
+      "series": 1
+    },
+    {
+      "game": "LOLTMNT02_486309",
+      "series_id": "WLDS:LOLTMNT02_486299",
+      "target": "Nocturne",
+      "turn": 6,
+      "support": 3,
+      "current": 1,
+      "series": 1
+    },
+    {
+      "game": "LOLTMNT02_486325",
+      "series_id": "WLDS:LOLTMNT02_486325",
+      "target": "Akali",
+      "turn": 1,
+      "support": 4,
+      "current": 30,
+      "series": 4
+    },
+    {
+      "game": "LOLTMNT02_486325",
+      "series_id": "WLDS:LOLTMNT02_486325",
+      "target": "Olaf",
+      "turn": 2,
+      "support": 5,
+      "current": 8,
+      "series": 5
+    },
+    {
+      "game": "LOLTMNT02_486325",
+      "series_id": "WLDS:LOLTMNT02_486325",
+      "target": "Renata Glasc",
+      "turn": 3,
+      "support": 6,
+      "current": 2,
+      "series": 2
+    },
+    {
+      "game": "LOLTMNT02_486325",
+      "series_id": "WLDS:LOLTMNT02_486325",
+      "target": "Cassiopeia",
+      "turn": 4,
+      "support": 7,
+      "current": 4,
+      "series": 2
+    },
+    {
+      "game": "LOLTMNT02_486325",
+      "series_id": "WLDS:LOLTMNT02_486325",
+      "target": "Nocturne",
+      "turn": 5,
+      "support": 3,
+      "current": 2,
+      "series": 5
+    },
+    {
+      "game": "LOLTMNT02_486325",
+      "series_id": "WLDS:LOLTMNT02_486325",
+      "target": "Ambessa",
+      "turn": 6,
+      "support": 0,
+      "current": 6,
+      "series": 28
+    },
+    {
+      "game": "LOLTMNT02_485267",
+      "series_id": "WLDS:LOLTMNT02_486325",
+      "target": "Olaf",
+      "turn": 1,
+      "support": 4,
+      "current": 8,
+      "series": 1
+    },
+    {
+      "game": "LOLTMNT02_485267",
+      "series_id": "WLDS:LOLTMNT02_486325",
+      "target": "Nocturne",
+      "turn": 2,
+      "support": 7,
+      "current": 1,
+      "series": 1
+    },
+    {
+      "game": "LOLTMNT02_485267",
+      "series_id": "WLDS:LOLTMNT02_486325",
+      "target": "Ambessa",
+      "turn": 3,
+      "support": 0,
+      "current": 35,
+      "series": 2
+    },
+    {
+      "game": "LOLTMNT02_485267",
+      "series_id": "WLDS:LOLTMNT02_486325",
+      "target": "Cassiopeia",
+      "turn": 4,
+      "support": 7,
+      "current": 6,
+      "series": 3
+    },
+    {
+      "game": "LOLTMNT02_485267",
+      "series_id": "WLDS:LOLTMNT02_486325",
+      "target": "Renata Glasc",
+      "turn": 5,
+      "support": 3,
+      "current": 35,
+      "series": 3
+    },
+    {
+      "game": "LOLTMNT02_485267",
+      "series_id": "WLDS:LOLTMNT02_486325",
+      "target": "Yunara",
+      "turn": 6,
+      "support": 0,
+      "current": 10,
+      "series": 18
+    },
+    {
+      "game": "LOLTMNT02_486341",
+      "series_id": "WLDS:LOLTMNT02_486325",
+      "target": "Akali",
+      "turn": 1,
+      "support": 4,
+      "current": 35,
+      "series": 3
+    },
+    {
+      "game": "LOLTMNT02_486341",
+      "series_id": "WLDS:LOLTMNT02_486325",
+      "target": "Olaf",
+      "turn": 2,
+      "support": 5,
+      "current": 8,
+      "series": 1
+    },
+    {
+      "game": "LOLTMNT02_486341",
+      "series_id": "WLDS:LOLTMNT02_486325",
+      "target": "Rumble",
+      "turn": 3,
+      "support": 2,
+      "current": 3,
+      "series": 6
+    },
+    {
+      "game": "LOLTMNT02_486341",
+      "series_id": "WLDS:LOLTMNT02_486325",
+      "target": "Cassiopeia",
+      "turn": 4,
+      "support": 7,
+      "current": 2,
+      "series": 2
+    },
+    {
+      "game": "LOLTMNT02_486341",
+      "series_id": "WLDS:LOLTMNT02_486325",
+      "target": "Nocturne",
+      "turn": 5,
+      "support": 3,
+      "current": 3,
+      "series": 1
+    },
+    {
+      "game": "LOLTMNT02_486341",
+      "series_id": "WLDS:LOLTMNT02_486325",
+      "target": "Lee Sin",
+      "turn": 6,
+      "support": 1,
+      "current": 1,
+      "series": 7
+    },
+    {
+      "game": "LOLTMNT02_485366",
+      "series_id": "WLDS:LOLTMNT02_485366",
+      "target": "Cassiopeia",
+      "turn": 1,
+      "support": 3,
+      "current": 8,
+      "series": 8
+    },
+    {
+      "game": "LOLTMNT02_485366",
+      "series_id": "WLDS:LOLTMNT02_485366",
+      "target": "Qiyana",
+      "turn": 2,
+      "support": 4,
+      "current": 48,
+      "series": 7
+    },
+    {
+      "game": "LOLTMNT02_485366",
+      "series_id": "WLDS:LOLTMNT02_485366",
+      "target": "Vi",
+      "turn": 3,
+      "support": 4,
+      "current": 10,
+      "series": 4
+    },
+    {
+      "game": "LOLTMNT02_485366",
+      "series_id": "WLDS:LOLTMNT02_485366",
+      "target": "Lee Sin",
+      "turn": 4,
+      "support": 3,
+      "current": 1,
+      "series": 4
+    },
+    {
+      "game": "LOLTMNT02_485366",
+      "series_id": "WLDS:LOLTMNT02_485366",
+      "target": "Renata Glasc",
+      "turn": 5,
+      "support": 4,
+      "current": 1,
+      "series": 3
+    },
+    {
+      "game": "LOLTMNT02_485366",
+      "series_id": "WLDS:LOLTMNT02_485366",
+      "target": "Orianna",
+      "turn": 6,
+      "support": 2,
+      "current": 49,
+      "series": 9
+    },
+    {
+      "game": "LOLTMNT02_485368",
+      "series_id": "WLDS:LOLTMNT02_485366",
+      "target": "Lee Sin",
+      "turn": 1,
+      "support": 0,
+      "current": 1,
+      "series": 1
+    },
+    {
+      "game": "LOLTMNT02_485368",
+      "series_id": "WLDS:LOLTMNT02_485366",
+      "target": "Vi",
+      "turn": 2,
+      "support": 8,
+      "current": 4,
+      "series": 1
+    },
+    {
+      "game": "LOLTMNT02_485368",
+      "series_id": "WLDS:LOLTMNT02_485366",
+      "target": "Renata Glasc",
+      "turn": 3,
+      "support": 7,
+      "current": 43,
+      "series": 3
+    },
+    {
+      "game": "LOLTMNT02_485368",
+      "series_id": "WLDS:LOLTMNT02_485366",
+      "target": "Cassiopeia",
+      "turn": 4,
+      "support": 10,
+      "current": 3,
+      "series": 1
+    },
+    {
+      "game": "LOLTMNT02_485368",
+      "series_id": "WLDS:LOLTMNT02_485366",
+      "target": "Locke",
+      "turn": 5,
+      "support": 1,
+      "current": 6,
+      "series": 9
+    },
+    {
+      "game": "LOLTMNT02_485368",
+      "series_id": "WLDS:LOLTMNT02_485366",
+      "target": "Qiyana",
+      "turn": 6,
+      "support": 5,
+      "current": 3,
+      "series": 1
+    },
+    {
+      "game": "LOLTMNT02_485371",
+      "series_id": "WLDS:LOLTMNT02_485366",
+      "target": "Cassiopeia",
+      "turn": 1,
+      "support": 3,
+      "current": 29,
+      "series": 1
+    },
+    {
+      "game": "LOLTMNT02_485371",
+      "series_id": "WLDS:LOLTMNT02_485366",
+      "target": "Lee Sin",
+      "turn": 2,
+      "support": 0,
+      "current": 1,
+      "series": 1
+    },
+    {
+      "game": "LOLTMNT02_485371",
+      "series_id": "WLDS:LOLTMNT02_485366",
+      "target": "Vi",
+      "turn": 3,
+      "support": 4,
+      "current": 35,
+      "series": 1
+    },
+    {
+      "game": "LOLTMNT02_485371",
+      "series_id": "WLDS:LOLTMNT02_485366",
+      "target": "Qiyana",
+      "turn": 4,
+      "support": 6,
+      "current": 1,
+      "series": 1
+    },
+    {
+      "game": "LOLTMNT02_485371",
+      "series_id": "WLDS:LOLTMNT02_485366",
+      "target": "Locke",
+      "turn": 5,
+      "support": 1,
+      "current": 33,
+      "series": 12
+    },
+    {
+      "game": "LOLTMNT02_485371",
+      "series_id": "WLDS:LOLTMNT02_485366",
+      "target": "Olaf",
+      "turn": 6,
+      "support": 2,
+      "current": 2,
+      "series": 2
+    },
+    {
+      "game": "LOLTMNT02_486479",
+      "series_id": "WLDS:LOLTMNT02_486479",
+      "target": "Renata Glasc",
+      "turn": 1,
+      "support": 5,
+      "current": 47,
+      "series": 4
+    },
+    {
+      "game": "LOLTMNT02_486479",
+      "series_id": "WLDS:LOLTMNT02_486479",
+      "target": "Jayce",
+      "turn": 2,
+      "support": 1,
+      "current": 28,
+      "series": 11
+    },
+    {
+      "game": "LOLTMNT02_486479",
+      "series_id": "WLDS:LOLTMNT02_486479",
+      "target": "Jarvan IV",
+      "turn": 3,
+      "support": 2,
+      "current": 24,
+      "series": 8
+    },
+    {
+      "game": "LOLTMNT02_486479",
+      "series_id": "WLDS:LOLTMNT02_486479",
+      "target": "Nocturne",
+      "turn": 4,
+      "support": 4,
+      "current": 2,
+      "series": 5
+    },
+    {
+      "game": "LOLTMNT02_486479",
+      "series_id": "WLDS:LOLTMNT02_486479",
+      "target": "Orianna",
+      "turn": 5,
+      "support": 2,
+      "current": 34,
+      "series": 10
+    },
+    {
+      "game": "LOLTMNT02_486479",
+      "series_id": "WLDS:LOLTMNT02_486479",
+      "target": "Vi",
+      "turn": 6,
+      "support": 3,
+      "current": 3,
+      "series": 3
+    },
+    {
+      "game": "LOLTMNT02_486481",
+      "series_id": "WLDS:LOLTMNT02_486479",
+      "target": "Jayce",
+      "turn": 1,
+      "support": 4,
+      "current": 13,
+      "series": 2
+    },
+    {
+      "game": "LOLTMNT02_486481",
+      "series_id": "WLDS:LOLTMNT02_486479",
+      "target": "Renata Glasc",
+      "turn": 2,
+      "support": 5,
+      "current": 3,
+      "series": 1
+    },
+    {
+      "game": "LOLTMNT02_486481",
+      "series_id": "WLDS:LOLTMNT02_486479",
+      "target": "Nocturne",
+      "turn": 3,
+      "support": 10,
+      "current": 3,
+      "series": 1
+    },
+    {
+      "game": "LOLTMNT02_486481",
+      "series_id": "WLDS:LOLTMNT02_486479",
+      "target": "Vi",
+      "turn": 4,
+      "support": 12,
+      "current": 3,
+      "series": 3
+    },
+    {
+      "game": "LOLTMNT02_486481",
+      "series_id": "WLDS:LOLTMNT02_486479",
+      "target": "Naafiri",
+      "turn": 5,
+      "support": 0,
+      "current": 13,
+      "series": 23
+    },
+    {
+      "game": "LOLTMNT02_486481",
+      "series_id": "WLDS:LOLTMNT02_486479",
+      "target": "Orianna",
+      "turn": 6,
+      "support": 3,
+      "current": 39,
+      "series": 1
+    },
+    {
+      "game": "LOLTMNT02_486541",
+      "series_id": "WLDS:LOLTMNT02_486541",
+      "target": "Renata Glasc",
+      "turn": 1,
+      "support": 6,
+      "current": 6,
+      "series": 3
+    },
+    {
+      "game": "LOLTMNT02_486541",
+      "series_id": "WLDS:LOLTMNT02_486541",
+      "target": "Qiyana",
+      "turn": 2,
+      "support": 5,
+      "current": 4,
+      "series": 5
+    },
+    {
+      "game": "LOLTMNT02_486541",
+      "series_id": "WLDS:LOLTMNT02_486541",
+      "target": "Nautilus",
+      "turn": 3,
+      "support": 0,
+      "current": 1,
+      "series": 23
+    },
+    {
+      "game": "LOLTMNT02_486541",
+      "series_id": "WLDS:LOLTMNT02_486541",
+      "target": "Vi",
+      "turn": 4,
+      "support": 13,
+      "current": 2,
+      "series": 1
+    },
+    {
+      "game": "LOLTMNT02_486541",
+      "series_id": "WLDS:LOLTMNT02_486541",
+      "target": "Nocturne",
+      "turn": 5,
+      "support": 5,
+      "current": 51,
+      "series": 2
+    },
+    {
+      "game": "LOLTMNT02_486541",
+      "series_id": "WLDS:LOLTMNT02_486541",
+      "target": "Jarvan IV",
+      "turn": 6,
+      "support": 1,
+      "current": 2,
+      "series": 12
+    },
+    {
+      "game": "LOLTMNT02_485476",
+      "series_id": "WLDS:LOLTMNT02_486541",
+      "target": "Renata Glasc",
+      "turn": 1,
+      "support": 6,
+      "current": 2,
+      "series": 2
+    },
+    {
+      "game": "LOLTMNT02_485476",
+      "series_id": "WLDS:LOLTMNT02_486541",
+      "target": "Qiyana",
+      "turn": 2,
+      "support": 5,
+      "current": 4,
+      "series": 2
+    },
+    {
+      "game": "LOLTMNT02_485476",
+      "series_id": "WLDS:LOLTMNT02_486541",
+      "target": "Nautilus",
+      "turn": 3,
+      "support": 0,
+      "current": 1,
+      "series": 2
+    },
+    {
+      "game": "LOLTMNT02_485476",
+      "series_id": "WLDS:LOLTMNT02_486541",
+      "target": "Vi",
+      "turn": 4,
+      "support": 13,
+      "current": 4,
+      "series": 1
+    },
+    {
+      "game": "LOLTMNT02_485476",
+      "series_id": "WLDS:LOLTMNT02_486541",
+      "target": "Jarvan IV",
+      "turn": 5,
+      "support": 0,
+      "current": 36,
+      "series": 43
+    },
+    {
+      "game": "LOLTMNT02_485476",
+      "series_id": "WLDS:LOLTMNT02_486541",
+      "target": "Nocturne",
+      "turn": 6,
+      "support": 5,
+      "current": 2,
+      "series": 1
+    },
+    {
+      "game": "LOLTMNT02_485482",
+      "series_id": "WLDS:LOLTMNT02_485482",
+      "target": "Renata Glasc",
+      "turn": 1,
+      "support": 8,
+      "current": 1,
+      "series": 2
+    },
+    {
+      "game": "LOLTMNT02_485482",
+      "series_id": "WLDS:LOLTMNT02_485482",
+      "target": "Qiyana",
+      "turn": 2,
+      "support": 7,
+      "current": 8,
+      "series": 5
+    },
+    {
+      "game": "LOLTMNT02_485482",
+      "series_id": "WLDS:LOLTMNT02_485482",
+      "target": "Jarvan IV",
+      "turn": 3,
+      "support": 3,
+      "current": 6,
+      "series": 4
+    },
+    {
+      "game": "LOLTMNT02_485482",
+      "series_id": "WLDS:LOLTMNT02_485482",
+      "target": "Nocturne",
+      "turn": 4,
+      "support": 5,
+      "current": 1,
+      "series": 3
+    },
+    {
+      "game": "LOLTMNT02_485482",
+      "series_id": "WLDS:LOLTMNT02_485482",
+      "target": "Trundle",
+      "turn": 5,
+      "support": 1,
+      "current": 20,
+      "series": 15
+    },
+    {
+      "game": "LOLTMNT02_485482",
+      "series_id": "WLDS:LOLTMNT02_485482",
+      "target": "Olaf",
+      "turn": 6,
+      "support": 3,
+      "current": 3,
+      "series": 4
+    },
+    {
+      "game": "LOLTMNT02_485488",
+      "series_id": "WLDS:LOLTMNT02_485482",
+      "target": "Renata Glasc",
+      "turn": 1,
+      "support": 8,
+      "current": 47,
+      "series": 4
+    },
+    {
+      "game": "LOLTMNT02_485488",
+      "series_id": "WLDS:LOLTMNT02_485482",
+      "target": "Nocturne",
+      "turn": 2,
+      "support": 8,
+      "current": 5,
+      "series": 3
+    },
+    {
+      "game": "LOLTMNT02_485488",
+      "series_id": "WLDS:LOLTMNT02_485482",
+      "target": "Wukong",
+      "turn": 3,
+      "support": 0,
+      "current": 22,
+      "series": 31
+    },
+    {
+      "game": "LOLTMNT02_485488",
+      "series_id": "WLDS:LOLTMNT02_485482",
+      "target": "Seraphine",
+      "turn": 4,
+      "support": 2,
+      "current": 1,
+      "series": 6
+    },
+    {
+      "game": "LOLTMNT02_485488",
+      "series_id": "WLDS:LOLTMNT02_485482",
+      "target": "Jarvan IV",
+      "turn": 5,
+      "support": 1,
+      "current": 10,
+      "series": 12
+    },
+    {
+      "game": "LOLTMNT02_485488",
+      "series_id": "WLDS:LOLTMNT02_485482",
+      "target": "Jayce",
+      "turn": 6,
+      "support": 2,
+      "current": 4,
+      "series": 6
+    },
+    {
+      "game": "LOLTMNT02_486555",
+      "series_id": "WLDS:LOLTMNT02_485482",
+      "target": "Trundle",
+      "turn": 1,
+      "support": 0,
+      "current": 22,
+      "series": 6
+    },
+    {
+      "game": "LOLTMNT02_486555",
+      "series_id": "WLDS:LOLTMNT02_485482",
+      "target": "Wukong",
+      "turn": 2,
+      "support": 0,
+      "current": 11,
+      "series": 5
+    },
+    {
+      "game": "LOLTMNT02_486555",
+      "series_id": "WLDS:LOLTMNT02_485482",
+      "target": "Viktor",
+      "turn": 3,
+      "support": 0,
+      "current": 23,
+      "series": 29
+    },
+    {
+      "game": "LOLTMNT02_486555",
+      "series_id": "WLDS:LOLTMNT02_485482",
+      "target": "Jarvan IV",
+      "turn": 4,
+      "support": 2,
+      "current": 6,
+      "series": 2
+    },
+    {
+      "game": "LOLTMNT02_486555",
+      "series_id": "WLDS:LOLTMNT02_485482",
+      "target": "Kha'Zix",
+      "turn": 5,
+      "support": 0,
+      "current": 0,
+      "series": 0
+    },
+    {
+      "game": "LOLTMNT02_486555",
+      "series_id": "WLDS:LOLTMNT02_485482",
+      "target": "Olaf",
+      "turn": 6,
+      "support": 3,
+      "current": 4,
+      "series": 3
+    },
+    {
+      "game": "LOLTMNT02_486564",
+      "series_id": "WLDS:LOLTMNT02_486564",
+      "target": "Renata Glasc",
+      "turn": 1,
+      "support": 10,
+      "current": 7,
+      "series": 2
+    },
+    {
+      "game": "LOLTMNT02_486564",
+      "series_id": "WLDS:LOLTMNT02_486564",
+      "target": "Jayce",
+      "turn": 2,
+      "support": 2,
+      "current": 21,
+      "series": 10
+    },
+    {
+      "game": "LOLTMNT02_486564",
+      "series_id": "WLDS:LOLTMNT02_486564",
+      "target": "Qiyana",
+      "turn": 3,
+      "support": 1,
+      "current": 52,
+      "series": 24
+    },
+    {
+      "game": "LOLTMNT02_486564",
+      "series_id": "WLDS:LOLTMNT02_486564",
+      "target": "Vi",
+      "turn": 4,
+      "support": 15,
+      "current": 9,
+      "series": 1
+    },
+    {
+      "game": "LOLTMNT02_486564",
+      "series_id": "WLDS:LOLTMNT02_486564",
+      "target": "Syndra",
+      "turn": 5,
+      "support": 2,
+      "current": 52,
+      "series": 11
+    },
+    {
+      "game": "LOLTMNT02_486564",
+      "series_id": "WLDS:LOLTMNT02_486564",
+      "target": "Nocturne",
+      "turn": 6,
+      "support": 6,
+      "current": 1,
+      "series": 2
+    },
+    {
+      "game": "LOLTMNT02_486571",
+      "series_id": "WLDS:LOLTMNT02_486564",
+      "target": "Qiyana",
+      "turn": 1,
+      "support": 0,
+      "current": 49,
+      "series": 3
+    },
+    {
+      "game": "LOLTMNT02_486571",
+      "series_id": "WLDS:LOLTMNT02_486564",
+      "target": "Jayce",
+      "turn": 2,
+      "support": 2,
+      "current": 20,
+      "series": 3
+    },
+    {
+      "game": "LOLTMNT02_486571",
+      "series_id": "WLDS:LOLTMNT02_486564",
+      "target": "Akali",
+      "turn": 3,
+      "support": 1,
+      "current": 6,
+      "series": 8
+    },
+    {
+      "game": "LOLTMNT02_486571",
+      "series_id": "WLDS:LOLTMNT02_486564",
+      "target": "Vi",
+      "turn": 4,
+      "support": 15,
+      "current": 2,
+      "series": 1
+    },
+    {
+      "game": "LOLTMNT02_486571",
+      "series_id": "WLDS:LOLTMNT02_486564",
+      "target": "LeBlanc",
+      "turn": 5,
+      "support": 0,
+      "current": 0,
+      "series": 0
+    },
+    {
+      "game": "LOLTMNT02_486571",
+      "series_id": "WLDS:LOLTMNT02_486564",
+      "target": "Nocturne",
+      "turn": 6,
+      "support": 6,
+      "current": 1,
+      "series": 1
+    },
+    {
+      "game": "LOLTMNT02_485703",
+      "series_id": "WLDS:LOLTMNT02_485703",
+      "target": "Olaf",
+      "turn": 1,
+      "support": 5,
+      "current": 54,
+      "series": 7
+    },
+    {
+      "game": "LOLTMNT02_485703",
+      "series_id": "WLDS:LOLTMNT02_485703",
+      "target": "Nocturne",
+      "turn": 2,
+      "support": 9,
+      "current": 3,
+      "series": 1
+    },
+    {
+      "game": "LOLTMNT02_485703",
+      "series_id": "WLDS:LOLTMNT02_485703",
+      "target": "Jarvan IV",
+      "turn": 3,
+      "support": 4,
+      "current": 13,
+      "series": 4
+    },
+    {
+      "game": "LOLTMNT02_485703",
+      "series_id": "WLDS:LOLTMNT02_485703",
+      "target": "Renata Glasc",
+      "turn": 4,
+      "support": 1,
+      "current": 1,
+      "series": 10
+    },
+    {
+      "game": "LOLTMNT02_485703",
+      "series_id": "WLDS:LOLTMNT02_485703",
+      "target": "Galio",
+      "turn": 5,
+      "support": 3,
+      "current": 15,
+      "series": 7
+    },
+    {
+      "game": "LOLTMNT02_485703",
+      "series_id": "WLDS:LOLTMNT02_485703",
+      "target": "Rumble",
+      "turn": 6,
+      "support": 1,
+      "current": 54,
+      "series": 24
+    },
+    {
+      "game": "LOLTMNT02_485705",
+      "series_id": "WLDS:LOLTMNT02_485703",
+      "target": "Olaf",
+      "turn": 1,
+      "support": 5,
+      "current": 48,
+      "series": 1
+    },
+    {
+      "game": "LOLTMNT02_485705",
+      "series_id": "WLDS:LOLTMNT02_485703",
+      "target": "Nocturne",
+      "turn": 2,
+      "support": 9,
+      "current": 1,
+      "series": 1
+    },
+    {
+      "game": "LOLTMNT02_485705",
+      "series_id": "WLDS:LOLTMNT02_485703",
+      "target": "Jarvan IV",
+      "turn": 3,
+      "support": 4,
+      "current": 9,
+      "series": 1
+    },
+    {
+      "game": "LOLTMNT02_485705",
+      "series_id": "WLDS:LOLTMNT02_485703",
+      "target": "Pantheon",
+      "turn": 4,
+      "support": 0,
+      "current": 3,
+      "series": 12
+    },
+    {
+      "game": "LOLTMNT02_485705",
+      "series_id": "WLDS:LOLTMNT02_485703",
+      "target": "Locke",
+      "turn": 5,
+      "support": 3,
+      "current": 48,
+      "series": 7
+    },
+    {
+      "game": "LOLTMNT02_485705",
+      "series_id": "WLDS:LOLTMNT02_485703",
+      "target": "Lee Sin",
+      "turn": 6,
+      "support": 2,
+      "current": 1,
+      "series": 5
+    },
+    {
+      "game": "LOLTMNT02_485710",
+      "series_id": "WLDS:LOLTMNT02_485703",
+      "target": "Pantheon",
+      "turn": 1,
+      "support": 1,
+      "current": 28,
+      "series": 2
+    },
+    {
+      "game": "LOLTMNT02_485710",
+      "series_id": "WLDS:LOLTMNT02_485703",
+      "target": "Olaf",
+      "turn": 2,
+      "support": 7,
+      "current": 7,
+      "series": 1
+    },
+    {
+      "game": "LOLTMNT02_485710",
+      "series_id": "WLDS:LOLTMNT02_485703",
+      "target": "Lee Sin",
+      "turn": 3,
+      "support": 0,
+      "current": 37,
+      "series": 3
+    },
+    {
+      "game": "LOLTMNT02_485710",
+      "series_id": "WLDS:LOLTMNT02_485703",
+      "target": "Nocturne",
+      "turn": 4,
+      "support": 6,
+      "current": 1,
+      "series": 4
+    },
+    {
+      "game": "LOLTMNT02_485710",
+      "series_id": "WLDS:LOLTMNT02_485703",
+      "target": "K'Sante",
+      "turn": 5,
+      "support": 1,
+      "current": 8,
+      "series": 9
+    },
+    {
+      "game": "LOLTMNT02_485710",
+      "series_id": "WLDS:LOLTMNT02_485703",
+      "target": "Jarvan IV",
+      "turn": 6,
+      "support": 2,
+      "current": 2,
+      "series": 1
+    },
+    {
+      "game": "LOLTMNT05_234191",
+      "series_id": "WLDS:LOLTMNT02_485703",
+      "target": "Olaf",
+      "turn": 1,
+      "support": 5,
+      "current": 30,
+      "series": 1
+    },
+    {
+      "game": "LOLTMNT05_234191",
+      "series_id": "WLDS:LOLTMNT02_485703",
+      "target": "Nocturne",
+      "turn": 2,
+      "support": 9,
+      "current": 1,
+      "series": 1
+    },
+    {
+      "game": "LOLTMNT05_234191",
+      "series_id": "WLDS:LOLTMNT02_485703",
+      "target": "Caitlyn",
+      "turn": 3,
+      "support": 1,
+      "current": 1,
+      "series": 6
+    },
+    {
+      "game": "LOLTMNT05_234191",
+      "series_id": "WLDS:LOLTMNT02_485703",
+      "target": "Pantheon",
+      "turn": 4,
+      "support": 0,
+      "current": 11,
+      "series": 2
+    },
+    {
+      "game": "LOLTMNT05_234191",
+      "series_id": "WLDS:LOLTMNT02_485703",
+      "target": "Lee Sin",
+      "turn": 5,
+      "support": 4,
+      "current": 29,
+      "series": 4
+    },
+    {
+      "game": "LOLTMNT05_234191",
+      "series_id": "WLDS:LOLTMNT02_485703",
+      "target": "Jarvan IV",
+      "turn": 6,
+      "support": 2,
+      "current": 1,
+      "series": 2
+    },
+    {
+      "game": "LOLTMNT02_488030",
+      "series_id": "WLDS:LOLTMNT02_488030",
+      "target": "Akali",
+      "turn": 1,
+      "support": 6,
+      "current": 24,
+      "series": 5
+    },
+    {
+      "game": "LOLTMNT02_488030",
+      "series_id": "WLDS:LOLTMNT02_488030",
+      "target": "Nocturne",
+      "turn": 2,
+      "support": 12,
+      "current": 1,
+      "series": 1
+    },
+    {
+      "game": "LOLTMNT02_488030",
+      "series_id": "WLDS:LOLTMNT02_488030",
+      "target": "Syndra",
+      "turn": 3,
+      "support": 2,
+      "current": 50,
+      "series": 11
+    },
+    {
+      "game": "LOLTMNT02_488030",
+      "series_id": "WLDS:LOLTMNT02_488030",
+      "target": "Renata Glasc",
+      "turn": 4,
+      "support": 2,
+      "current": 3,
+      "series": 9
+    },
+    {
+      "game": "LOLTMNT02_488030",
+      "series_id": "WLDS:LOLTMNT02_488030",
+      "target": "Vi",
+      "turn": 5,
+      "support": 5,
+      "current": 52,
+      "series": 3
+    },
+    {
+      "game": "LOLTMNT02_488030",
+      "series_id": "WLDS:LOLTMNT02_488030",
+      "target": "Cassiopeia",
+      "turn": 6,
+      "support": 8,
+      "current": 1,
+      "series": 1
+    },
+    {
+      "game": "LOLTMNT02_488033",
+      "series_id": "WLDS:LOLTMNT02_488030",
+      "target": "Akali",
+      "turn": 1,
+      "support": 6,
+      "current": 4,
+      "series": 2
+    },
+    {
+      "game": "LOLTMNT02_488033",
+      "series_id": "WLDS:LOLTMNT02_488030",
+      "target": "Nocturne",
+      "turn": 2,
+      "support": 12,
+      "current": 1,
+      "series": 1
+    },
+    {
+      "game": "LOLTMNT02_488033",
+      "series_id": "WLDS:LOLTMNT02_488030",
+      "target": "Syndra",
+      "turn": 3,
+      "support": 2,
+      "current": 8,
+      "series": 2
+    },
+    {
+      "game": "LOLTMNT02_488033",
+      "series_id": "WLDS:LOLTMNT02_488030",
+      "target": "Renata Glasc",
+      "turn": 4,
+      "support": 2,
+      "current": 5,
+      "series": 2
+    },
+    {
+      "game": "LOLTMNT02_488033",
+      "series_id": "WLDS:LOLTMNT02_488030",
+      "target": "Vi",
+      "turn": 5,
+      "support": 5,
+      "current": 44,
+      "series": 1
+    },
+    {
+      "game": "LOLTMNT02_488033",
+      "series_id": "WLDS:LOLTMNT02_488030",
+      "target": "Lucian",
+      "turn": 6,
+      "support": 1,
+      "current": 1,
+      "series": 9
+    },
+    {
+      "game": "LOLTMNT02_488039",
+      "series_id": "WLDS:LOLTMNT02_488030",
+      "target": "Renata Glasc",
+      "turn": 1,
+      "support": 11,
+      "current": 8,
+      "series": 2
+    },
+    {
+      "game": "LOLTMNT02_488039",
+      "series_id": "WLDS:LOLTMNT02_488030",
+      "target": "Vi",
+      "turn": 2,
+      "support": 9,
+      "current": 2,
+      "series": 1
+    },
+    {
+      "game": "LOLTMNT02_488039",
+      "series_id": "WLDS:LOLTMNT02_488030",
+      "target": "Nocturne",
+      "turn": 3,
+      "support": 11,
+      "current": 41,
+      "series": 1
+    },
+    {
+      "game": "LOLTMNT02_488039",
+      "series_id": "WLDS:LOLTMNT02_488030",
+      "target": "Syndra",
+      "turn": 4,
+      "support": 2,
+      "current": 1,
+      "series": 1
+    },
+    {
+      "game": "LOLTMNT02_488039",
+      "series_id": "WLDS:LOLTMNT02_488030",
+      "target": "Caitlyn",
+      "turn": 5,
+      "support": 0,
+      "current": 24,
+      "series": 28
+    },
+    {
+      "game": "LOLTMNT02_488039",
+      "series_id": "WLDS:LOLTMNT02_488030",
+      "target": "Lulu",
+      "turn": 6,
+      "support": 0,
+      "current": 4,
+      "series": 14
+    },
+    {
+      "game": "LOLTMNT02_487095",
+      "series_id": "WLDS:LOLTMNT02_487095",
+      "target": "Renata Glasc",
+      "turn": 1,
+      "support": 12,
+      "current": 60,
+      "series": 2
+    },
+    {
+      "game": "LOLTMNT02_487095",
+      "series_id": "WLDS:LOLTMNT02_487095",
+      "target": "Vi",
+      "turn": 2,
+      "support": 10,
+      "current": 4,
+      "series": 2
+    },
+    {
+      "game": "LOLTMNT02_487095",
+      "series_id": "WLDS:LOLTMNT02_487095",
+      "target": "Nocturne",
+      "turn": 3,
+      "support": 12,
+      "current": 54,
+      "series": 1
+    },
+    {
+      "game": "LOLTMNT02_487095",
+      "series_id": "WLDS:LOLTMNT02_487095",
+      "target": "Olaf",
+      "turn": 4,
+      "support": 1,
+      "current": 6,
+      "series": 11
+    },
+    {
+      "game": "LOLTMNT02_487095",
+      "series_id": "WLDS:LOLTMNT02_487095",
+      "target": "Jarvan IV",
+      "turn": 5,
+      "support": 2,
+      "current": 58,
+      "series": 13
+    },
+    {
+      "game": "LOLTMNT02_487095",
+      "series_id": "WLDS:LOLTMNT02_487095",
+      "target": "Lee Sin",
+      "turn": 6,
+      "support": 3,
+      "current": 2,
+      "series": 5
+    },
+    {
+      "game": "LOLTMNT02_488087",
+      "series_id": "WLDS:LOLTMNT02_487095",
+      "target": "Renata Glasc",
+      "turn": 1,
+      "support": 12,
+      "current": 47,
+      "series": 2
+    },
+    {
+      "game": "LOLTMNT02_488087",
+      "series_id": "WLDS:LOLTMNT02_487095",
+      "target": "Vi",
+      "turn": 2,
+      "support": 10,
+      "current": 4,
+      "series": 1
+    },
+    {
+      "game": "LOLTMNT02_488087",
+      "series_id": "WLDS:LOLTMNT02_487095",
+      "target": "Nocturne",
+      "turn": 3,
+      "support": 12,
+      "current": 49,
+      "series": 1
+    },
+    {
+      "game": "LOLTMNT02_488087",
+      "series_id": "WLDS:LOLTMNT02_487095",
+      "target": "Olaf",
+      "turn": 4,
+      "support": 1,
+      "current": 2,
+      "series": 2
+    },
+    {
+      "game": "LOLTMNT02_488087",
+      "series_id": "WLDS:LOLTMNT02_487095",
+      "target": "Jayce",
+      "turn": 5,
+      "support": 7,
+      "current": 41,
+      "series": 2
+    },
+    {
+      "game": "LOLTMNT02_488087",
+      "series_id": "WLDS:LOLTMNT02_487095",
+      "target": "Lucian",
+      "turn": 6,
+      "support": 2,
+      "current": 15,
+      "series": 5
+    },
+    {
+      "game": "LOLTMNT02_488090",
+      "series_id": "WLDS:LOLTMNT02_487095",
+      "target": "Nocturne",
+      "turn": 1,
+      "support": 13,
+      "current": 42,
+      "series": 1
+    },
+    {
+      "game": "LOLTMNT02_488090",
+      "series_id": "WLDS:LOLTMNT02_487095",
+      "target": "Vi",
+      "turn": 2,
+      "support": 10,
+      "current": 2,
+      "series": 1
+    },
+    {
+      "game": "LOLTMNT02_488090",
+      "series_id": "WLDS:LOLTMNT02_487095",
+      "target": "Renata Glasc",
+      "turn": 3,
+      "support": 8,
+      "current": 40,
+      "series": 1
+    },
+    {
+      "game": "LOLTMNT02_488090",
+      "series_id": "WLDS:LOLTMNT02_487095",
+      "target": "Caitlyn",
+      "turn": 4,
+      "support": 5,
+      "current": 12,
+      "series": 3
+    },
+    {
+      "game": "LOLTMNT02_488090",
+      "series_id": "WLDS:LOLTMNT02_487095",
+      "target": "Locke",
+      "turn": 5,
+      "support": 4,
+      "current": 4,
+      "series": 2
+    },
+    {
+      "game": "LOLTMNT02_488090",
+      "series_id": "WLDS:LOLTMNT02_487095",
+      "target": "Syndra",
+      "turn": 6,
+      "support": 3,
+      "current": 1,
+      "series": 3
+    },
+    {
+      "game": "LOLTMNT02_488135",
+      "series_id": "WLDS:LOLTMNT02_488135",
+      "target": "Nocturne",
+      "turn": 1,
+      "support": 14,
+      "current": 60,
+      "series": 2
+    },
+    {
+      "game": "LOLTMNT02_488135",
+      "series_id": "WLDS:LOLTMNT02_488135",
+      "target": "Cassiopeia",
+      "turn": 2,
+      "support": 8,
+      "current": 2,
+      "series": 2
+    },
+    {
+      "game": "LOLTMNT02_488135",
+      "series_id": "WLDS:LOLTMNT02_488135",
+      "target": "Renata Glasc",
+      "turn": 3,
+      "support": 9,
+      "current": 54,
+      "series": 1
+    },
+    {
+      "game": "LOLTMNT02_488135",
+      "series_id": "WLDS:LOLTMNT02_488135",
+      "target": "Vi",
+      "turn": 4,
+      "support": 17,
+      "current": 10,
+      "series": 1
+    },
+    {
+      "game": "LOLTMNT02_488135",
+      "series_id": "WLDS:LOLTMNT02_488135",
+      "target": "Galio",
+      "turn": 5,
+      "support": 4,
+      "current": 13,
+      "series": 4
+    },
+    {
+      "game": "LOLTMNT02_488135",
+      "series_id": "WLDS:LOLTMNT02_488135",
+      "target": "Qiyana",
+      "turn": 6,
+      "support": 6,
+      "current": 5,
+      "series": 1
+    },
+    {
+      "game": "LOLTMNT02_487158",
+      "series_id": "WLDS:LOLTMNT02_488135",
+      "target": "Locke",
+      "turn": 1,
+      "support": 3,
+      "current": 26,
+      "series": 10
+    },
+    {
+      "game": "LOLTMNT02_487158",
+      "series_id": "WLDS:LOLTMNT02_488135",
+      "target": "Vi",
+      "turn": 2,
+      "support": 13,
+      "current": 1,
+      "series": 4
+    },
+    {
+      "game": "LOLTMNT02_487158",
+      "series_id": "WLDS:LOLTMNT02_488135",
+      "target": "Akali",
+      "turn": 3,
+      "support": 2,
+      "current": 5,
+      "series": 7
+    },
+    {
+      "game": "LOLTMNT02_487158",
+      "series_id": "WLDS:LOLTMNT02_488135",
+      "target": "Qiyana",
+      "turn": 4,
+      "support": 7,
+      "current": 5,
+      "series": 5
+    },
+    {
+      "game": "LOLTMNT02_487158",
+      "series_id": "WLDS:LOLTMNT02_488135",
+      "target": "Renata Glasc",
+      "turn": 5,
+      "support": 5,
+      "current": 1,
+      "series": 4
+    },
+    {
+      "game": "LOLTMNT02_487158",
+      "series_id": "WLDS:LOLTMNT02_488135",
+      "target": "Nocturne",
+      "turn": 6,
+      "support": 8,
+      "current": 1,
+      "series": 1
+    },
+    {
+      "game": "LOLTMNT02_487168",
+      "series_id": "WLDS:LOLTMNT02_488135",
+      "target": "Renata Glasc",
+      "turn": 1,
+      "support": 14,
+      "current": 1,
+      "series": 1
+    },
+    {
+      "game": "LOLTMNT02_487168",
+      "series_id": "WLDS:LOLTMNT02_488135",
+      "target": "Vi",
+      "turn": 2,
+      "support": 13,
+      "current": 1,
+      "series": 2
+    },
+    {
+      "game": "LOLTMNT02_487168",
+      "series_id": "WLDS:LOLTMNT02_488135",
+      "target": "Locke",
+      "turn": 3,
+      "support": 1,
+      "current": 35,
+      "series": 3
+    },
+    {
+      "game": "LOLTMNT02_487168",
+      "series_id": "WLDS:LOLTMNT02_488135",
+      "target": "Qiyana",
+      "turn": 4,
+      "support": 7,
+      "current": 3,
+      "series": 2
+    },
+    {
+      "game": "LOLTMNT02_487168",
+      "series_id": "WLDS:LOLTMNT02_488135",
+      "target": "Wukong",
+      "turn": 5,
+      "support": 1,
+      "current": 3,
+      "series": 7
+    },
+    {
+      "game": "LOLTMNT02_487168",
+      "series_id": "WLDS:LOLTMNT02_488135",
+      "target": "Nocturne",
+      "turn": 6,
+      "support": 8,
+      "current": 1,
+      "series": 1
+    },
+    {
+      "game": "LOLTMNT02_487172",
+      "series_id": "WLDS:LOLTMNT02_488135",
+      "target": "Renata Glasc",
+      "turn": 1,
+      "support": 14,
+      "current": 2,
+      "series": 1
+    },
+    {
+      "game": "LOLTMNT02_487172",
+      "series_id": "WLDS:LOLTMNT02_488135",
+      "target": "Vi",
+      "turn": 2,
+      "support": 13,
+      "current": 1,
+      "series": 2
+    },
+    {
+      "game": "LOLTMNT02_487172",
+      "series_id": "WLDS:LOLTMNT02_488135",
+      "target": "Akali",
+      "turn": 3,
+      "support": 2,
+      "current": 24,
+      "series": 3
+    },
+    {
+      "game": "LOLTMNT02_487172",
+      "series_id": "WLDS:LOLTMNT02_488135",
+      "target": "Qiyana",
+      "turn": 4,
+      "support": 7,
+      "current": 3,
+      "series": 2
+    },
+    {
+      "game": "LOLTMNT02_487172",
+      "series_id": "WLDS:LOLTMNT02_488135",
+      "target": "Maokai",
+      "turn": 5,
+      "support": 0,
+      "current": 10,
+      "series": 16
+    },
+    {
+      "game": "LOLTMNT02_487172",
+      "series_id": "WLDS:LOLTMNT02_488135",
+      "target": "Caitlyn",
+      "turn": 6,
+      "support": 2,
+      "current": 11,
+      "series": 5
+    },
+    {
+      "game": "LOLTMNT02_487213",
+      "series_id": "WLDS:LOLTMNT02_487213",
+      "target": "Locke",
+      "turn": 1,
+      "support": 4,
+      "current": 37,
+      "series": 8
+    },
+    {
+      "game": "LOLTMNT02_487213",
+      "series_id": "WLDS:LOLTMNT02_487213",
+      "target": "Lulu",
+      "turn": 2,
+      "support": 0,
+      "current": 3,
+      "series": 17
+    },
+    {
+      "game": "LOLTMNT02_487213",
+      "series_id": "WLDS:LOLTMNT02_487213",
+      "target": "Ezreal",
+      "turn": 3,
+      "support": 5,
+      "current": 6,
+      "series": 5
+    },
+    {
+      "game": "LOLTMNT02_487213",
+      "series_id": "WLDS:LOLTMNT02_487213",
+      "target": "Nocturne",
+      "turn": 4,
+      "support": 7,
+      "current": 1,
+      "series": 4
+    },
+    {
+      "game": "LOLTMNT02_487213",
+      "series_id": "WLDS:LOLTMNT02_487213",
+      "target": "Renata Glasc",
+      "turn": 5,
+      "support": 6,
+      "current": 7,
+      "series": 3
+    },
+    {
+      "game": "LOLTMNT02_487213",
+      "series_id": "WLDS:LOLTMNT02_487213",
+      "target": "K'Sante",
+      "turn": 6,
+      "support": 1,
+      "current": 21,
+      "series": 21
+    },
+    {
+      "game": "LOLTMNT02_488209",
+      "series_id": "WLDS:LOLTMNT02_487213",
+      "target": "Pantheon",
+      "turn": 1,
+      "support": 2,
+      "current": 33,
+      "series": 9
+    },
+    {
+      "game": "LOLTMNT02_488209",
+      "series_id": "WLDS:LOLTMNT02_487213",
+      "target": "Lulu",
+      "turn": 2,
+      "support": 0,
+      "current": 3,
+      "series": 2
+    },
+    {
+      "game": "LOLTMNT02_488209",
+      "series_id": "WLDS:LOLTMNT02_487213",
+      "target": "Galio",
+      "turn": 3,
+      "support": 3,
+      "current": 7,
+      "series": 7
+    },
+    {
+      "game": "LOLTMNT02_488209",
+      "series_id": "WLDS:LOLTMNT02_487213",
+      "target": "Orianna",
+      "turn": 4,
+      "support": 0,
+      "current": 3,
+      "series": 14
+    },
+    {
+      "game": "LOLTMNT02_488209",
+      "series_id": "WLDS:LOLTMNT02_487213",
+      "target": "Renata Glasc",
+      "turn": 5,
+      "support": 6,
+      "current": 5,
+      "series": 1
+    },
+    {
+      "game": "LOLTMNT02_488209",
+      "series_id": "WLDS:LOLTMNT02_487213",
+      "target": "Zeri",
+      "turn": 6,
+      "support": 0,
+      "current": 0,
+      "series": 0
+    },
+    {
+      "game": "LOLTMNT02_487214",
+      "series_id": "WLDS:LOLTMNT02_487213",
+      "target": "Renata Glasc",
+      "turn": 1,
+      "support": 16,
+      "current": 39,
+      "series": 4
+    },
+    {
+      "game": "LOLTMNT02_487214",
+      "series_id": "WLDS:LOLTMNT02_487213",
+      "target": "Jayce",
+      "turn": 2,
+      "support": 4,
+      "current": 10,
+      "series": 5
+    },
+    {
+      "game": "LOLTMNT02_487214",
+      "series_id": "WLDS:LOLTMNT02_487213",
+      "target": "Orianna",
+      "turn": 3,
+      "support": 2,
+      "current": 3,
+      "series": 2
+    },
+    {
+      "game": "LOLTMNT02_487214",
+      "series_id": "WLDS:LOLTMNT02_487213",
+      "target": "Pantheon",
+      "turn": 4,
+      "support": 2,
+      "current": 4,
+      "series": 2
+    },
+    {
+      "game": "LOLTMNT02_487214",
+      "series_id": "WLDS:LOLTMNT02_487213",
+      "target": "Lulu",
+      "turn": 5,
+      "support": 1,
+      "current": 1,
+      "series": 1
+    },
+    {
+      "game": "LOLTMNT02_487214",
+      "series_id": "WLDS:LOLTMNT02_487213",
+      "target": "Jarvan IV",
+      "turn": 6,
+      "support": 4,
+      "current": 3,
+      "series": 4
+    },
+    {
+      "game": "LOLTMNT02_488293",
+      "series_id": "WLDS:LOLTMNT02_488293",
+      "target": "Renata Glasc",
+      "turn": 1,
+      "support": 17,
+      "current": 9,
+      "series": 1
+    },
+    {
+      "game": "LOLTMNT02_488293",
+      "series_id": "WLDS:LOLTMNT02_488293",
+      "target": "Lulu",
+      "turn": 2,
+      "support": 2,
+      "current": 8,
+      "series": 11
+    },
+    {
+      "game": "LOLTMNT02_488293",
+      "series_id": "WLDS:LOLTMNT02_488293",
+      "target": "Ezreal",
+      "turn": 3,
+      "support": 6,
+      "current": 7,
+      "series": 2
+    },
+    {
+      "game": "LOLTMNT02_488293",
+      "series_id": "WLDS:LOLTMNT02_488293",
+      "target": "Cassiopeia",
+      "turn": 4,
+      "support": 11,
+      "current": 1,
+      "series": 2
+    },
+    {
+      "game": "LOLTMNT02_488293",
+      "series_id": "WLDS:LOLTMNT02_488293",
+      "target": "Jax",
+      "turn": 5,
+      "support": 1,
+      "current": 17,
+      "series": 19
+    },
+    {
+      "game": "LOLTMNT02_488293",
+      "series_id": "WLDS:LOLTMNT02_488293",
+      "target": "Olaf",
+      "turn": 6,
+      "support": 5,
+      "current": 6,
+      "series": 3
+    },
+    {
+      "game": "LOLTMNT02_488295",
+      "series_id": "WLDS:LOLTMNT02_488293",
+      "target": "Renata Glasc",
+      "turn": 1,
+      "support": 17,
+      "current": 2,
+      "series": 1
+    },
+    {
+      "game": "LOLTMNT02_488295",
+      "series_id": "WLDS:LOLTMNT02_488293",
+      "target": "Lulu",
+      "turn": 2,
+      "support": 2,
+      "current": 6,
+      "series": 3
+    },
+    {
+      "game": "LOLTMNT02_488295",
+      "series_id": "WLDS:LOLTMNT02_488293",
+      "target": "Ezreal",
+      "turn": 3,
+      "support": 6,
+      "current": 3,
+      "series": 1
+    },
+    {
+      "game": "LOLTMNT02_488295",
+      "series_id": "WLDS:LOLTMNT02_488293",
+      "target": "Cassiopeia",
+      "turn": 4,
+      "support": 11,
+      "current": 2,
+      "series": 1
+    },
+    {
+      "game": "LOLTMNT02_488295",
+      "series_id": "WLDS:LOLTMNT02_488293",
+      "target": "Jax",
+      "turn": 5,
+      "support": 1,
+      "current": 15,
+      "series": 1
+    },
+    {
+      "game": "LOLTMNT02_488295",
+      "series_id": "WLDS:LOLTMNT02_488293",
+      "target": "Vi",
+      "turn": 6,
+      "support": 4,
+      "current": 4,
+      "series": 4
+    },
+    {
+      "game": "LOLTMNT02_488296",
+      "series_id": "WLDS:LOLTMNT02_488293",
+      "target": "Renata Glasc",
+      "turn": 1,
+      "support": 17,
+      "current": 42,
+      "series": 4
+    },
+    {
+      "game": "LOLTMNT02_488296",
+      "series_id": "WLDS:LOLTMNT02_488293",
+      "target": "Cassiopeia",
+      "turn": 2,
+      "support": 9,
+      "current": 4,
+      "series": 4
+    },
+    {
+      "game": "LOLTMNT02_488296",
+      "series_id": "WLDS:LOLTMNT02_488293",
+      "target": "Lulu",
+      "turn": 3,
+      "support": 0,
+      "current": 3,
+      "series": 1
+    },
+    {
+      "game": "LOLTMNT02_488296",
+      "series_id": "WLDS:LOLTMNT02_488293",
+      "target": "Vi",
+      "turn": 4,
+      "support": 18,
+      "current": 3,
+      "series": 3
+    },
+    {
+      "game": "LOLTMNT02_488296",
+      "series_id": "WLDS:LOLTMNT02_488293",
+      "target": "Jayce",
+      "turn": 5,
+      "support": 8,
+      "current": 1,
+      "series": 1
+    },
+    {
+      "game": "LOLTMNT02_488296",
+      "series_id": "WLDS:LOLTMNT02_488293",
+      "target": "Seraphine",
+      "turn": 6,
+      "support": 1,
+      "current": 2,
+      "series": 9
+    },
+    {
+      "game": "LOLTMNT02_488304",
+      "series_id": "WLDS:LOLTMNT02_488293",
+      "target": "Renata Glasc",
+      "turn": 1,
+      "support": 17,
+      "current": 5,
+      "series": 3
+    },
+    {
+      "game": "LOLTMNT02_488304",
+      "series_id": "WLDS:LOLTMNT02_488293",
+      "target": "Cassiopeia",
+      "turn": 2,
+      "support": 9,
+      "current": 4,
+      "series": 3
+    },
+    {
+      "game": "LOLTMNT02_488304",
+      "series_id": "WLDS:LOLTMNT02_488293",
+      "target": "Lulu",
+      "turn": 3,
+      "support": 0,
+      "current": 2,
+      "series": 1
+    },
+    {
+      "game": "LOLTMNT02_488304",
+      "series_id": "WLDS:LOLTMNT02_488293",
+      "target": "Vi",
+      "turn": 4,
+      "support": 18,
+      "current": 2,
+      "series": 2
+    },
+    {
+      "game": "LOLTMNT02_488304",
+      "series_id": "WLDS:LOLTMNT02_488293",
+      "target": "Anivia",
+      "turn": 5,
+      "support": 0,
+      "current": 13,
+      "series": 18
+    },
+    {
+      "game": "LOLTMNT02_488304",
+      "series_id": "WLDS:LOLTMNT02_488293",
+      "target": "Jayce",
+      "turn": 6,
+      "support": 3,
+      "current": 11,
+      "series": 4
+    },
+    {
+      "game": "LOLTMNT02_487405",
+      "series_id": "WLDS:LOLTMNT02_487405",
+      "target": "Nocturne",
+      "turn": 1,
+      "support": 15,
+      "current": 59,
+      "series": 2
+    },
+    {
+      "game": "LOLTMNT02_487405",
+      "series_id": "WLDS:LOLTMNT02_487405",
+      "target": "Qiyana",
+      "turn": 2,
+      "support": 8,
+      "current": 3,
+      "series": 4
+    },
+    {
+      "game": "LOLTMNT02_487405",
+      "series_id": "WLDS:LOLTMNT02_487405",
+      "target": "Orianna",
+      "turn": 3,
+      "support": 3,
+      "current": 1,
+      "series": 8
+    },
+    {
+      "game": "LOLTMNT02_487405",
+      "series_id": "WLDS:LOLTMNT02_487405",
+      "target": "Cassiopeia",
+      "turn": 4,
+      "support": 13,
+      "current": 3,
+      "series": 2
+    },
+    {
+      "game": "LOLTMNT02_487405",
+      "series_id": "WLDS:LOLTMNT02_487405",
+      "target": "Vi",
+      "turn": 5,
+      "support": 7,
+      "current": 57,
+      "series": 3
+    },
+    {
+      "game": "LOLTMNT02_487405",
+      "series_id": "WLDS:LOLTMNT02_487405",
+      "target": "Lulu",
+      "turn": 6,
+      "support": 1,
+      "current": 13,
+      "series": 17
+    },
+    {
+      "game": "LOLTMNT02_487406",
+      "series_id": "WLDS:LOLTMNT02_487405",
+      "target": "Jayce",
+      "turn": 1,
+      "support": 5,
+      "current": 9,
+      "series": 6
+    },
+    {
+      "game": "LOLTMNT02_487406",
+      "series_id": "WLDS:LOLTMNT02_487405",
+      "target": "Nocturne",
+      "turn": 2,
+      "support": 14,
+      "current": 1,
+      "series": 2
+    },
+    {
+      "game": "LOLTMNT02_487406",
+      "series_id": "WLDS:LOLTMNT02_487405",
+      "target": "Vi",
+      "turn": 3,
+      "support": 6,
+      "current": 52,
+      "series": 5
+    },
+    {
+      "game": "LOLTMNT02_487406",
+      "series_id": "WLDS:LOLTMNT02_487405",
+      "target": "Qiyana",
+      "turn": 4,
+      "support": 10,
+      "current": 6,
+      "series": 3
+    },
+    {
+      "game": "LOLTMNT02_487406",
+      "series_id": "WLDS:LOLTMNT02_487405",
+      "target": "Galio",
+      "turn": 5,
+      "support": 5,
+      "current": 9,
+      "series": 3
+    },
+    {
+      "game": "LOLTMNT02_487406",
+      "series_id": "WLDS:LOLTMNT02_487405",
+      "target": "Nautilus",
+      "turn": 6,
+      "support": 0,
+      "current": 3,
+      "series": 20
+    },
+    {
+      "game": "LOLTMNT02_487408",
+      "series_id": "WLDS:LOLTMNT02_487405",
+      "target": "Nautilus",
+      "turn": 1,
+      "support": 0,
+      "current": 2,
+      "series": 3
+    },
+    {
+      "game": "LOLTMNT02_487408",
+      "series_id": "WLDS:LOLTMNT02_487405",
+      "target": "Qiyana",
+      "turn": 2,
+      "support": 8,
+      "current": 2,
+      "series": 2
+    },
+    {
+      "game": "LOLTMNT02_487408",
+      "series_id": "WLDS:LOLTMNT02_487405",
+      "target": "Renekton",
+      "turn": 3,
+      "support": 0,
+      "current": 15,
+      "series": 24
+    },
+    {
+      "game": "LOLTMNT02_487408",
+      "series_id": "WLDS:LOLTMNT02_487405",
+      "target": "Jayce",
+      "turn": 4,
+      "support": 0,
+      "current": 9,
+      "series": 4
+    },
+    {
+      "game": "LOLTMNT02_487408",
+      "series_id": "WLDS:LOLTMNT02_487405",
+      "target": "Seraphine",
+      "turn": 5,
+      "support": 0,
+      "current": 4,
+      "series": 18
+    },
+    {
+      "game": "LOLTMNT02_487408",
+      "series_id": "WLDS:LOLTMNT02_487405",
+      "target": "Lulu",
+      "turn": 6,
+      "support": 1,
+      "current": 6,
+      "series": 3
+    },
+    {
+      "game": "LOLTMNT02_488489",
+      "series_id": "WLDS:LOLTMNT02_487405",
+      "target": "Nautilus",
+      "turn": 1,
+      "support": 0,
+      "current": 1,
+      "series": 2
+    },
+    {
+      "game": "LOLTMNT02_488489",
+      "series_id": "WLDS:LOLTMNT02_487405",
+      "target": "Qiyana",
+      "turn": 2,
+      "support": 8,
+      "current": 2,
+      "series": 1
+    },
+    {
+      "game": "LOLTMNT02_488489",
+      "series_id": "WLDS:LOLTMNT02_487405",
+      "target": "Skarner",
+      "turn": 3,
+      "support": 1,
+      "current": 14,
+      "series": 11
+    },
+    {
+      "game": "LOLTMNT02_488489",
+      "series_id": "WLDS:LOLTMNT02_487405",
+      "target": "Jayce",
+      "turn": 4,
+      "support": 0,
+      "current": 10,
+      "series": 2
+    },
+    {
+      "game": "LOLTMNT02_488489",
+      "series_id": "WLDS:LOLTMNT02_487405",
+      "target": "Kindred",
+      "turn": 5,
+      "support": 0,
+      "current": 0,
+      "series": 0
+    },
+    {
+      "game": "LOLTMNT02_488489",
+      "series_id": "WLDS:LOLTMNT02_487405",
+      "target": "Seraphine",
+      "turn": 6,
+      "support": 2,
+      "current": 2,
+      "series": 6
+    }
+  ],
+  "test": {
+    "current": {
+      "all": {
+        "n": 348,
+        "champions": 42,
+        "micro": 0.14942528735632185,
+        "macro": 0.08331991493823913,
+        "top5": 0.47988505747126436,
+        "coverage": 0.9827586206896551
+      },
+      "sparse": {
+        "n": 217,
+        "champions": 42,
+        "micro": 0.12442396313364056,
+        "macro": 0.08317743764172336,
+        "top5": 0.39631336405529954,
+        "coverage": 0.9723502304147466
+      },
+      "turns": [
+        {
+          "n": 58,
+          "champions": 16,
+          "micro": 0.08620689655172414,
+          "macro": 0.12116228070175439,
+          "top5": 0.27586206896551724,
+          "coverage": 1
+        },
+        {
+          "n": 58,
+          "champions": 11,
+          "micro": 0.1896551724137931,
+          "macro": 0.20454545454545453,
+          "top5": 0.6206896551724138,
+          "coverage": 1
+        },
+        {
+          "n": 58,
+          "champions": 24,
+          "micro": 0.1206896551724138,
+          "macro": 0.11532738095238095,
+          "top5": 0.3103448275862069,
+          "coverage": 0.9827586206896551
+        },
+        {
+          "n": 58,
+          "champions": 17,
+          "micro": 0.1724137931034483,
+          "macro": 0.21484593837535013,
+          "top5": 0.7758620689655172,
+          "coverage": 1
+        },
+        {
+          "n": 58,
+          "champions": 26,
+          "micro": 0.08620689655172414,
+          "macro": 0.06043956043956044,
+          "top5": 0.2413793103448276,
+          "coverage": 0.9310344827586207
+        },
+        {
+          "n": 58,
+          "champions": 23,
+          "micro": 0.2413793103448276,
+          "macro": 0.17028985507246377,
+          "top5": 0.6551724137931034,
+          "coverage": 0.9827586206896551
+        }
+      ]
+    },
+    "series": {
+      "all": {
+        "n": 348,
+        "champions": 42,
+        "micro": 0.2471264367816092,
+        "macro": 0.09379526140593925,
+        "top5": 0.6810344827586207,
+        "coverage": 0.9827586206896551
+      },
+      "sparse": {
+        "n": 217,
+        "champions": 42,
+        "micro": 0.10138248847926268,
+        "macro": 0.05991204562633134,
+        "top5": 0.4976958525345622,
+        "coverage": 0.9723502304147466
+      },
+      "turns": [
+        {
+          "n": 58,
+          "champions": 16,
+          "micro": 0.2413793103448276,
+          "macro": 0.1956140350877193,
+          "top5": 0.7241379310344828,
+          "coverage": 1
+        },
+        {
+          "n": 58,
+          "champions": 11,
+          "micro": 0.3103448275862069,
+          "macro": 0.32727272727272727,
+          "top5": 0.7931034482758621,
+          "coverage": 1
+        },
+        {
+          "n": 58,
+          "champions": 24,
+          "micro": 0.25862068965517243,
+          "macro": 0.12192460317460317,
+          "top5": 0.6724137931034483,
+          "coverage": 0.9827586206896551
+        },
+        {
+          "n": 58,
+          "champions": 17,
+          "micro": 0.27586206896551724,
+          "macro": 0.10560224089635854,
+          "top5": 0.8448275862068966,
+          "coverage": 1
+        },
+        {
+          "n": 58,
+          "champions": 26,
+          "micro": 0.1896551724137931,
+          "macro": 0.11950549450549451,
+          "top5": 0.4482758620689655,
+          "coverage": 0.9310344827586207
+        },
+        {
+          "n": 58,
+          "champions": 23,
+          "micro": 0.20689655172413793,
+          "macro": 0.1286231884057971,
+          "top5": 0.603448275862069,
+          "coverage": 0.9827586206896551
+        }
+      ]
+    }
+  },
+  "rollout": {
+    "games": 58,
+    "complete": 58,
+    "pairs": 28,
+    "series": 22,
+    "repeat": {
+      "actual": 3.75,
+      "current": 2.857142857142857,
+      "series": 3.5714285714285716
+    },
+    "match_set": {
+      "current": 2.2758620689655173,
+      "series": 3.8448275862068964
+    }
+  },
+  "games": [
+    {
+      "series_id": "WLDS:LOLTMNT02_483708",
+      "game": "LOLTMNT02_483708",
+      "first": "Dplus Kia",
+      "second": "Movistar KOI",
+      "actual": [
+        "Nocturne",
+        "Vi",
+        "Olaf",
+        "Jarvan IV",
+        "Locke",
+        "Syndra"
+      ],
+      "current": [
+        "Ezreal",
+        "Olaf",
+        "Cassiopeia",
+        "Vi",
+        "Qiyana",
+        "Nocturne"
+      ],
+      "series": [
+        "Nocturne",
+        "Vi",
+        "Renata Glasc",
+        "Qiyana",
+        "Akali",
+        "Cassiopeia"
+      ]
+    },
+    {
+      "series_id": "WLDS:LOLTMNT02_483708",
+      "game": "LOLTMNT02_483716",
+      "first": "Movistar KOI",
+      "second": "Dplus Kia",
+      "actual": [
+        "Olaf",
+        "Nocturne",
+        "Renata Glasc",
+        "Rumble",
+        "Orianna",
+        "Lucian"
+      ],
+      "current": [
+        "K'Sante",
+        "Renata Glasc",
+        "Olaf",
+        "Seraphine",
+        "Vi",
+        "Qiyana"
+      ],
+      "series": [
+        "Syndra",
+        "Nocturne",
+        "Vi",
+        "Locke",
+        "Jarvan IV",
+        "Olaf"
+      ]
+    },
+    {
+      "series_id": "WLDS:LOLTMNT02_482793",
+      "game": "LOLTMNT02_482793",
+      "first": "Gen.G",
+      "second": "LYON",
+      "actual": [
+        "Nocturne",
+        "Cassiopeia",
+        "Ezreal",
+        "Akali",
+        "Vi",
+        "Syndra"
+      ],
+      "current": [
+        "Lulu",
+        "Qiyana",
+        "K'Sante",
+        "Ezreal",
+        "Galio",
+        "Rumble"
+      ],
+      "series": [
+        "Nocturne",
+        "Vi",
+        "Renata Glasc",
+        "Qiyana",
+        "Galio",
+        "Cassiopeia"
+      ]
+    },
+    {
+      "series_id": "WLDS:LOLTMNT02_482793",
+      "game": "LOLTMNT02_483730",
+      "first": "Gen.G",
+      "second": "LYON",
+      "actual": [
+        "Jarvan IV",
+        "Cassiopeia",
+        "Ezreal",
+        "Syndra",
+        "Wukong",
+        "Orianna"
+      ],
+      "current": [
+        "Lulu",
+        "Ezreal",
+        "Galio",
+        "Vi",
+        "K'Sante",
+        "Nocturne"
+      ],
+      "series": [
+        "Nocturne",
+        "Syndra",
+        "Vi",
+        "Cassiopeia",
+        "Ezreal",
+        "Akali"
+      ]
+    },
+    {
+      "series_id": "WLDS:LOLTMNT02_482793",
+      "game": "LOLTMNT02_482805",
+      "first": "Gen.G",
+      "second": "LYON",
+      "actual": [
+        "Wukong",
+        "Cassiopeia",
+        "Jarvan IV",
+        "Syndra",
+        "Sivir",
+        "Lee Sin"
+      ],
+      "current": [
+        "Galio",
+        "Ezreal",
+        "K'Sante",
+        "Nautilus",
+        "Wukong",
+        "Leona"
+      ],
+      "series": [
+        "Ezreal",
+        "Syndra",
+        "Jarvan IV",
+        "Cassiopeia",
+        "Wukong",
+        "Orianna"
+      ]
+    },
+    {
+      "series_id": "WLDS:LOLTMNT02_483824",
+      "game": "LOLTMNT02_483824",
+      "first": "T1",
+      "second": "CTBC Flying Oyster",
+      "actual": [
+        "K'Sante",
+        "Renata Glasc",
+        "Draven",
+        "Nocturne",
+        "Syndra",
+        "Cassiopeia"
+      ],
+      "current": [
+        "Rumble",
+        "Vi",
+        "Lulu",
+        "Jayce",
+        "Olaf",
+        "Jhin"
+      ],
+      "series": [
+        "Nocturne",
+        "Vi",
+        "Renata Glasc",
+        "Cassiopeia",
+        "Qiyana",
+        "Syndra"
+      ]
+    },
+    {
+      "series_id": "WLDS:LOLTMNT02_483840",
+      "game": "LOLTMNT02_483840",
+      "first": "Karmine Corp",
+      "second": "Bilibili Gaming",
+      "actual": [
+        "Locke",
+        "Renata Glasc",
+        "Nocturne",
+        "Vi",
+        "Camille",
+        "Qiyana"
+      ],
+      "current": [
+        "Seraphine",
+        "Cassiopeia",
+        "Akali",
+        "Renata Glasc",
+        "Orianna",
+        "Ezreal"
+      ],
+      "series": [
+        "Nocturne",
+        "Vi",
+        "Renata Glasc",
+        "Qiyana",
+        "Akali",
+        "Cassiopeia"
+      ]
+    },
+    {
+      "series_id": "WLDS:LOLTMNT02_483861",
+      "game": "LOLTMNT02_483861",
+      "first": "Team Secret Whales",
+      "second": "L\u00d8S",
+      "actual": [
+        "Syndra",
+        "Cassiopeia",
+        "Nocturne",
+        "Qiyana",
+        "Jayce",
+        "Vi"
+      ],
+      "current": [
+        "Kalista",
+        "Ezreal",
+        "Nocturne",
+        "Rumble",
+        "Orianna",
+        "Qiyana"
+      ],
+      "series": [
+        "Nocturne",
+        "Vi",
+        "Renata Glasc",
+        "Qiyana",
+        "Akali",
+        "Cassiopeia"
+      ]
+    },
+    {
+      "series_id": "WLDS:LOLTMNT02_483861",
+      "game": "LOLTMNT02_482893",
+      "first": "Team Secret Whales",
+      "second": "L\u00d8S",
+      "actual": [
+        "Syndra",
+        "Cassiopeia",
+        "Nocturne",
+        "Qiyana",
+        "Jayce",
+        "Olaf"
+      ],
+      "current": [
+        "Syndra",
+        "Ezreal",
+        "Nocturne",
+        "Qiyana",
+        "Pantheon",
+        "Vi"
+      ],
+      "series": [
+        "Nocturne",
+        "Vi",
+        "Syndra",
+        "Qiyana",
+        "Jayce",
+        "Cassiopeia"
+      ]
+    },
+    {
+      "series_id": "WLDS:LOLTMNT02_482911",
+      "game": "LOLTMNT02_482911",
+      "first": "Team Liquid",
+      "second": "Anyone's Legend",
+      "actual": [
+        "Cassiopeia",
+        "Qiyana",
+        "Vi",
+        "Nautilus",
+        "Nocturne",
+        "Renata Glasc"
+      ],
+      "current": [
+        "Rumble",
+        "Ezreal",
+        "Nocturne",
+        "Jhin",
+        "Lucian",
+        "Syndra"
+      ],
+      "series": [
+        "Nocturne",
+        "Vi",
+        "Renata Glasc",
+        "Qiyana",
+        "Jayce",
+        "Cassiopeia"
+      ]
+    },
+    {
+      "series_id": "WLDS:LOLTMNT02_482911",
+      "game": "LOLTMNT02_483885",
+      "first": "Anyone's Legend",
+      "second": "Team Liquid",
+      "actual": [
+        "Jarvan IV",
+        "Cassiopeia",
+        "Ezreal",
+        "Vi",
+        "Renata Glasc",
+        "Qiyana"
+      ],
+      "current": [
+        "Ezreal",
+        "Nocturne",
+        "Jhin",
+        "Vi",
+        "K'Sante",
+        "Olaf"
+      ],
+      "series": [
+        "Renata Glasc",
+        "Vi",
+        "Qiyana",
+        "Nocturne",
+        "Nautilus",
+        "Cassiopeia"
+      ]
+    },
+    {
+      "series_id": "WLDS:LOLTMNT02_486159",
+      "game": "LOLTMNT02_486159",
+      "first": "Movistar KOI",
+      "second": "T1",
+      "actual": [
+        "Renata Glasc",
+        "Cassiopeia",
+        "Nocturne",
+        "Vi",
+        "Jayce",
+        "Ezreal"
+      ],
+      "current": [
+        "Jhin",
+        "Ezreal",
+        "Jayce",
+        "Cassiopeia",
+        "Vi",
+        "Nocturne"
+      ],
+      "series": [
+        "Nocturne",
+        "Vi",
+        "Renata Glasc",
+        "Qiyana",
+        "Jayce",
+        "Cassiopeia"
+      ]
+    },
+    {
+      "series_id": "WLDS:LOLTMNT02_486159",
+      "game": "LOLTMNT02_486172",
+      "first": "Movistar KOI",
+      "second": "T1",
+      "actual": [
+        "Renata Glasc",
+        "Cassiopeia",
+        "Jayce",
+        "Vi",
+        "Camille",
+        "Nocturne"
+      ],
+      "current": [
+        "Jhin",
+        "Ezreal",
+        "Jayce",
+        "Nocturne",
+        "Galio",
+        "Cassiopeia"
+      ],
+      "series": [
+        "Nocturne",
+        "Vi",
+        "Renata Glasc",
+        "Cassiopeia",
+        "Jayce",
+        "Ezreal"
+      ]
+    },
+    {
+      "series_id": "WLDS:LOLTMNT02_486183",
+      "game": "LOLTMNT02_486183",
+      "first": "Invictus Gaming",
+      "second": "LYON",
+      "actual": [
+        "Wukong",
+        "Syndra",
+        "Galio",
+        "Cassiopeia",
+        "Renata Glasc",
+        "Orianna"
+      ],
+      "current": [
+        "Renata Glasc",
+        "Nocturne",
+        "Lulu",
+        "Jhin",
+        "Milio",
+        "Seraphine"
+      ],
+      "series": [
+        "Nocturne",
+        "Cassiopeia",
+        "Renata Glasc",
+        "Vi",
+        "Jayce",
+        "Qiyana"
+      ]
+    },
+    {
+      "series_id": "WLDS:LOLTMNT02_486183",
+      "game": "LOLTMNT02_486186",
+      "first": "LYON",
+      "second": "Invictus Gaming",
+      "actual": [
+        "Syndra",
+        "Renata Glasc",
+        "Orianna",
+        "Cassiopeia",
+        "Jayce",
+        "Wukong"
+      ],
+      "current": [
+        "Jarvan IV",
+        "Renata Glasc",
+        "Orianna",
+        "Olaf",
+        "Seraphine",
+        "Lucian"
+      ],
+      "series": [
+        "Syndra",
+        "Renata Glasc",
+        "Cassiopeia",
+        "Galio",
+        "Orianna",
+        "Wukong"
+      ]
+    },
+    {
+      "series_id": "WLDS:LOLTMNT02_486183",
+      "game": "LOLTMNT02_486192",
+      "first": "Invictus Gaming",
+      "second": "LYON",
+      "actual": [
+        "Akali",
+        "Syndra",
+        "Locke",
+        "Cassiopeia",
+        "Ryze",
+        "Renata Glasc"
+      ],
+      "current": [
+        "Kalista",
+        "Seraphine",
+        "Milio",
+        "Jarvan IV",
+        "Galio",
+        "Cassiopeia"
+      ],
+      "series": [
+        "Renata Glasc",
+        "Orianna",
+        "Wukong",
+        "Syndra",
+        "Galio",
+        "Cassiopeia"
+      ]
+    },
+    {
+      "series_id": "WLDS:LOLTMNT02_486299",
+      "game": "LOLTMNT02_486299",
+      "first": "CTBC Flying Oyster",
+      "second": "Karmine Corp",
+      "actual": [
+        "Jayce",
+        "Qiyana",
+        "Renata Glasc",
+        "Vi",
+        "Lee Sin",
+        "Nocturne"
+      ],
+      "current": [
+        "Renata Glasc",
+        "Rumble",
+        "Syndra",
+        "Olaf",
+        "Nautilus",
+        "Alistar"
+      ],
+      "series": [
+        "Nocturne",
+        "Vi",
+        "Renata Glasc",
+        "Cassiopeia",
+        "Jayce",
+        "Qiyana"
+      ]
+    },
+    {
+      "series_id": "WLDS:LOLTMNT02_486299",
+      "game": "LOLTMNT02_486309",
+      "first": "CTBC Flying Oyster",
+      "second": "Karmine Corp",
+      "actual": [
+        "Renata Glasc",
+        "Qiyana",
+        "Ezreal",
+        "Vi",
+        "Jayce",
+        "Nocturne"
+      ],
+      "current": [
+        "Kalista",
+        "Olaf",
+        "Orianna",
+        "Qiyana",
+        "Jayce",
+        "Nocturne"
+      ],
+      "series": [
+        "Renata Glasc",
+        "Vi",
+        "Jayce",
+        "Qiyana",
+        "Lee Sin",
+        "Nocturne"
+      ]
+    },
+    {
+      "series_id": "WLDS:LOLTMNT02_486325",
+      "game": "LOLTMNT02_486325",
+      "first": "Bilibili Gaming",
+      "second": "Top Esports",
+      "actual": [
+        "Akali",
+        "Olaf",
+        "Renata Glasc",
+        "Cassiopeia",
+        "Nocturne",
+        "Ambessa"
+      ],
+      "current": [
+        "Kalista",
+        "Nautilus",
+        "Ezreal",
+        "Seraphine",
+        "Nocturne",
+        "Jhin"
+      ],
+      "series": [
+        "Nocturne",
+        "Cassiopeia",
+        "Renata Glasc",
+        "Vi",
+        "Jayce",
+        "Qiyana"
+      ]
+    },
+    {
+      "series_id": "WLDS:LOLTMNT02_486325",
+      "game": "LOLTMNT02_485267",
+      "first": "Top Esports",
+      "second": "Bilibili Gaming",
+      "actual": [
+        "Olaf",
+        "Nocturne",
+        "Ambessa",
+        "Cassiopeia",
+        "Renata Glasc",
+        "Yunara"
+      ],
+      "current": [
+        "Seraphine",
+        "Nocturne",
+        "Akali",
+        "Renata Glasc",
+        "Jarvan IV",
+        "Lee Sin"
+      ],
+      "series": [
+        "Olaf",
+        "Nocturne",
+        "Cassiopeia",
+        "Renata Glasc",
+        "Ambessa",
+        "Akali"
+      ]
+    },
+    {
+      "series_id": "WLDS:LOLTMNT02_486325",
+      "game": "LOLTMNT02_486341",
+      "first": "Bilibili Gaming",
+      "second": "Top Esports",
+      "actual": [
+        "Akali",
+        "Olaf",
+        "Rumble",
+        "Cassiopeia",
+        "Nocturne",
+        "Lee Sin"
+      ],
+      "current": [
+        "Kalista",
+        "Lee Sin",
+        "Nocturne",
+        "Lulu",
+        "Xayah",
+        "Kai'Sa"
+      ],
+      "series": [
+        "Nocturne",
+        "Olaf",
+        "Renata Glasc",
+        "Ambessa",
+        "Akali",
+        "Cassiopeia"
+      ]
+    },
+    {
+      "series_id": "WLDS:LOLTMNT02_485366",
+      "game": "LOLTMNT02_485366",
+      "first": "Team Liquid",
+      "second": "L\u00d8S",
+      "actual": [
+        "Cassiopeia",
+        "Qiyana",
+        "Vi",
+        "Lee Sin",
+        "Renata Glasc",
+        "Orianna"
+      ],
+      "current": [
+        "Renata Glasc",
+        "Ezreal",
+        "Orianna",
+        "Jhin",
+        "Seraphine",
+        "Lucian"
+      ],
+      "series": [
+        "Nocturne",
+        "Vi",
+        "Renata Glasc",
+        "Cassiopeia",
+        "Jayce",
+        "Qiyana"
+      ]
+    },
+    {
+      "series_id": "WLDS:LOLTMNT02_485366",
+      "game": "LOLTMNT02_485368",
+      "first": "L\u00d8S",
+      "second": "Team Liquid",
+      "actual": [
+        "Lee Sin",
+        "Vi",
+        "Renata Glasc",
+        "Cassiopeia",
+        "Locke",
+        "Qiyana"
+      ],
+      "current": [
+        "Lee Sin",
+        "Renata Glasc",
+        "Jarvan IV",
+        "Orianna",
+        "Ezreal",
+        "Vi"
+      ],
+      "series": [
+        "Lee Sin",
+        "Vi",
+        "Orianna",
+        "Cassiopeia",
+        "Qiyana",
+        "Renata Glasc"
+      ]
+    },
+    {
+      "series_id": "WLDS:LOLTMNT02_485366",
+      "game": "LOLTMNT02_485371",
+      "first": "Team Liquid",
+      "second": "L\u00d8S",
+      "actual": [
+        "Cassiopeia",
+        "Lee Sin",
+        "Vi",
+        "Qiyana",
+        "Locke",
+        "Olaf"
+      ],
+      "current": [
+        "Kalista",
+        "Lee Sin",
+        "Gnar",
+        "Vi",
+        "Wukong",
+        "Qiyana"
+      ],
+      "series": [
+        "Cassiopeia",
+        "Lee Sin",
+        "Vi",
+        "Qiyana",
+        "Renata Glasc",
+        "Locke"
+      ]
+    },
+    {
+      "series_id": "WLDS:LOLTMNT02_486479",
+      "game": "LOLTMNT02_486479",
+      "first": "Hanwha Life Esports",
+      "second": "G2 Esports",
+      "actual": [
+        "Renata Glasc",
+        "Jayce",
+        "Jarvan IV",
+        "Nocturne",
+        "Orianna",
+        "Vi"
+      ],
+      "current": [
+        "Ezreal",
+        "Nocturne",
+        "K'Sante",
+        "Jhin",
+        "Jarvan IV",
+        "Qiyana"
+      ],
+      "series": [
+        "Nocturne",
+        "Vi",
+        "Renata Glasc",
+        "Cassiopeia",
+        "Jayce",
+        "Qiyana"
+      ]
+    },
+    {
+      "series_id": "WLDS:LOLTMNT02_486479",
+      "game": "LOLTMNT02_486481",
+      "first": "G2 Esports",
+      "second": "Hanwha Life Esports",
+      "actual": [
+        "Jayce",
+        "Renata Glasc",
+        "Nocturne",
+        "Vi",
+        "Naafiri",
+        "Orianna"
+      ],
+      "current": [
+        "Ambessa",
+        "Ezreal",
+        "Qiyana",
+        "Vi",
+        "Renata Glasc",
+        "Nocturne"
+      ],
+      "series": [
+        "Nocturne",
+        "Renata Glasc",
+        "Vi",
+        "Jarvan IV",
+        "Jayce",
+        "Orianna"
+      ]
+    },
+    {
+      "series_id": "WLDS:LOLTMNT02_486541",
+      "game": "LOLTMNT02_486541",
+      "first": "Movistar KOI",
+      "second": "Karmine Corp",
+      "actual": [
+        "Renata Glasc",
+        "Qiyana",
+        "Nautilus",
+        "Vi",
+        "Nocturne",
+        "Jarvan IV"
+      ],
+      "current": [
+        "Syndra",
+        "Ezreal",
+        "Nautilus",
+        "Vi",
+        "Renata Glasc",
+        "Nocturne"
+      ],
+      "series": [
+        "Nocturne",
+        "Vi",
+        "Renata Glasc",
+        "Cassiopeia",
+        "Jayce",
+        "Qiyana"
+      ]
+    },
+    {
+      "series_id": "WLDS:LOLTMNT02_486541",
+      "game": "LOLTMNT02_485476",
+      "first": "Movistar KOI",
+      "second": "Karmine Corp",
+      "actual": [
+        "Renata Glasc",
+        "Qiyana",
+        "Nautilus",
+        "Vi",
+        "Jarvan IV",
+        "Nocturne"
+      ],
+      "current": [
+        "Nautilus",
+        "Ezreal",
+        "Renata Glasc",
+        "Lulu",
+        "Rakan",
+        "Vi"
+      ],
+      "series": [
+        "Nocturne",
+        "Vi",
+        "Renata Glasc",
+        "Qiyana",
+        "Nautilus",
+        "Jarvan IV"
+      ]
+    },
+    {
+      "series_id": "WLDS:LOLTMNT02_485482",
+      "game": "LOLTMNT02_485482",
+      "first": "LYON",
+      "second": "L\u00d8S",
+      "actual": [
+        "Renata Glasc",
+        "Qiyana",
+        "Jarvan IV",
+        "Nocturne",
+        "Trundle",
+        "Olaf"
+      ],
+      "current": [
+        "Renata Glasc",
+        "Nocturne",
+        "Seraphine",
+        "Vi",
+        "Orianna",
+        "Qiyana"
+      ],
+      "series": [
+        "Nocturne",
+        "Vi",
+        "Renata Glasc",
+        "Cassiopeia",
+        "Jayce",
+        "Qiyana"
+      ]
+    },
+    {
+      "series_id": "WLDS:LOLTMNT02_485482",
+      "game": "LOLTMNT02_485488",
+      "first": "L\u00d8S",
+      "second": "LYON",
+      "actual": [
+        "Renata Glasc",
+        "Nocturne",
+        "Wukong",
+        "Seraphine",
+        "Jarvan IV",
+        "Jayce"
+      ],
+      "current": [
+        "Akali",
+        "Renata Glasc",
+        "Lulu",
+        "Seraphine",
+        "Milio",
+        "Rakan"
+      ],
+      "series": [
+        "Nocturne",
+        "Renata Glasc",
+        "Olaf",
+        "Jarvan IV",
+        "Qiyana",
+        "Trundle"
+      ]
+    },
+    {
+      "series_id": "WLDS:LOLTMNT02_485482",
+      "game": "LOLTMNT02_486555",
+      "first": "LYON",
+      "second": "L\u00d8S",
+      "actual": [
+        "Trundle",
+        "Wukong",
+        "Viktor",
+        "Jarvan IV",
+        "Kha'Zix",
+        "Olaf"
+      ],
+      "current": [
+        "Renata Glasc",
+        "Nocturne",
+        "Seraphine",
+        "Milio",
+        "Jayce",
+        "Olaf"
+      ],
+      "series": [
+        "Nocturne",
+        "Olaf",
+        "Renata Glasc",
+        "Jarvan IV",
+        "Jayce",
+        "Wukong"
+      ]
+    },
+    {
+      "series_id": "WLDS:LOLTMNT02_486564",
+      "game": "LOLTMNT02_486564",
+      "first": "Hanwha Life Esports",
+      "second": "Bilibili Gaming",
+      "actual": [
+        "Renata Glasc",
+        "Jayce",
+        "Qiyana",
+        "Vi",
+        "Syndra",
+        "Nocturne"
+      ],
+      "current": [
+        "Seraphine",
+        "Nocturne",
+        "Nautilus",
+        "Renata Glasc",
+        "Orianna",
+        "Alistar"
+      ],
+      "series": [
+        "Nocturne",
+        "Vi",
+        "Renata Glasc",
+        "Cassiopeia",
+        "Jayce",
+        "Qiyana"
+      ]
+    },
+    {
+      "series_id": "WLDS:LOLTMNT02_486564",
+      "game": "LOLTMNT02_486571",
+      "first": "Hanwha Life Esports",
+      "second": "Bilibili Gaming",
+      "actual": [
+        "Qiyana",
+        "Jayce",
+        "Akali",
+        "Vi",
+        "LeBlanc",
+        "Nocturne"
+      ],
+      "current": [
+        "Seraphine",
+        "Nocturne",
+        "Renata Glasc",
+        "Qiyana",
+        "Wukong",
+        "Vi"
+      ],
+      "series": [
+        "Renata Glasc",
+        "Nocturne",
+        "Syndra",
+        "Vi",
+        "Qiyana",
+        "Jayce"
+      ]
+    },
+    {
+      "series_id": "WLDS:LOLTMNT02_485703",
+      "game": "LOLTMNT02_485703",
+      "first": "Top Esports",
+      "second": "Invictus Gaming",
+      "actual": [
+        "Olaf",
+        "Nocturne",
+        "Jarvan IV",
+        "Renata Glasc",
+        "Galio",
+        "Rumble"
+      ],
+      "current": [
+        "Yunara",
+        "Renata Glasc",
+        "Seraphine",
+        "Ezreal",
+        "Orianna",
+        "Lucian"
+      ],
+      "series": [
+        "Nocturne",
+        "Vi",
+        "Renata Glasc",
+        "Cassiopeia",
+        "Jayce",
+        "Qiyana"
+      ]
+    },
+    {
+      "series_id": "WLDS:LOLTMNT02_485703",
+      "game": "LOLTMNT02_485705",
+      "first": "Top Esports",
+      "second": "Invictus Gaming",
+      "actual": [
+        "Olaf",
+        "Nocturne",
+        "Jarvan IV",
+        "Pantheon",
+        "Locke",
+        "Lee Sin"
+      ],
+      "current": [
+        "Yunara",
+        "Nocturne",
+        "Seraphine",
+        "Renata Glasc",
+        "Lulu",
+        "Lucian"
+      ],
+      "series": [
+        "Olaf",
+        "Nocturne",
+        "Jarvan IV",
+        "Rumble",
+        "Galio",
+        "Renata Glasc"
+      ]
+    },
+    {
+      "series_id": "WLDS:LOLTMNT02_485703",
+      "game": "LOLTMNT02_485710",
+      "first": "Invictus Gaming",
+      "second": "Top Esports",
+      "actual": [
+        "Pantheon",
+        "Olaf",
+        "Lee Sin",
+        "Nocturne",
+        "K'Sante",
+        "Jarvan IV"
+      ],
+      "current": [
+        "Lucian",
+        "Nocturne",
+        "Locke",
+        "Seraphine",
+        "Pantheon",
+        "Lee Sin"
+      ],
+      "series": [
+        "Nocturne",
+        "Olaf",
+        "Rumble",
+        "Jarvan IV",
+        "Lee Sin",
+        "Galio"
+      ]
+    },
+    {
+      "series_id": "WLDS:LOLTMNT02_485703",
+      "game": "LOLTMNT05_234191",
+      "first": "Top Esports",
+      "second": "Invictus Gaming",
+      "actual": [
+        "Olaf",
+        "Nocturne",
+        "Caitlyn",
+        "Pantheon",
+        "Lee Sin",
+        "Jarvan IV"
+      ],
+      "current": [
+        "Caitlyn",
+        "Nocturne",
+        "Jhin",
+        "Lee Sin",
+        "Trundle",
+        "Jarvan IV"
+      ],
+      "series": [
+        "Olaf",
+        "Nocturne",
+        "Jarvan IV",
+        "Lee Sin",
+        "Galio",
+        "Pantheon"
+      ]
+    },
+    {
+      "series_id": "WLDS:LOLTMNT02_488030",
+      "game": "LOLTMNT02_488030",
+      "first": "LYON",
+      "second": "Gen.G",
+      "actual": [
+        "Akali",
+        "Nocturne",
+        "Syndra",
+        "Renata Glasc",
+        "Vi",
+        "Cassiopeia"
+      ],
+      "current": [
+        "Qiyana",
+        "Nocturne",
+        "Nautilus",
+        "Vi",
+        "Jhin",
+        "Lee Sin"
+      ],
+      "series": [
+        "Nocturne",
+        "Vi",
+        "Renata Glasc",
+        "Cassiopeia",
+        "Jayce",
+        "Qiyana"
+      ]
+    },
+    {
+      "series_id": "WLDS:LOLTMNT02_488030",
+      "game": "LOLTMNT02_488033",
+      "first": "LYON",
+      "second": "Gen.G",
+      "actual": [
+        "Akali",
+        "Nocturne",
+        "Syndra",
+        "Renata Glasc",
+        "Vi",
+        "Lucian"
+      ],
+      "current": [
+        "Seraphine",
+        "Nocturne",
+        "Rumble",
+        "Lucian",
+        "Akali",
+        "Renata Glasc"
+      ],
+      "series": [
+        "Syndra",
+        "Nocturne",
+        "Vi",
+        "Cassiopeia",
+        "Akali",
+        "Renata Glasc"
+      ]
+    },
+    {
+      "series_id": "WLDS:LOLTMNT02_488030",
+      "game": "LOLTMNT02_488039",
+      "first": "Gen.G",
+      "second": "LYON",
+      "actual": [
+        "Renata Glasc",
+        "Vi",
+        "Nocturne",
+        "Syndra",
+        "Caitlyn",
+        "Lulu"
+      ],
+      "current": [
+        "Yunara",
+        "Nocturne",
+        "Lucian",
+        "Vi",
+        "K'Sante",
+        "Renata Glasc"
+      ],
+      "series": [
+        "Nocturne",
+        "Vi",
+        "Renata Glasc",
+        "Syndra",
+        "Lucian",
+        "Akali"
+      ]
+    },
+    {
+      "series_id": "WLDS:LOLTMNT02_487095",
+      "game": "LOLTMNT02_487095",
+      "first": "Dplus Kia",
+      "second": "Bilibili Gaming",
+      "actual": [
+        "Renata Glasc",
+        "Vi",
+        "Nocturne",
+        "Olaf",
+        "Jarvan IV",
+        "Lee Sin"
+      ],
+      "current": [
+        "Orianna",
+        "Renata Glasc",
+        "Seraphine",
+        "Syndra",
+        "Locke",
+        "Cassiopeia"
+      ],
+      "series": [
+        "Nocturne",
+        "Vi",
+        "Renata Glasc",
+        "Cassiopeia",
+        "Jayce",
+        "Qiyana"
+      ]
+    },
+    {
+      "series_id": "WLDS:LOLTMNT02_487095",
+      "game": "LOLTMNT02_488087",
+      "first": "Dplus Kia",
+      "second": "Bilibili Gaming",
+      "actual": [
+        "Renata Glasc",
+        "Vi",
+        "Nocturne",
+        "Olaf",
+        "Jayce",
+        "Lucian"
+      ],
+      "current": [
+        "Orianna",
+        "Syndra",
+        "Seraphine",
+        "Renata Glasc",
+        "Lulu",
+        "Olaf"
+      ],
+      "series": [
+        "Nocturne",
+        "Vi",
+        "Renata Glasc",
+        "Lee Sin",
+        "Jarvan IV",
+        "Olaf"
+      ]
+    },
+    {
+      "series_id": "WLDS:LOLTMNT02_487095",
+      "game": "LOLTMNT02_488090",
+      "first": "Dplus Kia",
+      "second": "Bilibili Gaming",
+      "actual": [
+        "Nocturne",
+        "Vi",
+        "Renata Glasc",
+        "Caitlyn",
+        "Locke",
+        "Syndra"
+      ],
+      "current": [
+        "Seraphine",
+        "Renata Glasc",
+        "Locke",
+        "Syndra",
+        "Jhin",
+        "Vi"
+      ],
+      "series": [
+        "Nocturne",
+        "Vi",
+        "Renata Glasc",
+        "Olaf",
+        "Jayce",
+        "Lucian"
+      ]
+    },
+    {
+      "series_id": "WLDS:LOLTMNT02_488135",
+      "game": "LOLTMNT02_488135",
+      "first": "Karmine Corp",
+      "second": "T1",
+      "actual": [
+        "Nocturne",
+        "Cassiopeia",
+        "Renata Glasc",
+        "Vi",
+        "Galio",
+        "Qiyana"
+      ],
+      "current": [
+        "Jhin",
+        "Renata Glasc",
+        "Orianna",
+        "Cassiopeia",
+        "Ambessa",
+        "Lulu"
+      ],
+      "series": [
+        "Renata Glasc",
+        "Nocturne",
+        "Jarvan IV",
+        "Vi",
+        "Jayce",
+        "Cassiopeia"
+      ]
+    },
+    {
+      "series_id": "WLDS:LOLTMNT02_488135",
+      "game": "LOLTMNT02_487158",
+      "first": "T1",
+      "second": "Karmine Corp",
+      "actual": [
+        "Locke",
+        "Vi",
+        "Akali",
+        "Qiyana",
+        "Renata Glasc",
+        "Nocturne"
+      ],
+      "current": [
+        "Renata Glasc",
+        "Vi",
+        "Seraphine",
+        "Nocturne",
+        "Pantheon",
+        "Jhin"
+      ],
+      "series": [
+        "Cassiopeia",
+        "Nocturne",
+        "Vi",
+        "Renata Glasc",
+        "Qiyana",
+        "Galio"
+      ]
+    },
+    {
+      "series_id": "WLDS:LOLTMNT02_488135",
+      "game": "LOLTMNT02_487168",
+      "first": "T1",
+      "second": "Karmine Corp",
+      "actual": [
+        "Renata Glasc",
+        "Vi",
+        "Locke",
+        "Qiyana",
+        "Wukong",
+        "Nocturne"
+      ],
+      "current": [
+        "Renata Glasc",
+        "Vi",
+        "Seraphine",
+        "Nocturne",
+        "Wukong",
+        "Jhin"
+      ],
+      "series": [
+        "Renata Glasc",
+        "Nocturne",
+        "Vi",
+        "Qiyana",
+        "Locke",
+        "Galio"
+      ]
+    },
+    {
+      "series_id": "WLDS:LOLTMNT02_488135",
+      "game": "LOLTMNT02_487172",
+      "first": "T1",
+      "second": "Karmine Corp",
+      "actual": [
+        "Renata Glasc",
+        "Vi",
+        "Akali",
+        "Qiyana",
+        "Maokai",
+        "Caitlyn"
+      ],
+      "current": [
+        "Kalista",
+        "Vi",
+        "Lucian",
+        "Jhin",
+        "Wukong",
+        "Nocturne"
+      ],
+      "series": [
+        "Renata Glasc",
+        "Nocturne",
+        "Locke",
+        "Vi",
+        "Qiyana",
+        "Galio"
+      ]
+    },
+    {
+      "series_id": "WLDS:LOLTMNT02_487213",
+      "game": "LOLTMNT02_487213",
+      "first": "Invictus Gaming",
+      "second": "Gen.G",
+      "actual": [
+        "Locke",
+        "Lulu",
+        "Ezreal",
+        "Nocturne",
+        "Renata Glasc",
+        "K'Sante"
+      ],
+      "current": [
+        "Ashe",
+        "Nocturne",
+        "Qiyana",
+        "Vi",
+        "Rumble",
+        "Lulu"
+      ],
+      "series": [
+        "Renata Glasc",
+        "Vi",
+        "Nocturne",
+        "Cassiopeia",
+        "Jayce",
+        "Qiyana"
+      ]
+    },
+    {
+      "series_id": "WLDS:LOLTMNT02_487213",
+      "game": "LOLTMNT02_488209",
+      "first": "Invictus Gaming",
+      "second": "Gen.G",
+      "actual": [
+        "Pantheon",
+        "Lulu",
+        "Galio",
+        "Orianna",
+        "Renata Glasc",
+        "Zeri"
+      ],
+      "current": [
+        "Ashe",
+        "Nocturne",
+        "Pantheon",
+        "Yunara",
+        "Kalista",
+        "Lee Sin"
+      ],
+      "series": [
+        "Renata Glasc",
+        "Nocturne",
+        "Ezreal",
+        "Lulu",
+        "Locke",
+        "K'Sante"
+      ]
+    },
+    {
+      "series_id": "WLDS:LOLTMNT02_487213",
+      "game": "LOLTMNT02_487214",
+      "first": "Gen.G",
+      "second": "Invictus Gaming",
+      "actual": [
+        "Renata Glasc",
+        "Jayce",
+        "Orianna",
+        "Pantheon",
+        "Lulu",
+        "Jarvan IV"
+      ],
+      "current": [
+        "Yunara",
+        "Ezreal",
+        "Kalista",
+        "Jarvan IV",
+        "Orianna",
+        "Nautilus"
+      ],
+      "series": [
+        "Lulu",
+        "Renata Glasc",
+        "Orianna",
+        "Ezreal",
+        "K'Sante",
+        "Pantheon"
+      ]
+    },
+    {
+      "series_id": "WLDS:LOLTMNT02_488293",
+      "game": "LOLTMNT02_488293",
+      "first": "T1",
+      "second": "Bilibili Gaming",
+      "actual": [
+        "Renata Glasc",
+        "Lulu",
+        "Ezreal",
+        "Cassiopeia",
+        "Jax",
+        "Olaf"
+      ],
+      "current": [
+        "Orianna",
+        "Cassiopeia",
+        "Seraphine",
+        "Nocturne",
+        "Nautilus",
+        "Renata Glasc"
+      ],
+      "series": [
+        "Renata Glasc",
+        "Vi",
+        "Nocturne",
+        "Cassiopeia",
+        "Jayce",
+        "Qiyana"
+      ]
+    },
+    {
+      "series_id": "WLDS:LOLTMNT02_488293",
+      "game": "LOLTMNT02_488295",
+      "first": "T1",
+      "second": "Bilibili Gaming",
+      "actual": [
+        "Renata Glasc",
+        "Lulu",
+        "Ezreal",
+        "Cassiopeia",
+        "Jax",
+        "Vi"
+      ],
+      "current": [
+        "Seraphine",
+        "Cassiopeia",
+        "Renata Glasc",
+        "Lulu",
+        "Akali",
+        "Jayce"
+      ],
+      "series": [
+        "Renata Glasc",
+        "Cassiopeia",
+        "Ezreal",
+        "Olaf",
+        "Jax",
+        "Lulu"
+      ]
+    },
+    {
+      "series_id": "WLDS:LOLTMNT02_488293",
+      "game": "LOLTMNT02_488296",
+      "first": "Bilibili Gaming",
+      "second": "T1",
+      "actual": [
+        "Renata Glasc",
+        "Cassiopeia",
+        "Lulu",
+        "Vi",
+        "Jayce",
+        "Seraphine"
+      ],
+      "current": [
+        "Jayce",
+        "Renata Glasc",
+        "Jarvan IV",
+        "Vi",
+        "Lulu",
+        "Ezreal"
+      ],
+      "series": [
+        "Cassiopeia",
+        "Renata Glasc",
+        "Lulu",
+        "Ezreal",
+        "Vi",
+        "Jax"
+      ]
+    },
+    {
+      "series_id": "WLDS:LOLTMNT02_488293",
+      "game": "LOLTMNT02_488304",
+      "first": "Bilibili Gaming",
+      "second": "T1",
+      "actual": [
+        "Renata Glasc",
+        "Cassiopeia",
+        "Lulu",
+        "Vi",
+        "Anivia",
+        "Jayce"
+      ],
+      "current": [
+        "Jayce",
+        "Vi",
+        "Lulu",
+        "Renata Glasc",
+        "Ornn",
+        "Seraphine"
+      ],
+      "series": [
+        "Lulu",
+        "Renata Glasc",
+        "Cassiopeia",
+        "Jax",
+        "Jayce",
+        "Vi"
+      ]
+    },
+    {
+      "series_id": "WLDS:LOLTMNT02_487405",
+      "game": "LOLTMNT02_487405",
+      "first": "Gen.G",
+      "second": "Bilibili Gaming",
+      "actual": [
+        "Nocturne",
+        "Qiyana",
+        "Orianna",
+        "Cassiopeia",
+        "Vi",
+        "Lulu"
+      ],
+      "current": [
+        "Orianna",
+        "Olaf",
+        "Kalista",
+        "Nocturne",
+        "Nautilus",
+        "Seraphine"
+      ],
+      "series": [
+        "Renata Glasc",
+        "Vi",
+        "Nocturne",
+        "Cassiopeia",
+        "Jayce",
+        "Qiyana"
+      ]
+    },
+    {
+      "series_id": "WLDS:LOLTMNT02_487405",
+      "game": "LOLTMNT02_487406",
+      "first": "Bilibili Gaming",
+      "second": "Gen.G",
+      "actual": [
+        "Jayce",
+        "Nocturne",
+        "Vi",
+        "Qiyana",
+        "Galio",
+        "Nautilus"
+      ],
+      "current": [
+        "Ashe",
+        "Nocturne",
+        "Jhin",
+        "Vi",
+        "Qiyana",
+        "Orianna"
+      ],
+      "series": [
+        "Cassiopeia",
+        "Vi",
+        "Qiyana",
+        "Nocturne",
+        "Lulu",
+        "Orianna"
+      ]
+    },
+    {
+      "series_id": "WLDS:LOLTMNT02_487405",
+      "game": "LOLTMNT02_487408",
+      "first": "Gen.G",
+      "second": "Bilibili Gaming",
+      "actual": [
+        "Nautilus",
+        "Qiyana",
+        "Renekton",
+        "Jayce",
+        "Seraphine",
+        "Lulu"
+      ],
+      "current": [
+        "Ambessa",
+        "Nocturne",
+        "Pantheon",
+        "Qiyana",
+        "Nautilus",
+        "Vi"
+      ],
+      "series": [
+        "Nocturne",
+        "Vi",
+        "Nautilus",
+        "Qiyana",
+        "Jayce",
+        "Galio"
+      ]
+    },
+    {
+      "series_id": "WLDS:LOLTMNT02_487405",
+      "game": "LOLTMNT02_488489",
+      "first": "Gen.G",
+      "second": "Bilibili Gaming",
+      "actual": [
+        "Nautilus",
+        "Qiyana",
+        "Skarner",
+        "Jayce",
+        "Kindred",
+        "Seraphine"
+      ],
+      "current": [
+        "Nautilus",
+        "Nocturne",
+        "Pantheon",
+        "Qiyana",
+        "Lucian",
+        "Seraphine"
+      ],
+      "series": [
+        "Nocturne",
+        "Qiyana",
+        "Nautilus",
+        "Lulu",
+        "Renekton",
+        "Jayce"
+      ]
+    }
+  ]
+}

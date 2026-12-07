@@ -1,0 +1,1062 @@
+[
+  {
+    "first": "blue",
+    "complete": true,
+    "bans": [
+      {
+        "turn": 1,
+        "side": "blue",
+        "champion": "Ashe",
+        "role": "bot",
+        "enemy_picks": {},
+        "score": 0.0032069547998518078,
+        "factor": 1.0,
+        "breakdown": {
+          "enemy_base_loss": 0.0009679537462597198,
+          "enemy_pair_loss": 0.003320234060486857,
+          "own_base_cost": 0.0,
+          "own_pair_cost": 0.001081233006894769,
+          "net_priority": 0.0032069547998518078
+        },
+        "enemy_roles": {
+          "enemy:bot": 0.004839768731298599
+        }
+      },
+      {
+        "turn": 2,
+        "side": "red",
+        "champion": "Nocturne",
+        "role": "jng",
+        "enemy_picks": {},
+        "score": 0.005519029600850817,
+        "factor": 1.0,
+        "breakdown": {
+          "enemy_base_loss": 0.00892757446076855,
+          "enemy_pair_loss": 0.0,
+          "own_base_cost": 0.0034085448599177337,
+          "own_pair_cost": 0.0,
+          "net_priority": 0.005519029600850817
+        },
+        "enemy_roles": {
+          "enemy:jng": 0.04463787230384275
+        }
+      },
+      {
+        "turn": 3,
+        "side": "blue",
+        "champion": "Qiyana",
+        "role": "jng",
+        "enemy_picks": {},
+        "score": 0.0030771101682959823,
+        "factor": 1.0,
+        "breakdown": {
+          "enemy_base_loss": 0.0030771101682959823,
+          "enemy_pair_loss": 0.0,
+          "own_base_cost": 0.0,
+          "own_pair_cost": 0.0,
+          "net_priority": 0.0030771101682959823
+        },
+        "enemy_roles": {
+          "enemy:jng": 0.015385550841479911
+        }
+      },
+      {
+        "turn": 4,
+        "side": "red",
+        "champion": "Vi",
+        "role": "jng",
+        "enemy_picks": {},
+        "score": 0.008846007818433732,
+        "factor": 0.8326905417814509,
+        "breakdown": {
+          "enemy_base_loss": 0.01297311516997567,
+          "enemy_pair_loss": 0.0,
+          "own_base_cost": 0.004127107351541937,
+          "own_pair_cost": 0.0,
+          "net_priority": 0.008846007818433732
+        },
+        "enemy_roles": {
+          "enemy:jng": 0.06486557584987834
+        }
+      },
+      {
+        "turn": 5,
+        "side": "blue",
+        "champion": "Olaf",
+        "role": "top",
+        "enemy_picks": {},
+        "score": 0.0017472154210380008,
+        "factor": 1.0,
+        "breakdown": {
+          "enemy_base_loss": 0.006144728790997705,
+          "enemy_pair_loss": 0.0,
+          "own_base_cost": 0.004397513369959705,
+          "own_pair_cost": 0.0,
+          "net_priority": 0.0017472154210380008
+        },
+        "enemy_roles": {
+          "enemy:top": 0.030723643954988528
+        }
+      },
+      {
+        "turn": 6,
+        "side": "red",
+        "champion": "Renata Glasc",
+        "role": "sup",
+        "enemy_picks": {},
+        "score": 0.003926460766330853,
+        "factor": 1.0,
+        "breakdown": {
+          "enemy_base_loss": 0.006953083706129964,
+          "enemy_pair_loss": 0.0005393225015035113,
+          "own_base_cost": 0.0024715472558941632,
+          "own_pair_cost": 0.00109439818540846,
+          "net_priority": 0.003926460766330853
+        },
+        "enemy_roles": {
+          "enemy:sup": 0.03476541853064982
+        }
+      },
+      {
+        "turn": 13,
+        "side": "red",
+        "champion": "Renekton",
+        "role": "top",
+        "enemy_picks": {
+          "mid": "Cassiopeia",
+          "sup": "Nautilus",
+          "bot": "Jhin"
+        },
+        "score": 0.0,
+        "factor": 1.0,
+        "breakdown": {
+          "enemy_base_loss": 0.0,
+          "enemy_pair_loss": 0.0,
+          "own_base_cost": 0.0,
+          "own_pair_cost": 0.0,
+          "net_priority": 0.0
+        },
+        "enemy_roles": {
+          "enemy:top": 0.0
+        }
+      },
+      {
+        "turn": 14,
+        "side": "blue",
+        "champion": "Rumble",
+        "role": "top",
+        "enemy_picks": {
+          "jng": "Lee Sin",
+          "mid": "Syndra",
+          "bot": "Ezreal"
+        },
+        "score": 0.004255089912641041,
+        "factor": 0.9375,
+        "breakdown": {
+          "enemy_base_loss": 0.005163874147732872,
+          "enemy_pair_loss": 0.0,
+          "own_base_cost": 0.0009087842350918307,
+          "own_pair_cost": 0.0,
+          "net_priority": 0.004255089912641041
+        },
+        "enemy_roles": {
+          "enemy:top": 0.02581937073866436
+        }
+      },
+      {
+        "turn": 15,
+        "side": "red",
+        "champion": "Jarvan IV",
+        "role": "jng",
+        "enemy_picks": {
+          "mid": "Cassiopeia",
+          "sup": "Nautilus",
+          "bot": "Jhin"
+        },
+        "score": 0.00680758743860978,
+        "factor": 0.592760180995475,
+        "breakdown": {
+          "enemy_base_loss": 0.00680758743860978,
+          "enemy_pair_loss": 0.0,
+          "own_base_cost": 0.0,
+          "own_pair_cost": 0.0,
+          "net_priority": 0.00680758743860978
+        },
+        "enemy_roles": {
+          "enemy:jng": 0.0340379371930489
+        }
+      },
+      {
+        "turn": 16,
+        "side": "blue",
+        "champion": "K'Sante",
+        "role": "top",
+        "enemy_picks": {
+          "jng": "Lee Sin",
+          "mid": "Syndra",
+          "bot": "Ezreal"
+        },
+        "score": 0.0017181257214850976,
+        "factor": 1.0,
+        "breakdown": {
+          "enemy_base_loss": 0.0017181257214850976,
+          "enemy_pair_loss": 0.0,
+          "own_base_cost": 0.0,
+          "own_pair_cost": 0.0,
+          "net_priority": 0.0017181257214850976
+        },
+        "enemy_roles": {
+          "enemy:top": 0.008590628607425488
+        }
+      }
+    ]
+  },
+  {
+    "first": "red",
+    "complete": true,
+    "bans": [
+      {
+        "turn": 1,
+        "side": "red",
+        "champion": "Jarvan IV",
+        "role": "jng",
+        "enemy_picks": {},
+        "score": 0.0025956592412507474,
+        "factor": 1.0,
+        "breakdown": {
+          "enemy_base_loss": 0.0025956592412507474,
+          "enemy_pair_loss": 0.0,
+          "own_base_cost": 0.0,
+          "own_pair_cost": 0.0,
+          "net_priority": 0.0025956592412507474
+        },
+        "enemy_roles": {
+          "enemy:jng": 0.012978296206253737
+        }
+      },
+      {
+        "turn": 2,
+        "side": "blue",
+        "champion": "Seraphine",
+        "role": "sup",
+        "enemy_picks": {},
+        "score": 0.006676506381770582,
+        "factor": 1.0,
+        "breakdown": {
+          "enemy_base_loss": 0.007551999236473472,
+          "enemy_pair_loss": 0.0024706621475341474,
+          "own_base_cost": 0.0023807525423133,
+          "own_pair_cost": 0.000965402459923738,
+          "net_priority": 0.006676506381770582
+        },
+        "enemy_roles": {
+          "enemy:sup": 0.03775999618236736
+        }
+      },
+      {
+        "turn": 3,
+        "side": "red",
+        "champion": "Jayce",
+        "role": "top",
+        "enemy_picks": {},
+        "score": 0.002066964108582553,
+        "factor": 1.0,
+        "breakdown": {
+          "enemy_base_loss": 0.0036598841243884184,
+          "enemy_pair_loss": 0.0,
+          "own_base_cost": 0.0015929200158058656,
+          "own_pair_cost": 0.0,
+          "net_priority": 0.002066964108582553
+        },
+        "enemy_roles": {
+          "enemy:top": 0.018299420621942092
+        }
+      },
+      {
+        "turn": 4,
+        "side": "blue",
+        "champion": "Nocturne",
+        "role": "jng",
+        "enemy_picks": {},
+        "score": 0.006637974204828206,
+        "factor": 1.0,
+        "breakdown": {
+          "enemy_base_loss": 0.013662819745935084,
+          "enemy_pair_loss": 0.0,
+          "own_base_cost": 0.007024845541106878,
+          "own_pair_cost": 0.0,
+          "net_priority": 0.006637974204828206
+        },
+        "enemy_roles": {
+          "enemy:jng": 0.06831409872967542
+        }
+      },
+      {
+        "turn": 5,
+        "side": "red",
+        "champion": "Karma",
+        "role": "sup",
+        "enemy_picks": {},
+        "score": 0.0015470682148419734,
+        "factor": 1.0,
+        "breakdown": {
+          "enemy_base_loss": 0.0015470682148419734,
+          "enemy_pair_loss": 0.0,
+          "own_base_cost": 0.0,
+          "own_pair_cost": 0.0,
+          "net_priority": 0.0015470682148419734
+        },
+        "enemy_roles": {
+          "enemy:sup": 0.007735341074209867
+        }
+      },
+      {
+        "turn": 6,
+        "side": "blue",
+        "champion": "Qiyana",
+        "role": "jng",
+        "enemy_picks": {},
+        "score": 0.010140338234856088,
+        "factor": 0.9239130434782608,
+        "breakdown": {
+          "enemy_base_loss": 0.014454004065046122,
+          "enemy_pair_loss": 0.0,
+          "own_base_cost": 0.004313665830190033,
+          "own_pair_cost": 0.0,
+          "net_priority": 0.010140338234856088
+        },
+        "enemy_roles": {
+          "enemy:jng": 0.07227002032523061
+        }
+      },
+      {
+        "turn": 13,
+        "side": "blue",
+        "champion": "Lulu",
+        "role": "sup",
+        "enemy_picks": {
+          "jng": "Vi",
+          "top": "Olaf",
+          "mid": "Akali"
+        },
+        "score": 0.01842893628597159,
+        "factor": 1.0,
+        "breakdown": {
+          "enemy_base_loss": 0.009159461775945305,
+          "enemy_pair_loss": 0.009269474510026285,
+          "own_base_cost": 0.0,
+          "own_pair_cost": 0.0,
+          "net_priority": 0.01842893628597159
+        },
+        "enemy_roles": {
+          "enemy:sup": 0.04579730887972652
+        }
+      },
+      {
+        "turn": 14,
+        "side": "red",
+        "champion": "Wukong",
+        "role": "jng",
+        "enemy_picks": {
+          "sup": "Renata Glasc",
+          "bot": "Kalista",
+          "top": "K'Sante"
+        },
+        "score": 0.007406027597132487,
+        "factor": 0.883777239709443,
+        "breakdown": {
+          "enemy_base_loss": 0.007406027597132487,
+          "enemy_pair_loss": 0.0,
+          "own_base_cost": 0.0,
+          "own_pair_cost": 0.0,
+          "net_priority": 0.007406027597132487
+        },
+        "enemy_roles": {
+          "enemy:jng": 0.03703013798566243
+        }
+      },
+      {
+        "turn": 15,
+        "side": "blue",
+        "champion": "Rakan",
+        "role": "sup",
+        "enemy_picks": {
+          "jng": "Vi",
+          "top": "Olaf",
+          "mid": "Akali"
+        },
+        "score": 0.008255686827534806,
+        "factor": 1.0,
+        "breakdown": {
+          "enemy_base_loss": 0.001633304874304914,
+          "enemy_pair_loss": 0.006622381953229892,
+          "own_base_cost": 0.0,
+          "own_pair_cost": 0.0,
+          "net_priority": 0.008255686827534806
+        },
+        "enemy_roles": {
+          "enemy:sup": 0.00816652437152457
+        }
+      },
+      {
+        "turn": 16,
+        "side": "red",
+        "champion": "Orianna",
+        "role": "mid",
+        "enemy_picks": {
+          "sup": "Renata Glasc",
+          "bot": "Kalista",
+          "top": "K'Sante"
+        },
+        "score": 0.006355524116898636,
+        "factor": 1.0,
+        "breakdown": {
+          "enemy_base_loss": 0.006355524116898636,
+          "enemy_pair_loss": 0.0,
+          "own_base_cost": 0.0,
+          "own_pair_cost": 0.0,
+          "net_priority": 0.006355524116898636
+        },
+        "enemy_roles": {
+          "enemy:mid": 0.03177762058449318
+        }
+      }
+    ]
+  },
+  {
+    "first": "blue",
+    "complete": true,
+    "bans": [
+      {
+        "turn": 1,
+        "side": "blue",
+        "champion": "Ashe",
+        "role": "bot",
+        "enemy_picks": {},
+        "score": 0.005337059076135858,
+        "factor": 1.0,
+        "breakdown": {
+          "enemy_base_loss": 0.0025604493587077616,
+          "enemy_pair_loss": 0.003970010749996961,
+          "own_base_cost": 0.0,
+          "own_pair_cost": 0.0011934010325688638,
+          "net_priority": 0.005337059076135858
+        },
+        "enemy_roles": {
+          "enemy:bot": 0.012802246793538807
+        }
+      },
+      {
+        "turn": 2,
+        "side": "red",
+        "champion": "Nocturne",
+        "role": "jng",
+        "enemy_picks": {},
+        "score": 0.01021017999861179,
+        "factor": 1.0,
+        "breakdown": {
+          "enemy_base_loss": 0.01604429027512414,
+          "enemy_pair_loss": 0.0,
+          "own_base_cost": 0.00583411027651235,
+          "own_pair_cost": 0.0,
+          "net_priority": 0.01021017999861179
+        },
+        "enemy_roles": {
+          "enemy:jng": 0.0802214513756207
+        }
+      },
+      {
+        "turn": 3,
+        "side": "blue",
+        "champion": "Qiyana",
+        "role": "jng",
+        "enemy_picks": {},
+        "score": 0.0031660024022465705,
+        "factor": 1.0,
+        "breakdown": {
+          "enemy_base_loss": 0.013172557622528808,
+          "enemy_pair_loss": 0.0,
+          "own_base_cost": 0.010006555220282237,
+          "own_pair_cost": 0.0,
+          "net_priority": 0.0031660024022465705
+        },
+        "enemy_roles": {
+          "enemy:jng": 0.06586278811264404
+        }
+      },
+      {
+        "turn": 4,
+        "side": "red",
+        "champion": "Jarvan IV",
+        "role": "jng",
+        "enemy_picks": {},
+        "score": 0.007203503057233493,
+        "factor": 0.8326905417814509,
+        "breakdown": {
+          "enemy_base_loss": 0.012304440377169712,
+          "enemy_pair_loss": 0.0,
+          "own_base_cost": 0.00510093731993622,
+          "own_pair_cost": 0.0,
+          "net_priority": 0.007203503057233493
+        },
+        "enemy_roles": {
+          "enemy:jng": 0.06152220188584856
+        }
+      },
+      {
+        "turn": 5,
+        "side": "blue",
+        "champion": "Yunara",
+        "role": "bot",
+        "enemy_picks": {},
+        "score": 0.0024968940351323826,
+        "factor": 0.6346749226006192,
+        "breakdown": {
+          "enemy_base_loss": 0.003504916342651726,
+          "enemy_pair_loss": 0.006771080191641733,
+          "own_base_cost": 0.0015008731133684394,
+          "own_pair_cost": 0.006278229385792637,
+          "net_priority": 0.0024968940351323826
+        },
+        "enemy_roles": {
+          "enemy:bot": 0.01752458171325863
+        }
+      },
+      {
+        "turn": 6,
+        "side": "red",
+        "champion": "Lulu",
+        "role": "sup",
+        "enemy_picks": {},
+        "score": 0.004240658023244681,
+        "factor": 1.0,
+        "breakdown": {
+          "enemy_base_loss": 0.008298148604173317,
+          "enemy_pair_loss": 0.0,
+          "own_base_cost": 0.0040574905809286355,
+          "own_pair_cost": 0.0,
+          "net_priority": 0.004240658023244681
+        },
+        "enemy_roles": {
+          "enemy:sup": 0.04149074302086658
+        }
+      },
+      {
+        "turn": 13,
+        "side": "red",
+        "champion": "Xayah",
+        "role": "bot",
+        "enemy_picks": {
+          "mid": "Orianna",
+          "top": "Jayce",
+          "jng": "Wukong"
+        },
+        "score": 0.009909093756458858,
+        "factor": 1.0,
+        "breakdown": {
+          "enemy_base_loss": 0.0028217321107223137,
+          "enemy_pair_loss": 0.007087361645736545,
+          "own_base_cost": 0.0,
+          "own_pair_cost": 0.0,
+          "net_priority": 0.009909093756458858
+        },
+        "enemy_roles": {
+          "enemy:bot": 0.014108660553611568
+        }
+      },
+      {
+        "turn": 14,
+        "side": "blue",
+        "champion": "Trundle",
+        "role": "jng",
+        "enemy_picks": {
+          "top": "Rumble",
+          "bot": "Lucian",
+          "sup": "Milio"
+        },
+        "score": 0.002260098696872831,
+        "factor": 0.883777239709443,
+        "breakdown": {
+          "enemy_base_loss": 0.002260098696872831,
+          "enemy_pair_loss": 0.0,
+          "own_base_cost": 0.0,
+          "own_pair_cost": 0.0,
+          "net_priority": 0.002260098696872831
+        },
+        "enemy_roles": {
+          "enemy:jng": 0.011300493484364155
+        }
+      },
+      {
+        "turn": 15,
+        "side": "red",
+        "champion": "Caitlyn",
+        "role": "bot",
+        "enemy_picks": {
+          "mid": "Orianna",
+          "top": "Jayce",
+          "jng": "Wukong"
+        },
+        "score": 0.0032665745869148556,
+        "factor": 1.0,
+        "breakdown": {
+          "enemy_base_loss": 0.0032665745869148556,
+          "enemy_pair_loss": 0.0,
+          "own_base_cost": 0.0,
+          "own_pair_cost": 0.0,
+          "net_priority": 0.0032665745869148556
+        },
+        "enemy_roles": {
+          "enemy:bot": 0.016332872934574277
+        }
+      },
+      {
+        "turn": 16,
+        "side": "blue",
+        "champion": "Sylas",
+        "role": "mid",
+        "enemy_picks": {
+          "top": "Rumble",
+          "bot": "Lucian",
+          "sup": "Milio"
+        },
+        "score": 0.0005110660977396319,
+        "factor": 1.0,
+        "breakdown": {
+          "enemy_base_loss": 0.0005110660977396319,
+          "enemy_pair_loss": 0.0,
+          "own_base_cost": 0.0,
+          "own_pair_cost": 0.0,
+          "net_priority": 0.0005110660977396319
+        },
+        "enemy_roles": {
+          "enemy:mid": 0.00255533048869816
+        }
+      }
+    ]
+  },
+  {
+    "first": "red",
+    "complete": true,
+    "bans": [
+      {
+        "turn": 1,
+        "side": "red",
+        "champion": "Karma",
+        "role": "sup",
+        "enemy_picks": {},
+        "score": 0.0015044470834816026,
+        "factor": 1.0,
+        "breakdown": {
+          "enemy_base_loss": 0.001547068214841968,
+          "enemy_pair_loss": 0.0,
+          "own_base_cost": 4.262113136036528e-05,
+          "own_pair_cost": 0.0,
+          "net_priority": 0.0015044470834816026
+        },
+        "enemy_roles": {
+          "enemy:sup": 0.007735341074209839
+        }
+      },
+      {
+        "turn": 2,
+        "side": "blue",
+        "champion": "Seraphine",
+        "role": "sup",
+        "enemy_picks": {},
+        "score": 0.01128805674193414,
+        "factor": 1.0,
+        "breakdown": {
+          "enemy_base_loss": 0.01148209997566344,
+          "enemy_pair_loss": 0.007333714253680655,
+          "own_base_cost": 0.004110199442458862,
+          "own_pair_cost": 0.0034175580449510934,
+          "net_priority": 0.01128805674193414
+        },
+        "enemy_roles": {
+          "enemy:sup": 0.0574104998783172
+        }
+      },
+      {
+        "turn": 3,
+        "side": "red",
+        "champion": "Jarvan IV",
+        "role": "jng",
+        "enemy_picks": {},
+        "score": 0.0013546709890586372,
+        "factor": 1.0,
+        "breakdown": {
+          "enemy_base_loss": 0.011222990901630814,
+          "enemy_pair_loss": 0.0,
+          "own_base_cost": 0.009868319912572178,
+          "own_pair_cost": 0.0,
+          "net_priority": 0.0013546709890586372
+        },
+        "enemy_roles": {
+          "enemy:jng": 0.05611495450815407
+        }
+      },
+      {
+        "turn": 4,
+        "side": "blue",
+        "champion": "Nocturne",
+        "role": "jng",
+        "enemy_picks": {},
+        "score": 0.011181232790971376,
+        "factor": 1.0,
+        "breakdown": {
+          "enemy_base_loss": 0.021425135151724235,
+          "enemy_pair_loss": 0.0,
+          "own_base_cost": 0.010243902360752857,
+          "own_pair_cost": 0.0,
+          "net_priority": 0.011181232790971376
+        },
+        "enemy_roles": {
+          "enemy:jng": 0.10712567575862117
+        }
+      },
+      {
+        "turn": 5,
+        "side": "red",
+        "champion": "Trundle",
+        "role": "jng",
+        "enemy_picks": {},
+        "score": 0.0014519124517344884,
+        "factor": 0.9239130434782608,
+        "breakdown": {
+          "enemy_base_loss": 0.004971454441016071,
+          "enemy_pair_loss": 0.0,
+          "own_base_cost": 0.003519541989281583,
+          "own_pair_cost": 0.0,
+          "net_priority": 0.0014519124517344884
+        },
+        "enemy_roles": {
+          "enemy:jng": 0.024857272205080355
+        }
+      },
+      {
+        "turn": 6,
+        "side": "blue",
+        "champion": "Qiyana",
+        "role": "jng",
+        "enemy_picks": {},
+        "score": 0.012637550235827813,
+        "factor": 0.9239130434782608,
+        "breakdown": {
+          "enemy_base_loss": 0.0198530074898093,
+          "enemy_pair_loss": 0.0,
+          "own_base_cost": 0.007215457253981487,
+          "own_pair_cost": 0.0,
+          "net_priority": 0.012637550235827813
+        },
+        "enemy_roles": {
+          "enemy:jng": 0.0992650374490465
+        }
+      },
+      {
+        "turn": 13,
+        "side": "blue",
+        "champion": "Ornn",
+        "role": "top",
+        "enemy_picks": {
+          "sup": "Lulu",
+          "bot": "Yunara",
+          "mid": "Annie"
+        },
+        "score": 0.0021604351905704254,
+        "factor": 1.0,
+        "breakdown": {
+          "enemy_base_loss": 0.0021604351905704254,
+          "enemy_pair_loss": 0.0,
+          "own_base_cost": 0.0,
+          "own_pair_cost": 0.0,
+          "net_priority": 0.0021604351905704254
+        },
+        "enemy_roles": {
+          "enemy:top": 0.010802175952852128
+        }
+      },
+      {
+        "turn": 14,
+        "side": "red",
+        "champion": "Miss Fortune",
+        "role": "bot",
+        "enemy_picks": {
+          "mid": "Galio",
+          "top": "Camille",
+          "sup": "Neeko"
+        },
+        "score": 0.0012032471079573392,
+        "factor": 1.0,
+        "breakdown": {
+          "enemy_base_loss": 0.0012032471079573392,
+          "enemy_pair_loss": 0.0,
+          "own_base_cost": 0.0,
+          "own_pair_cost": 0.0,
+          "net_priority": 0.0012032471079573392
+        },
+        "enemy_roles": {
+          "enemy:bot": 0.006016235539786696
+        }
+      },
+      {
+        "turn": 15,
+        "side": "blue",
+        "champion": "Renekton",
+        "role": "top",
+        "enemy_picks": {
+          "sup": "Lulu",
+          "bot": "Yunara",
+          "mid": "Annie"
+        },
+        "score": 0.012796215277223962,
+        "factor": 1.0,
+        "breakdown": {
+          "enemy_base_loss": 0.012796215277223962,
+          "enemy_pair_loss": 0.0,
+          "own_base_cost": 0.0,
+          "own_pair_cost": 0.0,
+          "net_priority": 0.012796215277223962
+        },
+        "enemy_roles": {
+          "enemy:top": 0.06398107638611981
+        }
+      },
+      {
+        "turn": 16,
+        "side": "red",
+        "champion": "Skarner",
+        "role": "jng",
+        "enemy_picks": {
+          "mid": "Galio",
+          "top": "Camille",
+          "sup": "Neeko"
+        },
+        "score": 0.0005762393884432254,
+        "factor": 0.592760180995475,
+        "breakdown": {
+          "enemy_base_loss": 0.0029058820787989047,
+          "enemy_pair_loss": 0.0,
+          "own_base_cost": 0.0023296426903556796,
+          "own_pair_cost": 0.0,
+          "net_priority": 0.0005762393884432254
+        },
+        "enemy_roles": {
+          "enemy:jng": 0.014529410393994524
+        }
+      }
+    ]
+  },
+  {
+    "first": "blue",
+    "complete": true,
+    "bans": [
+      {
+        "turn": 1,
+        "side": "blue",
+        "champion": "Ashe",
+        "role": "bot",
+        "enemy_picks": {},
+        "score": 0.0064859635670716925,
+        "factor": 1.0,
+        "breakdown": {
+          "enemy_base_loss": 0.0067311328782446445,
+          "enemy_pair_loss": 0.008183286166633361,
+          "own_base_cost": 0.002442911300856829,
+          "own_pair_cost": 0.0059855441769494835,
+          "net_priority": 0.0064859635670716925
+        },
+        "enemy_roles": {
+          "enemy:bot": 0.03365566439122322
+        }
+      },
+      {
+        "turn": 2,
+        "side": "red",
+        "champion": "Nocturne",
+        "role": "jng",
+        "enemy_picks": {},
+        "score": 0.011302879104017624,
+        "factor": 1.0,
+        "breakdown": {
+          "enemy_base_loss": 0.019923437820738688,
+          "enemy_pair_loss": 0.0,
+          "own_base_cost": 0.008620558716721063,
+          "own_pair_cost": 0.0,
+          "net_priority": 0.011302879104017624
+        },
+        "enemy_roles": {
+          "enemy:jng": 0.09961718910369344
+        }
+      },
+      {
+        "turn": 3,
+        "side": "blue",
+        "champion": "Qiyana",
+        "role": "jng",
+        "enemy_picks": {},
+        "score": 0.0024968945695246934,
+        "factor": 1.0,
+        "breakdown": {
+          "enemy_base_loss": 0.015212196015692436,
+          "enemy_pair_loss": 0.0,
+          "own_base_cost": 0.012715301446167743,
+          "own_pair_cost": 0.0,
+          "net_priority": 0.0024968945695246934
+        },
+        "enemy_roles": {
+          "enemy:jng": 0.07606098007846218
+        }
+      },
+      {
+        "turn": 4,
+        "side": "red",
+        "champion": "Jarvan IV",
+        "role": "jng",
+        "enemy_picks": {},
+        "score": 0.010277057758408896,
+        "factor": 0.8326905417814509,
+        "breakdown": {
+          "enemy_base_loss": 0.01795386216633996,
+          "enemy_pair_loss": 0.0,
+          "own_base_cost": 0.007676804407931064,
+          "own_pair_cost": 0.0,
+          "net_priority": 0.010277057758408896
+        },
+        "enemy_roles": {
+          "enemy:jng": 0.0897693108316998
+        }
+      },
+      {
+        "turn": 5,
+        "side": "blue",
+        "champion": "Taliyah",
+        "role": "mid",
+        "enemy_picks": {},
+        "score": 0.0010191583613888056,
+        "factor": 1.0,
+        "breakdown": {
+          "enemy_base_loss": 0.004606767076406762,
+          "enemy_pair_loss": 0.0,
+          "own_base_cost": 0.0035876087150179567,
+          "own_pair_cost": 0.0,
+          "net_priority": 0.0010191583613888056
+        },
+        "enemy_roles": {
+          "enemy:mid": 0.02303383538203381
+        }
+      },
+      {
+        "turn": 6,
+        "side": "red",
+        "champion": "Renekton",
+        "role": "top",
+        "enemy_picks": {},
+        "score": 0.0057165130077276895,
+        "factor": 1.0,
+        "breakdown": {
+          "enemy_base_loss": 0.011316345171553142,
+          "enemy_pair_loss": 0.0,
+          "own_base_cost": 0.005599832163825452,
+          "own_pair_cost": 0.0,
+          "net_priority": 0.0057165130077276895
+        },
+        "enemy_roles": {
+          "enemy:top": 0.056581725857765705
+        }
+      },
+      {
+        "turn": 13,
+        "side": "red",
+        "champion": "Zaahen",
+        "role": "top",
+        "enemy_picks": {
+          "mid": "Ahri",
+          "jng": "Trundle",
+          "bot": "Sivir"
+        },
+        "score": 0.008939694215839029,
+        "factor": 0.9375,
+        "breakdown": {
+          "enemy_base_loss": 0.008939694215839029,
+          "enemy_pair_loss": 0.0,
+          "own_base_cost": 0.0,
+          "own_pair_cost": 0.0,
+          "net_priority": 0.008939694215839029
+        },
+        "enemy_roles": {
+          "enemy:top": 0.04469847107919515
+        }
+      },
+      {
+        "turn": 14,
+        "side": "blue",
+        "champion": "Skarner",
+        "role": "jng",
+        "enemy_picks": {
+          "bot": "Xayah",
+          "sup": "Rakan",
+          "top": "Ornn"
+        },
+        "score": 0.009678699957866977,
+        "factor": 0.883777239709443,
+        "breakdown": {
+          "enemy_base_loss": 0.009678699957866977,
+          "enemy_pair_loss": 0.0,
+          "own_base_cost": 0.0,
+          "own_pair_cost": 0.0,
+          "net_priority": 0.009678699957866977
+        },
+        "enemy_roles": {
+          "enemy:jng": 0.04839349978933489
+        }
+      },
+      {
+        "turn": 15,
+        "side": "red",
+        "champion": "Rell",
+        "role": "sup",
+        "enemy_picks": {
+          "mid": "Ahri",
+          "jng": "Trundle",
+          "bot": "Sivir"
+        },
+        "score": 6.955297158461326e-05,
+        "factor": 1.0,
+        "breakdown": {
+          "enemy_base_loss": 6.955297158461326e-05,
+          "enemy_pair_loss": 0.0,
+          "own_base_cost": 0.0,
+          "own_pair_cost": 0.0,
+          "net_priority": 6.955297158461326e-05
+        },
+        "enemy_roles": {
+          "enemy:sup": 0.00034776485792306633
+        }
+      },
+      {
+        "turn": 16,
+        "side": "blue",
+        "champion": "Sylas",
+        "role": "mid",
+        "enemy_picks": {
+          "bot": "Xayah",
+          "sup": "Rakan",
+          "top": "Ornn"
+        },
+        "score": 0.0,
+        "factor": 0.8388047138047138,
+        "breakdown": {
+          "enemy_base_loss": 0.0,
+          "enemy_pair_loss": 0.0,
+          "own_base_cost": 0.0,
+          "own_pair_cost": 0.0,
+          "net_priority": 0.0
+        },
+        "enemy_roles": {
+          "enemy:mid": 0.0
+        }
+      }
+    ]
+  }
+]

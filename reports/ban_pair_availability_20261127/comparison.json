@@ -1,0 +1,154 @@
+[
+  {
+    "case": "blue:open",
+    "top5_before": [
+      "Rumble",
+      "Qiyana",
+      "Olaf",
+      "Ashe",
+      "Ezreal"
+    ],
+    "top5_after": [
+      "Rumble",
+      "Qiyana",
+      "Seraphine",
+      "Ashe",
+      "Olaf"
+    ],
+    "ashe_before": 0.0022174569311877944,
+    "ashe_after": 0.004036318279838297
+  },
+  {
+    "case": "blue:partner_banned",
+    "top5_before": [
+      "Rumble",
+      "Qiyana",
+      "Olaf",
+      "Ashe",
+      "Ezreal"
+    ],
+    "top5_after": [
+      "Rumble",
+      "Qiyana",
+      "Olaf",
+      "Ezreal",
+      "Lulu"
+    ],
+    "ashe_before": 0.0022174569311877944,
+    "ashe_after": 0.0
+  },
+  {
+    "case": "blue:partner_locked",
+    "top5_before": [
+      "Rumble",
+      "Qiyana",
+      "Olaf",
+      "Ashe",
+      "Ezreal"
+    ],
+    "top5_after": [
+      "Rumble",
+      "Qiyana",
+      "Olaf",
+      "Ezreal",
+      "Lulu"
+    ],
+    "ashe_before": 0.0022174569311877944,
+    "ashe_after": 0.0
+  },
+  {
+    "case": "blue:other_banned",
+    "top5_before": [
+      "Rumble",
+      "Qiyana",
+      "Olaf",
+      "Ashe",
+      "Seraphine"
+    ],
+    "top5_after": [
+      "Rumble",
+      "Qiyana",
+      "Seraphine",
+      "Ashe",
+      "Olaf"
+    ],
+    "ashe_before": 0.0022242530241795623,
+    "ashe_after": 0.004043114372830064
+  },
+  {
+    "case": "red:open",
+    "top5_before": [
+      "Rumble",
+      "Qiyana",
+      "Olaf",
+      "Ashe",
+      "Ezreal"
+    ],
+    "top5_after": [
+      "Rumble",
+      "Qiyana",
+      "Seraphine",
+      "Ashe",
+      "Olaf"
+    ],
+    "ashe_before": 0.0022174569311877944,
+    "ashe_after": 0.004036318279838297
+  },
+  {
+    "case": "red:partner_banned",
+    "top5_before": [
+      "Rumble",
+      "Qiyana",
+      "Olaf",
+      "Ashe",
+      "Ezreal"
+    ],
+    "top5_after": [
+      "Rumble",
+      "Qiyana",
+      "Olaf",
+      "Ezreal",
+      "Lulu"
+    ],
+    "ashe_before": 0.0022174569311877944,
+    "ashe_after": 0.0
+  },
+  {
+    "case": "red:partner_locked",
+    "top5_before": [
+      "Rumble",
+      "Qiyana",
+      "Olaf",
+      "Ashe",
+      "Ezreal"
+    ],
+    "top5_after": [
+      "Rumble",
+      "Qiyana",
+      "Olaf",
+      "Ezreal",
+      "Lulu"
+    ],
+    "ashe_before": 0.0022174569311877944,
+    "ashe_after": 0.0
+  },
+  {
+    "case": "red:other_banned",
+    "top5_before": [
+      "Rumble",
+      "Qiyana",
+      "Olaf",
+      "Ashe",
+      "Seraphine"
+    ],
+    "top5_after": [
+      "Rumble",
+      "Qiyana",
+      "Seraphine",
+      "Ashe",
+      "Olaf"
+    ],
+    "ashe_before": 0.0022242530241795623,
+    "ashe_after": 0.004043114372830064
+  }
+]

@@ -1,0 +1,64 @@
+.fixture-head,.fixture-tools {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.fixture-head {border-bottom:1px solid #354352;padding-bottom:20px}
+.fixture-head h1,.fixture-head p {margin:0}
+.fixture-head h1 {margin-bottom:8px}
+.fixture-tools {margin:22px 0 8px}
+.fixture-tools [role=group] {display:flex;gap:2px;padding:4px;border:1px solid #34465a;border-radius:9px;background:#101a27}
+.fixture-tools [role=group] button {background:transparent;border:0;color:#bbc9d8;min-height:40px}
+.fixture-tools button[aria-pressed=true] {background:#dfc28d;color:#152031}
+.fixture-filter {position:relative;margin-left:auto}
+.fixture-filter summary {cursor:pointer;padding:10px 12px;border:1px solid #435366;border-radius:5px}
+.fixture-filter>div {position:absolute;right:0;z-index:2;width:min(230px,78vw);max-height:280px;overflow:auto;background:#192737;border:1px solid #435366;padding:10px}
+.fixture-filter label {display:flex;flex-direction:row;align-items:center;gap:8px;padding:7px;cursor:pointer}
+.fixture-filter input {width:auto}
+.fixture-competition {display:flex;flex-direction:column;gap:3px;color:#acbdce;font-size:12px;overflow-wrap:anywhere}
+.fixture-competition strong {color:#e0e5ec;font-size:14px}
+.fixture-card header strong {font:600 22px/1 "Barlow Condensed",sans-serif}
+.fixture-day {margin:28px 0}
+.fixture-scroll {height:clamp(260px,64vh,760px);overflow-y:auto;overflow-anchor:none;overscroll-behavior-y:contain}
+.fixture-scroll[data-timeline=true]>.fixture-load-status {height:calc(50% - 38px)}
+.fixture-scroll .fixture-day:first-child {margin-top:0}
+.fixture-scroll,.fixture-day>div {scrollbar-width:thin;scrollbar-color:#52677b transparent}
+.fixture-scroll:focus-visible {outline:2px solid #94aec2;outline-offset:2px}
+@media(pointer:coarse){.fixture-scroll,.fixture-day>div {scrollbar-width:none}}
+.fixture-load-status {position:relative;min-height:76px;display:grid;place-items:center;pointer-events:none}
+.fixture-load-status>.fixture-spinner {position:absolute;left:50%;transform:translate(-50%,-50%) scale(var(--ring-scale,1))}
+.fixture-spinner {width:clamp(48px,6vw,60px);aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:#162231;border:1px solid #435163;box-shadow:0 4px 18px #07101c66}
+.fixture-spinner::before {content:'';width:65%;aspect-ratio:1;box-sizing:border-box;border:3px solid #405267;border-top-color:#f3d59c;border-right-color:#bd9960;border-radius:50%;animation:fixture-spin .85s linear infinite}
+.fixture-load-error {align-self:start;background:#192737;color:#e5edf5;border-radius:6px;padding:6px 10px;font-size:12px;text-align:center}
+@keyframes fixture-spin {to {transform:rotate(1turn)}}
+@media(prefers-reduced-motion:reduce){.fixture-spinner::before {animation:none}}
+.fixture-tools [role=group] {max-width:100%;flex-wrap:wrap}
+.fixture-day h2 {text-transform:capitalize;font-size:22px;padding-bottom:10px;border-bottom:2px solid #677685}
+.fixture-day>div {display:flex;flex-direction:column;gap:0;overflow-x:auto;padding-bottom:4px}
+.fixture-card {display:grid;grid-template-columns:68px minmax(0,1fr) minmax(130px,20%) minmax(85px,13%);align-items:center;gap:16px;padding:15px 20px;background:#111e2b;border-bottom:1px solid #344150}
+.fixture-card header {display:flex;align-items:center;gap:10px;font-size:12px;color:#b7c6d6;white-space:nowrap}
+.fixture-card header strong {color:#e8cfa3}
+.fixture-pair {display:grid;grid-template-columns:minmax(0,1fr) 2em minmax(0,1fr);align-items:center}
+.fixture-pair::before {content:'VS';grid-area:1/2;justify-self:center;font:600 12px sans-serif;color:#9cadbf}
+.fixture-pair[data-scored=true]::before {content:'–'}
+.fixture-team {grid-area:1/1;min-width:0;display:flex;align-items:center;justify-content:flex-end;gap:10px;text-align:right}
+.fixture-team:last-child {grid-column:3;flex-direction:row-reverse;text-align:left}
+.fixture-team strong {order:-1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:700 22px/1.1 "Barlow Condensed",sans-serif}
+.fixture-emblem {flex:none;position:relative;display:grid;place-items:center;width:52px;height:52px;border-radius:4px;background:#344455;color:#e0e8f1;font-weight:700}
+.fixture-emblem img {position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:inherit;padding:5px;border-radius:inherit}
+.fixture-team b {font:700 26px/1 'Barlow Condensed',sans-serif;color:#bdc9d5}
+.fixture-team b.leading {color:#f4d298}
+.fixture-card footer {font-size:12px;color:#acbdce;text-align:right;overflow-wrap:anywhere}
+.fixture-card .fixture-live {color:#8ae2c4}
+.fixture-games {padding:5px 14px 8px;background:#111e2b;color:#bbc9d7;font-size:12px}
+.fixture-games summary {cursor:pointer;color:#ebce99;width:fit-content}
+.fixture-games ul {list-style:none;padding:0;margin:8px 0}
+.fixture-games li {display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:5px 0;border-top:1px solid #344150}
+@media(max-width:760px){
+  .fixture-card {display:flex;gap:14px;width:max-content;min-width:100%;padding:8px 10px}
+  .fixture-pair {order:-1;flex:none;width:clamp(205px,48vw,330px);grid-template-columns:minmax(0,1fr) 18px minmax(0,1fr)}
+  .fixture-competition {max-width:145px}
+  .fixture-filter {margin-left:0}
+  .fixture-filter>div {right:auto;left:0}
+  .fixture-team {gap:5px}
+  .fixture-team strong {font-size:13px}
+  .fixture-emblem {width:30px;height:30px;border-radius:6px}
+  .fixture-team b {font-size:20px}
+  .fixture-card header {padding-left:12px;border-left:1px solid #344358}
+}

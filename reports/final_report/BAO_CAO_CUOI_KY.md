@@ -1,4 +1,6 @@
 # BÁO CÁO ĐỒ ÁN CUỐI KỲ
+
+[Bản thuyết trình cập nhật ngày 29/11/2026](../../docs/TRINH_BAY_DO_AN_TU_DU_LIEU_DEN_GOI_Y.md) có quy trình thu và lọc dữ liệu, trạng thái ban V5 và đối chứng mới nhất. Báo cáo dài dưới đây ghi theo mốc 27/11/2026.
 ## HỆ THỐNG TRỢ LÝ PHÂN TÍCH CẤM/CHỌN (BAN/PICK), DỰ ĐOÁN KẾT QUẢ 2 GIAI ĐOẠN & ĐỐI CHIẾU PRO PLAY VS SOLO QUEUE TRONG LIÊN MINH HUYỀN THOẠI
 
 ---
@@ -7,14 +9,14 @@
 - **Đơn vị:** Học viện Công nghệ Bưu chính Viễn thông (PTIT)
 - **Giảng viên hướng dẫn:** TS. Thái Tuyết Hải
 - **Nhóm thực hiện:** Nhóm 3 sinh viên
-- **Mốc chốt số liệu báo cáo:** 24/11/2026
+- **Mốc cập nhật báo cáo:** 27/11/2026; snapshot Rank 2,029 trận riêng, giữ nguyên kết quả model đã kiểm chứng.
 - **Tài liệu đối chiếu gốc:** [Sổ kiến thức & minh chứng](../../docs/TONG_HOP_KIEN_THUC_VA_MO_RONG_BAO_CAO.md) · [Phạm vi đồ án vừa sức](../../docs/PHAM_VI_DO_AN_VUA_SUC.md) · [Mục lục báo cáo](../README.md)
 
 ---
 
 ## TÓM TẮT (ABSTRACT)
 
-Đồ án vận dụng quy trình Khoa học Dữ liệu theo nội dung **Chương 1–6** của học phần — bao gồm thu thập và làm sạch dữ liệu, lưu trữ và truy vấn SQL/Pandas, thống kê mô tả và kiểm định giả thuyết, trực quan hóa dữ liệu (EDA), học máy phân loại (Machine Learning) và hệ thống gợi ý dựa trên nội dung (Content-Based Filtering) — áp dụng trên hai tập dữ liệu thực tế của trò chơi Liên Minh Huyền Thoại (LMHT): **3,000 trận đấu giải chuyên nghiệp** (Oracle's Elixir: 6,000 bản ghi đội, 30,000 bản ghi tuyển thủ) và **1,009 trận Solo Queue Rank cao** (Riot Games API: 550 VN2, 459 KR), kèm kho dữ liệu Rank tăng dần tách biệt (`ranked_evidence.db`, 975 trận tại mốc chốt 24/11/2026) để đối chiếu bằng chứng.
+Đồ án vận dụng quy trình Khoa học Dữ liệu theo nội dung **Chương 1–6** của học phần — bao gồm thu thập và làm sạch dữ liệu, lưu trữ và truy vấn SQL/Pandas, thống kê mô tả và kiểm định giả thuyết, trực quan hóa dữ liệu (EDA), học máy phân loại (Machine Learning) và hệ thống gợi ý dựa trên nội dung (Content-Based Filtering) — áp dụng trên **3,000 trận đấu giải chuyên nghiệp** (Oracle's Elixir: 6,000 bản ghi đội, 30,000 bản ghi tuyển thủ) và **1,009 trận Solo Queue Rank cao** (Riot Games API: 550 VN2, 459 KR), kèm **snapshot riêng 2,029 trận Rank** chốt từ kho bằng chứng hiện có ngày 27/11/2026. Nhánh 1,009 trận phục vụ kiểm định/ML hiện tại; nhánh 2,029 trận phục vụ bảng đối đầu và phân tích độ phủ, không gộp hai nhánh thành một cỡ mẫu độc lập.
 
 Trên nền tảng môn học, nhóm phát triển các phần mở rộng có giải thích rõ ràng gồm: hệ thống mô phỏng Cấm/Chọn theo thể thức Fearless Draft (tối đa 5 ván), chiến lược Ban ngữ cảnh (`contextual` v2), cơ chế kiểm tra độ tin cậy mẫu đối đầu (`lane_review`, `pair_reservation`) và một giao diện Web cục bộ (React/TypeScript + FastAPI) tái sử dụng trực tiếp động cơ Python. Mọi kết quả thực nghiệm đều được công bố minh bạch kèm baseline, khoảng tin cậy và giới hạn: mô hình dự đoán giai đoạn Snowball phút 10 đạt Accuracy `0.6718` (AUC `0.7413`), trong khi mô hình Draft phút 0 đạt Accuracy `0.5517` (AUC `0.5628`, thấp hơn baseline `training_prior` `0.565` về độ chính xác nhãn cứng nhưng cải thiện nhẹ log-loss) và Content-Based đạt Recall@5 `0.2990` (thấp hơn baseline popularity `0.4652`). Đồ án trình bày thẳng thắn nguyên nhân, không phóng đại hiệu năng và không đánh đồng điểm gợi ý thống kê với xác suất thắng hay bằng chứng khắc chế cơ chế.
 
@@ -71,7 +73,25 @@ Hệ thống vận hành trên hai luồng dữ liệu độc lập, không gộ
 
 2. **Dữ liệu Xếp Hạng Đơn (Solo Queue — Riot Games API):**
    - Nhánh phân tích mốc 10 phút (`crawl_riot_matches.py`): **1,009 trận đấu** lưu tại bảng `matches_10min` (**550 trận VN2** — 54.5% và **459 trận KR** — 45.5%), đầy đủ 42 cột kinh tế/mục tiêu phút 10 và 10 vị trí tướng.
-   - Nhánh kho bằng chứng đối đầu tăng dần (`update_rank_evidence.py`, `rank_lake.py`): lưu tách biệt tại `data/database/ranked_evidence.db` (không ghi đè CSDL chính). Tại mốc chốt 24/11/2026 ([summary.json](../rank_matchups_live/summary.json)), kho đã thu nhận **975 trận hoàn chỉnh** (9,750 dòng quan sát trên 3 máy chủ KR/EUW/NA, 5,236 cặp đối đầu gộp, trong đó 148 cặp đạt $n \ge 5$). Đây là cohort *snapshot gần trận* (cả 10 người đạt Master+ tại thời điểm chụp trong vòng 24 giờ sau trận, `historical_rank_verified: false`), chỉ dùng làm bảng tham khảo phụ, không cộng vào điểm Pro.
+   - Nhánh kho bằng chứng đối đầu tăng dần (`update_rank_evidence.py`, `rank_lake.py`): nguồn live lưu riêng tại `data/database/ranked_evidence.db`. Bản báo cáo dùng bản sao `data/database/ranked_evidence_report.db` và [manifest snapshot](../rank_snapshot_20261127/manifest.json), gồm **2,029 trận hoàn chỉnh**, **20,290 dòng quan sát** tại patch dataset **16.23**: KR 640, NA1 605, EUW1 564, VN2 220. Có **8,294 cặp có hướng gộp máy chủ**, 940 cặp đạt $n\ge5$; bảng tách máy chủ/patch có 12,464 cặp có hướng. Mốc 975 trận ngày 24/11 thuộc phiên bản báo cáo cũ, được thay bằng snapshot này. Cohort xác nhận cả 10 người Master+ bằng *snapshot gần trận*, chưa xác minh rank lịch sử chính xác (`historical_rank_verified: false`); Rank không cộng vào điểm Pro.
+
+### 2.1a. Khai thác bộ Rank hiện có và độ phủ thực tế
+
+Nguồn: [coverage_summary.json](../rank_snapshot_20261127/coverage_summary.json), [coverage_by_role.csv](../rank_snapshot_20261127/coverage_by_role.csv). Các trận diễn ra từ 23–25/11/2026; đây là cửa sổ ngắn, chưa đánh giá độ bền qua patch hoặc mùa mới.
+
+| Ngưỡng số trận mỗi cặp | Số cặp có hướng đạt ngưỡng |
+|---|---:|
+| $n\ge1$ | 8,294 |
+| $n\ge5$ | 940 |
+| $n\ge10$ | 256 |
+| $n\ge20$ | 60 |
+| $n\ge50$ | 2 |
+
+Các cặp $n\ge5$ bao phủ **42.91% số quan sát**. Theo Top/Jungle/Mid/Bot/Support, tỷ lệ tương ứng là **32.08% / 39.53% / 29.57% / 56.83% / 56.53%**. Trung vị số trận mỗi cặp chỉ bằng **1**; trung vị độ rộng Wilson CI95 của nhóm $n\ge5$ là **55.74 điểm phần trăm**. Vì vậy bộ dữ liệu có giá trị cho phân tích độ phủ và thống kê có bất định, chưa đủ để khẳng định counter cho mọi kèo.
+
+![Độ phủ snapshot Rank](../rank_snapshot_20261127/coverage.png)
+
+Hai hướng A–B/B–A chia sẻ cùng trận; 20,290 dòng tuyển thủ không phải 20,290 trận độc lập. Ngưỡng 5/10/20/50 chỉ mô tả độ phủ, không bảo đảm tin cậy. Có thể tách theo máy chủ để tra cứu trong CSV; khi trình bày bảng pooled phải ghi rõ đã gộp máy chủ. Snapshot này dùng nguồn Rank riêng cho giải thích và export phiên, chưa thay mô hình hoặc công thức Pro.
 
 ### 2.2. Thiết kế CSDL chuẩn hóa 1NF/3NF và truy vấn SQL (Chương 5 & 5x)
 
@@ -84,8 +104,8 @@ Năm truy vấn SQL nâng cao trong `src/03_database_sql/queries.sql` (xuất 5 
 - **Q1 (`Self-JOIN`, `GROUP BY`, `HAVING`):** Thống kê kèo đối đầu 1v1 cùng đường (tỷ lệ thắng, chênh lệch vàng và CS phút 10).
 - **Q2 (`Intra-team JOIN`, `HAVING COUNT(*) >= 10`):** Thống kê các cặp đôi Đường Dưới (Bot + Sup) phối hợp nhiều nhất.
 - **Q3 (`CTE`, `UNION ALL`, `FULL JOIN`):** Xếp hạng Top 20 tướng có tỷ lệ Cấm/Chọn (Presence Rate) cao nhất.
-- **Q4 (`Window Functions: DENSE_RANK()`, `AVG() OVER()`):** Xếp hạng Top 3 tuyển thủ đè đường phút 10 theo từng vị trí so với trung bình toàn giải.
-- **Q5 (`UNION ALL`, `CASE WHEN`):** Đối chiếu hiệu quả lăn cầu tuyết giữa Pro Play và Solo Rank theo 5 phân tầng chênh lệch vàng phút 10.
+- **Q4 (`DENSE_RANK()`, `GROUP BY`, `JOIN`):** Xếp hạng Top 3 nhóm tuyển thủ/đội/giải theo vị trí, yêu cầu ít nhất 15 số đo vàng phút 10 (`gold_n`), xuất riêng tổng trận và số đo vàng/CS. Benchmark là trung bình các lượt chơi có số đo cùng vị trí. Ví dụ Knight có 226 trận tổng nhưng 113 số đo vàng, không nhận là 226 mẫu phút 10.
+- **Q5 (`UNION ALL`, `CASE WHEN`):** Đối chiếu theo 5 tầng vàng, cố định góc nhìn **Blue** ở cả hai nguồn: 2,431 trận Pro và 1,009 trận Rank. Nhóm Blue dẫn $\ge2,000g$: Pro 158 trận, WR 87.97%, thời lượng 29.3 phút; Rank 186 trận, WR 83.87%, 24.4 phút. Khác với kiểm định ở mục 3.3 chọn đội đang dẫn bất kể màu phe.
 
 ### 2.3. Chính sách làm sạch chung (Integrity v2 — Chương 2)
 
@@ -136,7 +156,7 @@ Nguồn số liệu: `data/processed/hypothesis_test_2_snowball.csv` (`test_snow
 | $\ge +2{,}000\text{g}$ | 238 | 84.03% | 29.7 phút | 394 | 86.04% | 24.5 phút | **+5.2 phút** | 11.45 ($1.1 \times 10^{-27}$) | 0.490 |
 | $\ge +3{,}000\text{g}$ | 53 | 92.45% | 28.8 phút | 208 | 89.90% | 23.1 phút | **+5.7 phút** | 7.81 ($1.0 \times 10^{-12}$) | 0.574 |
 
-**Nhận xét:** Ở cả 4 ngưỡng dẫn vàng, tỷ lệ chuyển hóa thành chiến thắng giữa Pro và Rank **không khác biệt có ý nghĩa thống kê** ($p > 0.11$), nhưng các trận Solo Rank kết thúc nhanh hơn trung bình **5.2 đến 6.6 phút** với ý nghĩa thống kê rất mạnh ($p < 10^{-12}$), phản ánh tính kỷ luật phòng thủ cao hơn ở đấu giải chuyên nghiệp và cơ chế đầu hàng sớm (FF15/FF20) trong xếp hạng đơn.
+**Nhận xét:** Ở cả 4 ngưỡng dẫn vàng, **chưa đủ bằng chứng về khác biệt tỷ lệ thắng** ($p > 0.11$); điều này không chứng minh hai môi trường tương đương. Trong mẫu, các trận Solo Rank ngắn hơn trung bình **5.2 đến 6.6 phút** ($p < 10^{-12}$). Chưa đo/kiểm soát cơ chế đầu hàng, kỹ năng phòng thủ, đội, tuyển thủ và patch nên không quy nguyên nhân cho các yếu tố này. Phân tầng là khám phá, chưa hiệu chỉnh đa kiểm định. Hàm kiểm định trả trạng thái không đủ mẫu/suy biến khi không áp dụng được phép thử; bảng kiểm định chính được lưu thêm trong `hypothesis_test_2_snowball_tests.csv`.
 
 ### 3.4. Kiểm định Giả thuyết 3 — Tổ hợp mục tiêu lớn trước phút 10 (Solo Rank)
 
@@ -231,14 +251,14 @@ Trên nền dữ liệu sạch, thống kê tần suất/xác suất (Chương 1
    - Đối chiếu 5 ván Fearless T1–Gen.G ([COMPARISON.md](../legacy_contextual_comparison/COMPARISON.md)): cả hai hoàn thành 100 lượt hợp lệ và 50 tướng pick không lặp; `legacy` lặp lại cùng 1 tập 6 ban đầu qua cả 5 ván (Jaccard `1.000`), còn `contextual` thay đổi theo ngữ cảnh từng ván (5/5 tập khác nhau, Jaccard `0.471`). Sự khác biệt này thể hiện thay đổi hành vi theo ngữ cảnh, không tự chứng minh tăng tỷ lệ thắng.
 
 3. **Các chốt an toàn bằng chứng (`MR-12` sửa, `MR-24`, `MR-22`):**
-   - **Kiểm kèo đã lộ (`draft_safety.py`):** Ngay khi đối thủ cùng đường đã lộ, hệ thống kiểm tra trực tiếp số mẫu đối đầu (`n < 5` gắn cờ `requires_review`, chặn auto chốt ngầm khi chưa bật test override) và ưu tiên cận dưới khoảng tin cậy Wilson 95% trong cùng mức bằng chứng mà không đưa vàng phút 15 vào điểm gốc.
+   - **Kiểm kèo đã lộ (`draft_safety.py`):** Ngay khi đối thủ cùng đường đã lộ, hệ thống kiểm tra số mẫu đối đầu (`n < 5` gắn cờ `requires_review`, chặn auto khi chưa bật test override). Thứ tự xét mức hỗ trợ mẫu rồi điểm gốc; Wilson CI95 chỉ hiển thị tham khảo, không đảo thứ tự trong cùng mức bằng chứng. Vàng phút 15 chưa cộng vào điểm gốc.
    - **Giữ cặp đường dưới (`pair_reservation.py`):** Đếm số lượt cấm của địch trước lượt pick tiếp theo của mình; nếu số đối tác bot/sup có bằng chứng đủ mẫu ($n \ge 5$, $\text{lift} \ge 1$) không vượt quá số ban địch sắp tới, ưu tiên bảo toàn đối tác sớm (`secure_now`).
    - **Bảng bằng chứng Pro / Rank tách riêng (`matchup_evidence.py`):** Hiển thị song song số trận, tỷ lệ thắng + Wilson CI95% và chênh lệch Vàng/XP/CS phút 10 & 15 kèm khoảng tin cậy $t$-95% từ hai nguồn Pro và Rank độc lập, không cộng điểm Rank vào Pro.
 
 4. **Giao diện Web cục bộ & Kiểm thử (`NV-21`..`NV-24`):**
    - Đóng gói mỏng qua FastAPI (`src/api/app.py`) và React + TypeScript (`web/`), chạy bằng 1 lệnh `.\start_ui.ps1` tại `http://127.0.0.1:8000`.
    - Bố cục 3 cột responsive (Gợi ý | Đội hình 2 phe | Chọn tay), hỗ trợ chọn First Selection từng ván độc lập màu phe, tự xếp đường theo tần suất Pro quan sát được, kéo-thả đổi vị trí cùng đội, thu gọn khung giải thích (Inspector), lưu trạng thái phiên trên trình duyệt kèm mã `snapshot_id` chống trộn nguồn dữ liệu và xuất tệp JSON.
-   - Kiểm chứng tự động đạt **178 unit tests Python PASS** (`reports/ui_lane_revision/`) và **7 kịch bản Edge E2E PASS** (`reports/ui_inspector_toggle/`, `reports/ui_inspector_collapse/`).
+   - Đợt hoàn thiện 27/11 kiểm chứng **196 unit tests Python PASS**, build TypeScript/Vite PASS; log và trạng thái browser sau sửa được lưu tại [validation.json](../current_data_20261127/validation.json). Các báo cáo Edge ngày 24/11 là minh chứng lịch sử.
 
 ---
 
@@ -275,11 +295,12 @@ Các hướng mở rộng đã được ghi nhận ở trạng thái **dự ki�
 3. Riot Games Developer Portal (Match-v5, League-v4, Data Dragon) — https://developer.riotgames.com/docs/lol
 4. Riot Games LoL Esports — Fearless Draft Primer (2025) — https://lolesports.com/en-GB/news/fst-2025-primer
 5. NIST Engineering Statistics Handbook — Confidence Limits for the Mean — https://www.itl.nist.gov/div898/handbook/eda/section3/eda352.htm
+6. PandaScore — Trang quản lý token API dùng cho mục Lịch thi đấu LMHT. [PandaScore Dashboard](https://app.pandascore.co/dashboard/main) · [Tài liệu API lịch thi đấu](https://developers.pandascore.co/reference/get_lol_matches_upcoming).
 
 ### Lệnh tái lập các kết quả chính (PowerShell, chạy tại thư mục gốc `Project/`)
 
 ```powershell
-# 1. Chạy toàn bộ bộ kiểm thử tự động (178 unit tests)
+# 1. Chạy toàn bộ bộ kiểm thử tự động
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 
 # 2. Tái tạo benchmark Content-Based Filtering (Chương 6)
@@ -297,3 +318,11 @@ Các hướng mở rộng đã được ghi nhận ở trạng thái **dự ki�
 # 5. Khởi chạy giao diện Web Draft Lab cục bộ (http://127.0.0.1:8000)
 .\start_ui.ps1
 ```
+
+## Kết luận nghiệm thu hệ thống ban/pick
+
+Hệ thống hỗ trợ đội so sánh các lượt cấm bằng mức thu hẹp lựa chọn của đối thủ, chi phí tự mất tướng và bằng chứng về các cặp còn mở. Với mỗi ứng viên cấm có lịch sử lượt chọn phù hợp, giao diện cho biết tướng nào còn mở và phổ biến nhất ở lượt chọn tiếp theo của đối thủ. Tần suất dùng đúng quyền chọn trước hoặc sau, vị trí lượt chọn và dữ liệu có trước thời điểm mô phỏng. Phép so sánh giả định các lượt xen giữa chưa khóa thêm tướng.
+
+Trên 58 ván Worlds ở nhóm series sau, ngay trước lượt pick đầu, phương án còn mở đứng đầu khớp lựa chọn thực tế ở 27 ván; năm phương án đứng đầu khớp ở 45 ván. Thử dùng tần suất ở lượt chọn của đối thủ để giảm điểm các lượt ban ít nhắm trúng lựa chọn đó chỉ đưa Top 5 từ 167 lên 168 trên 348 lượt ban. Ở nhóm series trước, kết quả giảm từ 66 xuống 50 trên 174 lượt. Bản chốt giữ xếp hạng V5 và dùng phương án đáp trả để giải thích quyết định.
+
+Trên 98 ván Worlds 16.20, bổ sung sáu lượt cấm đầu vào mô hình đội và quyền chọn trước đưa log loss từ 0,614 xuống 0,612. Khoảng bất định của chênh lệch bao gồm 0. Dữ liệu chỉ ghi nhận kết quả của phương án đã chơi. Vì vậy, điểm ưu tiên dùng để so lựa chọn ở trạng thái draft hiện tại; mức tăng xác suất thắng do thay một lượt ban vẫn chưa được xác định.

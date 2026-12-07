@@ -1,14 +1,43 @@
 # HỆ THỐNG TRỢ LÝ PHÂN TÍCH CẤM/CHỌN (BAN/PICK AI), DỰ ĐOÁN THẮNG THUA 2 GIAI ĐOẠN & ĐỐI CHIẾU PRO PLAY VS SOLO QUEUE (LMHT)
 
 **Môn học:** Nhập môn Khoa học Dữ liệu (Introduction to Data Science) — Học viện Công nghệ Bưu chính Viễn thông (PTIT)  
+
+## Chạy dự án bằng GNU Make
+
+Backend lịch thi đấu cũng đọc `PANDASCORE_TOKEN` từ file `.env` ở thư mục gốc khi khởi động. Sau khi lưu thay đổi, khởi động lại backend để nạp giá trị mới.
+
+**Lịch thi đấu:** mở `/#schedule` từ trang chủ. Để hiển thị lịch ngay trong web, đặt biến môi trường backend `PANDASCORE_TOKEN` trước khi chạy `make run` (PowerShell: `$env:PANDASCORE_TOKEN = 'token-cua-ban'`). Trang luôn cung cấp đường dẫn đến lịch LoL Esports chính thức. [Endpoint PandaScore](https://developers.pandascore.co/reference/get_lol_matches_upcoming) · [Xác thực](https://developers.pandascore.co/docs/authentication).
+
+Trang gốc mở **Trang chủ**. Thanh điều hướng dẫn tới kho ván (`/#explore`), danh mục tướng (`/#champions`), hồ sơ đội (`/#teams`), bàn draft (`/#pro`), kèo Rank (`/#rank`) và thư viện biểu đồ, báo cáo Word (`/#library`). Có thể sao chép địa chỉ khi đang xem một hồ sơ để mở lại đúng tướng hoặc đội.
+
+Từ thư mục gốc, chạy `make help` để xem các nhóm lệnh. Máy đã có dữ liệu, `.venv` và `web/node_modules` có thể chạy ngay **`make run`**, sau đó mở **http://127.0.0.1:8000**. Trên máy mới cần GNU Make, Python (môi trường đã kiểm chứng dùng 3.13) và Node/npm. Chạy `make setup` để tạo môi trường và cài thư viện. Make gọi Python trong `.venv` trực tiếp.
+
+| Nhu cầu | Lệnh |
+|---|---|
+| Demo web / đổi cổng | `make run` hoặc `make run PORT=8080`. Dừng bằng Ctrl+C. |
+| Phát triển giao diện | Chạy `make api` ở cổng 8000 và `make web-dev` ở terminal thứ hai. |
+| Kiểm tra trước khi demo | `make check` build web và chạy toàn bộ unittest. `make test-rank` chạy nhóm Rank. |
+| Kiểm thử trình duyệt | Mở `make run`, rồi chạy `make test-e2e` ở terminal khác. Playwright dùng Microsoft Edge. Nếu đổi cổng, truyền cùng `PORT` cho cả hai lệnh. |
+| Kiểm tra kho và chạy SQL | `make db-verify`, `make sql QUERY=4 LIMIT=15`, `make sql-export` |
+| Phân tích theo môn học | `make analysis` chạy làm sạch, xuất SQL, kiểm định và vẽ EDA; kết quả ở `data/processed` và `reports/figures`. `make notebook` mở các notebook. |
+| Cập nhật dữ liệu | `make sync-pro` rồi `make import-pro`. `make collect-rank PLATFORMS=kr MAX_REQUESTS=600 MAX_MINUTES=15` chạy một phiên Riot. Các collector cần quyền truy cập nguồn đã cấu hình. |
+| Xuất thống kê và đóng băng Rank | `make rank-export`; `make rank-freeze` tạo bản riêng. Nếu đích đã tồn tại, chọn đường dẫn mới qua `SNAPSHOT_DB` và `SNAPSHOT_DIR`. |
+| Mô hình | `make train` huấn luyện lại và ghi model (Draft/Snowball dùng CUDA). `make evaluate-models` đánh giá từ model và tập test đã lưu. |
+| Mô phỏng Ban/Pick | `make simulate BLUE_TEAM=T1 RED_TEAM=Gen.G GAMES=1 FIRST_PICKS=blue`. Đổi `REGION`, `PATCH`, `AS_OF` để chọn phạm vi, `SIM_OUTPUT` để đổi thư mục kết quả. |
+| Minh chứng báo cáo | `make evaluate-recommender` chạy đối chứng gợi ý. `make report` tái tạo hai JSON về kết quả ván và lượt đáp trả trong `reports/draft_outcome`. Bản Word để nộp ở `reports/final_report`. |
+
+Để xem trước các lệnh sẽ chạy, dùng `make -n <tên-lệnh>`, chẳng hạn `make -n train`.
+
+**UI cập nhật 27/11/2026:** chạy `start_ui.ps1`, chọn **Đấu giải · Draft** hoặc **Rank · Đối đầu**. Rank có bộ lọc, tra kèo/tổng quan role, n/CI/GD15 và xuất CSV/JSON trên snapshot 2.029 trận. [Hướng dẫn Rank](docs/UI_RANK.md) · [Minh chứng kiểm thử](reports/ui_rank_20261127/REPORT.md).
+
 **Giảng viên hướng dẫn:** TS. Thái Tuyết Hải  
 **Nhóm thực hiện:** Nhóm 3 thành viên
 
 ---
 
-## 📌 TRẠNG THÁI HIỆN HÀNH (24/11/2026)
+## 📌 TRẠNG THÁI HIỆN HÀNH
 
-Dự án đi theo **phạm vi vừa sức môn học** ([docs/PHAM_VI_DO_AN_VUA_SUC.md](docs/PHAM_VI_DO_AN_VUA_SUC.md)): vận dụng Chương 1–6 cùng các mở rộng giải thích được. Chỉ duy trì **legacy** và **contextual** cho Ban/Pick (lookahead đã gỡ khỏi runtime/CLI). Điểm xếp hạng là điểm ưu tiên thống kê, không phải xác suất thắng hay bằng chứng counter cơ chế.
+Dự án đi theo **phạm vi vừa sức môn học** ([docs/PHAM_VI_DO_AN_VUA_SUC.md](docs/PHAM_VI_DO_AN_VUA_SUC.md)): vận dụng Chương 1–6 cùng các mở rộng giải thích được. Phiên Pro Draft mới tự dùng **Theo series** cho sáu lượt cấm đầu mỗi ván và **Contextual** cho các lượt cấm còn lại. Phiên đã lưu tiếp tục dùng chế độ đã ghi. Điểm xếp hạng là điểm ưu tiên thống kê, không phải xác suất thắng hay bằng chứng counter cơ chế.
 
 | Hạng mục | Trạng thái hiện hành | Tài liệu & Minh chứng |
 |---|---|---|
@@ -200,3 +229,4 @@ Lệnh chạy trong tiến trình hiện tại cho đến khi dừng hoặc gặ
 * [Từ điển Danh mục Hàm & Module toàn dự án (Function Catalog)](docs/DANH_MUC_HAM_VA_MODULES.md)
 * [Danh mục API & Dataset](docs/DANH_MUC_API_VA_DATASET.md)
 * [Nhật ký thay đổi kỹ thuật (Changelog)](AI/CHANGELOG.md)
+Trong Draft Lab, chọn **Khám phá đấu giải** hoặc mở `http://127.0.0.1:8000/#explore` khi ứng dụng đang chạy. Lọc theo giải và mùa để xem tần suất cấm/chọn, sau đó mở một ván để xem đội thắng và toàn bộ lượt draft của hai bên.

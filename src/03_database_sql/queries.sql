@@ -117,20 +117,29 @@ LIMIT 20;
 -- và so sánh với mức chuẩn trung bình (Benchmark) của toàn bộ giải đấu ở vị trí đó.
 -- ================================================================================
 -- !QUERY_4_START
-WITH PlayerAggregates AS (
+WITH PositionBenchmarks AS (
+    -- Mean over measured player appearances, including all named players.
+    SELECT position, ROUND(AVG(golddiffat10), 0) AS position_benchmark_gold_diff
+    FROM tournament_players
+    WHERE playername IS NOT NULL AND playername != 'Unknown'
+    GROUP BY position
+),
+PlayerAggregates AS (
     SELECT 
         playername,
         position,
         teamname,
         league,
         COUNT(*) AS games_played,
+        COUNT(golddiffat10) AS gold_n,
+        COUNT(csdiffat10) AS cs_n,
         ROUND(AVG(golddiffat10), 0) AS avg_gold_diff_10,
         ROUND(AVG(csdiffat10), 1) AS avg_cs_diff_10,
         ROUND(AVG(result) * 100.0, 1) AS winrate_pct
     FROM tournament_players
     WHERE playername IS NOT NULL AND playername != 'Unknown'
     GROUP BY playername, position, teamname, league
-    HAVING games_played >= 15
+    HAVING gold_n >= 15
 ),
 RankedPlayers AS (
     SELECT 
@@ -139,16 +148,18 @@ RankedPlayers AS (
         teamname,
         league,
         games_played,
+        gold_n,
+        cs_n,
         avg_gold_diff_10,
         avg_cs_diff_10,
         winrate_pct,
-        DENSE_RANK() OVER (PARTITION BY position ORDER BY avg_gold_diff_10 DESC) AS lane_gold_rank,
-        ROUND(AVG(avg_gold_diff_10) OVER (PARTITION BY position), 0) AS position_benchmark_gold_diff
+        DENSE_RANK() OVER (PARTITION BY position ORDER BY avg_gold_diff_10 DESC) AS lane_gold_rank
     FROM PlayerAggregates
 )
-SELECT * FROM RankedPlayers
+SELECT r.*, b.position_benchmark_gold_diff FROM RankedPlayers r
+JOIN PositionBenchmarks b USING (position)
 WHERE lane_gold_rank <= 3
-ORDER BY position, lane_gold_rank;
+ORDER BY r.position, lane_gold_rank;
 -- !QUERY_4_END
 
 
@@ -174,7 +185,7 @@ WITH ProPlayLead AS (
         ROUND(AVG(result) * 100.0, 2) AS winrate_pct,
         ROUND(AVG(gamelength) / 60.0, 1) AS avg_duration_min
     FROM tournament_matches_10min
-    WHERE datacompleteness = 'complete'
+    WHERE datacompleteness = 'complete' AND side = 'Blue'
     GROUP BY gold_diff_tier
 ),
 SoloRankLead AS (
@@ -194,8 +205,9 @@ SoloRankLead AS (
     FROM matches_10min
     GROUP BY gold_diff_tier
 )
-SELECT * FROM ProPlayLead
+-- Same fixed Blue perspective: exactly one observation per match in each source.
+SELECT *, 'Blue' AS observation_side, 'match' AS observation_unit FROM ProPlayLead
 UNION ALL
-SELECT * FROM SoloRankLead
+SELECT *, 'Blue' AS observation_side, 'match' AS observation_unit FROM SoloRankLead
 ORDER BY dataset_type, gold_diff_tier;
 -- !QUERY_5_END

@@ -1,0 +1,61 @@
+{
+  "metrics": {
+    "validation": {
+      "v5": {
+        "queries": 174,
+        "recall_at_1": 0.08045977011494253,
+        "recall_at_3": 0.25862068965517243,
+        "recall_at_5": 0.3793103448275862,
+        "mrr_at_5": 0.18093869731800766,
+        "candidate_coverage": 0.7068965517241379,
+        "macro_champion_recall5": 0.3453131703131703,
+        "champions": 37
+      },
+      "hybrid": {
+        "queries": 174,
+        "recall_at_1": 0.1206896551724138,
+        "recall_at_3": 0.29310344827586204,
+        "recall_at_5": 0.4367816091954023,
+        "mrr_at_5": 0.2253831417624521,
+        "candidate_coverage": 0.8620689655172413,
+        "macro_champion_recall5": 0.23395538395538396,
+        "champions": 37
+      }
+    },
+    "test": {
+      "v5": {
+        "queries": 348,
+        "recall_at_1": 0.14942528735632185,
+        "recall_at_3": 0.3649425287356322,
+        "recall_at_5": 0.47988505747126436,
+        "mrr_at_5": 0.2661877394636015,
+        "candidate_coverage": 0.9827586206896551,
+        "macro_champion_recall5": 0.2519171256586148,
+        "champions": 42
+      },
+      "hybrid": {
+        "queries": 348,
+        "recall_at_1": 0.20402298850574713,
+        "recall_at_3": 0.4942528735632184,
+        "recall_at_5": 0.6149425287356322,
+        "mrr_at_5": 0.3578544061302682,
+        "candidate_coverage": 0.9827586206896551,
+        "macro_champion_recall5": 0.28912007379213833,
+        "champions": 42
+      }
+    }
+  },
+  "gates": {
+    "development_recall5_at_least_v5": true,
+    "confirmation_gain_over_best_original_at_least_2pp": false,
+    "confirmation_recall1_and_3_at_least_v5": true,
+    "each_ban_number_recall5_at_least_v5": true,
+    "paired_series_wins_at_least_losses": false,
+    "validation_macro_champion_recall5": false,
+    "validation_candidate_coverage": true,
+    "test_macro_champion_recall5": true,
+    "test_candidate_coverage": true
+  },
+  "eligible": false,
+  "protocol": "retrospective_all_targets"
+}

@@ -1,0 +1,14 @@
+
+> draft-lab-ui@0.1.0 build
+> tsc --noEmit && vite build
+
+vite v8.3.8 building client environment for production...
+transforming...
+✓ 18 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.45 kB │ gzip:  0.29 kB
+dist/assets/index-DvE3o313.css   26.46 kB │ gzip:  6.36 kB
+dist/assets/index-DHqpMRwU.js   265.64 kB │ gzip: 81.99 kB
+
+✓ built in 187ms

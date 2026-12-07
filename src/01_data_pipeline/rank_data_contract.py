@@ -14,8 +14,10 @@ class ChampionCatalog:
     def __init__(self, payload):
         self.by_id, self.aliases = {}, {}
         self.version = payload.get('version')
+        self.images = {}
         for entry in payload['data'].values():
             canonical = entry['name']
+            self.images[canonical] = f"/champions/{self.version}/{entry['id']}.png"
             self.by_id[int(entry['key'])] = canonical
             for alias in (entry['id'], canonical):
                 key = token(alias)

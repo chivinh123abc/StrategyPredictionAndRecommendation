@@ -1,0 +1,158 @@
+{
+  "scopes": [
+    {
+      "patch": "16.15",
+      "cutoff": "2026-08-08T08:08:10.999999+00:00",
+      "scheduled_games": 14,
+      "rejections": {
+        "LOLTMNT01_440328": "unknown free role after turn 19",
+        "LOLTMNT01_439728": "unknown free role after turn 20"
+      }
+    },
+    {
+      "patch": "16.16",
+      "cutoff": "2026-08-22T11:31:01.999999+00:00",
+      "scheduled_games": 16,
+      "rejections": {
+        "LOLTMNT02_457532": "unknown free role after turn 19",
+        "LOLTMNT02_461660": "unknown free role after turn 17",
+        "LOLTMNT02_462135": "unknown free role after turn 19",
+        "LOLTMNT02_463372": "unknown free role after turn 17"
+      }
+    }
+  ],
+  "overall": {
+    "ban": {
+      "turns": 300,
+      "champions": 51,
+      "top1": 51,
+      "top5": 128,
+      "macro5": 0.31404588688701823
+    },
+    "pick": {
+      "turns": 291,
+      "champions": 61,
+      "top1": 66,
+      "top5": 152,
+      "macro5": 0.3887215016313377
+    }
+  },
+  "by_patch_phase": {
+    "ban/16.15/1": {
+      "turns": 84,
+      "champions": 18,
+      "top1": 14,
+      "top5": 31,
+      "macro5": 0.3443181818181818
+    },
+    "ban/16.15/2": {
+      "turns": 56,
+      "champions": 32,
+      "top1": 11,
+      "top5": 30,
+      "macro5": 0.4791666666666667
+    },
+    "ban/16.16/1": {
+      "turns": 96,
+      "champions": 19,
+      "top1": 21,
+      "top5": 43,
+      "macro5": 0.29595141700404853
+    },
+    "ban/16.16/2": {
+      "turns": 64,
+      "champions": 36,
+      "top1": 5,
+      "top5": 24,
+      "macro5": 0.3333333333333333
+    },
+    "pick/16.15/1": {
+      "turns": 84,
+      "champions": 29,
+      "top1": 16,
+      "top5": 34,
+      "macro5": 0.3632183908045978
+    },
+    "pick/16.15/2": {
+      "turns": 55,
+      "champions": 34,
+      "top1": 12,
+      "top5": 30,
+      "macro5": 0.4264705882352941
+    },
+    "pick/16.16/1": {
+      "turns": 96,
+      "champions": 32,
+      "top1": 27,
+      "top5": 59,
+      "macro5": 0.5765252976190476
+    },
+    "pick/16.16/2": {
+      "turns": 56,
+      "champions": 39,
+      "top1": 11,
+      "top5": 29,
+      "macro5": 0.5064102564102564
+    }
+  },
+  "sparse": {
+    "ban": {
+      "turns": 2,
+      "champions": 1,
+      "top1": 0,
+      "top5": 0,
+      "macro5": 0.0
+    },
+    "pick": {
+      "turns": 6,
+      "champions": 4,
+      "top1": 0,
+      "top5": 0,
+      "macro5": 0.0
+    }
+  },
+  "pick_by_role": {
+    "bot": {
+      "turns": 57,
+      "champions": 13,
+      "top1": 12,
+      "top5": 26,
+      "macro5": 0.27375957375957377
+    },
+    "jng": {
+      "turns": 59,
+      "champions": 9,
+      "top1": 8,
+      "top5": 41,
+      "macro5": 0.5905982905982906
+    },
+    "mid": {
+      "turns": 59,
+      "champions": 12,
+      "top1": 15,
+      "top5": 26,
+      "macro5": 0.26851851851851855
+    },
+    "sup": {
+      "turns": 56,
+      "champions": 14,
+      "top1": 22,
+      "top5": 35,
+      "macro5": 0.5009920634920635
+    },
+    "top": {
+      "turns": 60,
+      "champions": 16,
+      "top1": 9,
+      "top5": 24,
+      "macro5": 0.32232481060606055
+    }
+  },
+  "pick_baseline": {
+    "turns": 291,
+    "champions": 61,
+    "top1": 66,
+    "top5": 151,
+    "macro5": 0.3869000080065654
+  }
+}

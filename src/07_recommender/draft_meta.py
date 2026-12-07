@@ -102,9 +102,13 @@ class DraftMetaSnapshot:
         self.patch_presence=current_presence
         # Aggregate observed pick order, independent of Blue/Red color.
         self.slot_counts={};self.slot_totals={}
+        self.second_ban_windows={0:[],1:[]}
         for row in self.matches.itertuples(index=False):
             if not hasattr(row,'firstPick') or pd.isna(row.firstPick):continue
             prefix='F' if int(row.firstPick)==1 else 'S'
+            late_bans=(getattr(row,'ban4',None),getattr(row,'ban5',None))
+            if all(pd.notna(c) and str(c).strip().lower() not in ('','none','null','noban') for c in late_bans):
+                self.second_ban_windows[int(row.firstPick)].append(frozenset(late_bans))
             for n in range(1,6):
                 champion=getattr(row,f'pick{n}',None)
                 if pd.isna(champion) or not champion:continue

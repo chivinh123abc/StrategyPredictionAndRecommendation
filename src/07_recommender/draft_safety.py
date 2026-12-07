@@ -1,17 +1,16 @@
 """Observed role frequencies and review of the explicitly assigned lane opponent."""
 ROLES=['top','jng','mid','bot','sup']
-LANE_REVIEW_VERSION='assigned_lane_review_v3'
+LANE_REVIEW_VERSION='assigned_lane_review_v4_score_first'
 MANUAL_ROLE_VERSION='observed_free_role_v1'
 
 
-def lane_support_priority(row,enabled):
-    """Only promote an adequately observed lane; never rank sparse Wilson CIs.
-
-    The missing/low-sample tier shares the unchanged aggregate score ordering.
-    This is evidence availability, not a claim that a supported matchup is good.
-    """
-    info=row.get('lane_review',{})
-    return bool(enabled and info.get('opponent') and info.get('requires_review',False))
+def pick_order_key(row,compare_lanes):
+    """Sample coverage only breaks a tie in the underlying unrounded scores."""
+    lane=row.get('lane_review',{})
+    sparse_lane=bool(compare_lanes and lane.get('opponent') and lane.get('requires_review'))
+    return (not row.get('user_preference'),row.get('evidence_status')=='sparse_candidate',
+            row.get('pair_reservation',{}).get('priority_tier',1),-row['score'],
+            sparse_lane,-row['games'],row['champion'],row['role'])
 
 
 def role_preferences(snapshot):
@@ -37,9 +36,10 @@ def annotate_lane_support(rows,snapshot,enemies,minimum):
             evidence=snapshot.enemy_evidence(role,row['champion'],role,opponent)
             enough=evidence['games']>=minimum
             info={**evidence,'role':role,'opponent':opponent,'requires_review':not enough,
+                'losses':evidence['games']-evidence['wins'],'minimum_games':minimum,
                 'status':'observed_lane' if enough else 'insufficient_lane',
                 'ranking_confidence_bound':evidence['ci95_wilson'][0],
-                'ranking_basis':'adequate_lane_sample_tier_then_original_score_wilson_display_only',
+                'ranking_basis':'score_then_lane_sample_tiebreak_wilson_display_only',
                 'version':LANE_REVIEW_VERSION,'assignment_source':'current_draft_role_not_inferred_counter'}
             if not enough:
                 info['reason']=(f"Đối thủ cùng vị trí đã lộ: {opponent} ({role}); kèo này có "

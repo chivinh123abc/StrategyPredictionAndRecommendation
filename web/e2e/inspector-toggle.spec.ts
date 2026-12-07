@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test'
 
 test('explanation appears only after selection and supports close, reopen and deselect', async ({page}) => {
-  await page.goto('/')
+  await page.goto('/#pro')
   const candidate=page.getByTestId('candidate-0')
   const inspector=page.getByRole('complementary',{name:'Bằng chứng gợi ý'})
   await expect(candidate).toBeVisible()

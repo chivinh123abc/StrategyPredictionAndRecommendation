@@ -43,6 +43,9 @@ def load_dotenv_custom(env_path):
 
 load_dotenv_custom(os.path.join(BASE_DIR, ".env"))
 
+def pandascore_token():
+    return os.environ.get("PANDASCORE_TOKEN", "").strip()
+
 # 5. Biến Riot API & Cấu hình máy chủ
 RIOT_API_KEY = os.getenv("RIOT_API_KEY", "").strip()
 # Offline cleaning/analysis does not need an API key. The crawler validates it.

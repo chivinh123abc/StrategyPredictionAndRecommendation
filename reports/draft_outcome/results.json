@@ -1,0 +1,38 @@
+{
+  "cutoff": "2026-10-15T18:16:33+00:00",
+  "training": 2884,
+  "test": 98,
+  "opening_agreement": {
+    "games": 58,
+    "winner_more": 29,
+    "loser_more": 19,
+    "equal": 10
+  },
+  "excluded_incomplete_picks": 0,
+  "blue_wins": 56,
+  "metrics": {
+    "teams": {
+      "log_loss": 0.6137581616680423,
+      "brier": 0.21268179268642237,
+      "accuracy": 0.6020408163265306
+    },
+    "opening_bans": {
+      "log_loss": 0.6117755038134391,
+      "brier": 0.21046354034234155,
+      "accuracy": 0.7040816326530612,
+      "paired_delta_logloss_day_bootstrap_ci95": [
+        -0.04571553628942397,
+        0.05122420217661364
+      ]
+    },
+    "full": {
+      "log_loss": 0.6240198074363732,
+      "brier": 0.2164311397701702,
+      "accuracy": 0.673469387755102,
+      "paired_delta_logloss_day_bootstrap_ci95": [
+        -0.05534754375236683,
+        0.0865419077358901
+      ]
+    }
+  }
+}

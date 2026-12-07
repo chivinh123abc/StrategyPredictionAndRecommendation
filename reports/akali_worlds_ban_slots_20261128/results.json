@@ -1,0 +1,779 @@
+{
+  "scope_summaries": {
+    "all_pro": {
+      "games": 3000,
+      "akali_ban_games": 593,
+      "slots": {
+        "1": 85,
+        "2": 89,
+        "3": 131,
+        "4": 167,
+        "5": 121
+      },
+      "phase1": 305,
+      "phase2": 288,
+      "date_min": "2025-05-10 08:12:35",
+      "date_max": "2026-11-14 23:18:11"
+    },
+    "worlds_all": {
+      "games": 206,
+      "akali_ban_games": 46,
+      "slots": {
+        "1": 10,
+        "2": 7,
+        "3": 8,
+        "4": 8,
+        "5": 13
+      },
+      "phase1": 25,
+      "phase2": 21,
+      "date_min": "2025-09-25 09:14:03",
+      "date_max": "2026-11-14 23:18:11"
+    },
+    "worlds_2025": {
+      "games": 96,
+      "akali_ban_games": 5,
+      "slots": {
+        "1": 0,
+        "2": 1,
+        "3": 2,
+        "4": 0,
+        "5": 2
+      },
+      "phase1": 3,
+      "phase2": 2,
+      "date_min": "2025-09-25 09:14:03",
+      "date_max": "2025-11-09 11:31:30"
+    },
+    "worlds_2026": {
+      "games": 110,
+      "akali_ban_games": 41,
+      "slots": {
+        "1": 10,
+        "2": 6,
+        "3": 6,
+        "4": 8,
+        "5": 11
+      },
+      "phase1": 22,
+      "phase2": 19,
+      "date_min": "2026-09-17 09:11:42",
+      "date_max": "2026-11-14 23:18:11"
+    },
+    "worlds_2026_patch16.20": {
+      "games": 98,
+      "akali_ban_games": 35,
+      "slots": {
+        "1": 8,
+        "2": 5,
+        "3": 3,
+        "4": 8,
+        "5": 11
+      },
+      "phase1": 16,
+      "phase2": 19,
+      "date_min": "2026-10-15 18:16:33",
+      "date_max": "2026-11-14 23:18:11"
+    }
+  },
+  "teams_worlds_2026": {
+    "Gen.G": {
+      "games_played": 15,
+      "akali_ban_games": 3,
+      "slots": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 1,
+        "5": 2
+      },
+      "cases": [
+        {
+          "gameid": "LOLTMNT02_482599",
+          "date": "2026-10-24 22:24:48",
+          "league": "WLDs",
+          "patch": "16.20",
+          "team": "Gen.G",
+          "opponent": "Hanwha Life Esports",
+          "side": "Red",
+          "team_ban_slot": 5,
+          "phase": 2
+        },
+        {
+          "gameid": "LOLTMNT02_488039",
+          "date": "2026-11-04 23:54:13",
+          "league": "WLDs",
+          "patch": "16.20",
+          "team": "Gen.G",
+          "opponent": "LYON",
+          "side": "Blue",
+          "team_ban_slot": 4,
+          "phase": 2
+        },
+        {
+          "gameid": "LOLTMNT02_487406",
+          "date": "2026-11-14 20:59:30",
+          "league": "WLDs",
+          "patch": "16.20",
+          "team": "Gen.G",
+          "opponent": "Bilibili Gaming",
+          "side": "Blue",
+          "team_ban_slot": 5,
+          "phase": 2
+        }
+      ],
+      "opponent_bans_against_team": {
+        "akali_ban_games": 4,
+        "slots": {
+          "1": 2,
+          "2": 1,
+          "3": 0,
+          "4": 0,
+          "5": 1
+        },
+        "cases": [
+          {
+            "gameid": "LOLTMNT02_482793",
+            "date": "2026-10-25 20:59:32",
+            "league": "WLDs",
+            "patch": "16.20",
+            "team": "LYON",
+            "opponent": "Gen.G",
+            "side": "Blue",
+            "team_ban_slot": 2,
+            "phase": 1
+          },
+          {
+            "gameid": "LOLTMNT02_488030",
+            "date": "2026-11-04 22:13:57",
+            "league": "WLDs",
+            "patch": "16.20",
+            "team": "LYON",
+            "opponent": "Gen.G",
+            "side": "Red",
+            "team_ban_slot": 1,
+            "phase": 1
+          },
+          {
+            "gameid": "LOLTMNT02_488033",
+            "date": "2026-11-04 23:06:05",
+            "league": "WLDs",
+            "patch": "16.20",
+            "team": "LYON",
+            "opponent": "Gen.G",
+            "side": "Red",
+            "team_ban_slot": 1,
+            "phase": 1
+          },
+          {
+            "gameid": "LOLTMNT02_488209",
+            "date": "2026-11-07 23:09:39",
+            "league": "WLDs",
+            "patch": "16.20",
+            "team": "Invictus Gaming",
+            "opponent": "Gen.G",
+            "side": "Red",
+            "team_ban_slot": 5,
+            "phase": 2
+          }
+        ]
+      }
+    },
+    "T1": {
+      "games_played": 13,
+      "akali_ban_games": 3,
+      "slots": {
+        "1": 0,
+        "2": 2,
+        "3": 0,
+        "4": 0,
+        "5": 1
+      },
+      "cases": [
+        {
+          "gameid": "LOLTMNT02_487158",
+          "date": "2026-11-06 23:15:40",
+          "league": "WLDs",
+          "patch": "16.20",
+          "team": "T1",
+          "opponent": "Karmine Corp",
+          "side": "Red",
+          "team_ban_slot": 2,
+          "phase": 1
+        },
+        {
+          "gameid": "LOLTMNT02_487168",
+          "date": "2026-11-07 00:03:15",
+          "league": "WLDs",
+          "patch": "16.20",
+          "team": "T1",
+          "opponent": "Karmine Corp",
+          "side": "Red",
+          "team_ban_slot": 5,
+          "phase": 2
+        },
+        {
+          "gameid": "LOLTMNT02_487172",
+          "date": "2026-11-07 01:06:38",
+          "league": "WLDs",
+          "patch": "16.20",
+          "team": "T1",
+          "opponent": "Karmine Corp",
+          "side": "Red",
+          "team_ban_slot": 2,
+          "phase": 1
+        }
+      ],
+      "opponent_bans_against_team": {
+        "akali_ban_games": 2,
+        "slots": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 1,
+          "5": 1
+        },
+        "cases": [
+          {
+            "gameid": "LOLTMNT02_482325",
+            "date": "2026-10-23 23:21:10",
+            "league": "WLDs",
+            "patch": "16.20",
+            "team": "LØS",
+            "opponent": "T1",
+            "side": "Blue",
+            "team_ban_slot": 5,
+            "phase": 2
+          },
+          {
+            "gameid": "LOLTMNT02_482606",
+            "date": "2026-10-24 23:19:46",
+            "league": "WLDs",
+            "patch": "16.20",
+            "team": "Dplus Kia",
+            "opponent": "T1",
+            "side": "Blue",
+            "team_ban_slot": 4,
+            "phase": 2
+          }
+        ]
+      }
+    }
+  },
+  "worlds_occurrences": [
+    {
+      "gameid": "LOLTMNT01_297767",
+      "date": "2025-10-15 11:28:12",
+      "league": "WLDs",
+      "patch": "15.20",
+      "team": "Top Esports",
+      "opponent": "G2 Esports",
+      "side": "Red",
+      "team_ban_slot": 5,
+      "phase": 2
+    },
+    {
+      "gameid": "LOLTMNT01_296903",
+      "date": "2025-10-16 05:12:25",
+      "league": "WLDs",
+      "patch": "15.20",
+      "team": "FlyQuest",
+      "opponent": "Vivo Keyd Stars",
+      "side": "Red",
+      "team_ban_slot": 3,
+      "phase": 1
+    },
+    {
+      "gameid": "LOLTMNT01_299677",
+      "date": "2025-10-19 10:40:16",
+      "league": "WLDs",
+      "patch": "15.20",
+      "team": "PSG Talon",
+      "opponent": "Vivo Keyd Stars",
+      "side": "Blue",
+      "team_ban_slot": 3,
+      "phase": 1
+    },
+    {
+      "gameid": "LOLTMNT01_299686",
+      "date": "2025-10-19 11:26:31",
+      "league": "WLDs",
+      "patch": "15.20",
+      "team": "PSG Talon",
+      "opponent": "Vivo Keyd Stars",
+      "side": "Blue",
+      "team_ban_slot": 2,
+      "phase": 1
+    },
+    {
+      "gameid": "LOLTMNT01_303219",
+      "date": "2025-10-31 11:04:15",
+      "league": "WLDs",
+      "patch": "15.20",
+      "team": "T1",
+      "opponent": "Anyone's Legend",
+      "side": "Red",
+      "team_ban_slot": 5,
+      "phase": 2
+    },
+    {
+      "gameid": "13506-13506_game_3",
+      "date": "2026-09-17 11:11:25",
+      "league": "WLDs",
+      "patch": "16.17",
+      "team": "Invictus Gaming",
+      "opponent": "Top Esports",
+      "side": "Red",
+      "team_ban_slot": 1,
+      "phase": 1
+    },
+    {
+      "gameid": "13506-13506_game_4",
+      "date": "2026-09-17 12:10:40",
+      "league": "WLDs",
+      "patch": "16.17",
+      "team": "Invictus Gaming",
+      "opponent": "Top Esports",
+      "side": "Red",
+      "team_ban_slot": 2,
+      "phase": 1
+    },
+    {
+      "gameid": "13507-13507_game_1",
+      "date": "2026-09-18 09:12:27",
+      "league": "WLDs",
+      "patch": "16.17",
+      "team": "Team WE",
+      "opponent": "JD Gaming",
+      "side": "Blue",
+      "team_ban_slot": 3,
+      "phase": 1
+    },
+    {
+      "gameid": "13507-13507_game_2",
+      "date": "2026-09-18 10:10:28",
+      "league": "WLDs",
+      "patch": "16.17",
+      "team": "Team WE",
+      "opponent": "JD Gaming",
+      "side": "Red",
+      "team_ban_slot": 3,
+      "phase": 1
+    },
+    {
+      "gameid": "13507-13507_game_3",
+      "date": "2026-09-18 10:55:45",
+      "league": "WLDs",
+      "patch": "16.17",
+      "team": "JD Gaming",
+      "opponent": "Team WE",
+      "side": "Red",
+      "team_ban_slot": 1,
+      "phase": 1
+    },
+    {
+      "gameid": "13507-13507_game_4",
+      "date": "2026-09-18 11:51:26",
+      "league": "WLDs",
+      "patch": "16.17",
+      "team": "JD Gaming",
+      "opponent": "Team WE",
+      "side": "Blue",
+      "team_ban_slot": 3,
+      "phase": 1
+    },
+    {
+      "gameid": "LOLTMNT02_479621",
+      "date": "2026-10-15 18:16:33",
+      "league": "WLDs",
+      "patch": "16.20",
+      "team": "Cloud9",
+      "opponent": "Karmine Corp",
+      "side": "Red",
+      "team_ban_slot": 5,
+      "phase": 2
+    },
+    {
+      "gameid": "LOLTMNT02_478715",
+      "date": "2026-10-15 23:11:16",
+      "league": "WLDs",
+      "patch": "16.20",
+      "team": "MVK Esports",
+      "opponent": "FURIA",
+      "side": "Blue",
+      "team_ban_slot": 3,
+      "phase": 1
+    },
+    {
+      "gameid": "LOLTMNT02_478718",
+      "date": "2026-10-16 00:06:03",
+      "league": "WLDs",
+      "patch": "16.20",
+      "team": "MVK Esports",
+      "opponent": "FURIA",
+      "side": "Blue",
+      "team_ban_slot": 3,
+      "phase": 1
+    },
+    {
+      "gameid": "LOLTMNT02_480078",
+      "date": "2026-10-16 20:53:42",
+      "league": "WLDs",
+      "patch": "16.20",
+      "team": "Cloud9",
+      "opponent": "FURIA",
+      "side": "Red",
+      "team_ban_slot": 5,
+      "phase": 2
+    },
+    {
+      "gameid": "LOLTMNT02_481268",
+      "date": "2026-10-17 18:14:21",
+      "league": "WLDs",
+      "patch": "16.20",
+      "team": "MVK Esports",
+      "opponent": "FURIA",
+      "side": "Blue",
+      "team_ban_slot": 4,
+      "phase": 2
+    },
+    {
+      "gameid": "LOLTMNT02_481282",
+      "date": "2026-10-17 19:06:09",
+      "league": "WLDs",
+      "patch": "16.20",
+      "team": "MVK Esports",
+      "opponent": "FURIA",
+      "side": "Blue",
+      "team_ban_slot": 1,
+      "phase": 1
+    },
+    {
+      "gameid": "LOLTMNT02_481308",
+      "date": "2026-10-17 20:50:48",
+      "league": "WLDs",
+      "patch": "16.20",
+      "team": "MVK Esports",
+      "opponent": "FURIA",
+      "side": "Blue",
+      "team_ban_slot": 2,
+      "phase": 1
+    },
+    {
+      "gameid": "LOLTMNT02_483314",
+      "date": "2026-10-23 18:23:03",
+      "league": "WLDs",
+      "patch": "16.20",
+      "team": "Hanwha Life Esports",
+      "opponent": "Top Esports",
+      "side": "Red",
+      "team_ban_slot": 3,
+      "phase": 1
+    },
+    {
+      "gameid": "LOLTMNT02_482313",
+      "date": "2026-10-23 22:17:20",
+      "league": "WLDs",
+      "patch": "16.20",
+      "team": "Team Liquid",
+      "opponent": "CTBC Flying Oyster",
+      "side": "Blue",
+      "team_ban_slot": 1,
+      "phase": 1
+    },
+    {
+      "gameid": "LOLTMNT02_482325",
+      "date": "2026-10-23 23:21:10",
+      "league": "WLDs",
+      "patch": "16.20",
+      "team": "LØS",
+      "opponent": "T1",
+      "side": "Blue",
+      "team_ban_slot": 5,
+      "phase": 2
+    },
+    {
+      "gameid": "LOLTMNT02_482539",
+      "date": "2026-10-24 17:11:10",
+      "league": "WLDs",
+      "patch": "16.20",
+      "team": "Anyone's Legend",
+      "opponent": "Top Esports",
+      "side": "Red",
+      "team_ban_slot": 1,
+      "phase": 1
+    },
+    {
+      "gameid": "LOLTMNT02_482570",
+      "date": "2026-10-24 19:07:24",
+      "league": "WLDs",
+      "patch": "16.20",
+      "team": "LØS",
+      "opponent": "G2 Esports",
+      "side": "Blue",
+      "team_ban_slot": 4,
+      "phase": 2
+    },
+    {
+      "gameid": "LOLTMNT02_482599",
+      "date": "2026-10-24 22:24:48",
+      "league": "WLDs",
+      "patch": "16.20",
+      "team": "Gen.G",
+      "opponent": "Hanwha Life Esports",
+      "side": "Red",
+      "team_ban_slot": 5,
+      "phase": 2
+    },
+    {
+      "gameid": "LOLTMNT02_482606",
+      "date": "2026-10-24 23:19:46",
+      "league": "WLDs",
+      "patch": "16.20",
+      "team": "Dplus Kia",
+      "opponent": "T1",
+      "side": "Blue",
+      "team_ban_slot": 4,
+      "phase": 2
+    },
+    {
+      "gameid": "LOLTMNT02_483716",
+      "date": "2026-10-25 20:10:09",
+      "league": "WLDs",
+      "patch": "16.20",
+      "team": "Dplus Kia",
+      "opponent": "Movistar KOI",
+      "side": "Blue",
+      "team_ban_slot": 5,
+      "phase": 2
+    },
+    {
+      "gameid": "LOLTMNT02_482793",
+      "date": "2026-10-25 20:59:32",
+      "league": "WLDs",
+      "patch": "16.20",
+      "team": "LYON",
+      "opponent": "Gen.G",
+      "side": "Blue",
+      "team_ban_slot": 2,
+      "phase": 1
+    },
+    {
+      "gameid": "LOLTMNT02_486192",
+      "date": "2026-10-28 23:50:17",
+      "league": "WLDs",
+      "patch": "16.20",
+      "team": "Invictus Gaming",
+      "opponent": "LYON",
+      "side": "Red",
+      "team_ban_slot": 1,
+      "phase": 1
+    },
+    {
+      "gameid": "LOLTMNT02_486309",
+      "date": "2026-10-29 20:59:39",
+      "league": "WLDs",
+      "patch": "16.20",
+      "team": "Karmine Corp",
+      "opponent": "CTBC Flying Oyster",
+      "side": "Red",
+      "team_ban_slot": 4,
+      "phase": 2
+    },
+    {
+      "gameid": "LOLTMNT02_486325",
+      "date": "2026-10-29 22:38:25",
+      "league": "WLDs",
+      "patch": "16.20",
+      "team": "Bilibili Gaming",
+      "opponent": "Top Esports",
+      "side": "Blue",
+      "team_ban_slot": 1,
+      "phase": 1
+    },
+    {
+      "gameid": "LOLTMNT02_485267",
+      "date": "2026-10-29 23:26:44",
+      "league": "WLDs",
+      "patch": "16.20",
+      "team": "Top Esports",
+      "opponent": "Bilibili Gaming",
+      "side": "Red",
+      "team_ban_slot": 4,
+      "phase": 2
+    },
+    {
+      "gameid": "LOLTMNT02_486341",
+      "date": "2026-10-30 00:24:51",
+      "league": "WLDs",
+      "patch": "16.20",
+      "team": "Bilibili Gaming",
+      "opponent": "Top Esports",
+      "side": "Red",
+      "team_ban_slot": 1,
+      "phase": 1
+    },
+    {
+      "gameid": "LOLTMNT02_485368",
+      "date": "2026-10-30 21:02:47",
+      "league": "WLDs",
+      "patch": "16.20",
+      "team": "Team Liquid",
+      "opponent": "LØS",
+      "side": "Red",
+      "team_ban_slot": 5,
+      "phase": 2
+    },
+    {
+      "gameid": "LOLTMNT02_485371",
+      "date": "2026-10-30 22:00:49",
+      "league": "WLDs",
+      "patch": "16.20",
+      "team": "Team Liquid",
+      "opponent": "LØS",
+      "side": "Blue",
+      "team_ban_slot": 4,
+      "phase": 2
+    },
+    {
+      "gameid": "LOLTMNT02_486481",
+      "date": "2026-10-31 00:02:38",
+      "league": "WLDs",
+      "patch": "16.20",
+      "team": "Hanwha Life Esports",
+      "opponent": "G2 Esports",
+      "side": "Blue",
+      "team_ban_slot": 4,
+      "phase": 2
+    },
+    {
+      "gameid": "LOLTMNT02_486571",
+      "date": "2026-10-31 23:05:06",
+      "league": "WLDs",
+      "patch": "16.20",
+      "team": "Hanwha Life Esports",
+      "opponent": "Bilibili Gaming",
+      "side": "Red",
+      "team_ban_slot": 2,
+      "phase": 1
+    },
+    {
+      "gameid": "LOLTMNT02_485710",
+      "date": "2026-11-04 00:16:00",
+      "league": "WLDs",
+      "patch": "16.20",
+      "team": "Invictus Gaming",
+      "opponent": "Top Esports",
+      "side": "Red",
+      "team_ban_slot": 5,
+      "phase": 2
+    },
+    {
+      "gameid": "LOLTMNT05_234191",
+      "date": "2026-11-04 02:20:22",
+      "league": "WLDs",
+      "patch": "16.20",
+      "team": "Invictus Gaming",
+      "opponent": "Top Esports",
+      "side": "Blue",
+      "team_ban_slot": 5,
+      "phase": 2
+    },
+    {
+      "gameid": "LOLTMNT02_488030",
+      "date": "2026-11-04 22:13:57",
+      "league": "WLDs",
+      "patch": "16.20",
+      "team": "LYON",
+      "opponent": "Gen.G",
+      "side": "Red",
+      "team_ban_slot": 1,
+      "phase": 1
+    },
+    {
+      "gameid": "LOLTMNT02_488033",
+      "date": "2026-11-04 23:06:05",
+      "league": "WLDs",
+      "patch": "16.20",
+      "team": "LYON",
+      "opponent": "Gen.G",
+      "side": "Red",
+      "team_ban_slot": 1,
+      "phase": 1
+    },
+    {
+      "gameid": "LOLTMNT02_488039",
+      "date": "2026-11-04 23:54:13",
+      "league": "WLDs",
+      "patch": "16.20",
+      "team": "Gen.G",
+      "opponent": "LYON",
+      "side": "Blue",
+      "team_ban_slot": 4,
+      "phase": 2
+    },
+    {
+      "gameid": "LOLTMNT02_487158",
+      "date": "2026-11-06 23:15:40",
+      "league": "WLDs",
+      "patch": "16.20",
+      "team": "T1",
+      "opponent": "Karmine Corp",
+      "side": "Red",
+      "team_ban_slot": 2,
+      "phase": 1
+    },
+    {
+      "gameid": "LOLTMNT02_487168",
+      "date": "2026-11-07 00:03:15",
+      "league": "WLDs",
+      "patch": "16.20",
+      "team": "T1",
+      "opponent": "Karmine Corp",
+      "side": "Red",
+      "team_ban_slot": 5,
+      "phase": 2
+    },
+    {
+      "gameid": "LOLTMNT02_487172",
+      "date": "2026-11-07 01:06:38",
+      "league": "WLDs",
+      "patch": "16.20",
+      "team": "T1",
+      "opponent": "Karmine Corp",
+      "side": "Red",
+      "team_ban_slot": 2,
+      "phase": 1
+    },
+    {
+      "gameid": "LOLTMNT02_488209",
+      "date": "2026-11-07 23:09:39",
+      "league": "WLDs",
+      "patch": "16.20",
+      "team": "Invictus Gaming",
+      "opponent": "Gen.G",
+      "side": "Red",
+      "team_ban_slot": 5,
+      "phase": 2
+    },
+    {
+      "gameid": "LOLTMNT02_487406",
+      "date": "2026-11-14 20:59:30",
+      "league": "WLDs",
+      "patch": "16.20",
+      "team": "Gen.G",
+      "opponent": "Bilibili Gaming",
+      "side": "Blue",
+      "team_ban_slot": 5,
+      "phase": 2
+    }
+  ],
+  "db_sha256": "20e3d9739b271283f35a1ba33f345e3593bafe4e31212906d35939d91b2f740c",
+  "raw_clean_occurrences_match": true,
+  "slot_interpretation": "ban1..5 are each team's own slots; not global action numbers.",
+  "limits": [
+    "No action-by-action VOD verification of historical global timing.",
+    "Observed slot frequencies are descriptive, not proof of optimal bans.",
+    "Year/patch/league scopes must stay separate. No production scoring change."
+  ]
+}

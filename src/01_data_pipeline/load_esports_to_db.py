@@ -28,12 +28,8 @@ from typing import Optional, Tuple, Dict, Any
 try:
     from src.config.settings import (
         BASE_DIR,
-        DATA_DIR,
-        RAW_DATA_DIR,
-        DATABASE_DIR,
         OUTPUT_DB,
         get_active_esports_file,
-        ESPORTS_SEASON,
     )
 except ImportError:
     # Fallback nếu chạy trực tiếp script từ thư mục bất kỳ
@@ -43,12 +39,8 @@ except ImportError:
     sys.path.insert(0, BASE_DIR)
     from src.config.settings import (
         BASE_DIR,
-        DATA_DIR,
-        RAW_DATA_DIR,
-        DATABASE_DIR,
         OUTPUT_DB,
         get_active_esports_file,
-        ESPORTS_SEASON,
     )
 
 

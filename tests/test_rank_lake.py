@@ -56,7 +56,7 @@ class RankLakeTests(unittest.TestCase):
             RankLake(ROOT/'data/database/lol_live_data.db',self.policy)
 
     def test_queue_identity_and_atomic_ingestion(self):
-        job=self.job()
+        self.job()
         self.assertEqual(self.lake.enqueue('KR_123','kr','asia'),0)
         with self.assertRaises(ValueError):
             self.lake.persist_result('KR_123',{'status':'accepted'},self.at.isoformat(),[{}]*9)
@@ -278,6 +278,37 @@ class RankLakeTests(unittest.TestCase):
             _,fresh=fetch_snapshot(self.lake,individual,'kr',{'puuid':'member'},self.at.timestamp()+10,self.raw)
         self.assertTrue(fresh)
         self.assertEqual(individual.get.call_count,1)
+
+    def test_per_host_rate_limit_does_not_block_independent_routing_buckets(self):
+        transport=Mock();resp=Mock(status_code=200);resp.json.return_value={'ok':True}
+        transport.get.return_value=resp;sleeps=[]
+        c=RiotClient('dummy',session=transport,sleep=sleeps.append,min_interval=1.25)
+        c.get('asia','/a');c.get('europe','/b');c.get('americas','/c');c.get('sea','/d')
+        self.assertEqual(sleeps,[])
+        c.get('asia','/e')
+        self.assertEqual(len(sleeps),1);self.assertGreater(sleeps[0],0)
+
+    def test_qualify_stops_fetching_after_first_below_floor_participant(self):
+        client=Mock()
+        def get(host,path,params=None):
+            if '/entries/by-puuid/' in path:
+                return [{'queueType':'RANKED_SOLO_5x5','tier':'DIAMOND','rank':'I','leaguePoints':50}]
+            return self.d
+        client.get.side_effect=get
+        with patch('update_rank_evidence.now',return_value=self.at):
+            status,fresh=process_job(self.lake,client,self.job(),self.policy,self.raw)
+        self.assertEqual(status,'rejected')
+        self.assertEqual(fresh,1)
+        self.assertEqual(client.get.call_count,2)  # 1 detail + 1 snapshot, 0 timeline
+
+    def test_next_job_skips_dry_seed_instead_of_stopping_idle(self):
+        self.lake.add_seed('kr','seed-a','CHALLENGER','fixture',self.at.isoformat())
+        self.lake.add_seed('kr','seed-b','CHALLENGER','fixture',self.at.isoformat())
+        client=Mock();client.get.side_effect=[[],['KR_999']]
+        job=next_job(self.lake,client,{'kr':'asia'},self.policy)
+        self.assertIsNotNone(job)
+        self.assertEqual(job['match_id'],'KR_999')
+        self.assertEqual(client.get.call_count,2)
 
 
 if __name__=='__main__': unittest.main()

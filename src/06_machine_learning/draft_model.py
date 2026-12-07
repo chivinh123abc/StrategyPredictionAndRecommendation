@@ -16,38 +16,15 @@ Phương pháp & Kỹ thuật:
 """
 
 import sys
-import os
 import argparse
 import pickle
-import sqlite3
 import warnings
 from pathlib import Path
 from datetime import datetime
 
 import numpy as np
 import pandas as pd
-from sklearn.model_selection import StratifiedKFold, cross_validate, train_test_split
-from sklearn.linear_model import LogisticRegression
-from sklearn.ensemble import RandomForestClassifier, VotingClassifier
-from sklearn.neural_network import MLPClassifier
-from sklearn.metrics import (
-    accuracy_score, roc_auc_score, log_loss, f1_score,
-    precision_score, recall_score, brier_score_loss, classification_report
-)
 from sklearn.preprocessing import StandardScaler
-
-# Import XGBoost / LightGBM if available
-try:
-    from xgboost import XGBClassifier
-    HAS_XGB = True
-except ImportError:
-    HAS_XGB = False
-
-try:
-    from lightgbm import LGBMClassifier
-    HAS_LGB = True
-except ImportError:
-    HAS_LGB = False
 
 warnings.filterwarnings('ignore')
 
@@ -390,8 +367,8 @@ class LolDraftPredictionSystem:
             raise ValueError('Unknown or duplicate champion')
         row_dict = {}
         for pos in POSITIONS:
-            row_dict[f'blue_{pos}'] = blue_team.get(pos, 'Aatrox')
-            row_dict[f'red_{pos}'] = red_team.get(pos, 'Renekton')
+            row_dict[f'blue_{pos}'] = blue_team[pos]
+            row_dict[f'red_{pos}'] = red_team[pos]
         row_dict['blue_win'] = 0  # Placeholder
         row_dict['league'] = region
 
@@ -428,52 +405,11 @@ class LolDraftPredictionSystem:
         }
 
 
-def remove_vietnamese_accents(text: str) -> str:
-    """Loại bỏ dấu tiếng Việt sinh ra do gõ Telex nhầm."""
-    import unicodedata
-    nfkd_form = unicodedata.normalize('NFKD', text)
-    return "".join([c for c in nfkd_form if not unicodedata.combining(c)])
-
-
 def normalize_champion_name(raw_name: str, valid_champions: list) -> str:
-    """Chuẩn hóa tên tướng: xử lý viết thường, bỏ khoảng trắng/ký tự lạ/dấu telex và fuzzy match."""
-    cleaned = raw_name.strip()
-    # 1. Khớp chính xác
-    for c in valid_champions:
-        if c.lower() == cleaned.lower():
-            return c
-    
-    # 2. Xóa khoảng trắng, dấu nháy và dấu telex
-    no_accents = remove_vietnamese_accents(cleaned)
-    simplified_input = no_accents.lower().replace(" ", "").replace("'", "").replace(".", "")
-    
-    for c in valid_champions:
-        sim_c = c.lower().replace(" ", "").replace("'", "").replace(".", "")
-        if sim_c == simplified_input:
-            return c
-            
-    # 3. Bảng ánh xạ các lỗi chính tả / tên viết tắt / telex phổ biến
-    alias_map = {
-        'leesin': 'Lee Sin', 'lessin': 'Lee Sin', 'lein': 'Lee Sin', 'caitlynm': 'Caitlyn', 'cait': 'Caitlyn',
-        'scarner': 'Skarner', 'vicktor': 'Viktor', 'viktor': 'Viktor', 'alista': 'Alistar', 'alistar': 'Alistar',
-        'kam': 'Karma', 'kama': 'Karma', 'karma': 'Karma', 'locke': 'Corki', 'corki': 'Corki',
-        'oriana': 'Orianna', 'orianna': 'Orianna', 'wukong': 'Wukong', 'monkey': 'Wukong', 'monkeyking': 'Wukong',
-        'kaisa': 'Kai\'Sa', 'ksante': 'K\'Sante', 'ambesa': 'Ambessa', 'anie': 'Annie', 'annie': 'Annie',
-        'rayze': 'Ryze', 'ynara': 'Yunara', 'yunara': 'Yunara', 'tf': 'Twisted Fate', 'asol': 'Aurelion Sol',
-        'j4': 'Jarvan IV', 'jarvan': 'Jarvan IV', 'morde': 'Mordekaiser', 'renata': 'Renata Glasc',
-        'tahm': 'Tahm Kench', 'tk': 'Tahm Kench', 'blitz': 'Blitzcrank', 'naut': 'Nautilus',
-        'heca': 'Hecarim', 'kata': 'Katarina', 'yi': 'Master Yi', 'ez': 'Ezreal', 'mf': 'Miss Fortune', 'gp': 'Gangplank'
-    }
-    if simplified_input in alias_map and alias_map[simplified_input] in valid_champions:
-        return alias_map[simplified_input]
-
-    # 4. Tìm kiếm chuỗi con tương đồng
-    for c in valid_champions:
-        sim_c = c.lower().replace(" ", "").replace("'", "").replace(".", "")
-        if simplified_input in sim_c or sim_c in simplified_input:
-            return c
-
-    return cleaned
+    from champion_profiles import canonical_name
+    raw = raw_name.strip()
+    exact = {c.casefold():c for c in valid_champions}
+    return exact.get(raw.casefold(), canonical_name(raw))
 
 
 def parse_args():
@@ -481,8 +417,8 @@ def parse_args():
     parser.add_argument("--train", action="store_true", help="Huấn luyện và đánh giá toàn bộ mô hình")
     parser.add_argument("--predict", action="store_true", help="Chạy suy luận dự đoán với đội hình chỉ định")
     parser.add_argument("--region", type=str, default="ALL", help="Khu vực / Giải đấu: ALL, LCK, LPL, LCP, WLDS (CKTG), MSI, EWC, INTERNATIONAL")
-    parser.add_argument("--blue", type=str, default="Aatrox,Vi,Ahri,Kai'Sa,Nautilus", help="Danh sách 5 tướng Phe Xanh (top,jng,mid,bot,sup)")
-    parser.add_argument("--red", type=str, default="Renekton,Sejuani,Syndra,Ezreal,Leona", help="Danh sách 5 tướng Phe Đỏ (top,jng,mid,bot,sup)")
+    parser.add_argument("--blue", type=str, help="Danh sách 5 tướng Phe Xanh (top,jng,mid,bot,sup)")
+    parser.add_argument("--red", type=str, help="Danh sách 5 tướng Phe Đỏ (top,jng,mid,bot,sup)")
     return parser.parse_args()
 
 
@@ -490,6 +426,8 @@ if __name__ == "__main__":
     args = parse_args()
 
     if args.predict:
+        if not args.blue or not args.red:
+            raise SystemExit("--predict requires --blue and --red")
         system = LolDraftPredictionSystem.load_model()
         valid_champs = list(system.fe.champ_vocab.keys())
 

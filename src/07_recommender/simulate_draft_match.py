@@ -9,10 +9,10 @@ from itertools import combinations
 PROJECT_ROOT=Path(__file__).resolve().parents[2]
 sys.path[:0]=[str(PROJECT_ROOT),str(PROJECT_ROOT/'src/06_machine_learning'),str(Path(__file__).resolve().parent)]
 from recommender_engine import RecommenderEngine, normalize_region_code
-from draft_advisor import DraftAdvisor, AdvisorPolicy, ROLES, role_key, DISPLAY_ROLES
+from draft_advisor import DraftAdvisor, AdvisorPolicy, ROLES, role_key
 from draft_meta import MetaPolicy
-from pair_reservation import reserve_pairs,PAIR_SAFETY_VERSION
-from draft_safety import annotate_lane_support,lane_support_priority,LANE_REVIEW_VERSION
+from pair_reservation import reserve_pairs,concentrated_ban_score,PAIR_SAFETY_VERSION
+from draft_safety import annotate_lane_support,pick_order_key,LANE_REVIEW_VERSION
 
 # Presets are editable demo rosters, not a live roster service.
 TEAM_PRESETS = {
@@ -27,7 +27,7 @@ TEAM_PRESETS = {
     "CHALLENGER": {'top': 'Ẩn Danh Top', 'jng': 'Ẩn Danh Rừng', 'mid': 'Ẩn Danh Mid', 'bot': 'Ẩn Danh AD', 'sup': 'Ẩn Danh SP'}
 }
 
-LANE_TITLE={'top':'Top','jng':'Rừng','mid':'Mid','bot':'Xạ thủ','sup':'Hỗ trợ'}
+LANE_TITLE={'top':'Top','jng':'Rừng','mid':'Mid','bot':'Đường dưới','sup':'Hỗ trợ'}
 
 
 def needs_tactical_review(choice,enemy_picks,allow_statistical_auto=False):
@@ -92,7 +92,7 @@ def roster_for(name):
     return dict(TEAM_PRESETS.get(name.upper(),{r:f'{name}_{r}' for r in ROLES}))
 
 
-def pick_candidates(advisor,state,side,roster,region,wishlist=None,only_role=None,pair_safety=False):
+def pick_candidates(advisor,state,side,roster,region,wishlist=None,only_role=None,pair_safety=False,role_goals=None,protect_options=False,prioritize_team=False):
     enemy='red' if side=='blue' else 'blue'
     requested_role=role_key(only_role) if only_role else None
     roles=ROLES if pair_safety else [requested_role] if requested_role else ROLES
@@ -100,13 +100,17 @@ def pick_candidates(advisor,state,side,roster,region,wishlist=None,only_role=Non
     all_rows=[]
     for role in roles:
         slot=('F' if side==state.first_side else 'S')+str(len(state.picks[side])+1)
+        planned=[c for c,r in (role_goals or {}).items() if r==role]
         rows=advisor.recommend_picks(role,state.picks[side],state.picks[enemy],state.unavailable,
-                                    roster.get(role),top_k=10000 if pair_safety and role in ['bot','sup'] else 5,
-                                    region=region,seeds=wishlist,draft_slot=slot)
+                                    roster.get(role),top_k=10000 if planned or (pair_safety and role in ['bot','sup']) else 5,
+                                    region=region,seeds=wishlist,draft_slot=slot,
+                                    **({'prioritize_team':True} if prioritize_team else {}))
+        if role_goals:
+            rows=[r for r in rows if role_goals.get(r['champion'],role)==role]
         for row in rows:
             row={**row,'role':role,'lane_title':LANE_TITLE[role],
                  'priority_pct':row['ranking_score'],'player':roster.get(role),
-                 'user_preference':row['champion'] in (wishlist or [])}
+                 'user_preference':row['champion'] in (planned or wishlist or [])}
             row['alternatives_same_role']=[{k:r[k] for k in ['champion','ranking_score','games','enemy_context_coverage',
                 'mechanical_counter_status','evidence_status']} for r in rows if r['champion']!=row['champion']][:3]
             all_rows.append(row)
@@ -118,9 +122,15 @@ def pick_candidates(advisor,state,side,roster,region,wishlist=None,only_role=Non
     # when every open role has an exposed opponent. A blind role is not treated
     # as automatically better than responding to a revealed lane.
     lane_order=bool(requested_role) or all(role in state.picks[enemy] for role in roles)
-    def ordering(r):return (not r['user_preference'],r.get('evidence_status')=='sparse_candidate',
-                           r.get('pair_reservation',{}).get('priority_tier',1),lane_support_priority(r,lane_order),
-                           -r['score'],-r['games'],r['champion'],r['role'])
+    if protect_options and pair_safety:
+        for row in all_rows:
+            adjusted=concentrated_ban_score(row)
+            if adjusted!=row['score']:
+                row['pair_reservation']['protected_score']=round(100*adjusted,2)
+    def ordering(r):
+        if protect_options and pair_safety:
+            return pick_order_key({**r,'score':concentrated_ban_score(r)},lane_order)
+        return pick_order_key(r,lane_order)
     all_rows.sort(key=ordering)
     if requested_role:return [r for r in all_rows if r['role']==requested_role][:5]
     result=[]
@@ -297,6 +307,10 @@ def run_pro_tournament_draft_simulation(blue_team_name='T1',red_team_name='GEN.G
         else:chosen=rows[0] if rows else None
         if chosen is None:
             print('Dừng: không có lựa chọn được dữ liệu hỗ trợ. Hãy chạy lại với khu vực rộng hơn hoặc chọn thủ công.');break
+        if action=='ban' and (auto or side!=user_side) and chosen.get('ban_evidence',{}).get('requires_review'):
+            manual_review={'turn':len(state.history)+1,'side':side,'candidate':chosen['champion'],
+                'reason':'depleted_partner_sparse_standalone','ban_evidence':chosen['ban_evidence']}
+            print('DỪNG TỰ BAN:',chosen['ban_evidence']['reason']);break
         if action=='pick' and (auto or side!=user_side) and needs_tactical_review(chosen,state.picks[enemy],allow_statistical_auto):
             manual_review={'turn':len(state.history)+1,'side':side,'role':chosen['role'],
                            'candidate':chosen['champion'],'reason':'insufficient_assigned_lane_support' if chosen.get('lane_review',{}).get('requires_review') else 'insufficient_pair_support' if chosen.get('pair_reservation',{}).get('requires_review') else 'no_supported_enemy_context_with_full_enemy_team',
@@ -309,7 +323,7 @@ def run_pro_tournament_draft_simulation(blue_team_name='T1',red_team_name='GEN.G
             break
         state.apply(side,action,chosen['champion'],chosen.get('role'))
         if forecast:state.history[-1]['next_action_forecast']=forecast
-        state.history[-1]['advice']={k:chosen[k] for k in ['score_kind','ranking_score','score_components','score_formula','base_priority','composition_lift','evidence_status','enemy_context_evidence','enemy_context_coverage','mechanical_counter_status','selection_basis','review_required','alternatives_same_role','denial_loss','ban_priority','cosine_similarity','games','historical','matchup','matchup_candidates','matchup_scope','same_role_supported_mass','matchup_source_comparison','composition_evidence','synergies','player_history','reasons','reason','draft_slot','meta_scope','contextual_score','pool_impact','enemy_pool_loss','own_pool_loss','own_access_cost','own_next_pick_before_enemy','fearless_locked_count','contextual_trace','contextual_policy'] if k in chosen}
+        state.history[-1]['advice']={k:chosen[k] for k in ['score_kind','ranking_score','score_components','score_formula','base_priority','composition_lift','evidence_status','enemy_context_evidence','enemy_context_coverage','mechanical_counter_status','selection_basis','review_required','alternatives_same_role','denial_loss','ban_priority','cosine_similarity','games','historical','matchup','matchup_candidates','matchup_scope','same_role_supported_mass','matchup_source_comparison','composition_evidence','synergies','player_history','reasons','reason','draft_slot','meta_scope','contextual_score','pool_impact','enemy_pool_loss','own_pool_loss','own_access_cost','own_next_pick_before_enemy','fearless_locked_count','contextual_trace','contextual_policy','ban_partner_availability','ban_value_breakdown','pair_pool_impact','ban_evidence'] if k in chosen}
         if 'pair_reservation' in chosen:state.history[-1]['advice']['pair_reservation']=chosen['pair_reservation']
         if 'lane_review' in chosen:state.history[-1]['advice']['lane_review']=chosen['lane_review']
         print(f"ĐÃ {'CẤM' if action=='ban' else 'CHỌN'}: {chosen['champion']}"+(f" [{chosen['role']}]" if action=='pick' else ''))
@@ -368,30 +382,12 @@ def _display_summary_and_win_conditions(blue_team_name, red_team_name, blue_pick
     print(f"   • BOT: {red_picks['bot']} ({red_roster['bot']})")
     print(f"   • SUP: {red_picks['sup']} ({red_roster['sup']})")
 
-    print('Radar và thẻ chiến thuật dùng thuộc tính/quy tắc chuyên gia; chưa được xác nhận như điều kiện thắng nhân quả.')
-    # 1. Thẻ Điều Kiện Thắng Phe Xanh
-    blue_win_res = engine.win_condition_engine.analyze_team_win_condition(blue_final)
-    print("\n" + "─" * 38 + f" THẺ CHIẾN THUẬT: {blue_team_name.upper()} (BLUE) " + "─" * 38)
-    print(f"🏆 Trường phái: [{blue_win_res['archetype_name'].upper()}]")
-    print(f"📊 Radar 5 trục: Early: {blue_win_res['radar_scores']['Early_Power']} | Scaling: {blue_win_res['radar_scores']['Scaling']} | Combat: {blue_win_res['radar_scores']['Teamfight_AOE']} | Pick: {blue_win_res['radar_scores']['Pick_Potential']} | Obj: {blue_win_res['radar_scores']['Objective_Control']}")
-    b_card = blue_win_res['win_condition_card']
-    print(f"⭐ Chủ lực (Core Carry): {b_card['core_carry']}")
-    print(f"⏱️ Điểm rơi sức mạnh: {b_card['power_spike_timing']}")
-    print(f"🐉 Mục tiêu số 1: {b_card['primary_objective']}")
-    print(f"✅ Điều kiện thắng: {b_card['win_condition']}")
-    print(f"❌ Cần tránh: {b_card['critical_lose_condition']}")
-
-    # 2. Thẻ Điều Kiện Thắng Phe Đỏ
-    red_win_res = engine.win_condition_engine.analyze_team_win_condition(red_final)
-    print("\n" + "─" * 38 + f" THẺ CHIẾN THUẬT: {red_team_name.upper()} (RED) " + "─" * 38)
-    print(f"🏆 Trường phái: [{red_win_res['archetype_name'].upper()}]")
-    print(f"📊 Radar 5 trục: Early: {red_win_res['radar_scores']['Early_Power']} | Scaling: {red_win_res['radar_scores']['Scaling']} | Combat: {red_win_res['radar_scores']['Teamfight_AOE']} | Pick: {red_win_res['radar_scores']['Pick_Potential']} | Obj: {red_win_res['radar_scores']['Objective_Control']}")
-    r_card = red_win_res['win_condition_card']
-    print(f"⭐ Chủ lực (Core Carry): {r_card['core_carry']}")
-    print(f"⏱️ Điểm rơi sức mạnh: {r_card['power_spike_timing']}")
-    print(f"🐉 Mục tiêu số 1: {r_card['primary_objective']}")
-    print(f"✅ Điều kiện thắng: {r_card['win_condition']}")
-    print(f"❌ Cần tránh: {r_card['critical_lose_condition']}")
+    for name, champions in [(blue_team_name, blue_final), (red_team_name, red_final)]:
+        card = engine.win_condition_engine.analyze_team_win_condition(champions)
+        print(f"Thông số cơ bản trung bình của {name} (danh mục {card['catalog_version']})")
+        print(card.get('error') or card['mean_base_stats'])
+        if 'archetype_name' in card:
+            print(card['archetype_name'])
 
     # Model probabilities must come from the validated model, never radar arithmetic.
     if not show_prediction:

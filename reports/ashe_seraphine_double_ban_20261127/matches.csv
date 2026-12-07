@@ -1,0 +1,9 @@
+﻿gameid,date,league,patch,teamname,side,firstPick,result,ban1,ban2,ban3,ban4,ban5,pick1,pick2,pick3,pick4,pick5
+LOLTMNT01_365803,2026-04-16 09:01:02,LCK,16.07,Gen.G,Blue,0.0,1,Orianna,Ashe,Rumble,Tristana,Sivir,Yunara,Nocturne,Anivia,Gnar,Alistar
+LOLTMNT01_365803,2026-04-16 09:01:02,LCK,16.07,HANJIN BRION,Red,1.0,0,Bard,Varus,Karma,Nautilus,Seraphine,Pantheon,Lulu,Ryze,Xayah,Ambessa
+13257-13257_game_3,2026-05-06 10:59:19,LPL,16.09,Team WE,Blue,0.0,1,Orianna,Milio,Varus,Jhin,Ashe,Akali,Pantheon,K'Sante,Sivir,Braum
+13257-13257_game_3,2026-05-06 10:59:19,LPL,16.09,Invictus Gaming,Red,1.0,0,Seraphine,Karma,Rumble,Nautilus,Caitlyn,Annie,Xin Zhao,Renekton,Kai'Sa,Alistar
+13259-13259_game_2,2026-05-07 10:10:59,LPL,16.09,Team WE,Blue,0.0,1,Ashe,Varus,Lucian,Nautilus,Seraphine,Bard,Ryze,Lee Sin,Caitlyn,K'Sante
+13259-13259_game_2,2026-05-07 10:10:59,LPL,16.09,Weibo Gaming,Red,1.0,0,Karma,Vi,Xin Zhao,Jhin,Sivir,Ezreal,Pantheon,Annie,Neeko,Renekton
+LOLTMNT02_480113,2026-10-16 22:47:30,WLDs,16.2,FURIA,Blue,0.0,1,Nocturne,Cassiopeia,Locke,Seraphine,Gnar,Sivir,Karma,Cho'Gath,Viktor,Volibear
+LOLTMNT02_480113,2026-10-16 22:47:30,WLDs,16.2,Cloud9,Red,1.0,0,Ashe,Xayah,Jayce,Vayne,Varus,Ezreal,Naafiri,Orianna,Renekton,Alistar

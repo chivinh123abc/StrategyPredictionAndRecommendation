@@ -34,7 +34,7 @@ Công thức thống kê bổ sung: với mỗi đối thủ/role có n≥5, l�
 
 ### Đúng trường hợp Trundle được yêu cầu
 
-[trundle_case_review.json](../reports/trundle_case_review.json) tái dựng19lượt đầu của ván2 với pool Fearless và cutoff cũ. Xếp hạng thống kê tại lượt20:
+[trundle_case_review.json](../reports/archive/trundle_case_review.json) tái dựng19lượt đầu của ván2 với pool Fearless và cutoff cũ. Xếp hạng thống kê tại lượt20:
 
 | Ứng viên rừng | Điểm xấp xỉ | Coverage đối đầu đủ mẫu với địch |
 |---|---:|---:|
@@ -50,7 +50,7 @@ Sau gate: **không apply Trundle**, giữ19hành động và vị trí rừng tr
 
 - Audit cả50pick cũ: [draft_choice_audit.md](../reports/draft_choice_audit.md), [JSON](../reports/draft_choice_audit.json); không chỉ phân tích một tên tướng. Thêm cross-role context chưa làm đổi top1 ở50lượt cũ; không dùng kết quả đó để tuyên bố cải thiện chất lượng chiến thuật.
 - CLI live Gen.G–BLG ở Worlds, cutoff13/11, dừng tại lượt20 trước khi auto chốt **Pantheon**, lưu19actions và manual_review. Điều này cho thấy rule áp dụng cả tướng khác, không phải blacklist Trundle.
-- Kết quả CLI: [tactical_review_session.json](../reports/tactical_review_session.json), [tactical_review_checks.json](../reports/tactical_review_checks.json). Expected exit3 đã kiểm tra qua subprocess; không nhầm PowerShell stderr wrapper với trạng thái của Python.
+- Kết quả CLI: [tactical_review_session.json](../reports/archive/tactical_review_session.json), [tactical_review_checks.json](../reports/archive/tactical_review_checks.json). Expected exit3 đã kiểm tra qua subprocess; không nhầm PowerShell stderr wrapper với trạng thái của Python.
 - **51 regression tests PASS**, gồm cross-role counts/không ghép đồng đội thành đối thủ, thay role địch làm đổi điểm context, gate không phụ thuộc tên tướng, không chặn blind pick, override demo giữ nhãn chưa xác nhận, state trước lượt/role feasibility và các kiểm tra cũ.
 
 ```powershell
@@ -58,7 +58,7 @@ Sau gate: **không apply Trundle**, giữ19hành động và vị trí rừng tr
 .\.venv\Scripts\python.exe src/07_recommender/audit_draft_choices.py
 
 # Auto thận trọng: có thể trả3 và chờ tactical review
-.\.venv\Scripts\python.exe src/07_recommender/simulate_draft_match.py --auto --region WLDS --blue-team "Gen.G" --red-team "Bilibili Gaming" --as-of 2026-11-13 --patch 16.20 --save-session reports/tactical_review_session.json
+.\.venv\Scripts\python.exe src/07_recommender/simulate_draft_match.py --auto --region WLDS --blue-team "Gen.G" --red-team "Bilibili Gaming" --as-of 2026-11-13 --patch 16.20 --save-session reports/archive/tactical_review_session.json
 
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```

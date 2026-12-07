@@ -11,19 +11,14 @@ import sqlite3
 import argparse
 import numpy as np
 import pandas as pd
-from typing import Dict, Tuple, List, Optional, Any
+from typing import Dict, Tuple, List, Optional
 
 # 1. Nạp cấu hình trung tâm từ src.config
 try:
     from src.config.settings import (
         BASE_DIR,
-        DATA_DIR,
-        RAW_DATA_DIR,
         PROCESSED_DATA_DIR,
-        DATABASE_DIR,
         OUTPUT_DB,
-        OUTPUT_CSV,
-        get_active_esports_file,
     )
 except ImportError:
     CURRENT_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -32,13 +27,8 @@ except ImportError:
     sys.path.insert(0, BASE_DIR)
     from src.config.settings import (
         BASE_DIR,
-        DATA_DIR,
-        RAW_DATA_DIR,
         PROCESSED_DATA_DIR,
-        DATABASE_DIR,
         OUTPUT_DB,
-        OUTPUT_CSV,
-        get_active_esports_file,
     )
 
 

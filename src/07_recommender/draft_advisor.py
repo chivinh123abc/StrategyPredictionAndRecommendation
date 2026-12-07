@@ -5,14 +5,15 @@ Cosine and observed match/team results do not prove causal counter-picks.
 """
 from dataclasses import dataclass, field
 import numpy as np
-import pandas as pd
 from itertools import permutations
 from draft_meta import DraftMetaSnapshot, MetaPolicy
 from historical_recommender import evidence
 from historical_recommender import HistoricalRecommender, ALIASES, ROLES
 from content_based import ContentBasedRecommender
+from season_pairs import seasonal_evidence, snapshot_counts
 
 DISPLAY_ROLES = {'top':'top','jng':'jungle','mid':'mid','bot':'bot','sup':'support'}
+TEAM_COMPOSITION_WEIGHT = 1.5
 
 
 def role_key(role):
@@ -25,12 +26,6 @@ def role_dict(picks):
     return {role_key(r):c for r,c in (picks or {}).items() if c}
 
 
-def percentile(values):
-    if not values:return []
-    if len(values)==1:return [1.0]
-    return ((pd.Series(values).rank(method='average')-1)/(len(values)-1)).tolist()
-
-
 @dataclass
 class AdvisorPolicy:
     weights: dict = field(default_factory=lambda:{'meta':1.0,'draft_order':1.0,
@@ -39,8 +34,12 @@ class AdvisorPolicy:
     min_games: int = 5
     candidate_min_games: int | None = None
     scoring: str = 'current'
+    season_pairs: bool = False
+    lane_partner_weight: float = 1.0
 
     def __post_init__(self):
+        if not np.isfinite(self.lane_partner_weight) or self.lane_partner_weight<=0:
+            raise ValueError('Lane partner weight must be positive and finite')
         if self.scoring not in {'current','simple'}:raise ValueError('Unknown pick scoring formula')
         if self.candidate_min_games is None:self.candidate_min_games=self.min_games
         required={'meta','draft_order','historical','matchup','synergy','composition','mastery','content'}
@@ -129,7 +128,7 @@ class DraftAdvisor:
         return result
 
     def recommend_picks(self,lane,ally_team,enemy_team,already_banned=None,player_name=None,
-                        top_k=5,region='ALL',seeds=None,draft_slot=None):
+                        top_k=5,region='ALL',seeds=None,draft_slot=None,prioritize_team=False):
         role=role_key(lane)
         allies,enemies=role_dict(ally_team),role_dict(enemy_team)
         snapshot,history,_=self.context(region)
@@ -153,9 +152,15 @@ class DraftAdvisor:
         if allies:active.add('synergy')
         pair_evidence={r['champion']:[snapshot.pair_evidence(role,r['champion'],ar,ac,self.policy.min_games)
                                    for ar,ac in allies.items() if ar!=role] for r in rows}
+        if self.policy.season_pairs and allies and prioritize_team:
+            counts=snapshot_counts(snapshot)
+            pair_evidence={c:[seasonal_evidence(counts,self.meta_policy.prior_games,e) for e in values]
+                           for c,values in pair_evidence.items()}
         if any(e['status']!='insufficient_anchor_history' for values in pair_evidence.values() for e in values):
             active.add('composition')
         weights={k:v for k,v in self.policy.weights.items() if k in active and v>0}
+        if prioritize_team and 'composition' in weights:
+            weights['composition']=TEAM_COMPOSITION_WEIGHT
         for row in rows:
             champ=row['champion'];base_wr=row['historical']['winrate']
             matchup_evidence=[]
@@ -178,6 +183,9 @@ class DraftAdvisor:
             composition_lift=1.0
             if supported:
                 reliability=[e['weighted_anchor_games']/(e['weighted_anchor_games']+self.meta_policy.prior_games) for e in supported]
+                if prioritize_team and self.policy.lane_partner_weight!=1:
+                    reliability=[w*self.policy.lane_partner_weight if {role,e['ally_role']}=={'bot','sup'} else w
+                                 for w,e in zip(reliability,supported)]
                 composition=float(np.average([e['association_score'] for e in supported],weights=reliability))
                 composition_lift=float(np.exp(np.average([np.log(e['effective_lift']) for e in supported],weights=reliability)))
             scores={'meta':snapshot.presence.get(champ,0),
@@ -218,7 +226,7 @@ class DraftAdvisor:
                        evidence_status='sparse_candidate' if row['games']<self.policy.min_games else 'observed_candidate',
                        matchup=None,meta_scope=snapshot.metadata(),draft_slot=draft_slot,
                        objective='recent_patch_presence_and_observed_draft_order_with_context',
-                       policy={'weights':self.policy.weights,'min_games':self.policy.min_games,'candidate_min_games':self.policy.candidate_min_games})
+                       policy={'weights':{**self.policy.weights,**weights},'min_games':self.policy.min_games,'candidate_min_games':self.policy.candidate_min_games})
         selected=sorted(rows,key=lambda r:(r['evidence_status']=='sparse_candidate',-r['score'],-r['games'],r['champion']))[:top_k]
         return self._attach_explanations(selected,role,all_role_masses,snapshot,enemies)
 

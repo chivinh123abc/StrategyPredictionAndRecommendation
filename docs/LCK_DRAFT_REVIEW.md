@@ -26,7 +26,7 @@ Thứ tự dưới đây là Top / Jungle / Mid / Bot / Support.
 
 Phiên sau cấm T1: Cassiopeia, Nocturne, Bard, Jayce, Lulu; GEN.G: Vi, Orianna, Camille, Pantheon, Jarvan IV. Ví dụ Cassiopeia có presence có trọng số 84.3%, ban rate 73.2% trong cửa sổ local. Đó là lý do thống kê của lượt cấm, không phải tier được nhập tay. Không đánh giá phiên sau tốt hơn chỉ vì tên tướng trông hợp lý hơn.
 
-Nguồn: `reports/lck_draft_before.json`, `reports/lck_draft_after.json`. Phiên sau đóng băng ở `--as-of 2026-09-13 --patch 16.16`; không lấy dự báo winrate model làm thước đo chất lượng.
+Nguồn: `reports/archive/lck_draft_before.json`, `reports/archive/lck_draft_after.json`. Phiên sau đóng băng ở `--as-of 2026-09-13 --patch 16.16`; không lấy dự báo winrate model làm thước đo chất lượng.
 
 ## Đối chiếu lượt chọn thực tế
 
@@ -50,11 +50,11 @@ Paired bootstrap theo ván, 300 lần, CI95 chênh Recall@5 so với recent pres
 ## Chạy lại
 
 ```powershell
-.\.venv\Scripts\python.exe src/07_recommender/simulate_draft_match.py --auto --blue-team T1 --red-team GEN.G --region LCK --as-of 2026-09-13 --patch 16.16 --save-session reports/lck_draft_after.json
+.\.venv\Scripts\python.exe src/07_recommender/simulate_draft_match.py --auto --blue-team T1 --red-team GEN.G --region LCK --as-of 2026-09-13 --patch 16.16 --save-session reports/archive/lck_draft_after.json
 .\.venv\Scripts\python.exe src/07_recommender/evaluate_draft_policy.py
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
 Bỏ `--auto` để tự chọn. Thêm `--first-pick red` để đổi bên draft trước, độc lập màu phe theo [First Selection chính thức](https://lolesports.com/en-GB/news/season-start-2026-lol-esports). Để kiểm tra dữ liệu mới so với hôm nay, bỏ `--as-of` và thêm `--max-data-age-days 14`: hiện LCK sẽ bị từ chối vì dữ liệu quá cũ.
 
-Kiểm chứng thực thi: **31 unit tests PASS, 6 CLI scenarios PASS**; 4 phiên hoàn thành 20 hành động/tướng khác nhau, 2 phiên từ chối đúng dữ liệu cũ/patch thiếu. Biên bản: `reports/lck_meta_checks.json`. Đã đồng bộ PROJECT_STATE/TASKS/CHANGELOG/ARCHITECTURE/DECISIONS; không thay schema, raw DB hoặc huấn luyện model.
+Kiểm chứng thực thi: **31 unit tests PASS, 6 CLI scenarios PASS**; 4 phiên hoàn thành 20 hành động/tướng khác nhau, 2 phiên từ chối đúng dữ liệu cũ/patch thiếu. Biên bản: `reports/archive/lck_meta_checks.json`. Đã đồng bộ PROJECT_STATE/TASKS/CHANGELOG/ARCHITECTURE/DECISIONS; không thay schema, raw DB hoặc huấn luyện model.

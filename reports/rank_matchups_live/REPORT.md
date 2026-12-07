@@ -1,7 +1,7 @@
 # Dữ liệu đối đầu cập nhật tăng dần
 
-Đã có 975 trận với observations; 6824 cặp có hướng, 148 cặp đạt n>=5.
-Hàng đợi: {'accepted': 975, 'rejected': 43, 'accepted_observations': 9750, 'seeds': 33739}. Không có mốc dừng tổng ở1.000trận; mỗi phiên có cap tài nguyên và có thể tiếp tục.
+Đã có 4455 trận với observations; 21608 cặp có hướng, 1704 cặp đạt n>=5.
+Hàng đợi: {'accepted': 4455, 'rejected': 218, 'accepted_observations': 44550, 'seeds': 49901}. Không có mốc dừng tổng ở1.000trận; mỗi phiên có cap tài nguyên và có thể tiếp tục.
 all_matchups.csv chứa cả kèo ít mẫu; ba bảng xếp riêng theo winrate thắng trận/GD15, không trì hoãn cập nhật đến khi đủ1000.
 Các bảng xếp chỉ hiện kèo qua ngưỡng n; rỗng nghĩa chưa đủ mẫu, không gán kết quả giả.
 

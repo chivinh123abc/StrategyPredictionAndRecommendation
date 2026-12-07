@@ -1,16 +1,19 @@
 import { test, expect } from '@playwright/test'
-import { mkdir } from 'node:fs/promises'
+import { mkdir, readFile } from 'node:fs/promises'
+
+const artifacts = process.env.DRAFT_UI_ARTIFACTS || '../reports/ui_inspector_toggle'
 
 test('real draft: ban/pick, evidence, flex, undo, next game, export and restore', async ({ page }) => {
   const browserErrors: string[] = []
   page.on('pageerror', error => browserErrors.push(error.message))
-  await page.goto('/')
+  await page.goto('/#pro')
   await expect(page.getByTestId('candidate-0')).toBeVisible()
-  await expect(page.getByText('Mỗi lượt chọn, một căn cứ.')).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Pro Draft · Fearless BO5' })).toBeVisible()
   await expect(page.getByTestId('current-turn')).toContainText('cấm 1')
   await expect(page.getByRole('region', { name: 'Chọn tướng thủ công' })).toBeVisible()
   await expect(page.getByRole('region', { name: 'Gợi ý từ hệ thống' })).toBeVisible()
-  await expect(page.getByTestId('configuration')).toContainText('current')
+  await expect(page.getByTestId('configuration')).toContainText('6 lượt đầu theo series')
+  await expect(page.getByLabel('Cách gợi ý ban')).toHaveCount(0)
   const setupBox = await page.locator('.setup').boundingBox()
   const recommendationBox = await page.locator('.recommendations').boundingBox()
   const manualBox = await page.locator('.manual-choice').boundingBox()
@@ -65,8 +68,8 @@ test('real draft: ban/pick, evidence, flex, undo, next game, export and restore'
   expect((await undone).status()).toBe(200)
   await expect(blue.locator('.role-slot.filled')).toHaveCount(0)
   await commitSelection()
-  await mkdir('../reports/ui_lane_revision', { recursive: true })
-  await page.screenshot({ path: '../reports/ui_inspector_toggle/desktop.png', fullPage: true })
+  await mkdir(artifacts, { recursive: true })
+  await page.screenshot({ path: `${artifacts}/desktop.png`, fullPage: true })
 
   const allowed = page.waitForResponse(r => r.url().endsWith('/api/draft/view'))
   await page.getByRole('checkbox', { name: /Cho phép chọn thiếu bằng chứng/ }).check()
@@ -89,19 +92,24 @@ test('real draft: ban/pick, evidence, flex, undo, next game, export and restore'
   await page.getByRole('button', { name: /Xuất JSON/ }).click()
   const exported = await downloaded
   expect(exported.suggestedFilename()).toBe('draft-lab-bo5.json')
-  await exported.saveAs('../reports/ui_inspector_toggle/export.json')
+  const exportedPath = `${artifacts}/export.json`
+  await exported.saveAs(exportedPath)
+  const evidence = JSON.parse(await readFile(exportedPath, 'utf8')).explanation_sources
+  expect(evidence.rank_games).toBeGreaterThan(0)
+  expect(evidence.rank_sha256).toMatch(/^[0-9a-f]{64}$/)
+  expect(evidence.affects_main_score).toBe(false)
   await page.reload()
   await expect(page.getByTestId('candidate-0')).toBeVisible()
   await expect(page.getByTestId('current-turn')).toContainText('VÁN 2 / 5')
   await page.setViewportSize({ width: 390, height: 844 })
-  await page.screenshot({ path: '../reports/ui_inspector_toggle/mobile.png', fullPage: true })
+  await page.screenshot({ path: `${artifacts}/mobile.png`, fullPage: true })
   await expect(page.getByTestId('configuration').locator('code')).toHaveText(identity!)
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
   expect(browserErrors).toEqual([])
 })
 
 test('changed snapshot preserves input export and can start a fresh session', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/#pro')
   await expect(page.getByTestId('candidate-0')).toBeVisible()
   await page.evaluate(() => {
     const saved = JSON.parse(localStorage.getItem('draft-lab-session-v1')!)
@@ -117,7 +125,7 @@ test('changed snapshot preserves input export and can start a fresh session', as
 })
 
 test('Red may select first; exposed bot lane displays partner reservation', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/#pro')
   await expect(page.getByTestId('candidate-0')).toBeVisible()
   await page.getByLabel('Đội chọn trước', {exact: true}).selectOption('red')
   await expect(page.getByTestId('current-turn')).toContainText('Gen.G')
@@ -134,10 +142,11 @@ test('Red may select first; exposed bot lane displays partner reservation', asyn
   const validated = (await response.json()).session
   await page.evaluate(value => localStorage.setItem('draft-lab-session-v1',JSON.stringify({version:1,session:value})),validated)
   await page.reload()
-  await expect(page.getByTestId('candidate-0')).toContainText('Xạ thủ')
+  await expect(page.getByTestId('candidate-0')).toContainText('Đường dưới')
   await page.getByTestId('candidate-0').click()
   await expect(page.getByRole('complementary', {name:'Bằng chứng gợi ý'})).toContainText('Ưu tiên giữ cặp bot')
-  await page.screenshot({path:'../reports/ui_inspector_toggle/pair-window.png',fullPage:true})
+  await mkdir(artifacts, { recursive: true })
+  await page.screenshot({path:`${artifacts}/pair-window.png`,fullPage:true})
   await page.getByLabel('Lọc vị trí gợi ý').selectOption('top')
   await expect(page.getByTestId('candidate-0')).toBeEnabled()
   await page.getByTestId('candidate-0').click()
@@ -150,7 +159,7 @@ test('manual placement skips occupied popular role and drag swaps occupied slots
     ['red','ban','Vi',null],['blue','ban','Ezreal',null],['red','ban','Lee Sin',null],
     ['blue','pick','Cassiopeia','mid'],['red','pick','Renata Glasc','sup'],['red','pick','Kalista','bot'],
   ].map(([side,action,champion,role]) => ({side,action,champion,role}))
-  await page.goto('/')
+  await page.goto('/#pro')
   const response = await page.request.post('/api/draft/view',{data:{session:{settings:{as_of:'2026-11-24'},current:{first_side:'blue',history,swaps:[]},completed:[]}}})
   expect(response.status()).toBe(200)
   await page.evaluate(session => localStorage.setItem('draft-lab-session-v1',JSON.stringify({version:1,session})),(await response.json()).session)
@@ -173,7 +182,8 @@ test('manual placement skips occupied popular role and drag swaps occupied slots
   await page.getByTestId('slot-blue-mid').dragTo(page.getByTestId('slot-red-top'))
   await expect(page.getByRole('alert')).toContainText('Chỉ đổi vị trí tướng trong cùng một đội')
   await expect(page.getByTestId('slot-blue-mid')).toContainText('Galio')
-  await page.screenshot({path:'../reports/ui_inspector_toggle/drag-and-auto-role.png',fullPage:true})
+  await mkdir(artifacts, { recursive: true })
+  await page.screenshot({path:`${artifacts}/drag-and-auto-role.png`,fullPage:true})
 })
 
 test('late top suggestion exposes Galio zero samples and Renekton two-game winrate', async ({ page }) => {
@@ -185,7 +195,7 @@ test('late top suggestion exposes Galio zero samples and Renekton two-game winra
     ['red','ban','Jayce',null],['blue','ban','Jarvan IV',null],['red','ban','Rumble',null],
     ['blue','ban','Pantheon',null],['red','pick','Ambessa','top'],['blue','pick','Wukong','jng'],
   ].map(([side,action,champion,role]) => ({side,action,champion,role}))
-  await page.goto('/')
+  await page.goto('/#pro')
   const response=await page.request.post('/api/draft/view',{data:{session:{settings:{as_of:'2026-11-24'},current:{history:first,swaps:[],first_side:'blue'},completed:[]}}})
   expect(response.status()).toBe(200)
   await page.evaluate(session => localStorage.setItem('draft-lab-session-v1',JSON.stringify({version:1,session})),(await response.json()).session)
@@ -197,5 +207,6 @@ test('late top suggestion exposes Galio zero samples and Renekton two-game winra
   await expect(page.getByTestId('lane-review')).toContainText('2 mẫu Pro')
   await expect(page.locator('.candidate').filter({hasText:'Renekton'})).toContainText('WR trận 100.0%')
   await expect(page.locator('.candidate').filter({hasText:'Renekton'})).toContainText('GD15 +787')
-  await page.screenshot({path:'../reports/ui_inspector_toggle/lane-audit.png',fullPage:true})
+  await mkdir(artifacts, { recursive: true })
+  await page.screenshot({path:`${artifacts}/lane-audit.png`,fullPage:true})
 })

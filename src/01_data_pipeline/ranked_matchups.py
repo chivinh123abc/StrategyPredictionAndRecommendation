@@ -56,7 +56,7 @@ class RiotClient:
         self.session.headers.update({'X-Riot-Token': key})
         self.sleep = sleep
         self.min_interval = min_interval
-        self.last_request = None
+        self.last_request = {}
         self.max_requests = max_requests
         self.request_attempts = 0
         self.deadline = deadline
@@ -68,9 +68,10 @@ class RiotClient:
                 raise RiotError('Đã hết thời gian phiên; lưu tiến độ và dừng.', reason_code='session_time_limit')
             if self.max_requests is not None and self.request_attempts >= self.max_requests:
                 raise RiotError('Đã chạm ngân sách request; lưu tiến độ và dừng.', reason_code='request_budget_exhausted')
-            if self.last_request is not None and self.min_interval:
-                self.sleep(max(0, self.min_interval - (time.monotonic() - self.last_request)))
-            self.last_request = time.monotonic()
+            last = self.last_request.get(host)
+            if last is not None and self.min_interval:
+                self.sleep(max(0, self.min_interval - (time.monotonic() - last)))
+            self.last_request[host] = time.monotonic()
             self.request_attempts += 1
             try:
                 response = self.session.get(f'https://{host}.api.riotgames.com{path}',

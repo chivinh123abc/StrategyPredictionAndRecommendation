@@ -1,0 +1,14 @@
+{
+  "engine_schema": 3,
+  "phase1": {
+    "champions": 115,
+    "bans": 17999,
+    "database_parity": true
+  },
+  "phase2": {
+    "champions": 140,
+    "bans": 11996,
+    "database_parity": true
+  },
+  "catalog_identity_outside_model_vocab": 173
+}

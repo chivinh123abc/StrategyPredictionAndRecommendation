@@ -1,0 +1,136 @@
+{
+  "validation": {
+    "5": {
+      "n": 174,
+      "top5": 62,
+      "top1": 19,
+      "macro5": 0.18795581295581296,
+      "head_to_head_n": 0,
+      "head_to_head_hits": 0
+    },
+    "10": {
+      "n": 174,
+      "top5": 68,
+      "top1": 27,
+      "macro5": 0.19666452166452167,
+      "head_to_head_n": 0,
+      "head_to_head_hits": 0
+    },
+    "20": {
+      "n": 174,
+      "top5": 66,
+      "top1": 21,
+      "macro5": 0.16677391677391679,
+      "head_to_head_n": 0,
+      "head_to_head_hits": 0
+    },
+    "patch": {
+      "n": 174,
+      "top5": 65,
+      "top1": 17,
+      "macro5": 0.16617331617331615,
+      "head_to_head_n": 0,
+      "head_to_head_hits": 0
+    },
+    "decay21": {
+      "n": 174,
+      "top5": 65,
+      "top1": 17,
+      "macro5": 0.18487773487773487,
+      "head_to_head_n": 0,
+      "head_to_head_hits": 0
+    }
+  },
+  "test": {
+    "5": {
+      "n": 348,
+      "top5": 179,
+      "top1": 66,
+      "macro5": 0.2109613047652504,
+      "head_to_head_n": 0,
+      "head_to_head_hits": 0
+    },
+    "10": {
+      "n": 348,
+      "top5": 207,
+      "top1": 66,
+      "macro5": 0.23122852708625902,
+      "head_to_head_n": 0,
+      "head_to_head_hits": 0
+    },
+    "20": {
+      "n": 348,
+      "top5": 207,
+      "top1": 68,
+      "macro5": 0.21901785883235064,
+      "head_to_head_n": 0,
+      "head_to_head_hits": 0
+    },
+    "patch": {
+      "n": 348,
+      "top5": 220,
+      "top1": 74,
+      "macro5": 0.24172800365766545,
+      "head_to_head_n": 0,
+      "head_to_head_hits": 0
+    },
+    "decay21": {
+      "n": 348,
+      "top5": 222,
+      "top1": 74,
+      "macro5": 0.23351998360754014,
+      "head_to_head_n": 0,
+      "head_to_head_hits": 0
+    }
+  },
+  "runtime": {
+    "metadata": {
+      "region": "WLDS",
+      "dataset_patch": "16.20",
+      "data_through": "2026-11-14T23:18:11+00:00",
+      "requested_as_of": "2026-11-29T23:59:59.999999999+00:00",
+      "staleness_days": 15,
+      "history_games": 110,
+      "patch_games": 98,
+      "lookback_days": 60,
+      "half_life_days": 21.0,
+      "claim": "historical_snapshot_not_live_meta"
+    },
+    "names": {
+      "blue": "T1",
+      "red": "Gen.G"
+    },
+    "rosters": {
+      "blue": {
+        "top": "Doran",
+        "jng": "Oner",
+        "mid": "Faker",
+        "bot": "Peyz",
+        "sup": "Keria"
+      },
+      "red": {
+        "top": "Kiin",
+        "jng": "Canyon",
+        "mid": "Chovy",
+        "bot": "Ruler",
+        "sup": "Duro"
+      }
+    },
+    "bans": {
+      "blue": [
+        "Qiyana",
+        "Ashe",
+        "Ezreal"
+      ],
+      "red": [
+        "Nocturne",
+        "Vi",
+        "Lee Sin"
+      ]
+    },
+    "team_games": {
+      "T1": 13,
+      "Gen.G": 15
+    }
+  }
+}

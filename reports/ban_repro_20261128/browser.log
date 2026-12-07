@@ -1,0 +1,22 @@
+
+Running 15 tests using 1 worker
+
+(node:20124) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 e2e\ban-pairs.spec.ts:6:1 › a broken pair adds no second denial bonus and the base stays visible (31.2s)
+  ok  2 e2e\ban-pairs.spec.ts:45:1 › an open pair has a separate denial value without subtracting base score (1.7s)
+  ok  3 e2e\ban-standalone.spec.ts:6:1 › supplied game two auto picks a supported ban and history explains the demoted Ashe (2.5s)
+  ok  4 e2e\bot-role.spec.ts:6:1 › a mage can be explicitly assigned bot while mid remains empty (16.9s)
+  ok  5 e2e\bot-role.spec.ts:31:1 › blue second pick shows two consecutive choices and available role-aware pairs (1.2s)
+  ok  6 e2e\bot-role.spec.ts:53:1 › Rank bot role includes mage picks in observed data (3.6s)
+  ok  7 e2e\draft.spec.ts:6:1 › real draft: ban/pick, evidence, flex, undo, next game, export and restore (15.3s)
+  ok  8 e2e\draft.spec.ts:111:1 › changed snapshot preserves input export and can start a fresh session (1.1s)
+  ok  9 e2e\draft.spec.ts:127:1 › Red may select first; exposed bot lane displays partner reservation (18.8s)
+  ok 10 e2e\draft.spec.ts:156:1 › manual placement skips occupied popular role and drag swaps occupied slots (2.6s)
+  ok 11 e2e\draft.spec.ts:189:1 › late top suggestion exposes Galio zero samples and Renekton two-game winrate (1.2s)
+  ok 12 e2e\rank.spec.ts:6:1 › Rank filters, named matchups, exports and return to saved Pro draft (2.0s)
+  ok 13 e2e\rank.spec.ts:48:1 › mobile Rank shows sparse evidence, empty results and CSV without page overflow (912ms)
+  ok 14 e2e\rank.spec.ts:82:1 › Rank request failure permits retry and never exports stale rows (609ms)
+  ok 15 e2e\rank.spec.ts:93:1 › missing Rank snapshot has an explicit empty state without fabricated tables (459ms)
+
+  15 passed (1.7m)

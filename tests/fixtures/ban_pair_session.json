@@ -1,0 +1,265 @@
+{
+  "settings": {
+    "region": "ALL",
+    "blue_team": "T1",
+    "red_team": "Gen.G",
+    "ban_strategy": "contextual",
+    "as_of": "2026-11-28",
+    "allow_statistical_auto": true
+  },
+  "completed": [
+    {
+      "first_side": "blue",
+      "history": [
+        {
+          "side": "blue",
+          "action": "ban",
+          "champion": "Ashe",
+          "role": null
+        },
+        {
+          "side": "red",
+          "action": "ban",
+          "champion": "Nocturne",
+          "role": null
+        },
+        {
+          "side": "blue",
+          "action": "ban",
+          "champion": "Qiyana",
+          "role": null
+        },
+        {
+          "side": "red",
+          "action": "ban",
+          "champion": "Vi",
+          "role": null
+        },
+        {
+          "side": "blue",
+          "action": "ban",
+          "champion": "Olaf",
+          "role": null
+        },
+        {
+          "side": "red",
+          "action": "ban",
+          "champion": "Lee Sin",
+          "role": null
+        },
+        {
+          "side": "blue",
+          "action": "pick",
+          "champion": "Cassiopeia",
+          "role": "mid"
+        },
+        {
+          "side": "red",
+          "action": "pick",
+          "champion": "Renata Glasc",
+          "role": "sup"
+        },
+        {
+          "side": "red",
+          "action": "pick",
+          "champion": "Kalista",
+          "role": "bot"
+        },
+        {
+          "side": "blue",
+          "action": "pick",
+          "champion": "Nautilus",
+          "role": "sup"
+        },
+        {
+          "side": "blue",
+          "action": "pick",
+          "champion": "Jhin",
+          "role": "bot"
+        },
+        {
+          "side": "red",
+          "action": "pick",
+          "champion": "Jarvan IV",
+          "role": "jng"
+        },
+        {
+          "side": "red",
+          "action": "ban",
+          "champion": "Wukong",
+          "role": null
+        },
+        {
+          "side": "blue",
+          "action": "ban",
+          "champion": "Orianna",
+          "role": null
+        },
+        {
+          "side": "red",
+          "action": "ban",
+          "champion": "Pantheon",
+          "role": null
+        },
+        {
+          "side": "blue",
+          "action": "ban",
+          "champion": "K'Sante",
+          "role": null
+        },
+        {
+          "side": "red",
+          "action": "pick",
+          "champion": "Ambessa",
+          "role": "top"
+        },
+        {
+          "side": "blue",
+          "action": "pick",
+          "champion": "Rumble",
+          "role": "top"
+        },
+        {
+          "side": "blue",
+          "action": "pick",
+          "champion": "Naafiri",
+          "role": "jng"
+        },
+        {
+          "side": "red",
+          "action": "pick",
+          "champion": "Syndra",
+          "role": "mid"
+        }
+      ],
+      "swaps": []
+    }
+  ],
+  "current": {
+    "first_side": "blue",
+    "history": [
+      {
+        "side": "blue",
+        "action": "ban",
+        "champion": "Seraphine",
+        "role": null
+      },
+      {
+        "side": "red",
+        "action": "ban",
+        "champion": "Nocturne",
+        "role": null
+      },
+      {
+        "side": "blue",
+        "action": "ban",
+        "champion": "Orianna",
+        "role": null
+      },
+      {
+        "side": "red",
+        "action": "ban",
+        "champion": "Vi",
+        "role": null
+      },
+      {
+        "side": "blue",
+        "action": "ban",
+        "champion": "Ashe",
+        "role": null
+      },
+      {
+        "side": "red",
+        "action": "ban",
+        "champion": "Lee Sin",
+        "role": null
+      },
+      {
+        "side": "blue",
+        "action": "pick",
+        "champion": "Olaf",
+        "role": "top"
+      },
+      {
+        "side": "red",
+        "action": "pick",
+        "champion": "Qiyana",
+        "role": "jng"
+      },
+      {
+        "side": "red",
+        "action": "pick",
+        "champion": "Akali",
+        "role": "mid"
+      },
+      {
+        "side": "blue",
+        "action": "pick",
+        "champion": "Lulu",
+        "role": "sup"
+      },
+      {
+        "side": "blue",
+        "action": "pick",
+        "champion": "Yunara",
+        "role": "bot"
+      },
+      {
+        "side": "red",
+        "action": "pick",
+        "champion": "Caitlyn",
+        "role": "bot"
+      },
+      {
+        "side": "red",
+        "action": "ban",
+        "champion": "Pantheon",
+        "role": null
+      },
+      {
+        "side": "blue",
+        "action": "ban",
+        "champion": "Alistar",
+        "role": null
+      },
+      {
+        "side": "red",
+        "action": "ban",
+        "champion": "Wukong",
+        "role": null
+      },
+      {
+        "side": "blue",
+        "action": "ban",
+        "champion": "Rakan",
+        "role": null
+      },
+      {
+        "side": "red",
+        "action": "pick",
+        "champion": "K'Sante",
+        "role": "top"
+      },
+      {
+        "side": "blue",
+        "action": "pick",
+        "champion": "Galio",
+        "role": "mid"
+      },
+      {
+        "side": "blue",
+        "action": "pick",
+        "champion": "Trundle",
+        "role": "jng"
+      },
+      {
+        "side": "red",
+        "action": "pick",
+        "champion": "Karma",
+        "role": "sup"
+      }
+    ],
+    "swaps": []
+  },
+  "snapshot_id": "a9613414804f63cd0c6937b958c51edcd9286f849a7df9a698e3943f6e9b864e"
+}

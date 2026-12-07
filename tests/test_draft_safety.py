@@ -1,10 +1,9 @@
 from pathlib import Path
-from types import SimpleNamespace
 import sys
 import unittest
 
 sys.path[:0]=[str(Path(__file__).resolve().parents[1]/'src'),str(Path(__file__).resolve().parents[1]/'src/07_recommender')]
-from draft_safety import role_preferences,infer_free_role,annotate_lane_support,lane_support_priority
+from draft_safety import role_preferences,infer_free_role,annotate_lane_support,pick_order_key
 from simulate_draft_match import needs_tactical_review
 
 
@@ -17,23 +16,17 @@ class Snapshot:
 
 
 class DraftSafetyTests(unittest.TestCase):
-    def test_sparse_lane_intervals_do_not_override_original_scores(self):
-        rows=[{'score':.1483,'lane_review':{'opponent':'Enemy','requires_review':True,'games':1,'ranking_confidence_bound':.206}},
-              {'score':.1784,'lane_review':{'opponent':'Enemy','requires_review':True,'games':2,'ranking_confidence_bound':.095}},
-              {'score':.2203,'lane_review':{'opponent':'Enemy','requires_review':True,'games':4,'ranking_confidence_bound':.046}},
-              {'score':.1361,'lane_review':{'opponent':'Enemy','requires_review':True,'games':0,'ranking_confidence_bound':None}}]
-        ranked=sorted(rows,key=lambda r:(lane_support_priority(r,True),-r['score']))
-        self.assertEqual([r['score'] for r in ranked],[.2203,.1784,.1483,.1361])
+    def test_sample_count_only_breaks_a_score_tie_in_each_role(self):
+        for role in ('top','jng','mid','bot','sup'):
+            base={'games':10,'role':role,'champion':'A','score':.8}
+            sparse={**base,'lane_review':{'opponent':'Enemy','requires_review':True}}
+            observed={**base,'score':.2,'lane_review':{'opponent':'Enemy','requires_review':False}}
+            self.assertLess(pick_order_key(sparse,True),pick_order_key(observed,True))
+            observed['score']=.8
+            self.assertLess(pick_order_key(observed,True),pick_order_key(sparse,True))
+            self.assertEqual(pick_order_key(observed,False),pick_order_key(sparse,False))
+            self.assertTrue(needs_tactical_review(sparse,{'top':'Enemy'}))
 
-    def test_adequate_lane_support_keeps_review_gate_without_ranking_winrate(self):
-        supported={'score':.2,'lane_review':{'opponent':'Enemy','requires_review':False,'ranking_confidence_bound':.1}}
-        unknown={'score':.8,'lane_review':{'opponent':'Enemy','requires_review':True,'ranking_confidence_bound':.5}}
-        self.assertEqual(sorted([unknown,supported],key=lambda r:(lane_support_priority(r,True),-r['score'])),[supported,unknown])
-        self.assertTrue(needs_tactical_review(unknown,{'top':'Enemy'}))
-
-    def test_disabled_lane_comparison_and_blind_lane_do_not_create_priority(self):
-        self.assertFalse(lane_support_priority({'lane_review':{'opponent':'Enemy','requires_review':True}},False))
-        self.assertFalse(lane_support_priority({'lane_review':{'opponent':None,'requires_review':False}},True))
     def test_manual_placement_uses_highest_observed_free_role(self):
         snapshot=Snapshot()
         self.assertEqual(infer_free_role(snapshot,'Flex',{}),'mid')

@@ -65,14 +65,14 @@ Blue hoặc Red có thể chọn trước mọi ván theo lựa chọn người 
 
 Mục30 trong sổ kiến thức ghi minh chứng thực thi. Không retrain, không sửa SQLite Pro hoặc collector Rank; không gọi regression này là đánh giá chất lượng chiến thuật độc lập.
 
-**Chỉnh trình bày mới nhất:** [hai bảng căn giữa như cũ](../reports/ui_centered_board/REPORT.md), phần xung quanh vẫn theo yêu cầu. Không đổi score/rolepolicy hoặc API.
+**Chỉnh trình bày mới nhất:** [hai bảng căn giữa như cũ](../reports/archive/ui_centered_board/REPORT.md), phần xung quanh vẫn theo yêu cầu. Không đổi score/rolepolicy hoặc API.
 
-**Làm rõ bố cục hiện hành:** [Gợiý | Độihình | Chọntay cùnghàng](../reports/ui_flanking_choices/REPORT.md).
+**Làm rõ bố cục hiện hành:** [Gợiý | Độihình | Chọntay cùnghàng](../reports/archive/ui_flanking_choices/REPORT.md).
 
 **Sửa responsive mới nhất:** [ba cột cùng hàng từ900px, kiểm7kíchthước](../reports/ui_sidebars_fit/REPORT.md).
 
 **Hiểu lựa chọn — thao tác hiện hành:** ẩn mặc định. Bấm một tướng ở gợiý/chọntay để mở; bấm lại đúng tướng để bỏchọn vàẩn. NútĐóng thu phầngiảithích nhưnggiữlựachọn, cóthểMởlại; khi bỏchọn thì khôngcònnútmở. Sanglượt/đổiván/reloadkhôngtựmở. [Minhchứng7Edge tests](../reports/ui_inspector_toggle/REPORT.md). Khôngđổiđiểmgợiý.
 
-**Thu gọn toàn bộ phần giải thích:** bấm “Thu gọn toàn bộ” trên tiêu đề để ẩn cả nội dung/bảng nguồn, chỉ giữ một thanh nhỏ; phần Diễn biến lập tức dịch lên. Bấm “Mở rộng” để xem lại, không mất tướng đang chọn. [Kiểm tra](../reports/ui_inspector_collapse/REPORT.md).
+**Thu gọn toàn bộ phần giải thích:** bấm “Thu gọn toàn bộ” trên tiêu đề để ẩn cả nội dung/bảng nguồn, chỉ giữ một thanh nhỏ; phần Diễn biến lập tức dịch lên. Bấm “Mở rộng” để xem lại, không mất tướng đang chọn. [Kiểm tra](../reports/archive/ui_inspector_collapse/REPORT.md).
 
-**Thu gọn toàn bộ phần giải thích:** bấm “Thu gọn toàn bộ” trên tiêu đề để ẩn cả nội dung/bảng nguồn, chỉ giữ một thanh nhỏ; phần Diễn biến lập tức dịch lên. Bấm “Mở rộng” để xem lại, không mất tướng đang chọn. [Kiểm tra](../reports/ui_inspector_collapse/REPORT.md).
+**Thu gọn toàn bộ phần giải thích:** bấm “Thu gọn toàn bộ” trên tiêu đề để ẩn cả nội dung/bảng nguồn, chỉ giữ một thanh nhỏ; phần Diễn biến lập tức dịch lên. Bấm “Mở rộng” để xem lại, không mất tướng đang chọn. [Kiểm tra](../reports/archive/ui_inspector_collapse/REPORT.md).

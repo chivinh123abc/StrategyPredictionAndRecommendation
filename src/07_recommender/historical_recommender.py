@@ -3,8 +3,6 @@
 Ranking is a documented heuristic over observations, never causal uplift or a
 calibrated probability. Expert champion metadata does not affect this ranking.
 """
-from collections import defaultdict
-from itertools import combinations
 from pathlib import Path
 import sys
 import numpy as np

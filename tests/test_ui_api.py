@@ -14,6 +14,21 @@ ROOT=Path(__file__).resolve().parents[1]
 
 
 class DraftApiTests(unittest.TestCase):
+    def test_ban_history_is_separate_descriptive_pool_and_filters_unavailable(self):
+        response=TestClient(api.app).post('/api/draft/view',json={'session':{'settings':{'as_of':'2026-11-28'}}})
+        self.assertEqual(response.status_code,200,response.text)
+        view=response.json();pool=view['ban_pool_evidence']
+        self.assertFalse(pool['affects_ranking'])
+        self.assertEqual(pool['games'],view['scope']['patch_games'])
+        self.assertTrue(pool['candidates'])
+        self.assertTrue(all(c['ban_games']>=pool['minimum_ban_games'] for c in pool['candidates']))
+        for row in view['recommendations']:
+            self.assertEqual(row['ban_history']['games'],pool['games'])
+            self.assertFalse(row['ban_history']['affects_ranking'])
+        chosen=pool['candidates'][0]['champion']
+        after=TestClient(api.app).post('/api/draft/action',json={'session':view['session'],'champion':chosen}).json()
+        self.assertNotIn(chosen,{c['champion'] for c in after['ban_pool_evidence']['candidates']})
+
     @classmethod
     def setUpClass(cls):
         cls.client=TestClient(api.app)
@@ -27,6 +42,69 @@ class DraftApiTests(unittest.TestCase):
         assert hashlib.sha256(cls.db.read_bytes()).hexdigest()==cls.before
 
     def session(self):return api.Session().model_dump()
+
+    def test_auto_reuses_only_matching_advice_and_isolates_returned_rows(self):
+        state=api.DraftState()
+        settings=api.Settings()
+        with patch.object(api,'_last_advice',None), patch.object(api,'score_turn',return_value=[{'champion':'fixture','ban_evidence':{'priority_tier':1}}]) as score:
+            api.recommend(state,settings)[0]['champion']='changed'
+            self.assertEqual(api.recommend(state,settings)[0]['champion'],'fixture')
+            self.assertEqual(score.call_count,1)
+            api.recommend(state,settings,only_role='mid')
+            state.used_champions.append('previous game')
+            api.recommend(state,settings,only_role='mid')
+            api.recommend(state,settings,only_role='mid',top_k=10000)
+            self.assertEqual(score.call_count,4)
+
+    def test_supplied_second_game_no_longer_auto_bans_both_halves(self):
+        session=json.loads((ROOT/'tests/fixtures/ban_pair_session.json').read_text(encoding='utf-8'))
+        session['snapshot_id']=None;session['current']['history']=[]
+        view=self.client.post('/api/draft/view',json={'session':session}).json()
+        self.assertEqual(len(view['games'][-1]['used_champions']),10)
+        for _ in range(6):
+            response=self.client.post('/api/draft/action',json={'session':view['session'],'auto':True})
+            self.assertEqual(response.status_code,200,response.text)
+            view=response.json()
+        bans=view['games'][-1]['bans']['blue']
+        self.assertIn('Seraphine',bans)
+        self.assertNotIn('Ashe',bans)
+        original=json.loads((ROOT/'tests/fixtures/ban_pair_session.json').read_text(encoding='utf-8'))
+        original['snapshot_id']=None;original['current']['history']=original['current']['history'][:5]
+        advice=self.client.post('/api/draft/explain',json={'session':original,'game_index':1,'turn':5}).json()['advice']
+        self.assertTrue(advice['ban_evidence']['requires_review'])
+        role=advice['ban_evidence']['roles'][0]
+        self.assertEqual((role['role_games'],role['blocked_pair_games'],role['usable_partner_games']),(21,20,0))
+        self.assertGreater(advice['ban_value_breakdown']['enemy_base_loss'],0)
+        self.assertEqual(advice['ban_value_breakdown']['enemy_pair_loss'],0)
+
+    def test_review_only_auto_ban_is_blocked_even_with_pick_test_flag_and_manual_is_allowed(self):
+        session=self.session();session['settings']['allow_statistical_auto']=True
+        row={'champion':'Ashe','role':None,'ban_evidence':{'requires_review':True,'reason':'Insufficient standalone history'}}
+        with patch.object(api,'recommend',return_value=[row]):
+            auto=self.client.post('/api/draft/action',json={'session':session,'auto':True})
+            self.assertEqual(auto.status_code,409)
+            manual=self.client.post('/api/draft/action',json={'session':session,'champion':'Ashe'})
+            self.assertEqual(manual.status_code,200,manual.text)
+            self.assertEqual(manual.json()['games'][-1]['bans']['blue'],['Ashe'])
+
+    def test_contextual_ban_public_advice_exposes_blocked_partner_and_retains_base(self):
+        session=self.session()
+        session['settings'].update(region='WLDS',as_of='2026-11-04')
+        session['current']['history']=[{'side':'blue','action':'ban','champion':'Rumble','role':None},
+                                      {'side':'red','action':'ban','champion':'Seraphine','role':None}]
+        session['current']['history'].append({'side':'blue','action':'ban','champion':'Ashe','role':None})
+        result=self.client.post('/api/draft/explain',json={'session':session,'game_index':0,'turn':3})
+        self.assertEqual(result.status_code,200)
+        ashe=result.json()['advice']
+        enemy=next(r for r in ashe['ban_partner_availability'] if r['side']=='enemy')
+        self.assertGreater(enemy['base_score'],0)
+        self.assertTrue(enemy['base_preserved'])
+        self.assertTrue(any(p['champion']=='Seraphine' and not p['available'] for p in enemy['historical_partners']))
+        breakdown=ashe['ban_value_breakdown']
+        self.assertGreater(breakdown['enemy_base_loss'],0)
+        self.assertEqual(breakdown['enemy_pair_loss'],0)
+        self.assertAlmostEqual(breakdown['net_priority'],breakdown['enemy_base_loss']+breakdown['enemy_pair_loss']-breakdown['own_base_cost']-breakdown['own_pair_cost'])
+        self.assertNotIn('contextual_trace',ashe)
 
     def game(self,start=0,first='blue',turns=20):
         moves=[];picks={'blue':0,'red':0}
@@ -58,7 +136,7 @@ class DraftApiTests(unittest.TestCase):
     def test_snapshot_is_pinned_and_replays_identically(self):
         first=self.client.post('/api/draft/view',json={'session':self.session()}).json()
         self.assertIsNotNone(first['session']['settings']['as_of'])
-        self.assertEqual(first['configuration']['contextual_version'],'fixed_capacity_v2')
+        self.assertEqual(first['configuration']['contextual_version'],'fixed_capacity_standalone_evidence_v5')
         second=self.client.post('/api/draft/view',json={'session':first['session']}).json()
         self.assertEqual(first['recommendations'],second['recommendations'])
         self.assertEqual(first['session']['snapshot_id'],second['session']['snapshot_id'])
@@ -71,6 +149,29 @@ class DraftApiTests(unittest.TestCase):
         self.assertEqual(self.client.post('/api/draft/view',json={'session':invalid}).status_code,409)
         first['session']['settings']['ban_strategy']='legacy'
         self.assertEqual(self.client.post('/api/draft/view',json={'session':first['session']}).status_code,409)
+
+    def test_all_computation_endpoints_reject_mismatched_snapshot_before_recommending(self):
+        session=self.session();session['current']=self.game(turns=6);session['snapshot_id']='0'*64
+        requests=[('/api/draft/explain',{'game_index':0,'turn':1}),
+                  ('/api/draft/action',{'auto':True}),
+                  ('/api/draft/swap',{'side':'blue','champion':self.names[0],'target_role':'mid'})]
+        with patch.object(api,'recommend') as recommend:
+            for route,extra in requests:
+                self.assertEqual(self.client.post(route,json={'session':session,**extra}).status_code,409)
+            recommend.assert_not_called()
+
+    def test_explanation_rejects_changed_source_and_explanation_identity(self):
+        session=self.session();session['current']=self.game(turns=6)
+        first=self.client.post('/api/draft/view',json={'session':session}).json()
+        request={'session':first['session'],'game_index':0,'turn':1}
+        with patch.object(api,'source_fingerprint',return_value='0'*64):
+            self.assertEqual(self.client.post('/api/draft/explain',json=request).status_code,409)
+        evidence=api.explanations_for_server()
+        changed={**evidence.source_identity,'rank_sha256':'0'*64}
+        with patch.object(evidence,'source_identity',changed):
+            self.assertEqual(self.client.post('/api/draft/explain',json=request).status_code,409)
+        self.assertIn('rank_sha256',first['explanation_sources'])
+        self.assertIn('catalog_sha256',first['explanation_sources'])
 
     def test_changed_source_cannot_reuse_stale_advisor_cache(self):
         with patch.object(api,'source_fingerprint',return_value='0'*64):
@@ -140,7 +241,7 @@ class DraftApiTests(unittest.TestCase):
         self.assertIsNone(data['missing']);self.assertEqual(data['value'],-120)
 
     def bot_window_session(self,mirror=False):
-        session=self.session();session['settings']['as_of']='2026-11-24'
+        session=self.session();session['settings']['region']='WLDS';session['settings']['as_of']='2026-11-24'
         turns=[('blue','ban','Qiyana',None),('red','ban','Nocturne',None),
             ('blue','ban','Olaf',None),('red','ban','Vi',None),('blue','ban','Ezreal',None),
             ('red','ban','Lee Sin',None),('blue','pick','Cassiopeia','mid'),
@@ -209,8 +310,10 @@ class DraftApiTests(unittest.TestCase):
         session=self.late_top_session()
         view=self.client.post('/api/draft/view',json={'session':session}).json()
         self.assertEqual(len(view['games'][-1]['picks']['red']),4)
-        self.assertEqual(view['recommendations'][0]['champion'],'Gnar')
-        self.assertEqual(view['recommendations'][0]['lane_review']['games'],6)
+        gnar=next(r for r in view['recommendations'] if r['champion']=='Gnar')
+        self.assertEqual(gnar['lane_review']['games'],6)
+        self.assertEqual(gnar['lane_review']['opponent'],'Ambessa')
+        self.assertFalse(gnar['lane_review']['requires_review'])
         galio=next(r for r in view['recommendations'] if r['champion']=='Galio')
         self.assertEqual(galio['lane_review']['games'],0)
         self.assertTrue(api.needs_tactical_review(galio,view['games'][-1]['picks']['red']))
@@ -229,6 +332,131 @@ class DraftApiTests(unittest.TestCase):
         self.assertLess(order.index('Gnar'),order.index('Renekton'))
         insufficient=[r for r in view['recommendations'] if r['lane_review']['requires_review']]
         self.assertEqual([r['ranking_score'] for r in insufficient],sorted([r['ranking_score'] for r in insufficient],reverse=True))
+
+    def test_banned_primary_partner_demotes_dependent_adc_before_enemy_bot_revealed(self):
+        self.assertEqual(self.session()['settings']['region'],'ALL')
+        session=self.session();session['settings']['region']='WLDS';session['settings']['as_of']='2026-11-24'
+        turns=[('blue','ban','Seraphine',None),('red','ban','Nocturne',None),
+            ('blue','ban','Qiyana',None),('red','ban','Vi',None),
+            ('blue','ban','Olaf',None),('red','ban','Renata Glasc',None),
+            ('blue','pick','Jarvan IV','jng')]
+        session['current']['history']=[{'side':s,'action':a,'champion':c,'role':r} for s,a,c,r in turns]
+        view=self.client.post('/api/draft/view',json={'session':session,'only_role':'bot'}).json()
+        self.assertEqual(view['configuration']['pair_safety'],'bot_reservation_v2')
+        names=[r['champion'] for r in view['recommendations']]
+        self.assertIn('Lucian',names)
+        self.assertNotIn('Ashe',names)
+
+    def test_my_team_option_is_available_everywhere_and_uses_neutral_roster(self):
+        catalog=self.client.get('/api/catalog').json()
+        self.assertTrue(all(region['teams'][0]=='My Team' for region in catalog['regions']))
+        session=self.session()
+        session['settings']['blue_team']='My Team'
+        session['settings']['red_team']='Gen.G'
+        view=self.client.post('/api/draft/view',json={'session':session}).json()
+        self.assertEqual(view['rosters']['blue'],{})
+        self.assertTrue(view['rosters']['red'])
+        self.assertEqual(len(view['recommendations']),5)
+        session=view['session'];session['current']=self.game(turns=6)
+        pick_view=self.client.post('/api/draft/view',json={'session':session}).json()
+        self.assertEqual(pick_view['turn']['side'],'blue')
+        self.assertEqual(pick_view['turn']['action'],'pick')
+        self.assertTrue(pick_view['recommendations'])
+        self.assertTrue(all('mastery' not in (row.get('score_components') or {}) for row in pick_view['recommendations']))
+
+    def test_series_opening_uses_prior_own_bans_with_same_current_board(self):
+        settings=api.Settings(region='WLDS',as_of='2026-11-13',ban_strategy='series')
+        state=api.DraftState(first_side='red')
+        first=api.recommend(state,settings)
+        target=first[1]['champion']
+        previous=api.Game(history=[api.Move(side='red',action='ban',champion=target)])
+        result=api.recommend(state,settings,completed=[previous])
+        self.assertEqual(result[0]['champion'],target)
+        self.assertEqual(result[0]['series_opening']['previous'],1)
+        self.assertEqual(api.recommend(state,settings)[0]['champion'],first[0]['champion'])
+
+    def test_pick_plan_applies_only_to_own_side_and_role(self):
+        session=self.session()
+        session['settings']['as_of']='2026-11-13'
+        def view():
+            response=self.client.post('/api/draft/view',json={'session':session})
+            self.assertEqual(response.status_code,200,response.text)
+            return response.json()['recommendations']
+        ban=view()[0]['champion']
+        session['current']=self.game(turns=6)
+        target=view()[-1]
+        goals=[{'champion':target['champion'],'role':target['role']}]
+        session['settings']['pick_goals']=goals
+        first=view()[0]
+        self.assertEqual((first['champion'],first['role']),(target['champion'],target['role']))
+        self.assertTrue(first['user_preference'])
+        session['current']=self.game(turns=0)
+        session['settings']['pick_goals']=[{'champion':ban,'role':'top'}]
+        self.assertNotIn(ban,{r['champion'] for r in view()})
+        session['settings']['plan_side']='red'
+        self.assertEqual(view()[0]['champion'],ban)
+
+    def test_broken_plan_uses_normal_ranking_in_both_directions(self):
+        settings=api.Settings(as_of='2026-11-13',pick_goals=[
+            api.PickGoal(role='bot',champion='Lucian'),api.PickGoal(role='sup',champion='Milio')])
+        baseline=settings.model_copy(update={'pick_goals':[]})
+        for blocked,role in [('Lucian','bot'),('Milio','sup')]:
+            state=api.DraftState(used_champions=[blocked])
+            self.assertEqual(api.missing_plan_roles(state,settings),[role])
+            for (actor,action),name in zip(state.schedule,self.names):
+                if action=='pick':break
+                state.apply(actor,action,blocked if len(state.history)==1 else name)
+                if len(state.history)==1:state.used_champions.clear()
+            self.assertEqual(api.missing_plan_roles(state,settings),[role])
+            def ranked(config):
+                return [(r['champion'],r['role'],r['ranking_score']) for r in api.score_turn(state,config,None,5)]
+            self.assertEqual(ranked(settings),ranked(baseline))
+
+    def test_plan_alternatives_and_secured_picks_across_roles(self):
+        for role in api.ROLES:
+            other=next(r for r in api.ROLES if r!=role)
+            first,backup,partner=self.names[:3]
+            goals=[api.PickGoal(role=r,champion=c) for r,c in [(role,first),(role,backup),(other,partner)]]
+            settings=api.Settings(plan_side='red',pick_goals=goals)
+            state=api.DraftState()
+            state.bans['blue']=[first]
+            self.assertFalse(api.missing_plan_roles(state,settings))
+            state.picks['blue'][role]=backup
+            self.assertEqual(api.missing_plan_roles(state,settings),[role])
+            state.picks['blue'].clear()
+            state.picks['red'][role]=backup
+            self.assertFalse(api.missing_plan_roles(state,settings))
+
+    def test_both_anonymous_teams_have_independent_draft_sides(self):
+        session = self.session()
+        session['settings'].update(blue_team='My Team', red_team='My Team')
+        for turns in (0, 1, 6, 7):
+            session['current'] = self.game(turns=turns)
+            response = self.client.post('/api/draft/view', json={'session': session})
+            self.assertEqual(response.status_code, 200, response.text)
+            view = response.json()
+            self.assertEqual(view['rosters'], {'blue': {}, 'red': {}})
+            self.assertTrue(view['recommendations'])
+            self.assertEqual(view['turn']['side'], 'red' if turns in (1, 7) else 'blue')
+
+    def test_explicit_bot_mage_does_not_require_filling_mid_first(self):
+        session=self.session();session['current']=self.game(turns=6)
+        result=self.client.post('/api/draft/action',json={'session':session,'champion':'Mel','role':'bot'})
+        self.assertEqual(result.status_code,200,result.text)
+        board=result.json()['games'][-1]['picks']['blue']
+        self.assertEqual(board,{'bot':'Mel'})
+        self.assertNotIn('mid',board)
+        self.assertTrue(any(r['role']=='bot' for r in result.json()['role_preferences']['Mel']))
+
+    def test_opening_context_distinguishes_color_from_first_pick(self):
+        session=self.session();session['current']=self.game(first='red',turns=7)
+        result=self.client.post('/api/draft/view',json={'session':session})
+        self.assertEqual(result.status_code,200,result.text)
+        context=result.json()['opening_context']
+        self.assertFalse(context['actor_has_first_pick'])
+        self.assertEqual(context['slot'],'S1')
+        self.assertEqual(context['consecutive_own_picks'],2)
+        self.assertFalse(context['affects_ranking'])
 
 
 if __name__=='__main__':unittest.main()

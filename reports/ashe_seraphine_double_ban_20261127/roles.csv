@@ -1,0 +1,41 @@
+﻿gameid,side,teamname,position,champion,result
+LOLTMNT01_365803,Blue,Gen.G,top,Gnar,1
+LOLTMNT01_365803,Blue,Gen.G,jng,Nocturne,1
+LOLTMNT01_365803,Blue,Gen.G,mid,Anivia,1
+LOLTMNT01_365803,Blue,Gen.G,bot,Yunara,1
+LOLTMNT01_365803,Blue,Gen.G,sup,Alistar,1
+LOLTMNT01_365803,Red,HANJIN BRION,top,Ambessa,0
+LOLTMNT01_365803,Red,HANJIN BRION,jng,Pantheon,0
+LOLTMNT01_365803,Red,HANJIN BRION,mid,Ryze,0
+LOLTMNT01_365803,Red,HANJIN BRION,bot,Xayah,0
+LOLTMNT01_365803,Red,HANJIN BRION,sup,Lulu,0
+13257-13257_game_3,Blue,Team WE,top,K'Sante,1
+13257-13257_game_3,Blue,Team WE,jng,Pantheon,1
+13257-13257_game_3,Blue,Team WE,mid,Akali,1
+13257-13257_game_3,Blue,Team WE,bot,Sivir,1
+13257-13257_game_3,Blue,Team WE,sup,Braum,1
+13257-13257_game_3,Red,Invictus Gaming,top,Renekton,0
+13257-13257_game_3,Red,Invictus Gaming,jng,Xin Zhao,0
+13257-13257_game_3,Red,Invictus Gaming,mid,Annie,0
+13257-13257_game_3,Red,Invictus Gaming,bot,Kai'Sa,0
+13257-13257_game_3,Red,Invictus Gaming,sup,Alistar,0
+13259-13259_game_2,Blue,Team WE,top,K'Sante,1
+13259-13259_game_2,Blue,Team WE,jng,Lee Sin,1
+13259-13259_game_2,Blue,Team WE,mid,Ryze,1
+13259-13259_game_2,Blue,Team WE,bot,Caitlyn,1
+13259-13259_game_2,Blue,Team WE,sup,Bard,1
+13259-13259_game_2,Red,Weibo Gaming,top,Renekton,0
+13259-13259_game_2,Red,Weibo Gaming,jng,Pantheon,0
+13259-13259_game_2,Red,Weibo Gaming,mid,Annie,0
+13259-13259_game_2,Red,Weibo Gaming,bot,Ezreal,0
+13259-13259_game_2,Red,Weibo Gaming,sup,Neeko,0
+LOLTMNT02_480113,Blue,FURIA,top,Volibear,1
+LOLTMNT02_480113,Blue,FURIA,jng,Cho'Gath,1
+LOLTMNT02_480113,Blue,FURIA,mid,Viktor,1
+LOLTMNT02_480113,Blue,FURIA,bot,Sivir,1
+LOLTMNT02_480113,Blue,FURIA,sup,Karma,1
+LOLTMNT02_480113,Red,Cloud9,top,Renekton,0
+LOLTMNT02_480113,Red,Cloud9,jng,Naafiri,0
+LOLTMNT02_480113,Red,Cloud9,mid,Orianna,0
+LOLTMNT02_480113,Red,Cloud9,bot,Ezreal,0
+LOLTMNT02_480113,Red,Cloud9,sup,Alistar,0

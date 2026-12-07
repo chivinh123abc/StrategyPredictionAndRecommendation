@@ -1,27 +1,13 @@
-"""
-Module 07: Recommender Engine & Win Condition Analyzer (Task 3.5)
-Hệ Thống Gợi Ý Cấm/Chọn Thông Minh, Nhận Diện Lỗ Hổng & Thẻ Điều Kiện Thắng (ADR-014)
-
-Bao gồm 4 Phân hệ Chiến thuật Cốt lõi:
-1. TargetBanEngine: Phân hệ CẤM Lai Ghép theo Tuyển thủ Đối phương (60-70% Đấu giải + 30-40% Solo Rank gần nhất)
-2. MetaPickRecommender: Phân hệ CHỌN Tướng Chuẩn Meta (Counter-Pick + Duo Synergy + Cân bằng Đội hình AD/AP/CC/Tank)
-3. PunisherEngine: Phân hệ Quét Lỗ Hổng Cấm/Chọn Của Địch & Gợi Ý Con Bài Trừng Phạt (Heavy Melee, Full AD, Zero Hard CC, Full Squishy)
-4. WinConditionEngine: Engine Trích Xuất Thẻ Điều Kiện Thắng (Chủ lực, Điểm rơi sức mạnh, Mục tiêu ưu tiên, Điều kiện thua cần tránh)
-
-Học phần: Nhập môn Khoa học Dữ liệu - PTIT (TS. Thái Tuyết Hải)
-"""
+"""Historical ban/pick recommendations and descriptive team profiles."""
 
 import sys
-import os
 import json
 import argparse
 import pickle
-import sqlite3
 import warnings
-import re
 from collections import Counter
 from pathlib import Path
-from typing import Dict, List, Tuple, Any, Optional
+from typing import Dict, List, Tuple, Any
 
 import numpy as np
 import pandas as pd
@@ -33,13 +19,14 @@ sys.path.insert(0, str(PROJECT_ROOT / "src" / "06_machine_learning"))
 sys.path.insert(0, str(PROJECT_ROOT / "src" / "07_recommender"))
 
 DB_PATH = PROJECT_ROOT / "data" / "database" / "lol_live_data.db"
-KMEANS_MODEL_PATH = PROJECT_ROOT / "models" / "archetype_kmeans.pkl"
+KMEANS_MODEL_PATH = PROJECT_ROOT / "models" / "team_base_stats_kmeans.pkl"
 RECOMMENDER_MODEL_PATH = PROJECT_ROOT / "models" / "recommender_engine.pkl"
 PRO_ACCOUNTS_PATH = PROJECT_ROOT / "data" / "pro_player_accounts.json"
 
 sys.path.insert(0, str(PROJECT_ROOT / 'src'))
 from analysis_data import open_clean_connection
 from historical_recommender import HistoricalRecommender, evidence
+from ban_history import EMPTY as EMPTY_BANS
 
 warnings.filterwarnings('ignore')
 
@@ -63,172 +50,11 @@ def safe_load_pickle(filepath: Path) -> Any:
 
 
 # =========================================================================
-# 1. TỪ ĐIỂN THUỘC TÍNH CHIẾN THUẬT & PHÂN LOẠI TƯỚNG TOÀN DIỆN (160+ TƯỚNG)
+# Versioned identifiers and base statistics for the complete official catalog
 # =========================================================================
-CHAMPION_METADATA = {
-    # Đường Trên (Top)
-    'Aatrox': {'lane': 'top', 'is_melee': True, 'dmg_type': 'AD', 'hard_cc': 0.70, 'durability': 0.75, 'engage': 0.65, 'anti_melee': 0.70},
-    'Ambessa': {'lane': 'top', 'is_melee': True, 'dmg_type': 'AD', 'hard_cc': 0.60, 'durability': 0.65, 'engage': 0.75, 'anti_melee': 0.60},
-    'Camille': {'lane': 'top', 'is_melee': True, 'dmg_type': 'AD', 'hard_cc': 0.85, 'durability': 0.65, 'engage': 0.90, 'anti_melee': 0.50},
-    'Cho\'Gath': {'lane': 'top', 'is_melee': True, 'dmg_type': 'AP', 'hard_cc': 0.85, 'durability': 0.95, 'engage': 0.60, 'anti_melee': 0.65},
-    'Darius': {'lane': 'top', 'is_melee': True, 'dmg_type': 'AD', 'hard_cc': 0.55, 'durability': 0.80, 'engage': 0.40, 'anti_melee': 0.95},
-    'Dr. Mundo': {'lane': 'top', 'is_melee': True, 'dmg_type': 'AD', 'hard_cc': 0.20, 'durability': 0.95, 'engage': 0.35, 'anti_melee': 0.65},
-    'Fiora': {'lane': 'top', 'is_melee': True, 'dmg_type': 'AD', 'hard_cc': 0.40, 'durability': 0.60, 'engage': 0.30, 'anti_melee': 0.80},
-    'Gangplank': {'lane': 'top', 'is_melee': True, 'dmg_type': 'AD', 'hard_cc': 0.35, 'durability': 0.50, 'engage': 0.50, 'anti_melee': 0.65},
-    'Garen': {'lane': 'top', 'is_melee': True, 'dmg_type': 'AD', 'hard_cc': 0.40, 'durability': 0.80, 'engage': 0.40, 'anti_melee': 0.70},
-    'Gnar': {'lane': 'top', 'is_melee': False, 'dmg_type': 'AD', 'hard_cc': 0.85, 'durability': 0.70, 'engage': 0.85, 'anti_melee': 0.65},
-    'Gragas': {'lane': 'top', 'is_melee': True, 'dmg_type': 'AP', 'hard_cc': 0.85, 'durability': 0.75, 'engage': 0.85, 'anti_melee': 0.75},
-    'Gwen': {'lane': 'top', 'is_melee': True, 'dmg_type': 'AP', 'hard_cc': 0.20, 'durability': 0.65, 'engage': 0.40, 'anti_melee': 0.90},
-    'Illaoi': {'lane': 'top', 'is_melee': True, 'dmg_type': 'AD', 'hard_cc': 0.30, 'durability': 0.85, 'engage': 0.25, 'anti_melee': 1.00},
-    'Irelia': {'lane': 'top', 'is_melee': True, 'dmg_type': 'AD', 'hard_cc': 0.60, 'durability': 0.65, 'engage': 0.75, 'anti_melee': 0.60},
-    'Jax': {'lane': 'top', 'is_melee': True, 'dmg_type': 'AD', 'hard_cc': 0.75, 'durability': 0.75, 'engage': 0.70, 'anti_melee': 0.85},
-    'Jayce': {'lane': 'top', 'is_melee': False, 'dmg_type': 'AD', 'hard_cc': 0.40, 'durability': 0.45, 'engage': 0.40, 'anti_melee': 0.40},
-    'K\'Sante': {'lane': 'top', 'is_melee': True, 'dmg_type': 'AD', 'hard_cc': 0.90, 'durability': 0.95, 'engage': 0.85, 'anti_melee': 0.85},
-    'Kayle': {'lane': 'top', 'is_melee': False, 'dmg_type': 'AP', 'hard_cc': 0.20, 'durability': 0.40, 'engage': 0.20, 'anti_melee': 0.50},
-    'Kennen': {'lane': 'top', 'is_melee': False, 'dmg_type': 'AP', 'hard_cc': 0.90, 'durability': 0.45, 'engage': 0.95, 'anti_melee': 0.75},
-    'Kled': {'lane': 'top', 'is_melee': True, 'dmg_type': 'AD', 'hard_cc': 0.65, 'durability': 0.75, 'engage': 0.90, 'anti_melee': 0.65},
-    'Malphite': {'lane': 'top', 'is_melee': True, 'dmg_type': 'AP', 'hard_cc': 0.95, 'durability': 0.95, 'engage': 1.00, 'anti_melee': 0.90},
-    'Mordekaiser': {'lane': 'top', 'is_melee': True, 'dmg_type': 'AP', 'hard_cc': 0.75, 'durability': 0.85, 'engage': 0.60, 'anti_melee': 0.95},
-    'Nasus': {'lane': 'top', 'is_melee': True, 'dmg_type': 'AD', 'hard_cc': 0.40, 'durability': 0.85, 'engage': 0.30, 'anti_melee': 0.80},
-    'Olaf': {'lane': 'top', 'is_melee': True, 'dmg_type': 'AD', 'hard_cc': 0.20, 'durability': 0.75, 'engage': 0.65, 'anti_melee': 0.85},
-    'Ornn': {'lane': 'top', 'is_melee': True, 'dmg_type': 'AP', 'hard_cc': 0.95, 'durability': 0.95, 'engage': 0.95, 'anti_melee': 0.80},
-    'Poppy': {'lane': 'top', 'is_melee': True, 'dmg_type': 'AD', 'hard_cc': 0.90, 'durability': 0.85, 'engage': 0.75, 'anti_melee': 0.90},
-    'Quinn': {'lane': 'top', 'is_melee': False, 'dmg_type': 'AD', 'hard_cc': 0.40, 'durability': 0.35, 'engage': 0.40, 'anti_melee': 0.35},
-    'Renekton': {'lane': 'top', 'is_melee': True, 'dmg_type': 'AD', 'hard_cc': 0.70, 'durability': 0.80, 'engage': 0.70, 'anti_melee': 0.75},
-    'Riven': {'lane': 'top', 'is_melee': True, 'dmg_type': 'AD', 'hard_cc': 0.70, 'durability': 0.65, 'engage': 0.70, 'anti_melee': 0.70},
-    'Rumble': {'lane': 'top', 'is_melee': True, 'dmg_type': 'AP', 'hard_cc': 0.40, 'durability': 0.60, 'engage': 0.75, 'anti_melee': 0.80},
-    'Sett': {'lane': 'top', 'is_melee': True, 'dmg_type': 'AD', 'hard_cc': 0.80, 'durability': 0.85, 'engage': 0.80, 'anti_melee': 0.90},
-    'Shen': {'lane': 'top', 'is_melee': True, 'dmg_type': 'AP', 'hard_cc': 0.80, 'durability': 0.85, 'engage': 0.75, 'anti_melee': 0.80},
-    'Sion': {'lane': 'top', 'is_melee': True, 'dmg_type': 'AD', 'hard_cc': 0.85, 'durability': 0.95, 'engage': 0.80, 'anti_melee': 0.75},
-    'Tahm Kench': {'lane': 'top', 'is_melee': True, 'dmg_type': 'AP', 'hard_cc': 0.75, 'durability': 0.95, 'engage': 0.65, 'anti_melee': 0.80},
-    'Urgot': {'lane': 'top', 'is_melee': False, 'dmg_type': 'AD', 'hard_cc': 0.70, 'durability': 0.80, 'engage': 0.60, 'anti_melee': 0.85},
-    'Volibear': {'lane': 'top', 'is_melee': True, 'dmg_type': 'AP', 'hard_cc': 0.75, 'durability': 0.85, 'engage': 0.75, 'anti_melee': 0.85},
-    'Yone': {'lane': 'top', 'is_melee': True, 'dmg_type': 'AD', 'hard_cc': 0.80, 'durability': 0.55, 'engage': 0.85, 'anti_melee': 0.65},
-
-    # Đi Rừng (Jungle)
-    'Amumu': {'lane': 'jungle', 'is_melee': True, 'dmg_type': 'AP', 'hard_cc': 0.95, 'durability': 0.85, 'engage': 0.95, 'anti_melee': 0.75},
-    'Bel\'Veth': {'lane': 'jungle', 'is_melee': True, 'dmg_type': 'AD', 'hard_cc': 0.65, 'durability': 0.65, 'engage': 0.70, 'anti_melee': 0.65},
-    'Brand': {'lane': 'jungle', 'is_melee': False, 'dmg_type': 'AP', 'hard_cc': 0.60, 'durability': 0.40, 'engage': 0.45, 'anti_melee': 0.95},
-    'Elise': {'lane': 'jungle', 'is_melee': True, 'dmg_type': 'AP', 'hard_cc': 0.80, 'durability': 0.45, 'engage': 0.65, 'anti_melee': 0.50},
-    'Graves': {'lane': 'jungle', 'is_melee': False, 'dmg_type': 'AD', 'hard_cc': 0.25, 'durability': 0.60, 'engage': 0.40, 'anti_melee': 0.70},
-    'Hecarim': {'lane': 'jungle', 'is_melee': True, 'dmg_type': 'AD', 'hard_cc': 0.75, 'durability': 0.75, 'engage': 0.90, 'anti_melee': 0.70},
-    'Jarvan IV': {'lane': 'jungle', 'is_melee': True, 'dmg_type': 'AD', 'hard_cc': 0.85, 'durability': 0.75, 'engage': 0.95, 'anti_melee': 0.65},
-    'Karthus': {'lane': 'jungle', 'is_melee': False, 'dmg_type': 'AP', 'hard_cc': 0.15, 'durability': 0.35, 'engage': 0.25, 'anti_melee': 0.85},
-    'Kayn': {'lane': 'jungle', 'is_melee': True, 'dmg_type': 'AD', 'hard_cc': 0.60, 'durability': 0.65, 'engage': 0.70, 'anti_melee': 0.65},
-    'Kindred': {'lane': 'jungle', 'is_melee': False, 'dmg_type': 'AD', 'hard_cc': 0.30, 'durability': 0.45, 'engage': 0.35, 'anti_melee': 0.50},
-    'Lee Sin': {'lane': 'jungle', 'is_melee': True, 'dmg_type': 'AD', 'hard_cc': 0.75, 'durability': 0.65, 'engage': 0.85, 'anti_melee': 0.60},
-    'Lillia': {'lane': 'jungle', 'is_melee': True, 'dmg_type': 'AP', 'hard_cc': 0.75, 'durability': 0.55, 'engage': 0.80, 'anti_melee': 0.80},
-    'Master Yi': {'lane': 'jungle', 'is_melee': True, 'dmg_type': 'AD', 'hard_cc': 0.00, 'durability': 0.45, 'engage': 0.30, 'anti_melee': 0.60},
-    'Maokai': {'lane': 'jungle', 'is_melee': True, 'dmg_type': 'AP', 'hard_cc': 0.90, 'durability': 0.85, 'engage': 0.90, 'anti_melee': 0.80},
-    'Naafiri': {'lane': 'jungle', 'is_melee': True, 'dmg_type': 'AD', 'hard_cc': 0.40, 'durability': 0.50, 'engage': 0.70, 'anti_melee': 0.50},
-    'Nidalee': {'lane': 'jungle', 'is_melee': False, 'dmg_type': 'AP', 'hard_cc': 0.10, 'durability': 0.40, 'engage': 0.35, 'anti_melee': 0.30},
-    'Nocturne': {'lane': 'jungle', 'is_melee': True, 'dmg_type': 'AD', 'hard_cc': 0.70, 'durability': 0.60, 'engage': 0.95, 'anti_melee': 0.55},
-    'Nunu & Willump': {'lane': 'jungle', 'is_melee': True, 'dmg_type': 'AP', 'hard_cc': 0.85, 'durability': 0.85, 'engage': 0.85, 'anti_melee': 0.70},
-    'Pantheon': {'lane': 'jungle', 'is_melee': True, 'dmg_type': 'AD', 'hard_cc': 0.85, 'durability': 0.70, 'engage': 0.85, 'anti_melee': 0.70},
-    'Rammus': {'lane': 'jungle', 'is_melee': True, 'dmg_type': 'AP', 'hard_cc': 0.90, 'durability': 0.95, 'engage': 0.90, 'anti_melee': 0.95},
-    'Rek\'Sai': {'lane': 'jungle', 'is_melee': True, 'dmg_type': 'AD', 'hard_cc': 0.75, 'durability': 0.70, 'engage': 0.80, 'anti_melee': 0.60},
-    'Rengar': {'lane': 'jungle', 'is_melee': True, 'dmg_type': 'AD', 'hard_cc': 0.45, 'durability': 0.50, 'engage': 0.75, 'anti_melee': 0.45},
-    'Sejuani': {'lane': 'jungle', 'is_melee': True, 'dmg_type': 'AP', 'hard_cc': 0.95, 'durability': 0.95, 'engage': 0.95, 'anti_melee': 0.80},
-    'Skarner': {'lane': 'jungle', 'is_melee': True, 'dmg_type': 'AD', 'hard_cc': 0.95, 'durability': 0.90, 'engage': 0.90, 'anti_melee': 0.80},
-    'Trundle': {'lane': 'jungle', 'is_melee': True, 'dmg_type': 'AD', 'hard_cc': 0.60, 'durability': 0.85, 'engage': 0.50, 'anti_melee': 0.95},
-    'Vi': {'lane': 'jungle', 'is_melee': True, 'dmg_type': 'AD', 'hard_cc': 0.95, 'durability': 0.75, 'engage': 0.95, 'anti_melee': 0.70},
-    'Volibear': {'lane': 'jungle', 'is_melee': True, 'dmg_type': 'AP', 'hard_cc': 0.75, 'durability': 0.85, 'engage': 0.75, 'anti_melee': 0.85},
-    'Warwick': {'lane': 'jungle', 'is_melee': True, 'dmg_type': 'AD', 'hard_cc': 0.80, 'durability': 0.75, 'engage': 0.85, 'anti_melee': 0.80},
-    'Wukong': {'lane': 'jungle', 'is_melee': True, 'dmg_type': 'AD', 'hard_cc': 0.90, 'durability': 0.70, 'engage': 0.90, 'anti_melee': 0.65},
-    'Xin Zhao': {'lane': 'jungle', 'is_melee': True, 'dmg_type': 'AD', 'hard_cc': 0.85, 'durability': 0.75, 'engage': 0.85, 'anti_melee': 0.75},
-    'Zac': {'lane': 'jungle', 'is_melee': True, 'dmg_type': 'AP', 'hard_cc': 0.95, 'durability': 0.90, 'engage': 0.95, 'anti_melee': 0.80},
-
-    # Đường Giữa (Mid)
-    'Ahri': {'lane': 'mid', 'is_melee': False, 'dmg_type': 'AP', 'hard_cc': 0.85, 'durability': 0.45, 'engage': 0.80, 'anti_melee': 0.85},
-    'Akali': {'lane': 'mid', 'is_melee': True, 'dmg_type': 'AP', 'hard_cc': 0.30, 'durability': 0.50, 'engage': 0.80, 'anti_melee': 0.80},
-    'Akshan': {'lane': 'mid', 'is_melee': False, 'dmg_type': 'AD', 'hard_cc': 0.20, 'durability': 0.45, 'engage': 0.50, 'anti_melee': 0.45},
-    'Anivia': {'lane': 'mid', 'is_melee': False, 'dmg_type': 'AP', 'hard_cc': 0.85, 'durability': 0.45, 'engage': 0.40, 'anti_melee': 0.95},
-    'Annie': {'lane': 'mid', 'is_melee': False, 'dmg_type': 'AP', 'hard_cc': 0.90, 'durability': 0.40, 'engage': 0.85, 'anti_melee': 0.80},
-    'Aurelion Sol': {'lane': 'mid', 'is_melee': False, 'dmg_type': 'AP', 'hard_cc': 0.75, 'durability': 0.45, 'engage': 0.60, 'anti_melee': 0.70},
-    'Aurora': {'lane': 'mid', 'is_melee': False, 'dmg_type': 'AP', 'hard_cc': 0.80, 'durability': 0.45, 'engage': 0.80, 'anti_melee': 0.75},
-    'Azir': {'lane': 'mid', 'is_melee': False, 'dmg_type': 'AP', 'hard_cc': 0.80, 'durability': 0.45, 'engage': 0.75, 'anti_melee': 0.90},
-    'Cassiopeia': {'lane': 'mid', 'is_melee': False, 'dmg_type': 'AP', 'hard_cc': 0.85, 'durability': 0.45, 'engage': 0.70, 'anti_melee': 0.95},
-    'Galio': {'lane': 'mid', 'is_melee': True, 'dmg_type': 'AP', 'hard_cc': 0.90, 'durability': 0.85, 'engage': 0.90, 'anti_melee': 0.80},
-    'Hwei': {'lane': 'mid', 'is_melee': False, 'dmg_type': 'AP', 'hard_cc': 0.80, 'durability': 0.40, 'engage': 0.60, 'anti_melee': 0.85},
-    'LeBlanc': {'lane': 'mid', 'is_melee': False, 'dmg_type': 'AP', 'hard_cc': 0.65, 'durability': 0.35, 'engage': 0.80, 'anti_melee': 0.65},
-    'Lissandra': {'lane': 'mid', 'is_melee': False, 'dmg_type': 'AP', 'hard_cc': 0.95, 'durability': 0.50, 'engage': 0.90, 'anti_melee': 0.95},
-    'Malzahar': {'lane': 'mid', 'is_melee': False, 'dmg_type': 'AP', 'hard_cc': 0.95, 'durability': 0.40, 'engage': 0.65, 'anti_melee': 0.90},
-    'Mel': {'lane': 'mid', 'is_melee': False, 'dmg_type': 'AP', 'hard_cc': 0.70, 'durability': 0.40, 'engage': 0.60, 'anti_melee': 0.70},
-    'Neeko': {'lane': 'mid', 'is_melee': False, 'dmg_type': 'AP', 'hard_cc': 0.90, 'durability': 0.40, 'engage': 0.90, 'anti_melee': 0.80},
-    'Orianna': {'lane': 'mid', 'is_melee': False, 'dmg_type': 'AP', 'hard_cc': 0.85, 'durability': 0.40, 'engage': 0.85, 'anti_melee': 0.75},
-    'Ryze': {'lane': 'mid', 'is_melee': False, 'dmg_type': 'AP', 'hard_cc': 0.75, 'durability': 0.55, 'engage': 0.65, 'anti_melee': 0.75},
-    'Sylas': {'lane': 'mid', 'is_melee': True, 'dmg_type': 'AP', 'hard_cc': 0.70, 'durability': 0.60, 'engage': 0.80, 'anti_melee': 0.70},
-    'Syndra': {'lane': 'mid', 'is_melee': False, 'dmg_type': 'AP', 'hard_cc': 0.85, 'durability': 0.35, 'engage': 0.70, 'anti_melee': 0.85},
-    'Taliyah': {'lane': 'mid', 'is_melee': False, 'dmg_type': 'AP', 'hard_cc': 0.75, 'durability': 0.40, 'engage': 0.65, 'anti_melee': 0.85},
-    'Twisted Fate': {'lane': 'mid', 'is_melee': False, 'dmg_type': 'AP', 'hard_cc': 0.80, 'durability': 0.40, 'engage': 0.75, 'anti_melee': 0.50},
-    'Veigar': {'lane': 'mid', 'is_melee': False, 'dmg_type': 'AP', 'hard_cc': 0.85, 'durability': 0.40, 'engage': 0.50, 'anti_melee': 0.85},
-    'Vex': {'lane': 'mid', 'is_melee': False, 'dmg_type': 'AP', 'hard_cc': 0.85, 'durability': 0.50, 'engage': 0.85, 'anti_melee': 0.90},
-    'Viktor': {'lane': 'mid', 'is_melee': False, 'dmg_type': 'AP', 'hard_cc': 0.65, 'durability': 0.45, 'engage': 0.55, 'anti_melee': 0.70},
-    'Vladmir': {'lane': 'mid', 'is_melee': False, 'dmg_type': 'AP', 'hard_cc': 0.20, 'durability': 0.65, 'engage': 0.45, 'anti_melee': 0.75},
-    'Xerath': {'lane': 'mid', 'is_melee': False, 'dmg_type': 'AP', 'hard_cc': 0.75, 'durability': 0.30, 'engage': 0.50, 'anti_melee': 0.60},
-    'Yasuo': {'lane': 'mid', 'is_melee': True, 'dmg_type': 'AD', 'hard_cc': 0.70, 'durability': 0.55, 'engage': 0.75, 'anti_melee': 0.65},
-    'Yone': {'lane': 'mid', 'is_melee': True, 'dmg_type': 'AD', 'hard_cc': 0.80, 'durability': 0.55, 'engage': 0.85, 'anti_melee': 0.65},
-    'Zed': {'lane': 'mid', 'is_melee': True, 'dmg_type': 'AD', 'hard_cc': 0.20, 'durability': 0.45, 'engage': 0.60, 'anti_melee': 0.40},
-    'Zoe': {'lane': 'mid', 'is_melee': False, 'dmg_type': 'AP', 'hard_cc': 0.75, 'durability': 0.35, 'engage': 0.50, 'anti_melee': 0.40},
-
-    # Đường Dưới / Xạ Thủ (Bot)
-    'Aphelios': {'lane': 'bot', 'is_melee': False, 'dmg_type': 'AD', 'hard_cc': 0.50, 'durability': 0.40, 'engage': 0.45, 'anti_melee': 0.55},
-    'Ashe': {'lane': 'bot', 'is_melee': False, 'dmg_type': 'AD', 'hard_cc': 0.85, 'durability': 0.35, 'engage': 0.85, 'anti_melee': 0.50},
-    'Caitlyn': {'lane': 'bot', 'is_melee': False, 'dmg_type': 'AD', 'hard_cc': 0.45, 'durability': 0.35, 'engage': 0.30, 'anti_melee': 0.45},
-    'Draven': {'lane': 'bot', 'is_melee': False, 'dmg_type': 'AD', 'hard_cc': 0.40, 'durability': 0.45, 'engage': 0.35, 'anti_melee': 0.50},
-    'Ezreal': {'lane': 'bot', 'is_melee': False, 'dmg_type': 'AD', 'hard_cc': 0.10, 'durability': 0.45, 'engage': 0.20, 'anti_melee': 0.35},
-    'Jhin': {'lane': 'bot', 'is_melee': False, 'dmg_type': 'AD', 'hard_cc': 0.70, 'durability': 0.35, 'engage': 0.65, 'anti_melee': 0.40},
-    'Jinx': {'lane': 'bot', 'is_melee': False, 'dmg_type': 'AD', 'hard_cc': 0.50, 'durability': 0.35, 'engage': 0.30, 'anti_melee': 0.45},
-    'Kai\'Sa': {'lane': 'bot', 'is_melee': False, 'dmg_type': 'AD', 'hard_cc': 0.15, 'durability': 0.45, 'engage': 0.70, 'anti_melee': 0.50},
-    'Kalista': {'lane': 'bot', 'is_melee': False, 'dmg_type': 'AD', 'hard_cc': 0.70, 'durability': 0.40, 'engage': 0.80, 'anti_melee': 0.55},
-    'Kog\'Maw': {'lane': 'bot', 'is_melee': False, 'dmg_type': 'AD', 'hard_cc': 0.20, 'durability': 0.35, 'engage': 0.20, 'anti_melee': 0.60},
-    'Lucian': {'lane': 'bot', 'is_melee': False, 'dmg_type': 'AD', 'hard_cc': 0.10, 'durability': 0.45, 'engage': 0.40, 'anti_melee': 0.45},
-    'Miss Fortune': {'lane': 'bot', 'is_melee': False, 'dmg_type': 'AD', 'hard_cc': 0.35, 'durability': 0.35, 'engage': 0.60, 'anti_melee': 0.50},
-    'Samira': {'lane': 'bot', 'is_melee': False, 'dmg_type': 'AD', 'hard_cc': 0.50, 'durability': 0.50, 'engage': 0.75, 'anti_melee': 0.60},
-    'Senna': {'lane': 'bot', 'is_melee': False, 'dmg_type': 'AD', 'hard_cc': 0.65, 'durability': 0.35, 'engage': 0.50, 'anti_melee': 0.45},
-    'Sivir': {'lane': 'bot', 'is_melee': False, 'dmg_type': 'AD', 'hard_cc': 0.10, 'durability': 0.40, 'engage': 0.45, 'anti_melee': 0.50},
-    'Smolder': {'lane': 'bot', 'is_melee': False, 'dmg_type': 'AD', 'hard_cc': 0.20, 'durability': 0.40, 'engage': 0.30, 'anti_melee': 0.50},
-    'Tristana': {'lane': 'bot', 'is_melee': False, 'dmg_type': 'AD', 'hard_cc': 0.40, 'durability': 0.45, 'engage': 0.50, 'anti_melee': 0.45},
-    'Twitch': {'lane': 'bot', 'is_melee': False, 'dmg_type': 'AD', 'hard_cc': 0.20, 'durability': 0.30, 'engage': 0.40, 'anti_melee': 0.40},
-    'Varus': {'lane': 'bot', 'is_melee': False, 'dmg_type': 'AD', 'hard_cc': 0.80, 'durability': 0.35, 'engage': 0.75, 'anti_melee': 0.50},
-    'Vayne': {'lane': 'bot', 'is_melee': False, 'dmg_type': 'AD', 'hard_cc': 0.60, 'durability': 0.40, 'engage': 0.30, 'anti_melee': 0.65},
-    'Xayah': {'lane': 'bot', 'is_melee': False, 'dmg_type': 'AD', 'hard_cc': 0.70, 'durability': 0.45, 'engage': 0.40, 'anti_melee': 0.75},
-    'Zeri': {'lane': 'bot', 'is_melee': False, 'dmg_type': 'AD', 'hard_cc': 0.20, 'durability': 0.45, 'engage': 0.65, 'anti_melee': 0.50},
-    'Ziggs': {'lane': 'bot', 'is_melee': False, 'dmg_type': 'AP', 'hard_cc': 0.55, 'durability': 0.35, 'engage': 0.40, 'anti_melee': 0.65},
-
-    # Hỗ Trợ (Support) & Tướng Đa Năng
-    'Alistar': {'lane': 'support', 'is_melee': True, 'dmg_type': 'AP', 'hard_cc': 0.95, 'durability': 0.95, 'engage': 0.95, 'anti_melee': 0.85},
-    'Bard': {'lane': 'support', 'is_melee': False, 'dmg_type': 'AP', 'hard_cc': 0.85, 'durability': 0.50, 'engage': 0.85, 'anti_melee': 0.60},
-    'Blitzcrank': {'lane': 'support', 'is_melee': True, 'dmg_type': 'AP', 'hard_cc': 0.95, 'durability': 0.75, 'engage': 0.95, 'anti_melee': 0.65},
-    'Braum': {'lane': 'support', 'is_melee': True, 'dmg_type': 'AP', 'hard_cc': 0.90, 'durability': 0.95, 'engage': 0.75, 'anti_melee': 0.95},
-    'Janna': {'lane': 'support', 'is_melee': False, 'dmg_type': 'AP', 'hard_cc': 0.80, 'durability': 0.40, 'engage': 0.40, 'anti_melee': 0.95},
-    'Karma': {'lane': 'support', 'is_melee': False, 'dmg_type': 'AP', 'hard_cc': 0.60, 'durability': 0.50, 'engage': 0.55, 'anti_melee': 0.65},
-    'Leona': {'lane': 'support', 'is_melee': True, 'dmg_type': 'AP', 'hard_cc': 1.00, 'durability': 0.95, 'engage': 1.00, 'anti_melee': 0.80},
-    'Lulu': {'lane': 'support', 'is_melee': False, 'dmg_type': 'AP', 'hard_cc': 0.80, 'durability': 0.45, 'engage': 0.45, 'anti_melee': 0.90},
-    'Milio': {'lane': 'support', 'is_melee': False, 'dmg_type': 'AP', 'hard_cc': 0.60, 'durability': 0.40, 'engage': 0.40, 'anti_melee': 0.85},
-    'Nami': {'lane': 'support', 'is_melee': False, 'dmg_type': 'AP', 'hard_cc': 0.85, 'durability': 0.40, 'engage': 0.75, 'anti_melee': 0.75},
-    'Nautilus': {'lane': 'support', 'is_melee': True, 'dmg_type': 'AP', 'hard_cc': 1.00, 'durability': 0.90, 'engage': 1.00, 'anti_melee': 0.80},
-    'Pyke': {'lane': 'support', 'is_melee': True, 'dmg_type': 'AD', 'hard_cc': 0.85, 'durability': 0.45, 'engage': 0.90, 'anti_melee': 0.45},
-    'Rakan': {'lane': 'support', 'is_melee': True, 'dmg_type': 'AP', 'hard_cc': 0.95, 'durability': 0.65, 'engage': 1.00, 'anti_melee': 0.70},
-    'Rell': {'lane': 'support', 'is_melee': True, 'dmg_type': 'AP', 'hard_cc': 0.95, 'durability': 0.90, 'engage': 1.00, 'anti_melee': 0.80},
-    'Renata Glasc': {'lane': 'support', 'is_melee': False, 'dmg_type': 'AP', 'hard_cc': 0.90, 'durability': 0.50, 'engage': 0.75, 'anti_melee': 0.95},
-    'Seraphine': {'lane': 'support', 'is_melee': False, 'dmg_type': 'AP', 'hard_cc': 0.85, 'durability': 0.45, 'engage': 0.85, 'anti_melee': 0.80},
-    'Tahm Kench': {'lane': 'support', 'is_melee': True, 'dmg_type': 'AP', 'hard_cc': 0.80, 'durability': 0.95, 'engage': 0.70, 'anti_melee': 0.90},
-    'Taric': {'lane': 'support', 'is_melee': True, 'dmg_type': 'AP', 'hard_cc': 0.85, 'durability': 0.90, 'engage': 0.65, 'anti_melee': 0.95},
-    'Thresh': {'lane': 'support', 'is_melee': False, 'dmg_type': 'AP', 'hard_cc': 0.95, 'durability': 0.70, 'engage': 0.90, 'anti_melee': 0.80},
-    'Yuumi': {'lane': 'support', 'is_melee': False, 'dmg_type': 'AP', 'hard_cc': 0.65, 'durability': 0.35, 'engage': 0.50, 'anti_melee': 0.60},
-    'Maokai': {'lane': 'jungle', 'is_melee': True, 'dmg_type': 'AP', 'hard_cc': 0.95, 'durability': 0.90, 'engage': 0.95, 'anti_melee': 0.85},
-    'Skarner': {'lane': 'jungle', 'is_melee': True, 'dmg_type': 'AD', 'hard_cc': 0.95, 'durability': 0.95, 'engage': 0.95, 'anti_melee': 0.85}
-}
-
-# Lane synergy pairs (Cặp đôi tương thích kinh điển Pro Play & Solo Rank)
-# Synergy is estimated from observed teammate pairs in HistoricalRecommender.
-DUO_SYNERGIES = {}
+from champion_profiles import canonical_name, catalog_data, team_profile
 
 
-# =========================================================================
-# ĐỊNH NGHĨA BỐI CẢNH KHU VỰC & GIẢI ĐẤU QUỐC TẾ (REGIONAL & INTERNATIONAL CONTEXT)
-# =========================================================================
 REGIONAL_PROFILES = {
     'ALL': {
         'label': 'Toàn Cầu (All Leagues)',
@@ -471,7 +297,7 @@ class TargetBanEngine:
         sorted_bans = sorted(ban_dict.items(), key=lambda x: x[1], reverse=True)
         results = []
         for champ, count in sorted_bans:
-            if not champ or champ.lower() in ["none", "null", "locke", "noban"]:
+            if count<=0 or not champ or champ.strip().lower() in EMPTY_BANS:
                 continue
             ban_rate = (count / max(1, tot_matches // 2)) * 100.0
             p1_c = reg_cache['p1_bans'].get(champ, 0)
@@ -573,8 +399,8 @@ class TargetBanEngine:
 
             total_matches = len(df)
             results = []
-            for champ, count in ban_counter.most_common(top_k * 2):
-                if champ and champ.lower() not in ["none", "null", "locke"]:
+            for champ, count in ban_counter.most_common():
+                if champ and champ.strip().lower() not in EMPTY_BANS:
                     ban_rate = (count / max(1, total_matches)) * 100.0
                     results.append({
                         'champion': champ,
@@ -585,7 +411,7 @@ class TargetBanEngine:
                 if len(results) >= top_k:
                     break
             return results
-        except Exception as e:
+        except Exception:
             return []
 
 
@@ -594,15 +420,9 @@ class TargetBanEngine:
 # 2. PHÂN HỆ 2: META PICK & SYNERGY RECOMMENDER (CHỌN THEO META & ĐỘI HÌNH)
 # =========================================================================
 class MetaPickRecommender:
-    """
-    Phân hệ CHỌN Tướng Chuẩn Meta & Tương Thích Đội Hình:
-    - Meta Presence: Khai thác tần suất xuất hiện và độ ưu tiên trong 30,000 trận Đấu Giải
-    - Duo Synergy: Tương thích cặp đôi Bot-Support (Ashe-Seraphine, Lucian-Nami, Kalista-Renata), Mid-Jungle (Ahri-Vi, Orianna-J4)
-    - Counter-Pick: Khắc chế trực tiếp tướng đối phương cùng lane
-    - Composition Balance: Bù đắp thiếu hụt Sát thương phép (AP), Khống chế cứng (Hard CC), Chống chịu (Frontline)
-    """
+    """Historical picks, observed role counts and lane matchups by region."""
     def __init__(self, db_path: Path = DB_PATH, accounts_path: Path = PRO_ACCOUNTS_PATH):
-        self.metadata = CHAMPION_METADATA
+        self.metadata = catalog_data()[1]
         self.duo_synergies = {}  # HistoricalRecommender computes observed pairs
         self.db_path = db_path
         self.accounts_path = accounts_path
@@ -614,36 +434,7 @@ class MetaPickRecommender:
 
     def _normalize_champion_name(self, raw_name: str) -> str:
         """Chuẩn hóa tên tướng giữa Solo Queue và Pro Play"""
-        if not raw_name or not isinstance(raw_name, str):
-            return ""
-        raw_str = raw_name.strip()
-        if raw_str in self.metadata:
-            return raw_str
-        clean_k = re.sub(r'[^a-zA-Z0-9]', '', raw_str).lower()
-        for meta_name in self.metadata:
-            if re.sub(r'[^a-zA-Z0-9]', '', meta_name).lower() == clean_k:
-                return meta_name
-        aliases = {
-            'monkeyking': 'Wukong',
-            'nunu': 'Nunu & Willump',
-            'renata': 'Renata Glasc',
-            'chogath': "Cho'Gath",
-            'drmundo': "Dr. Mundo",
-            'kaisa': "Kai'Sa",
-            'ksante': "K'Sante",
-            'kogmaw': "Kog'Maw",
-            'reksai': "Rek'Sai",
-            'velkoz': "Vel'Koz",
-            'masteryi': 'Master Yi',
-            'jarvaniv': 'Jarvan IV',
-            'leesin': 'Lee Sin',
-            'xinzhao': 'Xin Zhao',
-            'missfortune': 'Miss Fortune',
-            'twistedfate': 'Twisted Fate',
-            'aurelionsol': 'Aurelion Sol',
-            'tahmkench': 'Tahm Kench'
-        }
-        return aliases.get(clean_k, raw_str)
+        return canonical_name(raw_name)
 
     def _load_tournament_meta_popularity(self):
         """Khai thác tần suất cấm chọn thực tế từ CSDL SQLite (Đấu Giải theo từng Khu Vực + Solo Rank) để xác định Meta Tier theo từng vị trí & Khu vực"""
@@ -790,7 +581,7 @@ class MetaPickRecommender:
                     }
 
             self.tournament_meta_picks = self.regional_meta_picks['ALL']
-        except Exception as e:
+        except Exception:
             pass
 
     def _load_head_to_head_matchups(self):
@@ -854,7 +645,7 @@ class MetaPickRecommender:
                     }
 
             self.matchup_cache = self.regional_matchup_cache['ALL']
-        except Exception as e:
+        except Exception:
             pass
 
     def get_champion_counters(self, champ, position=None, top_k=5):
@@ -888,16 +679,8 @@ class MetaPickRecommender:
             db_p = lane_map.get(l, l)
             p_info = self.tournament_meta_picks.get((db_p, champ), {})
             picks = p_info.get('tour_picks', p_info.get('picks', 0))
-            meta_lane = self.metadata.get(champ, {}).get('lane', 'mid')
-            if meta_lane == l and picks == 0:
-                picks = 5
             if picks > 0:
                 pos_stats.append((l, picks))
-
-        if not pos_stats and available_lanes:
-            meta_lane = self.metadata.get(champ, {}).get('lane', available_lanes[0])
-            chosen_l = meta_lane if meta_lane in available_lanes else available_lanes[0]
-            pos_stats.append((chosen_l, 1))
 
         return sorted(pos_stats, key=lambda x: x[1], reverse=True)
 
@@ -917,12 +700,11 @@ class MetaPickRecommender:
             norm_ec = self._normalize_champion_name(ec)
             if not norm_ec:
                 continue
-            ec_meta_lane = self.metadata.get(norm_ec, {}).get('lane', '')
             for l in lanes:
                 db_p = db_map[l]
                 p_cnt = all_meta_map.get((db_p, norm_ec), {}).get('tour_picks', 0)
                 r_cnt = reg_meta_map.get((db_p, norm_ec), {}).get('tour_picks', 0)
-                score = p_cnt + (r_cnt * 2) + (40 if ec_meta_lane == l else 0)
+                score = p_cnt + (r_cnt * 2)
                 if score > 0:
                     pairs.append((score, l, norm_ec))
 
@@ -944,191 +726,43 @@ class MetaPickRecommender:
 # 3. PHÂN HỆ 3: PUNISHER ENGINE (QUÉT LỖ HỔNG & GỢI Ý CON BÀI TRỪNG PHẠT)
 # =========================================================================
 class PunisherEngine:
-    """
-    Phân hệ Quét Lỗ Hổng Cấm/Chọn Của Địch & Gợi Ý Con Bài Trừng Phạt:
-    1. Heavy Melee (3-4 Cận chiến): Gợi ý Illaoi, Darius, Mordekaiser, Cassiopeia, Brand (Hiện tượng Siwoo Illaoi)
-    2. Full AD (0 AP): Gợi ý Malphite, Rammus, K'Sante, Taric
-    3. Zero Hard CC (Không CC cứng): Gợi ý Master Yi, Katarina, Irelia, Zeri, Samira
-    4. Full Squishy (Không chống chịu): Gợi ý Nocturne, Jarvan IV, Hecarim, Malphite, Akali
-    """
-    def __init__(self):
-        self.metadata = CHAMPION_METADATA
-
+    """Describe the range of observed base attacks for the supplied composition."""
     def detect_flaws_and_punishers(self, enemy_team):
-        known=[c for c in enemy_team if c in self.metadata]
-        unknown=[c for c in enemy_team if c not in self.metadata]
-        flaws=[]
-        # Qualitative expert rules only. No fixed champion list or numeric uplift.
-        if len(known)>=3 and not unknown:
-            rules=[('HEAVY_MELEE',sum(self.metadata[c].get('is_melee',False) for c in known)>=3,
-                    'Nhiều tướng cận chiến; cân nhắc khả năng giữ khoảng cách.'),
-                   ('LOW_AP',all(self.metadata[c].get('dmg_type')=='AD' for c in known),
-                    'Nhãn chuyên gia thiên AD; cần kiểm tra build và sát thương thực tế.'),
-                   ('LOW_CC',np.mean([self.metadata[c].get('hard_cc',.5) for c in known])<.4,
-                    'Điểm khống chế theo bảng chuyên gia thấp.')]
-            for name,active,description in rules:
-                if active: flaws.append({'flaw_type':name,'severity':'REVIEW','description':description,
-                                         'evidence_kind':'expert_rule','winrate_impact':None})
-        return {'enemy_team':enemy_team,'flaws':flaws,'flaws_detected':len(flaws),'punishers':[],
-                'unknown_champions':unknown,'evidence_kind':'expert_rules_not_empirical_probability',
-                'summary':'Nhận xét định tính; dùng recommend_picks để xem thống kê lịch sử theo vị trí.',
-                'expected_winrate_delta':None}
+        catalog, entries = catalog_data()
+        names = [canonical_name(c) for c in enemy_team]
+        ranges = {c:entries[c]['stats']['attackrange'] for c in names if c in entries}
+        unknown=[c for c in names if c not in entries]
+        median=float(np.median([entry['stats']['attackrange'] for entry in entries.values()]))
+        short=[c for c,r in ranges.items() if r<=median]
+        observations=[]
+        if not unknown and len(ranges)>=3 and len(short)==len(ranges):
+            observations.append(dict(flaw_type='SHORT_BASE_ATTACK_RANGE',severity='REVIEW',
+                description=f'Tất cả {len(ranges)} tướng có tầm đánh cơ bản bằng hoặc dưới trung vị danh mục ({median:g}).',
+                evidence_kind='catalog_base_stats',winrate_impact=None))
+        return dict(enemy_team=names, base_attack_ranges=ranges, catalog_version=catalog.version,
+                    unknown_champions=unknown, flaws=observations, flaws_detected=len(observations),
+                    punishers=[], expected_winrate_delta=None, evidence_kind='catalog_base_stats',
+                    summary='Tầm đánh cơ bản theo danh mục. Chưa có số đo để kết luận khắc chế.')
 
 
-# =========================================================================
-# 4. PHÂN HỆ 4: WIN CONDITION ENGINE (THẺ ĐIỀU KIỆN THẮNG CHIẾN THUẬT - ADR-014)
-# =========================================================================
 class WinConditionEngine:
-    """
-    Engine Trích Xuất Thẻ Điều Kiện Thắng (Win Condition Card - ADR-014):
-    - Tích hợp mô hình K-Means models/archetype_kmeans.pkl
-    - Trích xuất: Chủ lực gánh đội, Điểm rơi sức mạnh, Mục tiêu ưu tiên, Điều kiện thua cần tránh
-    """
-    def __init__(self, kmeans_path: Path = KMEANS_MODEL_PATH):
+    """Uniform descriptive composition profile for all champions in the catalog."""
+    def __init__(self, kmeans_path=KMEANS_MODEL_PATH):
         self.kmeans_path = kmeans_path
-        self.kmeans_pipeline = None
-        self._load_kmeans()
 
-    def _load_kmeans(self):
-        if self.kmeans_path.exists():
-            try:
-                self.kmeans_pipeline = safe_load_pickle(self.kmeans_path)
-            except Exception as e:
-                # print(f"Warning loading K-Means: {e}")
-                self.kmeans_pipeline = None
-
-    def analyze_team_win_condition(self, team_champions: List[str]) -> Dict[str, Any]:
-        """Trích xuất Thẻ Điều kiện thắng cho đội hình 5 tướng"""
-        if len(team_champions) != 5:
-            return {'error': 'Cần chọn đủ 5 tướng để phân tích điều kiện thắng hoàn chỉnh'}
-
-        # Vector 5 trục
-        # Import vector từ cluster_archetypes nếu có hoặc dùng default mapping
-        import cluster_archetypes
-        CHAMPION_TACTICAL_VECTOR = getattr(cluster_archetypes, 'CHAMPION_TACTICAL_VECTOR', {})
-        
-        vectors = []
-        for c in team_champions:
-            v = CHAMPION_TACTICAL_VECTOR.get(c, [0.5, 0.5, 0.5, 0.5, 0.5])
-            vectors.append(v)
-        vectors = np.array(vectors)
-
-        # Trọng số 5 vị trí
-        w_early = np.array([0.25, 0.30, 0.25, 0.15, 0.05])
-        w_scaling = np.array([0.15, 0.05, 0.35, 0.40, 0.05])
-        w_tf = np.array([0.25, 0.15, 0.30, 0.10, 0.20])
-        w_pick = np.array([0.10, 0.30, 0.25, 0.05, 0.30])
-        w_obj = np.array([0.10, 0.35, 0.20, 0.30, 0.05])
-
-        early = float(np.sum(vectors[:, 0] * w_early))
-        scaling = float(np.sum(vectors[:, 1] * w_scaling))
-        tf = float(np.sum(vectors[:, 2] * w_tf))
-        pick = float(np.sum(vectors[:, 3] * w_pick))
-        obj = float(np.sum(vectors[:, 4] * w_obj))
-
-        team_vector = np.array([[early, scaling, tf, pick, obj]])
-
-        ARCHETYPE_NAMES = {
-            0: "Early Snowball & Dive",
-            1: "Wombocombo & Objective Control",
-            2: "Late-Game Hypercarry",
-            3: "Pick & Split-Push 1-3-1"
-        }
-
-        # Dự đoán cụm chiến thuật
-        if self.kmeans_pipeline:
-            scaler = self.kmeans_pipeline.get('scaler')
-            kmeans = self.kmeans_pipeline.get('kmeans')
-            archetypes_meta = self.kmeans_pipeline.get('archetypes_meta', {})
-            
-            scaled_vec = scaler.transform(team_vector)
-            cluster_id = int(kmeans.predict(scaled_vec)[0])
-            archetype_name = archetypes_meta.get(cluster_id, {}).get('name', ARCHETYPE_NAMES.get(cluster_id, f"Cụm {cluster_id}"))
-            if archetype_name.startswith("Cụm"):
-                archetype_name = ARCHETYPE_NAMES.get(cluster_id, archetype_name)
-        else:
-            # Rule-based fallback
-            if early >= 0.73 and pick >= 0.75:
-                cluster_id = 0
-                archetype_name = "Early Snowball & Dive"
-            elif tf >= 0.75 and obj >= 0.70:
-                cluster_id = 1
-                archetype_name = "Wombocombo & Objective Control"
-            elif scaling >= 0.78:
-                cluster_id = 2
-                archetype_name = "Late-Game Hypercarry"
-            else:
-                cluster_id = 3
-                archetype_name = "Pick & Split-Push 1-3-1"
-
-        # Xác định Core Carry (Chủ lực)
-        # Mid & Bot thường là carry
-        carry_candidates = [team_champions[2], team_champions[3]]  # Mid & Bot
-        core_carry = max(carry_candidates, key=lambda c: CHAMPION_TACTICAL_VECTOR.get(c, [0, 0, 0, 0, 0])[1])
-
-        # Trích xuất thông tin Thẻ Điều Kiện Thắng theo Cụm
-        if cluster_id == 0:  # Early Snowball & Dive
-            timing = "Đầu trận (Phút 1 đến Phút 20 - Trước mốc Baron xuất hiện)"
-            primary_obj = "Sâu Hư Không đợt 1 + Trụ Đầu (First Tower) trước phút 14"
-            win_con = "Tạo chênh lệch >= 2,000 vàng lúc 10 phút, băng trụ 2 cánh liên tục, ép đối thủ vỡ trận trước 25 phút."
-            lose_con = "Bị đối thủ phòng ngự kéo dài trận đấu qua phút 30 khi chất tướng hết thời gian lăn cầu tuyết."
-            tactical_dos = ["Xâm lăng rừng đối phương sớm", "Gank tập trung đường Bot lấy giáp trụ", "Ăn trọn 3 Sâu Hư Không đợt 1"]
-            tactical_donts = ["Đánh chậm chờ đồ", "Bỏ mục tiêu lớn giai đoạn đầu", "Để đối thủ kéo late"]
-        elif cluster_id == 1:  # Wombocombo & Objective Control
-            timing = "Giữa và Cuối trận (Phút 20 đến Phút 35 - Giai đoạn Rồng 3, 4 và Baron)"
-            primary_obj = "Rồng Nguyên Tố (Thiết lập Linh Hồn Rồng) & Hang Baron"
-            win_con = "Kiểm soát tầm nhìn trước 1 phút tại hang mục tiêu lớn, ép đối thủ vào các góc hẹp của sông và tung Wombocombo 5v5 quét sạch."
-            lose_con = "Để đối thủ chia cắt đội hình đẩy lẻ 1-3-1 hoặc giao tranh khi chưa có đủ chiêu cuối mở combat."
-            tactical_dos = ["Cắm mắt kiểm soát góc sông trước 1 phút", "Giao tranh 5v5 trực diện khi đủ 5 Ulti", "Ép ăn Baron để dụ combat"]
-            tactical_donts = ["Đánh phân tán lẻ tẻ", "Giao tranh ở địa hình trống trải", "Combat khi chủ lực chưa hồi Tốc Biến"]
-        elif cluster_id == 2:  # Late-Game Hypercarry
-            timing = "Cuối trận (Sau Phút 28 - Khi chủ lực đạt ngưỡng 3-4 trang bị chuẩn)"
-            primary_obj = "Baron Nashor & Rồng Ngàn Tuổi (Elder Dragon)"
-            win_con = "Bảo kê tuyệt đối cho siêu chủ lực farm an toàn; chấp nhận nhường mục tiêu sớm nếu cần; hủy diệt giao tranh cuối trận."
-            lose_con = "Bị đối thủ băng trụ lăn cầu tuyết thua > 2,500 vàng lúc 10 phút dẫn đến vỡ trận sớm."
-            tactical_dos = ["Nhường tài nguyên rừng/lính cho chủ lực", "Đánh phòng thủ phản công", "Kéo dài trận đấu qua phút 30"]
-            tactical_donts = ["Giao tranh vô nghĩa lúc 10 phút", "Bỏ rơi chủ lực trong combat", "Tham tranh chấp Rồng 1 khi đồ chưa có"]
-        else:  # Pick & Split-Push 1-3-1
-            timing = "Xuyên suốt trận đấu (Đặc biệt phát huy từ Phút 15 đến Phút 30)"
-            primary_obj = "Trụ 2 cánh bản đồ & Bắt lẻ cô lập mục tiêu đi lẻ"
-            win_con = "Tạo thế đẩy lẻ 1-3-1 hoặc 1-4, buộc đối thủ phải phân tán phòng thủ; rình rập bắt lẻ khi địch di chuyển và ép Baron khi hơn người."
-            lose_con = "Bị đối thủ ép giao tranh 5v5 trực diện bất ngờ khi đội hình chưa kịp gom quân."
-            tactical_dos = ["Cắm mắt sâu rừng đối thủ", "Đẩy lính 2 cánh tạo áp lực song song", "Bắt lẻ trước khi tranh chấp mục tiêu lớn"]
-            tactical_donts = ["Đâm đầu vào giao tranh 5v5 chính diện", "Đẩy lẻ khi không có tầm nhìn", "Dừng nhịp đẩy cánh"]
-
-        return {
-            'team_champions': team_champions,
-            'evidence_kind': 'expert_tactical_vectors_and_rules',
-            'causal_uplift': None,
-            'unknown_champions': [c for c in team_champions if c not in CHAMPION_TACTICAL_VECTOR],
-            'archetype_id': cluster_id,
-            'archetype_name': archetype_name,
-            'radar_scores': {
-                'Early_Power': round(early, 3),
-                'Scaling': round(scaling, 3),
-                'Teamfight_AOE': round(tf, 3),
-                'Pick_Potential': round(pick, 3),
-                'Objective_Control': round(obj, 3)
-            },
-            'win_condition_card': {
-                'core_carry': core_carry,
-                'power_spike_timing': timing,
-                'primary_objective': primary_obj,
-                'win_condition': win_con,
-                'critical_lose_condition': lose_con,
-                'tactical_dos': tactical_dos,
-                'tactical_donts': tactical_donts
-            }
-        }
+    def analyze_team_win_condition(self, team_champions):
+        profile=team_profile(team_champions)
+        if 'error' in profile or not self.kmeans_path or not Path(self.kmeans_path).is_file():
+            return profile
+        from cluster_archetypes import DraftArchetypeClusteringSystem
+        model=DraftArchetypeClusteringSystem.load_model(self.kmeans_path)
+        return model.predict_archetype(*team_champions)
 
 
-# =========================================================================
-# 5. HỆ THỐNG GỢI Ý CẤM/CHỌN TỔNG HỢP (MASTER RECOMMENDER ENGINE)
-# =========================================================================
 class RecommenderEngine:
     """Hệ thống Đóng gói Toàn diện 4 Phân hệ Gợi ý Cấm/Chọn"""
     def __init__(self, db_path: Path = DB_PATH, accounts_path: Path = PRO_ACCOUNTS_PATH, kmeans_path: Path = KMEANS_MODEL_PATH):
-        self.schema_version = 2
+        self.schema_version = 3
         self.target_ban_engine = TargetBanEngine(db_path=db_path, accounts_path=accounts_path)
         self.pick_recommender = MetaPickRecommender(db_path=db_path, accounts_path=accounts_path)
         self.pick_recommender.player_stats_cache = self.target_ban_engine.player_stats_cache
@@ -1197,7 +831,9 @@ class RecommenderEngine:
     @staticmethod
     def load(filepath: Path = RECOMMENDER_MODEL_PATH) -> 'RecommenderEngine':
         engine = safe_load_pickle(filepath)
-        if getattr(engine, 'schema_version', None) != 2:
+        if getattr(engine,'schema_version',None)==2:
+            return RecommenderEngine(engine.pick_recommender.db_path,engine.target_ban_engine.accounts_path)
+        if getattr(engine, 'schema_version', None) != 3:
             raise ValueError('Legacy recommender; rebuild with --save-model')
         return engine
 
@@ -1220,14 +856,14 @@ def parse_args():
 
     parser.add_argument('--recommend-pick', action='store_true', help="Chạy gợi ý CHỌN tướng chuẩn Meta & Synergy")
     parser.add_argument('--lane', type=str, default="bot", help="Vị trí cần pick (top, jungle, mid, bot, support)")
-    parser.add_argument('--ally', type=str, default="Renekton,Elise,Ahri", help="Danh sách tướng phe ta (phân cách bằng dấu phẩy)")
-    parser.add_argument('--enemy', type=str, default="Malphite,Sejuani,Azir", help="Danh sách tướng phe địch (phân cách bằng dấu phẩy)")
+    parser.add_argument('--ally', type=str, default="", help="Danh sách tướng phe ta (phân cách bằng dấu phẩy)")
+    parser.add_argument('--enemy', type=str, default="", help="Danh sách tướng phe địch (phân cách bằng dấu phẩy)")
 
     parser.add_argument('--detect-flaws', action='store_true', help="Quét lỗ hổng cấm/chọn của địch & gợi ý con bài trừng phạt")
-    parser.add_argument('--enemy-comp', type=str, default="Renekton,Xin Zhao,Sylas,Samira,Nautilus", help="Đội hình địch (VD: Heavy Melee)")
+    parser.add_argument('--enemy-comp', type=str, default="", help="Đội hình địch (VD: Heavy Melee)")
 
     parser.add_argument('--win-condition', action='store_true', help="Trích xuất Thẻ Điều kiện thắng cho đội hình")
-    parser.add_argument('--team', type=str, default="Renekton,Elise,LeBlanc,Kalista,Nautilus", help="5 tướng trong đội hình")
+    parser.add_argument('--team', type=str, default="", help="5 tướng trong đội hình")
 
     parser.add_argument('--save-model', action='store_true', help="Đóng gói và lưu Recommender Engine vào models/")
     parser.add_argument('--demo', action='store_true', help="Chạy toàn bộ kịch bản Demo trực quan 4 phân hệ + Đối chiếu Khu vực")
@@ -1247,6 +883,24 @@ def main():
             raise SystemExit('--content-based requires --seed-champion or --content-player')
         print(json.dumps(result,ensure_ascii=False,indent=2))
         return
+    if args.demo and (not args.team or not args.enemy_comp):
+        from analysis_data import load_clean_tables
+        players = load_clean_tables()[2].sort_values(['date','gameid'],ascending=False)
+        roles = ['top','jng','mid','bot','sup']
+        for _,game in players.groupby('gameid',sort=False):
+            if len(game)!=10 or len(game.drop_duplicates(['side','position']))!=10:
+                continue
+            teams=[game[game.side.eq(side)].set_index('position').champion for side in ('Blue','Red')]
+            if all(set(t.index)==set(roles) for t in teams):
+                args.team = args.team or ','.join(teams[0].loc[roles])
+                args.enemy_comp = args.enemy_comp or ','.join(teams[1].loc[roles])
+                break
+        else:
+            raise SystemExit('Kho chưa có đội hình đủ năm vị trí cho cả hai phe để demo.')
+    if args.win_condition and not args.team:
+        raise SystemExit('--win-condition requires --team')
+    if args.detect_flaws and not args.enemy_comp:
+        raise SystemExit('--detect-flaws requires --enemy-comp')
     engine = RecommenderEngine()
     reg_code = normalize_region_code(args.region)
 
@@ -1315,39 +969,11 @@ def main():
         print(f"  • Đội hình địch khảo sát: {', '.join(enemy_comp)}")
         print("-" * 90)
         flaw_res = engine.punisher_engine.detect_flaws_and_punishers(enemy_comp)
-        if flaw_res['flaws']:
-            for fl in flaw_res['flaws']:
-                print(f"  🚨 [{fl['severity']}] {fl['flaw_type']}")
-                print(f"     • Mô tả: {fl['description']}")
-                print('     • Quy tắc chuyên gia; chưa ước lượng tác động winrate.')
-            print("\n  ⚔️ TOP CON BÀI TRỪNG PHẠT KHUYÊN DÙNG:")
-            for i, pu in enumerate(flaw_res['punishers'], 1):
-                print(f"    {i}. [{pu['lane']}] {pu['champion'].upper()} - {pu['punisher_role']} ({pu['expected_winrate_delta']})")
-                print(f"       -> Lý do: {pu['why_punish']}")
-        else:
-            print("  ✅ Đội hình địch cân bằng, không phát hiện lỗ hổng chí mạng.")
+        print(json.dumps(flaw_res, ensure_ascii=False, indent=2))
 
-    # 5. Phân hệ Thẻ Điều Kiện Thắng (Win Condition Card)
     if args.win_condition or args.demo:
         team_list = [c.strip() for c in args.team.split(',') if c.strip()]
-        print(f"\n[PHÂN HỆ 4] TRÍCH XUẤT THẺ ĐIỀU KIỆN THẮNG CHIẾN THUẬT (ADR-014):")
-        print(f"  • 5 Tướng Đội hình: {', '.join(team_list)}")
-        print("-" * 90)
-        win_res = engine.win_condition_engine.analyze_team_win_condition(team_list)
-        if 'error' in win_res:
-            print(f"  ❌ Lỗi: {win_res['error']}")
-        else:
-            print(f"  🏆 TRƯỜNG PHÁI ĐỘI HÌNH: [{win_res['archetype_name'].upper()}]")
-            print(f"  📊 Radar 5 trục: Early: {win_res['radar_scores']['Early_Power']} | Scaling: {win_res['radar_scores']['Scaling']} | Combat: {win_res['radar_scores']['Teamfight_AOE']} | Pick: {win_res['radar_scores']['Pick_Potential']} | Obj: {win_res['radar_scores']['Objective_Control']}")
-            card = win_res['win_condition_card']
-            print(f"\n  🎯 THẺ CHIẾN THUẬT (WIN CONDITION CARD):")
-            print(f"     1. Chủ lực gánh đội (Core Carry): ⭐ {card['core_carry']}")
-            print(f"     2. Điểm rơi sức mạnh: ⏱️ {card['power_spike_timing']}")
-            print(f"     3. Mục tiêu số 1: 🐉 {card['primary_objective']}")
-            print(f"     4. Điều kiện thắng: ✅ {card['win_condition']}")
-            print(f"     5. Điều kiện thua cần tránh: ❌ {card['critical_lose_condition']}")
-            print(f"     6. Việc NÊN làm: {', '.join(card['tactical_dos'])}")
-            print(f"     7. Việc KHÔNG ĐƯỢC làm: {', '.join(card['tactical_donts'])}")
+        print(json.dumps(engine.win_condition_engine.analyze_team_win_condition(team_list), ensure_ascii=False, indent=2))
 
     # 6. Đóng gói mô hình
     if args.save_model or args.demo:

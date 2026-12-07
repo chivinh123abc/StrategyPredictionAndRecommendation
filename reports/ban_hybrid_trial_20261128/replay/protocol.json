@@ -1,0 +1,37 @@
+{
+  "experiment": "opening_ban_temporal_replay_v1",
+  "region": "WLDS",
+  "year": 2026,
+  "patch": "16.20",
+  "phase": 1,
+  "minimum_finished_prior_patch_games": 10,
+  "candidate_min_games": 1,
+  "evidence_min_games": 5,
+  "methods": [
+    "v5",
+    "total_ban_frequency",
+    "phase1_ban_frequency"
+  ],
+  "primary_comparison": "phase1_ban_frequency minus v5, test Recall@5",
+  "history": "Only games finished strictly before earliest start of target reconstructed series; rolling history.",
+  "baselines": "Raw observed ban count on target patch in same historical snapshot; denominator constant within query.",
+  "common_pool": "All legal candidates produced by v5; all methods apply the same v5 evidence tier first.",
+  "ties": "Baselines: descending count then champion name, without using v5 score as a tiebreak.",
+  "split": "First half of eligible series validation, second half test; no tuning or selection on either.",
+  "metrics": [
+    "Recall@1",
+    "Recall@3",
+    "Recall@5",
+    "MRR@5",
+    "candidate_coverage",
+    "paired_series_wins_ties_losses"
+  ],
+  "limits": [
+    "Retrospective: prior audits inspected global counts, so this is not a pristine blind prospective test.",
+    "Series/first-pick/ban order reconstructed from stored fields; not VOD-verified.",
+    "Existing builder assumes Hard Fearless and rejects inconsistent series.",
+    "Measures retrieval of observed professional bans, not strategic optimality or win uplift.",
+    "Phase 2 excluded to avoid relying on unverified current-game pick order/role inference.",
+    "No learned model, weight tuning, production edit or API restart."
+  ]
+}

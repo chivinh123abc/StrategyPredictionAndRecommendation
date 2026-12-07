@@ -11,7 +11,8 @@
   },
   "rank": {
     "purpose": "Ranked draft assistance with separate tier, platform, queue and patch strata",
-    "runtime_status": "planned",
+    "runtime_status": "descriptive_matchup_workspace",
+    "ui_scope": "role_overview_and_directed_matchup_statistics_not_full_draft_optimizer",
     "unverified_tier_stratum": "unknown",
     "professional_data_pooled_by_default": false
   },

@@ -1,0 +1,12 @@
+test_available_main_partner_or_supported_alternatives_keep_priority (test_ban_standalone_evidence.StandaloneBanEvidenceTests.test_available_main_partner_or_supported_alternatives_keep_priority) ... ok
+test_dominant_lost_partner_and_insufficient_remaining_samples_is_demoted (test_ban_standalone_evidence.StandaloneBanEvidenceTests.test_dominant_lost_partner_and_insufficient_remaining_samples_is_demoted) ... ok
+test_fixed_ally_uses_only_the_observed_pair_with_that_ally (test_ban_standalone_evidence.StandaloneBanEvidenceTests.test_fixed_ally_uses_only_the_observed_pair_with_that_ally) ... ok
+test_flex_role_only_rescues_when_its_contributing_history_is_supported (test_ban_standalone_evidence.StandaloneBanEvidenceTests.test_flex_role_only_rescues_when_its_contributing_history_is_supported) ... ok
+test_low_dependency_does_not_trigger_this_specific_gate (test_ban_standalone_evidence.StandaloneBanEvidenceTests.test_low_dependency_does_not_trigger_this_specific_gate) ... ok
+test_reverse_support_and_no_contributing_roles (test_ban_standalone_evidence.StandaloneBanEvidenceTests.test_reverse_support_and_no_contributing_roles) ... ok
+test_unpaired_or_unknown_rows_do_not_count_as_standalone_evidence (test_ban_standalone_evidence.StandaloneBanEvidenceTests.test_unpaired_or_unknown_rows_do_not_count_as_standalone_evidence) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.001s
+
+OK

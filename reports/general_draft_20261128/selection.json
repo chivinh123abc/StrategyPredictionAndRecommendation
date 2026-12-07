@@ -1,0 +1,86 @@
+[
+  {
+    "region": "LCK",
+    "time_block": 0,
+    "series_id": "LCK:LOLTMNT03_337590",
+    "start": "2026-01-16 10:08:16+00:00",
+    "gameid": "LOLTMNT03_337590"
+  },
+  {
+    "region": "LCK",
+    "time_block": 1,
+    "series_id": "LCK:LOLTMNT01_367128",
+    "start": "2026-04-17 10:18:08+00:00",
+    "gameid": "LOLTMNT01_367128"
+  },
+  {
+    "region": "LCK",
+    "time_block": 2,
+    "series_id": "LCK:LOLTMNT02_415033",
+    "start": "2026-05-29 08:09:08+00:00",
+    "gameid": "LOLTMNT02_415033"
+  },
+  {
+    "region": "LCK",
+    "time_block": 3,
+    "series_id": "LCK:LOLTMNT02_463372",
+    "start": "2026-09-13 05:30:03+00:00",
+    "gameid": "LOLTMNT02_463372"
+  },
+  {
+    "region": "LPL",
+    "time_block": 0,
+    "series_id": "LPL:13106-13106_game_1",
+    "start": "2026-01-16 09:16:42+00:00",
+    "gameid": "13106-13106_game_1"
+  },
+  {
+    "region": "LPL",
+    "time_block": 1,
+    "series_id": "LPL:13217-13217_game_1",
+    "start": "2026-04-10 09:12:32+00:00",
+    "gameid": "13217-13217_game_1"
+  },
+  {
+    "region": "LPL",
+    "time_block": 2,
+    "series_id": "LPL:13295-13295_game_1",
+    "start": "2026-06-13 08:30:26+00:00",
+    "gameid": "13295-13295_game_1"
+  },
+  {
+    "region": "LPL",
+    "time_block": 3,
+    "series_id": "LPL:13505-13505_game_1",
+    "start": "2026-09-13 09:06:27+00:00",
+    "gameid": "13505-13505_game_1"
+  },
+  {
+    "region": "WLDS",
+    "time_block": 0,
+    "series_id": "WLDS:LOLTMNT02_480078",
+    "start": "2026-10-16 20:53:42+00:00",
+    "gameid": "LOLTMNT02_480078"
+  },
+  {
+    "region": "WLDS",
+    "time_block": 1,
+    "series_id": "WLDS:LOLTMNT02_483571",
+    "start": "2026-10-24 20:12:44+00:00",
+    "gameid": "LOLTMNT02_483571"
+  },
+  {
+    "region": "WLDS",
+    "time_block": 2,
+    "series_id": "WLDS:LOLTMNT02_486183",
+    "start": "2026-10-28 22:02:34+00:00",
+    "gameid": "LOLTMNT02_486183"
+  },
+  {
+    "region": "WLDS",
+    "time_block": 3,
+    "series_id": "WLDS:LOLTMNT02_487405",
+    "start": "2026-11-14 19:53:13+00:00",
+    "gameid": "LOLTMNT02_487405"
+  }
+]

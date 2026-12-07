@@ -1,0 +1,50 @@
+"""Bounded lost-partner association adjustment for contextual ban pools.
+
+The allocation is a policy, not measured causal synergy or win probability.
+Only bot/support are covered, reusing the project's existing pair evidence.
+"""
+from math import isfinite
+
+PARTNER_ROLE={'bot':'sup','sup':'bot'}
+
+
+def partner_adjustment(snapshot,role,champion,own,unavailable,minimum,candidate_minimum,history_cache=None):
+    info={'status':'not_applicable','factor':1.,'lost_association_share':0.,
+          'historical_partners':[],'interpretation':'policy_allocation_not_causal_strength'}
+    other=PARTNER_ROLE.get(role)
+    if other is None:return info
+    # A revealed ally is already handled by recommend_picks' composition score.
+    if other in own:
+        info['status']='fixed_partner_already_scored'
+        return info
+    total=getattr(snapshot,'role_counts',{}).get((role,champion),0)
+    if total<minimum:
+        info['status']='insufficient_history'
+        return info
+    cache=history_cache if history_cache is not None else {}
+    key=(role,champion,minimum,candidate_minimum)
+    if key not in cache:
+        history=[]
+        for (r,c,ar,partner),games in snapshot.pair_counts.items():
+            if (r,c,ar)!=(role,champion,other) or games<minimum:continue
+            ev=snapshot.pair_evidence(role,champion,other,partner,minimum)
+            lift=ev.get('effective_lift')
+            if lift is None or not isfinite(lift) or lift<=1:continue
+            # With one counterpart role, pair counts partition role games.
+            # 1 - 1/lift is a bounded, explicitly chosen policy allocation.
+            history.append({'champion':partner,'role':other,'games':games,'effective_lift':lift,
+                'association_share':games/total*(1-1/lift),
+                'eligible':snapshot.eligible(other,partner,candidate_minimum)})
+        cache[key]=history
+    rows=[]
+    for original in cache[key]:
+        row={k:v for k,v in original.items() if k!='eligible'}
+        blocked=row['champion'] in unavailable
+        row.update(available=not blocked and original['eligible'],
+            blocked_reason='unavailable' if blocked else 'out_of_scope' if not original['eligible'] else None)
+        rows.append(row)
+    loss=min(1.,sum(r['association_share'] for r in rows if not r['available']))
+    info.update(status='adjusted' if loss>0 else 'partners_available' if rows else 'insufficient_pair_support',
+                factor=1-loss,lost_association_share=loss,role_games=total,
+                historical_partners=sorted(rows,key=lambda r:(-r['games'],r['champion'])))
+    return info

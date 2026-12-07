@@ -1,0 +1,785 @@
+{
+  "test_uncovered_champions": [
+    [
+      "Sivir",
+      1
+    ],
+    [
+      "Draven",
+      1
+    ],
+    [
+      "Kha'Zix",
+      1
+    ],
+    [
+      "LeBlanc",
+      1
+    ],
+    [
+      "Zeri",
+      1
+    ],
+    [
+      "Kindred",
+      1
+    ]
+  ],
+  "test_recall5_by_team_ban_number": {
+    "1": {
+      "queries": 116,
+      "v5": 0.4482758620689655,
+      "total_ban_frequency": 0.6810344827586207,
+      "phase1_ban_frequency": 0.6896551724137931
+    },
+    "2": {
+      "queries": 116,
+      "v5": 0.5431034482758621,
+      "total_ban_frequency": 0.6206896551724138,
+      "phase1_ban_frequency": 0.6293103448275862
+    },
+    "3": {
+      "queries": 116,
+      "v5": 0.4482758620689655,
+      "total_ban_frequency": 0.49137931034482757,
+      "phase1_ban_frequency": 0.5775862068965517
+    }
+  },
+  "test_akali": [
+    {
+      "gameid": "LOLTMNT02_482793",
+      "slot": "S_ban2",
+      "target": "Akali",
+      "methods": {
+        "v5": {
+          "rank": 5,
+          "top5": [
+            "Qiyana",
+            "Rumble",
+            "Vi",
+            "Olaf",
+            "Akali"
+          ]
+        },
+        "total_ban_frequency": {
+          "rank": 3,
+          "top5": [
+            "Vi",
+            "Olaf",
+            "Akali",
+            "Seraphine",
+            "Renata Glasc"
+          ]
+        },
+        "phase1_ban_frequency": {
+          "rank": 10,
+          "top5": [
+            "Vi",
+            "Olaf",
+            "Qiyana",
+            "Renata Glasc",
+            "Seraphine"
+          ]
+        }
+      }
+    },
+    {
+      "gameid": "LOLTMNT02_486192",
+      "slot": "F_ban1",
+      "target": "Akali",
+      "methods": {
+        "v5": {
+          "rank": 8,
+          "top5": [
+            "Kalista",
+            "Galio",
+            "K'Sante",
+            "Lucian",
+            "Renata Glasc"
+          ]
+        },
+        "total_ban_frequency": {
+          "rank": 5,
+          "top5": [
+            "Cassiopeia",
+            "Syndra",
+            "Renata Glasc",
+            "Locke",
+            "Akali"
+          ]
+        },
+        "phase1_ban_frequency": {
+          "rank": 6,
+          "top5": [
+            "Cassiopeia",
+            "Renata Glasc",
+            "Syndra",
+            "Jayce",
+            "Seraphine"
+          ]
+        }
+      }
+    },
+    {
+      "gameid": "LOLTMNT02_486325",
+      "slot": "F_ban1",
+      "target": "Akali",
+      "methods": {
+        "v5": {
+          "rank": 30,
+          "top5": [
+            "Kalista",
+            "Renata Glasc",
+            "Ezreal",
+            "Nocturne",
+            "K'Sante"
+          ]
+        },
+        "total_ban_frequency": {
+          "rank": 10,
+          "top5": [
+            "Nocturne",
+            "Vi",
+            "Cassiopeia",
+            "Renata Glasc",
+            "Olaf"
+          ]
+        },
+        "phase1_ban_frequency": {
+          "rank": 11,
+          "top5": [
+            "Nocturne",
+            "Vi",
+            "Cassiopeia",
+            "Renata Glasc",
+            "Qiyana"
+          ]
+        }
+      }
+    },
+    {
+      "gameid": "LOLTMNT02_486341",
+      "slot": "F_ban1",
+      "target": "Akali",
+      "methods": {
+        "v5": {
+          "rank": 35,
+          "top5": [
+            "Kalista",
+            "Renata Glasc",
+            "Nocturne",
+            "Yunara",
+            "Caitlyn"
+          ]
+        },
+        "total_ban_frequency": {
+          "rank": 6,
+          "top5": [
+            "Nocturne",
+            "Cassiopeia",
+            "Renata Glasc",
+            "Olaf",
+            "Syndra"
+          ]
+        },
+        "phase1_ban_frequency": {
+          "rank": 6,
+          "top5": [
+            "Nocturne",
+            "Cassiopeia",
+            "Renata Glasc",
+            "Syndra",
+            "Olaf"
+          ]
+        }
+      }
+    },
+    {
+      "gameid": "LOLTMNT02_486571",
+      "slot": "F_ban2",
+      "target": "Akali",
+      "methods": {
+        "v5": {
+          "rank": 6,
+          "top5": [
+            "Seraphine",
+            "Ashe",
+            "Kalista",
+            "Renata Glasc",
+            "Yunara"
+          ]
+        },
+        "total_ban_frequency": {
+          "rank": 5,
+          "top5": [
+            "Nocturne",
+            "Vi",
+            "Renata Glasc",
+            "Olaf",
+            "Akali"
+          ]
+        },
+        "phase1_ban_frequency": {
+          "rank": 7,
+          "top5": [
+            "Nocturne",
+            "Vi",
+            "Renata Glasc",
+            "Olaf",
+            "Syndra"
+          ]
+        }
+      }
+    },
+    {
+      "gameid": "LOLTMNT02_488030",
+      "slot": "F_ban1",
+      "target": "Akali",
+      "methods": {
+        "v5": {
+          "rank": 24,
+          "top5": [
+            "Qiyana",
+            "Nautilus",
+            "Jhin",
+            "Seraphine",
+            "Ashe"
+          ]
+        },
+        "total_ban_frequency": {
+          "rank": 7,
+          "top5": [
+            "Nocturne",
+            "Vi",
+            "Cassiopeia",
+            "Renata Glasc",
+            "Olaf"
+          ]
+        },
+        "phase1_ban_frequency": {
+          "rank": 12,
+          "top5": [
+            "Nocturne",
+            "Vi",
+            "Cassiopeia",
+            "Renata Glasc",
+            "Olaf"
+          ]
+        }
+      }
+    },
+    {
+      "gameid": "LOLTMNT02_488033",
+      "slot": "F_ban1",
+      "target": "Akali",
+      "methods": {
+        "v5": {
+          "rank": 4,
+          "top5": [
+            "Seraphine",
+            "Ashe",
+            "Rumble",
+            "Akali",
+            "Ambessa"
+          ]
+        },
+        "total_ban_frequency": {
+          "rank": 5,
+          "top5": [
+            "Nocturne",
+            "Vi",
+            "Cassiopeia",
+            "Renata Glasc",
+            "Akali"
+          ]
+        },
+        "phase1_ban_frequency": {
+          "rank": 8,
+          "top5": [
+            "Nocturne",
+            "Vi",
+            "Cassiopeia",
+            "Renata Glasc",
+            "Syndra"
+          ]
+        }
+      }
+    },
+    {
+      "gameid": "LOLTMNT02_487158",
+      "slot": "F_ban2",
+      "target": "Akali",
+      "methods": {
+        "v5": {
+          "rank": 5,
+          "top5": [
+            "Renata Glasc",
+            "Seraphine",
+            "Cassiopeia",
+            "Kalista",
+            "Akali"
+          ]
+        },
+        "total_ban_frequency": {
+          "rank": 5,
+          "top5": [
+            "Nocturne",
+            "Renata Glasc",
+            "Cassiopeia",
+            "Olaf",
+            "Akali"
+          ]
+        },
+        "phase1_ban_frequency": {
+          "rank": 7,
+          "top5": [
+            "Nocturne",
+            "Renata Glasc",
+            "Cassiopeia",
+            "Olaf",
+            "Qiyana"
+          ]
+        }
+      }
+    },
+    {
+      "gameid": "LOLTMNT02_487172",
+      "slot": "F_ban2",
+      "target": "Akali",
+      "methods": {
+        "v5": {
+          "rank": 24,
+          "top5": [
+            "Lucian",
+            "Wukong",
+            "Renekton",
+            "Milio",
+            "Camille"
+          ]
+        },
+        "total_ban_frequency": {
+          "rank": 2,
+          "top5": [
+            "Nocturne",
+            "Akali",
+            "Locke",
+            "Qiyana",
+            "Wukong"
+          ]
+        },
+        "phase1_ban_frequency": {
+          "rank": 3,
+          "top5": [
+            "Nocturne",
+            "Qiyana",
+            "Akali",
+            "Caitlyn",
+            "Locke"
+          ]
+        }
+      }
+    }
+  ],
+  "phase_baseline_correct_v5_miss_examples": [
+    {
+      "gameid": "LOLTMNT02_483708",
+      "date": "2026-10-25T19:11:11+00:00",
+      "actor_team": "Dplus Kia",
+      "opponent_team": "Movistar KOI",
+      "slot": "F_ban1",
+      "target": "Nocturne",
+      "methods": {
+        "v5": {
+          "rank": 38,
+          "top5": [
+            "Ezreal",
+            "Cassiopeia",
+            "Karma",
+            "Qiyana",
+            "Kalista"
+          ]
+        },
+        "total_ban_frequency": {
+          "rank": 1,
+          "top5": [
+            "Nocturne",
+            "Vi",
+            "Olaf",
+            "Cassiopeia",
+            "Seraphine"
+          ]
+        },
+        "phase1_ban_frequency": {
+          "rank": 1,
+          "top5": [
+            "Nocturne",
+            "Vi",
+            "Cassiopeia",
+            "Olaf",
+            "Qiyana"
+          ]
+        }
+      }
+    },
+    {
+      "gameid": "LOLTMNT02_483708",
+      "date": "2026-10-25T19:11:11+00:00",
+      "actor_team": "Dplus Kia",
+      "opponent_team": "Movistar KOI",
+      "slot": "F_ban2",
+      "target": "Olaf",
+      "methods": {
+        "v5": {
+          "rank": 40,
+          "top5": [
+            "Ezreal",
+            "Cassiopeia",
+            "Qiyana",
+            "Karma",
+            "Kalista"
+          ]
+        },
+        "total_ban_frequency": {
+          "rank": 1,
+          "top5": [
+            "Olaf",
+            "Cassiopeia",
+            "Seraphine",
+            "Akali",
+            "Qiyana"
+          ]
+        },
+        "phase1_ban_frequency": {
+          "rank": 2,
+          "top5": [
+            "Cassiopeia",
+            "Olaf",
+            "Qiyana",
+            "Renata Glasc",
+            "Seraphine"
+          ]
+        }
+      }
+    },
+    {
+      "gameid": "LOLTMNT02_483716",
+      "date": "2026-10-25T20:10:09+00:00",
+      "actor_team": "Movistar KOI",
+      "opponent_team": "Dplus Kia",
+      "slot": "F_ban2",
+      "target": "Renata Glasc",
+      "methods": {
+        "v5": {
+          "rank": 10,
+          "top5": [
+            "K'Sante",
+            "Syndra",
+            "Rumble",
+            "Vi",
+            "Viktor"
+          ]
+        },
+        "total_ban_frequency": {
+          "rank": 5,
+          "top5": [
+            "Vi",
+            "Seraphine",
+            "Akali",
+            "Qiyana",
+            "Renata Glasc"
+          ]
+        },
+        "phase1_ban_frequency": {
+          "rank": 3,
+          "top5": [
+            "Vi",
+            "Qiyana",
+            "Renata Glasc",
+            "Seraphine",
+            "Syndra"
+          ]
+        }
+      }
+    },
+    {
+      "gameid": "LOLTMNT02_482793",
+      "date": "2026-10-25T20:59:32+00:00",
+      "actor_team": "LYON",
+      "opponent_team": "Gen.G",
+      "slot": "S_ban1",
+      "target": "Cassiopeia",
+      "methods": {
+        "v5": {
+          "rank": 11,
+          "top5": [
+            "Qiyana",
+            "Rumble",
+            "Ezreal",
+            "Vi",
+            "Olaf"
+          ]
+        },
+        "total_ban_frequency": {
+          "rank": 3,
+          "top5": [
+            "Vi",
+            "Olaf",
+            "Cassiopeia",
+            "Akali",
+            "Seraphine"
+          ]
+        },
+        "phase1_ban_frequency": {
+          "rank": 3,
+          "top5": [
+            "Vi",
+            "Olaf",
+            "Cassiopeia",
+            "Qiyana",
+            "Renata Glasc"
+          ]
+        }
+      }
+    },
+    {
+      "gameid": "LOLTMNT02_482793",
+      "date": "2026-10-25T20:59:32+00:00",
+      "actor_team": "Gen.G",
+      "opponent_team": "LYON",
+      "slot": "F_ban3",
+      "target": "Vi",
+      "methods": {
+        "v5": {
+          "rank": 34,
+          "top5": [
+            "Yunara",
+            "Lulu",
+            "K'Sante",
+            "Galio",
+            "Alistar"
+          ]
+        },
+        "total_ban_frequency": {
+          "rank": 1,
+          "top5": [
+            "Vi",
+            "Olaf",
+            "Seraphine",
+            "Renata Glasc",
+            "Qiyana"
+          ]
+        },
+        "phase1_ban_frequency": {
+          "rank": 1,
+          "top5": [
+            "Vi",
+            "Olaf",
+            "Qiyana",
+            "Renata Glasc",
+            "Seraphine"
+          ]
+        }
+      }
+    },
+    {
+      "gameid": "LOLTMNT02_482793",
+      "date": "2026-10-25T20:59:32+00:00",
+      "actor_team": "LYON",
+      "opponent_team": "Gen.G",
+      "slot": "S_ban3",
+      "target": "Syndra",
+      "methods": {
+        "v5": {
+          "rank": 6,
+          "top5": [
+            "Qiyana",
+            "Rumble",
+            "Lee Sin",
+            "Jarvan IV",
+            "Olaf"
+          ]
+        },
+        "total_ban_frequency": {
+          "rank": 6,
+          "top5": [
+            "Olaf",
+            "Seraphine",
+            "Renata Glasc",
+            "Qiyana",
+            "Locke"
+          ]
+        },
+        "phase1_ban_frequency": {
+          "rank": 5,
+          "top5": [
+            "Olaf",
+            "Qiyana",
+            "Renata Glasc",
+            "Seraphine",
+            "Syndra"
+          ]
+        }
+      }
+    },
+    {
+      "gameid": "LOLTMNT02_483730",
+      "date": "2026-10-25T21:56:30+00:00",
+      "actor_team": "LYON",
+      "opponent_team": "Gen.G",
+      "slot": "S_ban1",
+      "target": "Cassiopeia",
+      "methods": {
+        "v5": {
+          "rank": 9,
+          "top5": [
+            "Vi",
+            "Ezreal",
+            "Nocturne",
+            "Lee Sin",
+            "Nautilus"
+          ]
+        },
+        "total_ban_frequency": {
+          "rank": 3,
+          "top5": [
+            "Nocturne",
+            "Vi",
+            "Cassiopeia",
+            "Akali",
+            "Seraphine"
+          ]
+        },
+        "phase1_ban_frequency": {
+          "rank": 3,
+          "top5": [
+            "Nocturne",
+            "Vi",
+            "Cassiopeia",
+            "Seraphine",
+            "Syndra"
+          ]
+        }
+      }
+    },
+    {
+      "gameid": "LOLTMNT02_483730",
+      "date": "2026-10-25T21:56:30+00:00",
+      "actor_team": "Gen.G",
+      "opponent_team": "LYON",
+      "slot": "F_ban2",
+      "target": "Ezreal",
+      "methods": {
+        "v5": {
+          "rank": 27,
+          "top5": [
+            "Lulu",
+            "Yunara",
+            "Galio",
+            "K'Sante",
+            "Syndra"
+          ]
+        },
+        "total_ban_frequency": {
+          "rank": 5,
+          "top5": [
+            "Nocturne",
+            "Vi",
+            "Akali",
+            "Seraphine",
+            "Ezreal"
+          ]
+        },
+        "phase1_ban_frequency": {
+          "rank": 5,
+          "top5": [
+            "Nocturne",
+            "Vi",
+            "Seraphine",
+            "Syndra",
+            "Ezreal"
+          ]
+        }
+      }
+    },
+    {
+      "gameid": "LOLTMNT02_483730",
+      "date": "2026-10-25T21:56:30+00:00",
+      "actor_team": "LYON",
+      "opponent_team": "Gen.G",
+      "slot": "S_ban2",
+      "target": "Syndra",
+      "methods": {
+        "v5": {
+          "rank": 7,
+          "top5": [
+            "Vi",
+            "Nocturne",
+            "Lee Sin",
+            "Nautilus",
+            "Akali"
+          ]
+        },
+        "total_ban_frequency": {
+          "rank": 6,
+          "top5": [
+            "Nocturne",
+            "Vi",
+            "Akali",
+            "Seraphine",
+            "Locke"
+          ]
+        },
+        "phase1_ban_frequency": {
+          "rank": 4,
+          "top5": [
+            "Nocturne",
+            "Vi",
+            "Seraphine",
+            "Syndra",
+            "Galio"
+          ]
+        }
+      }
+    },
+    {
+      "gameid": "LOLTMNT02_482805",
+      "date": "2026-10-25T22:43:24+00:00",
+      "actor_team": "LYON",
+      "opponent_team": "Gen.G",
+      "slot": "S_ban1",
+      "target": "Cassiopeia",
+      "methods": {
+        "v5": {
+          "rank": 8,
+          "top5": [
+            "Ezreal",
+            "Nautilus",
+            "Lucian",
+            "Lee Sin",
+            "Leona"
+          ]
+        },
+        "total_ban_frequency": {
+          "rank": 1,
+          "top5": [
+            "Cassiopeia",
+            "Ezreal",
+            "Locke",
+            "Syndra",
+            "Orianna"
+          ]
+        },
+        "phase1_ban_frequency": {
+          "rank": 1,
+          "top5": [
+            "Cassiopeia",
+            "Syndra",
+            "Ezreal",
+            "Galio",
+            "Jayce"
+          ]
+        }
+      }
+    }
+  ]
+}

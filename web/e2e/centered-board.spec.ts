@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test'
 import { mkdir } from 'node:fs/promises'
 
 test('centered original vertical team boards preserve surrounding layout', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/#pro')
   await expect(page.getByTestId('candidate-0')).toBeVisible()
   const boards = await page.locator('.teams-grid').boundingBox()
   const workspace = await page.locator('.workspace').boundingBox()

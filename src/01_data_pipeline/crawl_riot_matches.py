@@ -11,11 +11,9 @@ Hỗ trợ: Máy chủ Việt Nam (VN2) và Hàn Quốc (KR)
 import os
 import sys
 import time
-import json
 import sqlite3
 import requests
 import pandas as pd
-from datetime import datetime
 
 # Thêm thư mục gốc vào sys.path để luôn tìm thấy module cấu hình trong src/config
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -457,8 +455,6 @@ class RiotApiCrawler:
                     b_roles = self.parse_team_positions(participants[:5])
                     r_roles = self.parse_team_positions(participants[5:10])
 
-                    b_champs = [p.get("championName", "") for p in participants if p.get("teamId") == 100]
-                    r_champs = [p.get("championName", "") for p in participants if p.get("teamId") == 200]
                     
                     teams = info.get("teams", [])
                     b_bans = []

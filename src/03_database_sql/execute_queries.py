@@ -12,16 +12,14 @@ import sys
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-import sqlite3
 import argparse
 import pandas as pd
-from typing import Dict, Any, Optional
+from typing import Dict, Optional
 
 # Nạp cấu hình trung tâm
 try:
     from src.config.settings import (
         BASE_DIR,
-        DATABASE_DIR,
         OUTPUT_DB,
         PROCESSED_DATA_DIR,
     )
@@ -32,7 +30,6 @@ except ImportError:
     sys.path.insert(0, BASE_DIR)
     from src.config.settings import (
         BASE_DIR,
-        DATABASE_DIR,
         OUTPUT_DB,
         PROCESSED_DATA_DIR,
     )
@@ -59,13 +56,13 @@ QUERY_DESCRIPTIONS = {
     },
     4: {
         "title": "TRUY VẤN 4: XẾP HẠNG TUYỂN THỦ LẤN ĐƯỜNG PHÚT 10 (LANE DOMINANCE RANKING)",
-        "skills": "Window Functions (DENSE_RANK(), PARTITION BY position, AVG() OVER())",
-        "desc": "Xếp hạng khả năng đè đường phút 10 của các tuyển thủ và đối chiếu với mức chuẩn trung bình (Benchmark).",
+        "skills": "DENSE_RANK(), PARTITION BY position, GROUP BY, JOIN",
+        "desc": "Xếp hạng nhóm có >=15 số đo vàng phút 10; ghi riêng tổng trận/gold_n/cs_n, benchmark theo lượt chơi có số đo.",
     },
     5: {
         "title": "TRUY VẤN 5: ĐỐI CHIẾU HIỆU QUẢ LĂN CẦU TUYẾT: ĐẤU GIẢI VS RANK ĐƠN",
         "skills": "UNION ALL, CASE WHEN (Rời rạc hóa phân tầng vàng), Multi-table Aggregation",
-        "desc": "So sánh khả năng chuyển hóa lợi thế vàng lúc 10 phút thành chiến thắng giữa Đấu Giải và Rank Đơn.",
+        "desc": "So sánh theo góc nhìn Blue cố định ở cả hai nguồn; mỗi quan sát là một trận.",
     },
 }
 

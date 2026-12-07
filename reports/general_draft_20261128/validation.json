@@ -1,0 +1,23 @@
+{
+  "python_tests": 238,
+  "python_status": "PASS",
+  "python_seconds": 159.97,
+  "browser_tests": 14,
+  "browser_status": "PASS",
+  "targeted_trace_and_pool_regression": "PASS",
+  "frozen_pick_states": 30,
+  "new_replay_check": {
+    "status": "PASS",
+    "queries": 108,
+    "series": 12,
+    "strict_pre_series_history": true,
+    "legal_top5_and_tiers": true,
+    "independent_micro_macro_mrr": true,
+    "db_models_unchanged": true,
+    "existing_pick_ban_scoring_sources_unchanged": true,
+    "ranking_eligible": false
+  },
+  "live_port": 8000,
+  "live_ban_evidence_candidates": 50,
+  "runner_note": "PowerShell formats native stderr as NativeCommandError and returned wrapper exit 1, but unittest final result is OK. Targeted regressions additionally ran with a Python runner and real exit 0; the first real failed full run is preserved separately."
+}

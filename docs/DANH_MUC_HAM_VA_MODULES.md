@@ -6,7 +6,7 @@
 
 - `src/api/app.py`: registry/advisor cache; restore/states_for validate replay + Fearless; recommend/make_view reuse engine; action/swap/explain endpoints không tạo score ở frontend.
 - `web/src/App.tsx`: React settings/manual/recommendations/board/history/evidence/auto/localStorage/export; `types.ts` hợp đồng JSON, `api.ts` fetch; CSS thuần responsive.
-- `start_ui.ps1`: build web rồi serve API+static local; `tests/test_ui_api.py`, `web/e2e/draft.spec.ts` kiểm backend và Edge. [Hướng dẫn](UI_REACT_TYPESCRIPT.md), [minh chứng](../reports/ui_demo/REPORT.md), sổ27. Không thuật toán khoa học mới, engine/mapping chương cũ giữ nguyên.
+- `start_ui.ps1`: build web rồi serve API+static local; `tests/test_ui_api.py`, `web/e2e/draft.spec.ts` kiểm backend và Edge. [Hướng dẫn](UI_REACT_TYPESCRIPT.md), [minh chứng](../reports/archive/ui_demo/REPORT.md), sổ27. Không thuật toán khoa học mới, engine/mapping chương cũ giữ nguyên.
 
 ## 24/11 — Rà điểm và một công thức thử đơn giản
 

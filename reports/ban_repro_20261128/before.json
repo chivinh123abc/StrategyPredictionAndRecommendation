@@ -1,0 +1,3529 @@
+{
+  "version": "fixed_capacity_joint_pair_v4",
+  "original_snapshot_id": "a9613414804f63cd0c6937b958c51edcd9286f849a7df9a698e3943f6e9b864e",
+  "scope": {
+    "region": "ALL",
+    "dataset_patch": "16.20",
+    "data_through": "2026-11-14T23:18:11+00:00",
+    "requested_as_of": "2026-11-28T23:59:59.999999999+00:00",
+    "staleness_days": 14,
+    "history_games": 128,
+    "patch_games": 98,
+    "lookback_days": 60,
+    "half_life_days": 21.0,
+    "claim": "historical_snapshot_not_live_meta"
+  },
+  "role_counts": {
+    "('bot', 'Ashe')": 21,
+    "('sup', 'Seraphine')": 24
+  },
+  "all_observed_bot_pairs": [
+    {
+      "role": "bot",
+      "champion": "Ashe",
+      "partner_role": "sup",
+      "partner": "Seraphine",
+      "games": 20
+    },
+    {
+      "role": "sup",
+      "champion": "Seraphine",
+      "partner_role": "bot",
+      "partner": "Ashe",
+      "games": 20
+    },
+    {
+      "role": "sup",
+      "champion": "Seraphine",
+      "partner_role": "bot",
+      "partner": "Ezreal",
+      "games": 2
+    },
+    {
+      "role": "bot",
+      "champion": "Ashe",
+      "partner_role": "sup",
+      "partner": "Braum",
+      "games": 1
+    },
+    {
+      "role": "sup",
+      "champion": "Seraphine",
+      "partner_role": "bot",
+      "partner": "Yunara",
+      "games": 1
+    },
+    {
+      "role": "sup",
+      "champion": "Seraphine",
+      "partner_role": "bot",
+      "partner": "Miss Fortune",
+      "games": 1
+    }
+  ],
+  "states": [
+    {
+      "turn": 1,
+      "unavailable": [
+        "Ambessa",
+        "Cassiopeia",
+        "Jarvan IV",
+        "Jhin",
+        "Kalista",
+        "Naafiri",
+        "Nautilus",
+        "Renata Glasc",
+        "Rumble",
+        "Syndra"
+      ],
+      "recommendations": [
+        {
+          "champion": "Seraphine",
+          "ban_priority": 0.005415024116779604,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.007707083813243115,
+            "enemy_pair_loss": 0.003970010749996961,
+            "own_base_cost": 0.005068669413891608,
+            "own_pair_cost": 0.0011934010325688638,
+            "net_priority": 0.005415024116779604
+          },
+          "ban_partner_availability": [
+            {
+              "side": "enemy",
+              "role": "sup",
+              "base_score": 0.2593038870875514,
+              "base_preserved": true,
+              "available_partner_count": 1,
+              "historical_partners": [
+                {
+                  "champion": "Ashe",
+                  "games": 20,
+                  "effective_lift": 2.8011940417444787,
+                  "available": true,
+                  "blocked_reason": null
+                }
+              ]
+            },
+            {
+              "side": "own",
+              "role": "sup",
+              "base_score": 0.22390002623643032,
+              "base_preserved": true,
+              "available_partner_count": 1,
+              "historical_partners": [
+                {
+                  "champion": "Ashe",
+                  "games": 20,
+                  "effective_lift": 2.8011940417444787,
+                  "available": true,
+                  "blocked_reason": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "champion": "Ashe",
+          "ban_priority": 0.004119225699936108,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0013426159825080108,
+            "enemy_pair_loss": 0.003970010749996961,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0011934010325688638,
+            "net_priority": 0.004119225699936108
+          },
+          "ban_partner_availability": [
+            {
+              "side": "enemy",
+              "role": "bot",
+              "base_score": 0.19089813690752228,
+              "base_preserved": true,
+              "available_partner_count": 1,
+              "historical_partners": [
+                {
+                  "champion": "Seraphine",
+                  "games": 20,
+                  "effective_lift": 2.8011940417444787,
+                  "available": true,
+                  "blocked_reason": null
+                }
+              ]
+            },
+            {
+              "side": "own",
+              "role": "bot",
+              "base_score": 0.13962963148182406,
+              "base_preserved": true,
+              "available_partner_count": 1,
+              "historical_partners": [
+                {
+                  "champion": "Seraphine",
+                  "games": 20,
+                  "effective_lift": 2.8011940417444787,
+                  "available": true,
+                  "blocked_reason": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "champion": "Qiyana",
+          "ban_priority": 0.002748529908922148,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.002748529908922148,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.002748529908922148
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Orianna",
+          "ban_priority": 0.001777393358526408,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0057870048404682186,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.004009611481941811,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.001777393358526408
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Akali",
+          "ban_priority": 0.0014174676062861436,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0047540151999147014,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0033365475936285582,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0014174676062861436
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Galio",
+          "ban_priority": 0.0013406256396815198,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.001793887727813226,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0004532620881317062,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0013406256396815198
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Lulu",
+          "ban_priority": 0.0012977871590276774,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0075247545226313165,
+            "enemy_pair_loss": 0.002557804775005329,
+            "own_base_cost": 0.00729868589719695,
+            "own_pair_cost": 0.0014860862414120186,
+            "net_priority": 0.0012977871590276774
+          },
+          "ban_partner_availability": [
+            {
+              "side": "enemy",
+              "role": "sup",
+              "base_score": 0.2565689477283744,
+              "base_preserved": true,
+              "available_partner_count": 1,
+              "historical_partners": [
+                {
+                  "champion": "Yunara",
+                  "games": 22,
+                  "effective_lift": 2.467874663778774,
+                  "available": true,
+                  "blocked_reason": null
+                }
+              ]
+            },
+            {
+              "side": "own",
+              "role": "sup",
+              "base_score": 0.2573502734860105,
+              "base_preserved": true,
+              "available_partner_count": 1,
+              "historical_partners": [
+                {
+                  "champion": "Yunara",
+                  "games": 22,
+                  "effective_lift": 2.467874663778774,
+                  "available": true,
+                  "blocked_reason": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "champion": "Alistar",
+          "ban_priority": 0.0008503734403430719,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0022033886954254235,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0013530152550823517,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0008503734403430719
+          },
+          "ban_partner_availability": [
+            {
+              "side": "enemy",
+              "role": "sup",
+              "base_score": 0.17674846032028613,
+              "base_preserved": true,
+              "available_partner_count": 2,
+              "historical_partners": [
+                {
+                  "champion": "Ezreal",
+                  "games": 8,
+                  "effective_lift": 1.163234301617133,
+                  "available": true,
+                  "blocked_reason": null
+                },
+                {
+                  "champion": "Jhin",
+                  "games": 8,
+                  "effective_lift": 1.1651794598494285,
+                  "available": false,
+                  "blocked_reason": "unavailable"
+                },
+                {
+                  "champion": "Corki",
+                  "games": 5,
+                  "effective_lift": 1.2128847131543063,
+                  "available": true,
+                  "blocked_reason": null
+                }
+              ]
+            },
+            {
+              "side": "own",
+              "role": "sup",
+              "base_score": 0.1681652138542915,
+              "base_preserved": true,
+              "available_partner_count": 2,
+              "historical_partners": [
+                {
+                  "champion": "Ezreal",
+                  "games": 8,
+                  "effective_lift": 1.163234301617133,
+                  "available": true,
+                  "blocked_reason": null
+                },
+                {
+                  "champion": "Jhin",
+                  "games": 8,
+                  "effective_lift": 1.1651794598494285,
+                  "available": false,
+                  "blocked_reason": "unavailable"
+                },
+                {
+                  "champion": "Corki",
+                  "games": 5,
+                  "effective_lift": 1.2128847131543063,
+                  "available": true,
+                  "blocked_reason": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "champion": "Rakan",
+          "ban_priority": 0.0006497766895101065,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0006497766895101065,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0006497766895101065
+          },
+          "ban_partner_availability": [
+            {
+              "side": "enemy",
+              "role": "sup",
+              "base_score": 0.13484423030051537,
+              "base_preserved": true,
+              "available_partner_count": 1,
+              "historical_partners": [
+                {
+                  "champion": "Xayah",
+                  "games": 12,
+                  "effective_lift": 2.1784751171380385,
+                  "available": true,
+                  "blocked_reason": null
+                }
+              ]
+            },
+            {
+              "side": "own",
+              "role": "sup",
+              "base_score": 0.13287804442341064,
+              "base_preserved": true,
+              "available_partner_count": 1,
+              "historical_partners": [
+                {
+                  "champion": "Xayah",
+                  "games": 12,
+                  "effective_lift": 2.1784751171380385,
+                  "available": true,
+                  "blocked_reason": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "champion": "Xayah",
+          "ban_priority": 0.0006497766895101065,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0006497766895101065,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0006497766895101065
+          },
+          "ban_partner_availability": [
+            {
+              "side": "enemy",
+              "role": "bot",
+              "base_score": 0.15249139652690594,
+              "base_preserved": true,
+              "available_partner_count": 1,
+              "historical_partners": [
+                {
+                  "champion": "Rakan",
+                  "games": 12,
+                  "effective_lift": 2.1784751171380385,
+                  "available": true,
+                  "blocked_reason": null
+                }
+              ]
+            },
+            {
+              "side": "own",
+              "role": "bot",
+              "base_score": 0.13986481213398916,
+              "base_preserved": true,
+              "available_partner_count": 1,
+              "historical_partners": [
+                {
+                  "champion": "Rakan",
+                  "games": 12,
+                  "effective_lift": 2.1784751171380385,
+                  "available": true,
+                  "blocked_reason": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "champion": "Ezreal",
+          "ban_priority": 0.0003495671366391728,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.007702062650063607,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.007352495513424435,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0003495671366391728
+          },
+          "ban_partner_availability": [
+            {
+              "side": "enemy",
+              "role": "bot",
+              "base_score": 0.28628983692085624,
+              "base_preserved": true,
+              "available_partner_count": 2,
+              "historical_partners": [
+                {
+                  "champion": "Karma",
+                  "games": 13,
+                  "effective_lift": 1.4971373421698158,
+                  "available": true,
+                  "blocked_reason": null
+                },
+                {
+                  "champion": "Alistar",
+                  "games": 8,
+                  "effective_lift": 1.163234301617133,
+                  "available": true,
+                  "blocked_reason": null
+                }
+              ]
+            },
+            {
+              "side": "own",
+              "role": "bot",
+              "base_score": 0.2501522448353557,
+              "base_preserved": true,
+              "available_partner_count": 2,
+              "historical_partners": [
+                {
+                  "champion": "Karma",
+                  "games": 13,
+                  "effective_lift": 1.4971373421698158,
+                  "available": true,
+                  "blocked_reason": null
+                },
+                {
+                  "champion": "Alistar",
+                  "games": 8,
+                  "effective_lift": 1.163234301617133,
+                  "available": true,
+                  "blocked_reason": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "champion": "Camille",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Gnar",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Jax",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "K'Sante",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Ornn",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Renekton",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Zaahen",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Bard",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Caitlyn",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Cho'Gath",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Corki",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": [
+            {
+              "side": "enemy",
+              "role": "bot",
+              "base_score": 0.1477296795354226,
+              "base_preserved": true,
+              "available_partner_count": 1,
+              "historical_partners": [
+                {
+                  "champion": "Alistar",
+                  "games": 5,
+                  "effective_lift": 1.2128847131543063,
+                  "available": true,
+                  "blocked_reason": null
+                }
+              ]
+            },
+            {
+              "side": "own",
+              "role": "bot",
+              "base_score": 0.11590107427242556,
+              "base_preserved": true,
+              "available_partner_count": 1,
+              "historical_partners": [
+                {
+                  "champion": "Alistar",
+                  "games": 5,
+                  "effective_lift": 1.2128847131543063,
+                  "available": true,
+                  "blocked_reason": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "champion": "Kai'Sa",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": [
+            {
+              "side": "enemy",
+              "role": "bot",
+              "base_score": 0.1181851520301262,
+              "base_preserved": true,
+              "available_partner_count": 0,
+              "historical_partners": [
+                {
+                  "champion": "Nautilus",
+                  "games": 7,
+                  "effective_lift": 1.3525280758283103,
+                  "available": false,
+                  "blocked_reason": "unavailable"
+                }
+              ]
+            },
+            {
+              "side": "own",
+              "role": "bot",
+              "base_score": 0.1358166669051364,
+              "base_preserved": true,
+              "available_partner_count": 0,
+              "historical_partners": [
+                {
+                  "champion": "Nautilus",
+                  "games": 7,
+                  "effective_lift": 1.3525280758283103,
+                  "available": false,
+                  "blocked_reason": "unavailable"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "champion": "Karma",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": [
+            {
+              "side": "enemy",
+              "role": "sup",
+              "base_score": 0.14369762988890472,
+              "base_preserved": true,
+              "available_partner_count": 1,
+              "historical_partners": [
+                {
+                  "champion": "Ezreal",
+                  "games": 13,
+                  "effective_lift": 1.4971373421698158,
+                  "available": true,
+                  "blocked_reason": null
+                }
+              ]
+            },
+            {
+              "side": "own",
+              "role": "sup",
+              "base_score": 0.1478699850280563,
+              "base_preserved": true,
+              "available_partner_count": 1,
+              "historical_partners": [
+                {
+                  "champion": "Ezreal",
+                  "games": 13,
+                  "effective_lift": 1.4971373421698158,
+                  "available": true,
+                  "blocked_reason": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "champion": "Leona",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Maokai",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Miss Fortune",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Nami",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Neeko",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Pantheon",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Rell",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Sejuani",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Shen",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Sivir",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Skarner",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Tristana",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Trundle",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Wukong",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Xin Zhao",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Ziggs",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Ahri",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Anivia",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Annie",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Aurora",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "LeBlanc",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Ryze",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Sylas",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Taliyah",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Twisted Fate",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Viktor",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Milio",
+          "ban_priority": -0.00011216802567409478,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0001121680256740948,
+            "net_priority": -0.00011216802567409478
+          },
+          "ban_partner_availability": [
+            {
+              "side": "enemy",
+              "role": "sup",
+              "base_score": 0.10163944524581595,
+              "base_preserved": true,
+              "available_partner_count": 1,
+              "historical_partners": [
+                {
+                  "champion": "Lucian",
+                  "games": 20,
+                  "effective_lift": 2.6440846777598797,
+                  "available": true,
+                  "blocked_reason": null
+                }
+              ]
+            },
+            {
+              "side": "own",
+              "role": "sup",
+              "base_score": 0.11830972755044007,
+              "base_preserved": true,
+              "available_partner_count": 1,
+              "historical_partners": [
+                {
+                  "champion": "Lucian",
+                  "games": 20,
+                  "effective_lift": 2.6440846777598797,
+                  "available": true,
+                  "blocked_reason": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "champion": "Yunara",
+          "ban_priority": -0.00015927823118494223,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.002557804775005329,
+            "own_base_cost": 0.0012309967647782527,
+            "own_pair_cost": 0.0014860862414120186,
+            "net_priority": -0.00015927823118494223
+          },
+          "ban_partner_availability": [
+            {
+              "side": "enemy",
+              "role": "bot",
+              "base_score": 0.17075889716990214,
+              "base_preserved": true,
+              "available_partner_count": 1,
+              "historical_partners": [
+                {
+                  "champion": "Lulu",
+                  "games": 22,
+                  "effective_lift": 2.467874663778774,
+                  "available": true,
+                  "blocked_reason": null
+                }
+              ]
+            },
+            {
+              "side": "own",
+              "role": "bot",
+              "base_score": 0.15832976360566306,
+              "base_preserved": true,
+              "available_partner_count": 1,
+              "historical_partners": [
+                {
+                  "champion": "Lulu",
+                  "games": 22,
+                  "effective_lift": 2.467874663778774,
+                  "available": true,
+                  "blocked_reason": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "champion": "Olaf",
+          "ban_priority": -0.00026885725901492074,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.007360345217072323,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.007629202476087244,
+            "own_pair_cost": 0.0,
+            "net_priority": -0.00026885725901492074
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Locke",
+          "ban_priority": -0.0003708942473681032,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0003708942473681032,
+            "own_pair_cost": 0.0,
+            "net_priority": -0.0003708942473681032
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Lee Sin",
+          "ban_priority": -0.0014627905596446666,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0014627905596446668,
+            "own_pair_cost": 0.0,
+            "net_priority": -0.0014627905596446666
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Lucian",
+          "ban_priority": -0.002024279627006129,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.00037466223624830206,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.002286773837580336,
+            "own_pair_cost": 0.0001121680256740948,
+            "net_priority": -0.002024279627006129
+          },
+          "ban_partner_availability": [
+            {
+              "side": "enemy",
+              "role": "bot",
+              "base_score": 0.17637883071362656,
+              "base_preserved": true,
+              "available_partner_count": 1,
+              "historical_partners": [
+                {
+                  "champion": "Milio",
+                  "games": 20,
+                  "effective_lift": 2.6440846777598797,
+                  "available": true,
+                  "blocked_reason": null
+                }
+              ]
+            },
+            {
+              "side": "own",
+              "role": "bot",
+              "base_score": 0.17416641969769428,
+              "base_preserved": true,
+              "available_partner_count": 1,
+              "historical_partners": [
+                {
+                  "champion": "Milio",
+                  "games": 20,
+                  "effective_lift": 2.6440846777598797,
+                  "available": true,
+                  "blocked_reason": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "champion": "Vi",
+          "ban_priority": -0.0025615155522496825,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.004284191943058313,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0068457074953079955,
+            "own_pair_cost": 0.0,
+            "net_priority": -0.0025615155522496825
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Nocturne",
+          "ban_priority": -0.0030997928806209994,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.006817089719835467,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.009916882600456468,
+            "own_pair_cost": 0.0,
+            "net_priority": -0.0030997928806209994
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Jayce",
+          "ban_priority": -0.0035682804026369807,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0012156164260746227,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.004783896828711604,
+            "own_pair_cost": 0.0,
+            "net_priority": -0.0035682804026369807
+          },
+          "ban_partner_availability": []
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "unavailable": [
+        "Ambessa",
+        "Cassiopeia",
+        "Jarvan IV",
+        "Jhin",
+        "Kalista",
+        "Naafiri",
+        "Nautilus",
+        "Nocturne",
+        "Renata Glasc",
+        "Rumble",
+        "Seraphine",
+        "Syndra"
+      ],
+      "recommendations": [
+        {
+          "champion": "Orianna",
+          "ban_priority": 0.001777393358526408,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0057870048404682186,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.004009611481941811,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.001777393358526408
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Akali",
+          "ban_priority": 0.0014174676062861436,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0047540151999147014,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0033365475936285582,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0014174676062861436
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Ashe",
+          "ban_priority": 0.0013426159825080108,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0013426159825080108,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0013426159825080108
+          },
+          "ban_partner_availability": [
+            {
+              "side": "enemy",
+              "role": "bot",
+              "base_score": 0.19089813690752228,
+              "base_preserved": true,
+              "available_partner_count": 0,
+              "historical_partners": [
+                {
+                  "champion": "Seraphine",
+                  "games": 20,
+                  "effective_lift": 2.8011940417444787,
+                  "available": false,
+                  "blocked_reason": "unavailable"
+                }
+              ]
+            },
+            {
+              "side": "own",
+              "role": "bot",
+              "base_score": 0.13962963148182406,
+              "base_preserved": true,
+              "available_partner_count": 0,
+              "historical_partners": [
+                {
+                  "champion": "Seraphine",
+                  "games": 20,
+                  "effective_lift": 2.8011940417444787,
+                  "available": false,
+                  "blocked_reason": "unavailable"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "champion": "Galio",
+          "ban_priority": 0.0013406256396815198,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.001793887727813226,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0004532620881317062,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0013406256396815198
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Qiyana",
+          "ban_priority": 0.0005911449942800351,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.006718552668947719,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.006127407674667684,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0005911449942800351
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Ezreal",
+          "ban_priority": 0.0003495671366391728,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.007702062650063607,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.007352495513424435,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0003495671366391728
+          },
+          "ban_partner_availability": [
+            {
+              "side": "enemy",
+              "role": "bot",
+              "base_score": 0.28628983692085624,
+              "base_preserved": true,
+              "available_partner_count": 2,
+              "historical_partners": [
+                {
+                  "champion": "Karma",
+                  "games": 13,
+                  "effective_lift": 1.4971373421698158,
+                  "available": true,
+                  "blocked_reason": null
+                },
+                {
+                  "champion": "Alistar",
+                  "games": 8,
+                  "effective_lift": 1.163234301617133,
+                  "available": true,
+                  "blocked_reason": null
+                }
+              ]
+            },
+            {
+              "side": "own",
+              "role": "bot",
+              "base_score": 0.2501522448353557,
+              "base_preserved": true,
+              "available_partner_count": 2,
+              "historical_partners": [
+                {
+                  "champion": "Karma",
+                  "games": 13,
+                  "effective_lift": 1.4971373421698158,
+                  "available": true,
+                  "blocked_reason": null
+                },
+                {
+                  "champion": "Alistar",
+                  "games": 8,
+                  "effective_lift": 1.163234301617133,
+                  "available": true,
+                  "blocked_reason": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "champion": "Rakan",
+          "ban_priority": 0.00016327339113570428,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.001681983107024182,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0015187097158884779,
+            "net_priority": 0.00016327339113570428
+          },
+          "ban_partner_availability": [
+            {
+              "side": "enemy",
+              "role": "sup",
+              "base_score": 0.13484423030051537,
+              "base_preserved": true,
+              "available_partner_count": 1,
+              "historical_partners": [
+                {
+                  "champion": "Xayah",
+                  "games": 12,
+                  "effective_lift": 2.1784751171380385,
+                  "available": true,
+                  "blocked_reason": null
+                }
+              ]
+            },
+            {
+              "side": "own",
+              "role": "sup",
+              "base_score": 0.13287804442341064,
+              "base_preserved": true,
+              "available_partner_count": 1,
+              "historical_partners": [
+                {
+                  "champion": "Xayah",
+                  "games": 12,
+                  "effective_lift": 2.1784751171380385,
+                  "available": true,
+                  "blocked_reason": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "champion": "Xayah",
+          "ban_priority": 0.00016327339113570428,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.001681983107024182,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0015187097158884779,
+            "net_priority": 0.00016327339113570428
+          },
+          "ban_partner_availability": [
+            {
+              "side": "enemy",
+              "role": "bot",
+              "base_score": 0.15249139652690594,
+              "base_preserved": true,
+              "available_partner_count": 1,
+              "historical_partners": [
+                {
+                  "champion": "Rakan",
+                  "games": 12,
+                  "effective_lift": 2.1784751171380385,
+                  "available": true,
+                  "blocked_reason": null
+                }
+              ]
+            },
+            {
+              "side": "own",
+              "role": "bot",
+              "base_score": 0.13986481213398916,
+              "base_preserved": true,
+              "available_partner_count": 1,
+              "historical_partners": [
+                {
+                  "champion": "Rakan",
+                  "games": 12,
+                  "effective_lift": 2.1784751171380385,
+                  "available": true,
+                  "blocked_reason": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "champion": "Camille",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Gnar",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Jax",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "K'Sante",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Ornn",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Renekton",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Zaahen",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Bard",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Cho'Gath",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Leona",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Maokai",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Nami",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Neeko",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Pantheon",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Rell",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Sejuani",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Shen",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Skarner",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Trundle",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Wukong",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Xin Zhao",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Caitlyn",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Corki",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": [
+            {
+              "side": "enemy",
+              "role": "bot",
+              "base_score": 0.1477296795354226,
+              "base_preserved": true,
+              "available_partner_count": 1,
+              "historical_partners": [
+                {
+                  "champion": "Alistar",
+                  "games": 5,
+                  "effective_lift": 1.2128847131543063,
+                  "available": true,
+                  "blocked_reason": null
+                }
+              ]
+            },
+            {
+              "side": "own",
+              "role": "bot",
+              "base_score": 0.11590107427242556,
+              "base_preserved": true,
+              "available_partner_count": 1,
+              "historical_partners": [
+                {
+                  "champion": "Alistar",
+                  "games": 5,
+                  "effective_lift": 1.2128847131543063,
+                  "available": true,
+                  "blocked_reason": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "champion": "Kai'Sa",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": [
+            {
+              "side": "enemy",
+              "role": "bot",
+              "base_score": 0.1181851520301262,
+              "base_preserved": true,
+              "available_partner_count": 0,
+              "historical_partners": [
+                {
+                  "champion": "Nautilus",
+                  "games": 7,
+                  "effective_lift": 1.3525280758283103,
+                  "available": false,
+                  "blocked_reason": "unavailable"
+                }
+              ]
+            },
+            {
+              "side": "own",
+              "role": "bot",
+              "base_score": 0.1358166669051364,
+              "base_preserved": true,
+              "available_partner_count": 0,
+              "historical_partners": [
+                {
+                  "champion": "Nautilus",
+                  "games": 7,
+                  "effective_lift": 1.3525280758283103,
+                  "available": false,
+                  "blocked_reason": "unavailable"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "champion": "Miss Fortune",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Sivir",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Tristana",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Ziggs",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Ahri",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Anivia",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Annie",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Aurora",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "LeBlanc",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Ryze",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Sylas",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Taliyah",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Twisted Fate",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Viktor",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Alistar",
+          "ban_priority": -6.373266480234618e-05,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0022887452972563727,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.002352477962058719,
+            "own_pair_cost": 0.0,
+            "net_priority": -6.373266480234618e-05
+          },
+          "ban_partner_availability": [
+            {
+              "side": "enemy",
+              "role": "sup",
+              "base_score": 0.17674846032028613,
+              "base_preserved": true,
+              "available_partner_count": 2,
+              "historical_partners": [
+                {
+                  "champion": "Ezreal",
+                  "games": 8,
+                  "effective_lift": 1.163234301617133,
+                  "available": true,
+                  "blocked_reason": null
+                },
+                {
+                  "champion": "Jhin",
+                  "games": 8,
+                  "effective_lift": 1.1651794598494285,
+                  "available": false,
+                  "blocked_reason": "unavailable"
+                },
+                {
+                  "champion": "Corki",
+                  "games": 5,
+                  "effective_lift": 1.2128847131543063,
+                  "available": true,
+                  "blocked_reason": null
+                }
+              ]
+            },
+            {
+              "side": "own",
+              "role": "sup",
+              "base_score": 0.1681652138542915,
+              "base_preserved": true,
+              "available_partner_count": 2,
+              "historical_partners": [
+                {
+                  "champion": "Ezreal",
+                  "games": 8,
+                  "effective_lift": 1.163234301617133,
+                  "available": true,
+                  "blocked_reason": null
+                },
+                {
+                  "champion": "Jhin",
+                  "games": 8,
+                  "effective_lift": 1.1651794598494285,
+                  "available": false,
+                  "blocked_reason": "unavailable"
+                },
+                {
+                  "champion": "Corki",
+                  "games": 5,
+                  "effective_lift": 1.2128847131543063,
+                  "available": true,
+                  "blocked_reason": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "champion": "Lulu",
+          "ban_priority": -0.000102822244492147,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.00761011112446226,
+            "enemy_pair_loss": 0.003590011192519403,
+            "own_base_cost": 0.008298148604173317,
+            "own_pair_cost": 0.0030047959573004934,
+            "net_priority": -0.000102822244492147
+          },
+          "ban_partner_availability": [
+            {
+              "side": "enemy",
+              "role": "sup",
+              "base_score": 0.2565689477283744,
+              "base_preserved": true,
+              "available_partner_count": 1,
+              "historical_partners": [
+                {
+                  "champion": "Yunara",
+                  "games": 22,
+                  "effective_lift": 2.467874663778774,
+                  "available": true,
+                  "blocked_reason": null
+                }
+              ]
+            },
+            {
+              "side": "own",
+              "role": "sup",
+              "base_score": 0.2573502734860105,
+              "base_preserved": true,
+              "available_partner_count": 1,
+              "historical_partners": [
+                {
+                  "champion": "Yunara",
+                  "games": 22,
+                  "effective_lift": 2.467874663778774,
+                  "available": true,
+                  "blocked_reason": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "champion": "Olaf",
+          "ban_priority": -0.00026885725901492074,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.007360345217072323,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.007629202476087244,
+            "own_pair_cost": 0.0,
+            "net_priority": -0.00026885725901492074
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Locke",
+          "ban_priority": -0.0003708942473681032,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0003708942473681032,
+            "own_pair_cost": 0.0,
+            "net_priority": -0.0003708942473681032
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Milio",
+          "ban_priority": -0.000598671324048497,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0010322064175140727,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0016308777415625698,
+            "net_priority": -0.000598671324048497
+          },
+          "ban_partner_availability": [
+            {
+              "side": "enemy",
+              "role": "sup",
+              "base_score": 0.10163944524581595,
+              "base_preserved": true,
+              "available_partner_count": 1,
+              "historical_partners": [
+                {
+                  "champion": "Lucian",
+                  "games": 20,
+                  "effective_lift": 2.6440846777598797,
+                  "available": true,
+                  "blocked_reason": null
+                }
+              ]
+            },
+            {
+              "side": "own",
+              "role": "sup",
+              "base_score": 0.11830972755044007,
+              "base_preserved": true,
+              "available_partner_count": 1,
+              "historical_partners": [
+                {
+                  "champion": "Lucian",
+                  "games": 20,
+                  "effective_lift": 2.6440846777598797,
+                  "available": true,
+                  "blocked_reason": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "champion": "Yunara",
+          "ban_priority": -0.000645781529559343,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.003590011192519403,
+            "own_base_cost": 0.0012309967647782527,
+            "own_pair_cost": 0.0030047959573004934,
+            "net_priority": -0.000645781529559343
+          },
+          "ban_partner_availability": [
+            {
+              "side": "enemy",
+              "role": "bot",
+              "base_score": 0.17075889716990214,
+              "base_preserved": true,
+              "available_partner_count": 1,
+              "historical_partners": [
+                {
+                  "champion": "Lulu",
+                  "games": 22,
+                  "effective_lift": 2.467874663778774,
+                  "available": true,
+                  "blocked_reason": null
+                }
+              ]
+            },
+            {
+              "side": "own",
+              "role": "bot",
+              "base_score": 0.15832976360566306,
+              "base_preserved": true,
+              "available_partner_count": 1,
+              "historical_partners": [
+                {
+                  "champion": "Lulu",
+                  "games": 22,
+                  "effective_lift": 2.467874663778774,
+                  "available": true,
+                  "blocked_reason": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "champion": "Karma",
+          "ban_priority": -0.0009141061051454235,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 8.535660183094928e-05,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0009994627069763728,
+            "own_pair_cost": 0.0,
+            "net_priority": -0.0009141061051454235
+          },
+          "ban_partner_availability": [
+            {
+              "side": "enemy",
+              "role": "sup",
+              "base_score": 0.14369762988890472,
+              "base_preserved": true,
+              "available_partner_count": 1,
+              "historical_partners": [
+                {
+                  "champion": "Ezreal",
+                  "games": 13,
+                  "effective_lift": 1.4971373421698158,
+                  "available": true,
+                  "blocked_reason": null
+                }
+              ]
+            },
+            {
+              "side": "own",
+              "role": "sup",
+              "base_score": 0.1478699850280563,
+              "base_preserved": true,
+              "available_partner_count": 1,
+              "historical_partners": [
+                {
+                  "champion": "Ezreal",
+                  "games": 13,
+                  "effective_lift": 1.4971373421698158,
+                  "available": true,
+                  "blocked_reason": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "champion": "Lucian",
+          "ban_priority": -0.002510782925380531,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.00037466223624830206,
+            "enemy_pair_loss": 0.0010322064175140727,
+            "own_base_cost": 0.002286773837580336,
+            "own_pair_cost": 0.0016308777415625698,
+            "net_priority": -0.002510782925380531
+          },
+          "ban_partner_availability": [
+            {
+              "side": "enemy",
+              "role": "bot",
+              "base_score": 0.17637883071362656,
+              "base_preserved": true,
+              "available_partner_count": 1,
+              "historical_partners": [
+                {
+                  "champion": "Milio",
+                  "games": 20,
+                  "effective_lift": 2.6440846777598797,
+                  "available": true,
+                  "blocked_reason": null
+                }
+              ]
+            },
+            {
+              "side": "own",
+              "role": "bot",
+              "base_score": 0.17416641969769428,
+              "base_preserved": true,
+              "available_partner_count": 1,
+              "historical_partners": [
+                {
+                  "champion": "Milio",
+                  "games": 20,
+                  "effective_lift": 2.6440846777598797,
+                  "available": true,
+                  "blocked_reason": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "champion": "Jayce",
+          "ban_priority": -0.0035682804026369807,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0012156164260746227,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.004783896828711604,
+            "own_pair_cost": 0.0,
+            "net_priority": -0.0035682804026369807
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Lee Sin",
+          "ban_priority": -0.0036201754742867798,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.003970022760025571,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.007590198234312351,
+            "own_pair_cost": 0.0,
+            "net_priority": -0.0036201754742867798
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Vi",
+          "ban_priority": -0.004718900466891806,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.008254214703083873,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.01297311516997568,
+            "own_pair_cost": 0.0,
+            "net_priority": -0.004718900466891806
+          },
+          "ban_partner_availability": []
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "unavailable": [
+        "Ambessa",
+        "Cassiopeia",
+        "Jarvan IV",
+        "Jhin",
+        "Kalista",
+        "Naafiri",
+        "Nautilus",
+        "Nocturne",
+        "Orianna",
+        "Renata Glasc",
+        "Rumble",
+        "Seraphine",
+        "Syndra",
+        "Vi"
+      ],
+      "recommendations": [
+        {
+          "champion": "Ashe",
+          "ban_priority": 0.0013426159825080108,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0013426159825080108,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0013426159825080108
+          },
+          "ban_partner_availability": [
+            {
+              "side": "enemy",
+              "role": "bot",
+              "base_score": 0.19089813690752228,
+              "base_preserved": true,
+              "available_partner_count": 0,
+              "historical_partners": [
+                {
+                  "champion": "Seraphine",
+                  "games": 20,
+                  "effective_lift": 2.8011940417444787,
+                  "available": false,
+                  "blocked_reason": "unavailable"
+                }
+              ]
+            },
+            {
+              "side": "own",
+              "role": "bot",
+              "base_score": 0.13962963148182406,
+              "base_preserved": true,
+              "available_partner_count": 0,
+              "historical_partners": [
+                {
+                  "champion": "Seraphine",
+                  "games": 20,
+                  "effective_lift": 2.8011940417444787,
+                  "available": false,
+                  "blocked_reason": "unavailable"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "champion": "Akali",
+          "ban_priority": 0.0011849923545749542,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.005095217513062933,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.003910225158487979,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0011849923545749542
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Galio",
+          "ban_priority": 0.0011081503879703247,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0021350900409614513,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0010269396529911268,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0011081503879703247
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Pantheon",
+          "ban_priority": 0.0008811080731636611,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0008811080731636611,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0008811080731636611
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Qiyana",
+          "ban_priority": 0.00043170937749497095,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.007599660742111386,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.007167951364616416,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.00043170937749497095
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Ezreal",
+          "ban_priority": 0.0003495671366391728,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.007702062650063607,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.007352495513424435,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0003495671366391728
+          },
+          "ban_partner_availability": [
+            {
+              "side": "enemy",
+              "role": "bot",
+              "base_score": 0.28628983692085624,
+              "base_preserved": true,
+              "available_partner_count": 2,
+              "historical_partners": [
+                {
+                  "champion": "Karma",
+                  "games": 13,
+                  "effective_lift": 1.4971373421698158,
+                  "available": true,
+                  "blocked_reason": null
+                },
+                {
+                  "champion": "Alistar",
+                  "games": 8,
+                  "effective_lift": 1.163234301617133,
+                  "available": true,
+                  "blocked_reason": null
+                }
+              ]
+            },
+            {
+              "side": "own",
+              "role": "bot",
+              "base_score": 0.2501522448353557,
+              "base_preserved": true,
+              "available_partner_count": 2,
+              "historical_partners": [
+                {
+                  "champion": "Karma",
+                  "games": 13,
+                  "effective_lift": 1.4971373421698158,
+                  "available": true,
+                  "blocked_reason": null
+                },
+                {
+                  "champion": "Alistar",
+                  "games": 8,
+                  "effective_lift": 1.163234301617133,
+                  "available": true,
+                  "blocked_reason": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "champion": "Rakan",
+          "ban_priority": 0.00016327339113570428,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.001681983107024182,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0015187097158884779,
+            "net_priority": 0.00016327339113570428
+          },
+          "ban_partner_availability": [
+            {
+              "side": "enemy",
+              "role": "sup",
+              "base_score": 0.13484423030051537,
+              "base_preserved": true,
+              "available_partner_count": 1,
+              "historical_partners": [
+                {
+                  "champion": "Xayah",
+                  "games": 12,
+                  "effective_lift": 2.1784751171380385,
+                  "available": true,
+                  "blocked_reason": null
+                }
+              ]
+            },
+            {
+              "side": "own",
+              "role": "sup",
+              "base_score": 0.13287804442341064,
+              "base_preserved": true,
+              "available_partner_count": 1,
+              "historical_partners": [
+                {
+                  "champion": "Xayah",
+                  "games": 12,
+                  "effective_lift": 2.1784751171380385,
+                  "available": true,
+                  "blocked_reason": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "champion": "Xayah",
+          "ban_priority": 0.00016327339113570428,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.001681983107024182,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0015187097158884779,
+            "net_priority": 0.00016327339113570428
+          },
+          "ban_partner_availability": [
+            {
+              "side": "enemy",
+              "role": "bot",
+              "base_score": 0.15249139652690594,
+              "base_preserved": true,
+              "available_partner_count": 1,
+              "historical_partners": [
+                {
+                  "champion": "Rakan",
+                  "games": 12,
+                  "effective_lift": 2.1784751171380385,
+                  "available": true,
+                  "blocked_reason": null
+                }
+              ]
+            },
+            {
+              "side": "own",
+              "role": "bot",
+              "base_score": 0.13986481213398916,
+              "base_preserved": true,
+              "available_partner_count": 1,
+              "historical_partners": [
+                {
+                  "champion": "Rakan",
+                  "games": 12,
+                  "effective_lift": 2.1784751171380385,
+                  "available": true,
+                  "blocked_reason": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "champion": "Camille",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Cho'Gath",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Gnar",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Jax",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "K'Sante",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Maokai",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Ornn",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Renekton",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Sejuani",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Skarner",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Trundle",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Xin Zhao",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Zaahen",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Bard",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Leona",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Nami",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Neeko",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Rell",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Shen",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Caitlyn",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Corki",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": [
+            {
+              "side": "enemy",
+              "role": "bot",
+              "base_score": 0.1477296795354226,
+              "base_preserved": true,
+              "available_partner_count": 1,
+              "historical_partners": [
+                {
+                  "champion": "Alistar",
+                  "games": 5,
+                  "effective_lift": 1.2128847131543063,
+                  "available": true,
+                  "blocked_reason": null
+                }
+              ]
+            },
+            {
+              "side": "own",
+              "role": "bot",
+              "base_score": 0.11590107427242556,
+              "base_preserved": true,
+              "available_partner_count": 1,
+              "historical_partners": [
+                {
+                  "champion": "Alistar",
+                  "games": 5,
+                  "effective_lift": 1.2128847131543063,
+                  "available": true,
+                  "blocked_reason": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "champion": "Kai'Sa",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": [
+            {
+              "side": "enemy",
+              "role": "bot",
+              "base_score": 0.1181851520301262,
+              "base_preserved": true,
+              "available_partner_count": 0,
+              "historical_partners": [
+                {
+                  "champion": "Nautilus",
+                  "games": 7,
+                  "effective_lift": 1.3525280758283103,
+                  "available": false,
+                  "blocked_reason": "unavailable"
+                }
+              ]
+            },
+            {
+              "side": "own",
+              "role": "bot",
+              "base_score": 0.1358166669051364,
+              "base_preserved": true,
+              "available_partner_count": 0,
+              "historical_partners": [
+                {
+                  "champion": "Nautilus",
+                  "games": 7,
+                  "effective_lift": 1.3525280758283103,
+                  "available": false,
+                  "blocked_reason": "unavailable"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "champion": "Miss Fortune",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Sivir",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Tristana",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Ziggs",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Ahri",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Anivia",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Annie",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Aurora",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "LeBlanc",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Ryze",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Sylas",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Taliyah",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Twisted Fate",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Viktor",
+          "ban_priority": 0.0,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0,
+            "net_priority": 0.0
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Alistar",
+          "ban_priority": -6.373266480234618e-05,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0022887452972563727,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.002352477962058719,
+            "own_pair_cost": 0.0,
+            "net_priority": -6.373266480234618e-05
+          },
+          "ban_partner_availability": [
+            {
+              "side": "enemy",
+              "role": "sup",
+              "base_score": 0.17674846032028613,
+              "base_preserved": true,
+              "available_partner_count": 2,
+              "historical_partners": [
+                {
+                  "champion": "Ezreal",
+                  "games": 8,
+                  "effective_lift": 1.163234301617133,
+                  "available": true,
+                  "blocked_reason": null
+                },
+                {
+                  "champion": "Jhin",
+                  "games": 8,
+                  "effective_lift": 1.1651794598494285,
+                  "available": false,
+                  "blocked_reason": "unavailable"
+                },
+                {
+                  "champion": "Corki",
+                  "games": 5,
+                  "effective_lift": 1.2128847131543063,
+                  "available": true,
+                  "blocked_reason": null
+                }
+              ]
+            },
+            {
+              "side": "own",
+              "role": "sup",
+              "base_score": 0.1681652138542915,
+              "base_preserved": true,
+              "available_partner_count": 2,
+              "historical_partners": [
+                {
+                  "champion": "Ezreal",
+                  "games": 8,
+                  "effective_lift": 1.163234301617133,
+                  "available": true,
+                  "blocked_reason": null
+                },
+                {
+                  "champion": "Jhin",
+                  "games": 8,
+                  "effective_lift": 1.1651794598494285,
+                  "available": false,
+                  "blocked_reason": "unavailable"
+                },
+                {
+                  "champion": "Corki",
+                  "games": 5,
+                  "effective_lift": 1.2128847131543063,
+                  "available": true,
+                  "blocked_reason": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "champion": "Lulu",
+          "ban_priority": -0.000102822244492147,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.00761011112446226,
+            "enemy_pair_loss": 0.003590011192519403,
+            "own_base_cost": 0.008298148604173317,
+            "own_pair_cost": 0.0030047959573004934,
+            "net_priority": -0.000102822244492147
+          },
+          "ban_partner_availability": [
+            {
+              "side": "enemy",
+              "role": "sup",
+              "base_score": 0.2565689477283744,
+              "base_preserved": true,
+              "available_partner_count": 1,
+              "historical_partners": [
+                {
+                  "champion": "Yunara",
+                  "games": 22,
+                  "effective_lift": 2.467874663778774,
+                  "available": true,
+                  "blocked_reason": null
+                }
+              ]
+            },
+            {
+              "side": "own",
+              "role": "sup",
+              "base_score": 0.2573502734860105,
+              "base_preserved": true,
+              "available_partner_count": 1,
+              "historical_partners": [
+                {
+                  "champion": "Yunara",
+                  "games": 22,
+                  "effective_lift": 2.467874663778774,
+                  "available": true,
+                  "blocked_reason": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "champion": "Olaf",
+          "ban_priority": -0.00026885725901492074,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.007360345217072323,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.007629202476087244,
+            "own_pair_cost": 0.0,
+            "net_priority": -0.00026885725901492074
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Milio",
+          "ban_priority": -0.000598671324048497,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0010322064175140727,
+            "own_base_cost": 0.0,
+            "own_pair_cost": 0.0016308777415625698,
+            "net_priority": -0.000598671324048497
+          },
+          "ban_partner_availability": [
+            {
+              "side": "enemy",
+              "role": "sup",
+              "base_score": 0.10163944524581595,
+              "base_preserved": true,
+              "available_partner_count": 1,
+              "historical_partners": [
+                {
+                  "champion": "Lucian",
+                  "games": 20,
+                  "effective_lift": 2.6440846777598797,
+                  "available": true,
+                  "blocked_reason": null
+                }
+              ]
+            },
+            {
+              "side": "own",
+              "role": "sup",
+              "base_score": 0.11830972755044007,
+              "base_preserved": true,
+              "available_partner_count": 1,
+              "historical_partners": [
+                {
+                  "champion": "Lucian",
+                  "games": 20,
+                  "effective_lift": 2.6440846777598797,
+                  "available": true,
+                  "blocked_reason": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "champion": "Locke",
+          "ban_priority": -0.0006033694990792982,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0003412023131482256,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0009445718122275238,
+            "own_pair_cost": 0.0,
+            "net_priority": -0.0006033694990792982
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Yunara",
+          "ban_priority": -0.000645781529559343,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.003590011192519403,
+            "own_base_cost": 0.0012309967647782527,
+            "own_pair_cost": 0.0030047959573004934,
+            "net_priority": -0.000645781529559343
+          },
+          "ban_partner_availability": [
+            {
+              "side": "enemy",
+              "role": "bot",
+              "base_score": 0.17075889716990214,
+              "base_preserved": true,
+              "available_partner_count": 1,
+              "historical_partners": [
+                {
+                  "champion": "Lulu",
+                  "games": 22,
+                  "effective_lift": 2.467874663778774,
+                  "available": true,
+                  "blocked_reason": null
+                }
+              ]
+            },
+            {
+              "side": "own",
+              "role": "bot",
+              "base_score": 0.15832976360566306,
+              "base_preserved": true,
+              "available_partner_count": 1,
+              "historical_partners": [
+                {
+                  "champion": "Lulu",
+                  "games": 22,
+                  "effective_lift": 2.467874663778774,
+                  "available": true,
+                  "blocked_reason": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "champion": "Karma",
+          "ban_priority": -0.0009141061051454235,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 8.535660183094928e-05,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0009994627069763728,
+            "own_pair_cost": 0.0,
+            "net_priority": -0.0009141061051454235
+          },
+          "ban_partner_availability": [
+            {
+              "side": "enemy",
+              "role": "sup",
+              "base_score": 0.14369762988890472,
+              "base_preserved": true,
+              "available_partner_count": 1,
+              "historical_partners": [
+                {
+                  "champion": "Ezreal",
+                  "games": 13,
+                  "effective_lift": 1.4971373421698158,
+                  "available": true,
+                  "blocked_reason": null
+                }
+              ]
+            },
+            {
+              "side": "own",
+              "role": "sup",
+              "base_score": 0.1478699850280563,
+              "base_preserved": true,
+              "available_partner_count": 1,
+              "historical_partners": [
+                {
+                  "champion": "Ezreal",
+                  "games": 13,
+                  "effective_lift": 1.4971373421698158,
+                  "available": true,
+                  "blocked_reason": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "champion": "Wukong",
+          "ban_priority": -0.0010405436899487252,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.0010405436899487252,
+            "own_pair_cost": 0.0,
+            "net_priority": -0.0010405436899487252
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Lucian",
+          "ban_priority": -0.002510782925380531,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.00037466223624830206,
+            "enemy_pair_loss": 0.0010322064175140727,
+            "own_base_cost": 0.002286773837580336,
+            "own_pair_cost": 0.0016308777415625698,
+            "net_priority": -0.002510782925380531
+          },
+          "ban_partner_availability": [
+            {
+              "side": "enemy",
+              "role": "bot",
+              "base_score": 0.17637883071362656,
+              "base_preserved": true,
+              "available_partner_count": 1,
+              "historical_partners": [
+                {
+                  "champion": "Milio",
+                  "games": 20,
+                  "effective_lift": 2.6440846777598797,
+                  "available": true,
+                  "blocked_reason": null
+                }
+              ]
+            },
+            {
+              "side": "own",
+              "role": "bot",
+              "base_score": 0.17416641969769428,
+              "base_preserved": true,
+              "available_partner_count": 1,
+              "historical_partners": [
+                {
+                  "champion": "Milio",
+                  "games": 20,
+                  "effective_lift": 2.6440846777598797,
+                  "available": true,
+                  "blocked_reason": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "champion": "Jayce",
+          "ban_priority": -0.0035682804026369807,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.0012156164260746227,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.004783896828711604,
+            "own_pair_cost": 0.0,
+            "net_priority": -0.0035682804026369807
+          },
+          "ban_partner_availability": []
+        },
+        {
+          "champion": "Lee Sin",
+          "ban_priority": -0.0037796110910718384,
+          "ban_value_breakdown": {
+            "enemy_base_loss": 0.004851130833189232,
+            "enemy_pair_loss": 0.0,
+            "own_base_cost": 0.008630741924261071,
+            "own_pair_cost": 0.0,
+            "net_priority": -0.0037796110910718384
+          },
+          "ban_partner_availability": []
+        }
+      ]
+    }
+  ],
+  "sha256": {
+    "data/database/lol_live_data.db": "20e3d9739b271283f35a1ba33f345e3593bafe4e31212906d35939d91b2f740c",
+    "data/database/ranked_evidence_report.db": "486b8694494c8fca1afbb722552d5b18acbfcf9cf7013fcc1a88d7c24a589ae6",
+    "models/draft_model.pkl": "8e79a94a55fd4e947877cdfc99c7f06d242b39f04c81a731afb759c8ab35b6f8",
+    "models/snowball_model.pkl": "ba125a673d3ec8361a5e814e76f2533f501d08f90aa4aa88d942d975f2e41673"
+  },
+  "limits": "Recomputed from saved settings/history; source identity is not assumed to match the exported session."
+}

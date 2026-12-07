@@ -1,0 +1,1281 @@
+match_id,role,champion,opponent,win,gold_diff_15
+13506-13506_game_1,top,Yorick,Jayce,1,1556.0
+13506-13506_game_1,jng,Skarner,Cho'Gath,1,-52.0
+13506-13506_game_1,mid,Syndra,Orianna,1,-480.0
+13506-13506_game_1,bot,Yunara,Lucian,1,-519.0
+13506-13506_game_1,sup,Lulu,Milio,1,-543.0
+13506-13506_game_1,top,Jayce,Yorick,0,-1556.0
+13506-13506_game_1,jng,Cho'Gath,Skarner,0,52.0
+13506-13506_game_1,mid,Orianna,Syndra,0,480.0
+13506-13506_game_1,bot,Lucian,Yunara,0,519.0
+13506-13506_game_1,sup,Milio,Lulu,0,543.0
+13506-13506_game_2,top,Camille,Olaf,0,-2177.0
+13506-13506_game_2,jng,Maokai,Lee Sin,0,-123.0
+13506-13506_game_2,mid,Yone,Ryze,0,1057.0
+13506-13506_game_2,bot,Ashe,Ezreal,0,-425.0
+13506-13506_game_2,sup,Seraphine,Karma,0,317.0
+13506-13506_game_2,top,Olaf,Camille,1,2177.0
+13506-13506_game_2,jng,Lee Sin,Maokai,1,123.0
+13506-13506_game_2,mid,Ryze,Yone,1,-1057.0
+13506-13506_game_2,bot,Ezreal,Ashe,1,425.0
+13506-13506_game_2,sup,Karma,Seraphine,1,-317.0
+13506-13506_game_3,top,Ambessa,Rumble,1,29.0
+13506-13506_game_3,jng,Qiyana,Jarvan IV,1,1484.0
+13506-13506_game_3,mid,Locke,Viktor,1,324.0
+13506-13506_game_3,bot,Jhin,Corki,1,691.0
+13506-13506_game_3,sup,Leona,Rell,1,247.0
+13506-13506_game_3,top,Rumble,Ambessa,0,-29.0
+13506-13506_game_3,jng,Jarvan IV,Qiyana,0,-1484.0
+13506-13506_game_3,mid,Viktor,Locke,0,-324.0
+13506-13506_game_3,bot,Corki,Jhin,0,-691.0
+13506-13506_game_3,sup,Rell,Leona,0,-247.0
+13506-13506_game_4,top,Renekton,Gnar,1,-1122.0
+13506-13506_game_4,jng,Pantheon,Vi,1,864.0
+13506-13506_game_4,mid,Annie,Galio,1,641.0
+13506-13506_game_4,bot,Kalista,Aphelios,1,364.0
+13506-13506_game_4,sup,Renata Glasc,Thresh,1,151.0
+13506-13506_game_4,top,Gnar,Renekton,0,1122.0
+13506-13506_game_4,jng,Vi,Pantheon,0,-864.0
+13506-13506_game_4,mid,Galio,Annie,0,-641.0
+13506-13506_game_4,bot,Aphelios,Kalista,0,-364.0
+13506-13506_game_4,sup,Thresh,Renata Glasc,0,-151.0
+13507-13507_game_1,top,Galio,Rumble,1,-973.0
+13507-13507_game_1,jng,Vi,Qiyana,1,-1280.0
+13507-13507_game_1,mid,Ahri,Aurora,1,19.0
+13507-13507_game_1,bot,Ezreal,Jhin,1,-1211.0
+13507-13507_game_1,sup,Seraphine,Nautilus,1,-55.0
+13507-13507_game_1,top,Rumble,Galio,0,973.0
+13507-13507_game_1,jng,Qiyana,Vi,0,1280.0
+13507-13507_game_1,mid,Aurora,Ahri,0,-19.0
+13507-13507_game_1,bot,Jhin,Ezreal,0,1211.0
+13507-13507_game_1,sup,Nautilus,Seraphine,0,55.0
+13507-13507_game_2,top,Ambessa,K'Sante,1,992.0
+13507-13507_game_2,jng,Trundle,Cho'Gath,1,906.0
+13507-13507_game_2,mid,Viktor,Annie,1,1383.0
+13507-13507_game_2,bot,Yunara,Lucian,1,56.0
+13507-13507_game_2,sup,Lulu,Milio,1,378.0
+13507-13507_game_2,top,K'Sante,Ambessa,0,-992.0
+13507-13507_game_2,jng,Cho'Gath,Trundle,0,-906.0
+13507-13507_game_2,mid,Annie,Viktor,0,-1383.0
+13507-13507_game_2,bot,Lucian,Yunara,0,-56.0
+13507-13507_game_2,sup,Milio,Lulu,0,-378.0
+13507-13507_game_3,top,Sion,Olaf,0,-381.0
+13507-13507_game_3,jng,Jarvan IV,Nocturne,0,-263.0
+13507-13507_game_3,mid,Ryze,Twisted Fate,0,-1522.0
+13507-13507_game_3,bot,Sivir,Xayah,0,44.0
+13507-13507_game_3,sup,Rakan,Renata Glasc,0,42.0
+13507-13507_game_3,top,Olaf,Sion,1,381.0
+13507-13507_game_3,jng,Nocturne,Jarvan IV,1,263.0
+13507-13507_game_3,mid,Twisted Fate,Ryze,1,1522.0
+13507-13507_game_3,bot,Xayah,Sivir,1,-44.0
+13507-13507_game_3,sup,Renata Glasc,Rakan,1,-42.0
+13507-13507_game_4,top,Gnar,Renekton,1,-141.0
+13507-13507_game_4,jng,Skarner,Maokai,1,-360.0
+13507-13507_game_4,mid,Sylas,Corki,1,-1734.0
+13507-13507_game_4,bot,Jinx,Ashe,1,614.0
+13507-13507_game_4,sup,Alistar,Braum,1,-183.0
+13507-13507_game_4,top,Renekton,Gnar,0,141.0
+13507-13507_game_4,jng,Maokai,Skarner,0,360.0
+13507-13507_game_4,mid,Corki,Sylas,0,1734.0
+13507-13507_game_4,bot,Ashe,Jinx,0,-614.0
+13507-13507_game_4,sup,Braum,Alistar,0,183.0
+13508-13508_game_1,top,Ambessa,Gnar,0,-524.0
+13508-13508_game_1,jng,Cho'Gath,Maokai,0,727.0
+13508-13508_game_1,mid,Orianna,Syndra,0,-106.0
+13508-13508_game_1,bot,Yunara,Tristana,0,-45.0
+13508-13508_game_1,sup,Seraphine,Lulu,0,180.0
+13508-13508_game_1,top,Gnar,Ambessa,1,524.0
+13508-13508_game_1,jng,Maokai,Cho'Gath,1,-727.0
+13508-13508_game_1,mid,Syndra,Orianna,1,106.0
+13508-13508_game_1,bot,Tristana,Yunara,1,45.0
+13508-13508_game_1,sup,Lulu,Seraphine,1,-180.0
+13508-13508_game_2,top,Rumble,K'Sante,0,-529.0
+13508-13508_game_2,jng,Skarner,Qiyana,0,-2083.0
+13508-13508_game_2,mid,Twisted Fate,Aurora,0,-1152.0
+13508-13508_game_2,bot,Kalista,Ezreal,0,-1056.0
+13508-13508_game_2,sup,Renata Glasc,Karma,0,-145.0
+13508-13508_game_2,top,K'Sante,Rumble,1,529.0
+13508-13508_game_2,jng,Qiyana,Skarner,1,2083.0
+13508-13508_game_2,mid,Aurora,Twisted Fate,1,1152.0
+13508-13508_game_2,bot,Ezreal,Kalista,1,1056.0
+13508-13508_game_2,sup,Karma,Renata Glasc,1,145.0
+13508-13508_game_3,top,Jayce,Renekton,0,472.0
+13508-13508_game_3,jng,Naafiri,Trundle,0,-505.0
+13508-13508_game_3,mid,Ryze,Viktor,0,504.0
+13508-13508_game_3,bot,Jhin,Jinx,0,-764.0
+13508-13508_game_3,sup,Nautilus,Thresh,0,-130.0
+13508-13508_game_3,top,Renekton,Jayce,1,-472.0
+13508-13508_game_3,jng,Trundle,Naafiri,1,505.0
+13508-13508_game_3,mid,Viktor,Ryze,1,-504.0
+13508-13508_game_3,bot,Jinx,Jhin,1,764.0
+13508-13508_game_3,sup,Thresh,Nautilus,1,130.0
+13508-13508_game_4,top,Jax,Dr. Mundo,0,955.0
+13508-13508_game_4,jng,Pantheon,Vi,0,1567.0
+13508-13508_game_4,mid,Akali,Ahri,0,-111.0
+13508-13508_game_4,bot,Aphelios,Sivir,0,806.0
+13508-13508_game_4,sup,Rakan,Alistar,0,514.0
+13508-13508_game_4,top,Dr. Mundo,Jax,1,-955.0
+13508-13508_game_4,jng,Vi,Pantheon,1,-1567.0
+13508-13508_game_4,mid,Ahri,Akali,1,111.0
+13508-13508_game_4,bot,Sivir,Aphelios,1,-806.0
+13508-13508_game_4,sup,Alistar,Rakan,1,-514.0
+LOLTMNT02_479621,top,Rumble,Gnar,0,-206.0
+LOLTMNT02_479621,jng,Lee Sin,Xin Zhao,0,-593.0
+LOLTMNT02_479621,mid,Syndra,Locke,0,490.0
+LOLTMNT02_479621,bot,Miss Fortune,Ezreal,0,-514.0
+LOLTMNT02_479621,sup,Nautilus,Karma,0,-702.0
+LOLTMNT02_479621,top,Gnar,Rumble,1,206.0
+LOLTMNT02_479621,jng,Xin Zhao,Lee Sin,1,593.0
+LOLTMNT02_479621,mid,Locke,Syndra,1,-490.0
+LOLTMNT02_479621,bot,Ezreal,Miss Fortune,1,514.0
+LOLTMNT02_479621,sup,Karma,Nautilus,1,702.0
+LOLTMNT02_479631,top,Camille,Jayce,0,-1335.0
+LOLTMNT02_479631,jng,Wukong,Vi,0,518.0
+LOLTMNT02_479631,mid,Akali,Cassiopeia,0,-436.0
+LOLTMNT02_479631,bot,Kalista,Varus,0,1242.0
+LOLTMNT02_479631,sup,Renata Glasc,Vel'Koz,0,406.0
+LOLTMNT02_479631,top,Jayce,Camille,1,1335.0
+LOLTMNT02_479631,jng,Vi,Wukong,1,-518.0
+LOLTMNT02_479631,mid,Cassiopeia,Akali,1,436.0
+LOLTMNT02_479631,bot,Varus,Kalista,1,-1242.0
+LOLTMNT02_479631,sup,Vel'Koz,Renata Glasc,1,-406.0
+LOLTMNT02_479637,top,Kled,Olaf,0,-223.0
+LOLTMNT02_479637,jng,Naafiri,Jarvan IV,0,-1282.0
+LOLTMNT02_479637,mid,Anivia,Annie,0,-113.0
+LOLTMNT02_479637,bot,Lucian,Jhin,0,1196.0
+LOLTMNT02_479637,sup,Nami,Alistar,0,186.0
+LOLTMNT02_479637,top,Olaf,Kled,1,223.0
+LOLTMNT02_479637,jng,Jarvan IV,Naafiri,1,1282.0
+LOLTMNT02_479637,mid,Annie,Anivia,1,113.0
+LOLTMNT02_479637,bot,Jhin,Lucian,1,-1196.0
+LOLTMNT02_479637,sup,Alistar,Nami,1,-186.0
+LOLTMNT02_479642,top,Zaahen,Renekton,0,-408.0
+LOLTMNT02_479642,jng,Sejuani,Qiyana,0,-808.0
+LOLTMNT02_479642,mid,Sylas,Orianna,0,-740.0
+LOLTMNT02_479642,bot,Yunara,Xayah,0,-2199.0
+LOLTMNT02_479642,sup,Lulu,Rakan,0,-321.0
+LOLTMNT02_479642,top,Renekton,Zaahen,1,408.0
+LOLTMNT02_479642,jng,Qiyana,Sejuani,1,808.0
+LOLTMNT02_479642,mid,Orianna,Sylas,1,740.0
+LOLTMNT02_479642,bot,Xayah,Yunara,1,2199.0
+LOLTMNT02_479642,sup,Rakan,Lulu,1,321.0
+LOLTMNT02_479649,top,Ambessa,K'Sante,1,276.0
+LOLTMNT02_479649,jng,Trundle,Lillia,1,141.0
+LOLTMNT02_479649,mid,Ahri,Yone,1,1381.0
+LOLTMNT02_479649,bot,Kai'Sa,Ziggs,1,-1104.0
+LOLTMNT02_479649,sup,Rell,Shen,1,-72.0
+LOLTMNT02_479649,top,K'Sante,Ambessa,0,-276.0
+LOLTMNT02_479649,jng,Lillia,Trundle,0,-141.0
+LOLTMNT02_479649,mid,Yone,Ahri,0,-1381.0
+LOLTMNT02_479649,bot,Ziggs,Kai'Sa,0,1104.0
+LOLTMNT02_479649,sup,Shen,Rell,0,72.0
+LOLTMNT02_478715,top,Olaf,Jax,1,-2264.0
+LOLTMNT02_478715,jng,Vi,Trundle,1,61.0
+LOLTMNT02_478715,mid,Cassiopeia,Galio,1,-33.0
+LOLTMNT02_478715,bot,Ashe,Yunara,1,1148.0
+LOLTMNT02_478715,sup,Seraphine,Lulu,1,141.0
+LOLTMNT02_478715,top,Jax,Olaf,0,2264.0
+LOLTMNT02_478715,jng,Trundle,Vi,0,-61.0
+LOLTMNT02_478715,mid,Galio,Cassiopeia,0,33.0
+LOLTMNT02_478715,bot,Yunara,Ashe,0,-1148.0
+LOLTMNT02_478715,sup,Lulu,Seraphine,0,-141.0
+LOLTMNT02_478718,top,Rumble,Ornn,1,2225.0
+LOLTMNT02_478718,jng,Lee Sin,Wukong,1,1296.0
+LOLTMNT02_478718,mid,Viktor,Syndra,1,-189.0
+LOLTMNT02_478718,bot,Lucian,Xayah,1,-832.0
+LOLTMNT02_478718,sup,Milio,Rakan,1,-214.0
+LOLTMNT02_478718,top,Ornn,Rumble,0,-2225.0
+LOLTMNT02_478718,jng,Wukong,Lee Sin,0,-1296.0
+LOLTMNT02_478718,mid,Syndra,Viktor,0,189.0
+LOLTMNT02_478718,bot,Xayah,Lucian,0,832.0
+LOLTMNT02_478718,sup,Rakan,Milio,0,214.0
+LOLTMNT02_478726,top,Zaahen,K'Sante,1,2120.0
+LOLTMNT02_478726,jng,Jarvan IV,Naafiri,1,990.0
+LOLTMNT02_478726,mid,Kog'Maw,Ryze,1,1484.0
+LOLTMNT02_478726,bot,Jhin,Kai'Sa,1,676.0
+LOLTMNT02_478726,sup,Camille,Leona,1,33.0
+LOLTMNT02_478726,top,K'Sante,Zaahen,0,-2120.0
+LOLTMNT02_478726,jng,Naafiri,Jarvan IV,0,-990.0
+LOLTMNT02_478726,mid,Ryze,Kog'Maw,0,-1484.0
+LOLTMNT02_478726,bot,Kai'Sa,Jhin,0,-676.0
+LOLTMNT02_478726,sup,Leona,Camille,0,-33.0
+LOLTMNT02_479982,top,Jayce,Ambessa,1,2220.0
+LOLTMNT02_479982,jng,Vi,Maokai,1,53.0
+LOLTMNT02_479982,mid,Syndra,K'Sante,1,1173.0
+LOLTMNT02_479982,bot,Draven,Tristana,1,-280.0
+LOLTMNT02_479982,sup,Nautilus,Lulu,1,211.0
+LOLTMNT02_479982,top,Ambessa,Jayce,0,-2220.0
+LOLTMNT02_479982,jng,Maokai,Vi,0,-53.0
+LOLTMNT02_479982,mid,K'Sante,Syndra,0,-1173.0
+LOLTMNT02_479982,bot,Tristana,Draven,0,280.0
+LOLTMNT02_479982,sup,Lulu,Nautilus,0,-211.0
+LOLTMNT02_480014,top,Galio,Twisted Fate,1,-2220.0
+LOLTMNT02_480014,jng,Lee Sin,Qiyana,1,-1273.0
+LOLTMNT02_480014,mid,Ahri,Rumble,1,-105.0
+LOLTMNT02_480014,bot,Ashe,Ezreal,1,-36.0
+LOLTMNT02_480014,sup,Seraphine,Pyke,1,631.0
+LOLTMNT02_480014,top,Twisted Fate,Galio,0,2220.0
+LOLTMNT02_480014,jng,Qiyana,Lee Sin,0,1273.0
+LOLTMNT02_480014,mid,Rumble,Ahri,0,105.0
+LOLTMNT02_480014,bot,Ezreal,Ashe,0,36.0
+LOLTMNT02_480014,sup,Pyke,Seraphine,0,-631.0
+LOLTMNT02_480033,top,Yorick,Kennen,0,-1138.0
+LOLTMNT02_480033,jng,Wukong,Jarvan IV,0,-571.0
+LOLTMNT02_480033,mid,Kog'Maw,Viktor,0,-519.0
+LOLTMNT02_480033,bot,Lucian,Xayah,0,-476.0
+LOLTMNT02_480033,sup,Milio,Rakan,0,-133.0
+LOLTMNT02_480033,top,Kennen,Yorick,1,1138.0
+LOLTMNT02_480033,jng,Jarvan IV,Wukong,1,571.0
+LOLTMNT02_480033,mid,Viktor,Kog'Maw,1,519.0
+LOLTMNT02_480033,bot,Xayah,Lucian,1,476.0
+LOLTMNT02_480033,sup,Rakan,Milio,1,133.0
+LOLTMNT02_480078,top,Ambessa,Rumble,0,-538.0
+LOLTMNT02_480078,jng,Jarvan IV,Qiyana,0,-360.0
+LOLTMNT02_480078,mid,Ahri,Syndra,0,653.0
+LOLTMNT02_480078,bot,Kalista,Lucian,0,-437.0
+LOLTMNT02_480078,sup,Renata Glasc,Milio,0,-491.0
+LOLTMNT02_480078,top,Rumble,Ambessa,1,538.0
+LOLTMNT02_480078,jng,Qiyana,Jarvan IV,1,360.0
+LOLTMNT02_480078,mid,Syndra,Ahri,1,-653.0
+LOLTMNT02_480078,bot,Lucian,Kalista,1,437.0
+LOLTMNT02_480078,sup,Milio,Renata Glasc,1,491.0
+LOLTMNT02_480094,top,K'Sante,Olaf,0,1432.0
+LOLTMNT02_480094,jng,Lee Sin,Sejuani,0,-84.0
+LOLTMNT02_480094,mid,Sylas,Akali,0,-273.0
+LOLTMNT02_480094,bot,Caitlyn,Yunara,0,706.0
+LOLTMNT02_480094,sup,Bard,Lulu,0,94.0
+LOLTMNT02_480094,top,Olaf,K'Sante,1,-1432.0
+LOLTMNT02_480094,jng,Sejuani,Lee Sin,1,84.0
+LOLTMNT02_480094,mid,Akali,Sylas,1,273.0
+LOLTMNT02_480094,bot,Yunara,Caitlyn,1,-706.0
+LOLTMNT02_480094,sup,Lulu,Bard,1,-94.0
+LOLTMNT02_480113,top,Volibear,Renekton,1,718.0
+LOLTMNT02_480113,jng,Cho'Gath,Naafiri,1,-1112.0
+LOLTMNT02_480113,mid,Viktor,Orianna,1,-910.0
+LOLTMNT02_480113,bot,Sivir,Ezreal,1,678.0
+LOLTMNT02_480113,sup,Karma,Alistar,1,194.0
+LOLTMNT02_480113,top,Renekton,Volibear,0,-718.0
+LOLTMNT02_480113,jng,Naafiri,Cho'Gath,0,1112.0
+LOLTMNT02_480113,mid,Orianna,Viktor,0,910.0
+LOLTMNT02_480113,bot,Ezreal,Sivir,0,-678.0
+LOLTMNT02_480113,sup,Alistar,Karma,0,-194.0
+LOLTMNT02_480123,top,Jax,Aatrox,1,-53.0
+LOLTMNT02_480123,jng,Vi,Trundle,1,-769.0
+LOLTMNT02_480123,mid,Twisted Fate,Locke,1,592.0
+LOLTMNT02_480123,bot,Miss Fortune,Ziggs,1,-440.0
+LOLTMNT02_480123,sup,Rell,Nautilus,1,-8.0
+LOLTMNT02_480123,top,Aatrox,Jax,0,53.0
+LOLTMNT02_480123,jng,Trundle,Vi,0,769.0
+LOLTMNT02_480123,mid,Locke,Twisted Fate,0,-592.0
+LOLTMNT02_480123,bot,Ziggs,Miss Fortune,0,440.0
+LOLTMNT02_480123,sup,Nautilus,Rell,0,8.0
+LOLTMNT02_481268,top,Zaahen,Camille,1,990.0
+LOLTMNT02_481268,jng,Jarvan IV,Sejuani,1,752.0
+LOLTMNT02_481268,mid,Cassiopeia,Syndra,1,624.0
+LOLTMNT02_481268,bot,Ezreal,Lucian,1,1021.0
+LOLTMNT02_481268,sup,Lulu,Milio,1,-248.0
+LOLTMNT02_481268,top,Camille,Zaahen,0,-990.0
+LOLTMNT02_481268,jng,Sejuani,Jarvan IV,0,-752.0
+LOLTMNT02_481268,mid,Syndra,Cassiopeia,0,-624.0
+LOLTMNT02_481268,bot,Lucian,Ezreal,0,-1021.0
+LOLTMNT02_481268,sup,Milio,Lulu,0,248.0
+LOLTMNT02_481282,top,Gnar,Ambessa,1,976.0
+LOLTMNT02_481282,jng,Vi,Nasus,1,1215.0
+LOLTMNT02_481282,mid,Kog'Maw,Viktor,1,-263.0
+LOLTMNT02_481282,bot,Jhin,Xayah,1,-293.0
+LOLTMNT02_481282,sup,Bard,Rakan,1,69.0
+LOLTMNT02_481282,top,Ambessa,Gnar,0,-976.0
+LOLTMNT02_481282,jng,Nasus,Vi,0,-1215.0
+LOLTMNT02_481282,mid,Viktor,Kog'Maw,0,263.0
+LOLTMNT02_481282,bot,Xayah,Jhin,0,293.0
+LOLTMNT02_481282,sup,Rakan,Bard,0,-69.0
+LOLTMNT02_481295,top,K'Sante,Rumble,0,259.0
+LOLTMNT02_481295,jng,Jayce,Skarner,0,55.0
+LOLTMNT02_481295,mid,Mel,Twisted Fate,0,832.0
+LOLTMNT02_481295,bot,Ziggs,Miss Fortune,0,-2080.0
+LOLTMNT02_481295,sup,Leona,Seraphine,0,-1157.0
+LOLTMNT02_481295,top,Rumble,K'Sante,1,-259.0
+LOLTMNT02_481295,jng,Skarner,Jayce,1,-55.0
+LOLTMNT02_481295,mid,Twisted Fate,Mel,1,-832.0
+LOLTMNT02_481295,bot,Miss Fortune,Ziggs,1,2080.0
+LOLTMNT02_481295,sup,Seraphine,Leona,1,1157.0
+LOLTMNT02_481308,top,Olaf,Jax,1,-1373.0
+LOLTMNT02_481308,jng,Wukong,Pantheon,1,1116.0
+LOLTMNT02_481308,mid,Ryze,Taliyah,1,612.0
+LOLTMNT02_481308,bot,Corki,Sivir,1,2516.0
+LOLTMNT02_481308,sup,Shen,Alistar,1,206.0
+LOLTMNT02_481308,top,Jax,Olaf,0,1373.0
+LOLTMNT02_481308,jng,Pantheon,Wukong,0,-1116.0
+LOLTMNT02_481308,mid,Taliyah,Ryze,0,-612.0
+LOLTMNT02_481308,bot,Sivir,Corki,0,-2516.0
+LOLTMNT02_481308,sup,Alistar,Shen,0,-206.0
+LOLTMNT02_480507,top,Jayce,Yorick,1,1682.0
+LOLTMNT02_480507,jng,Lee Sin,Jarvan IV,1,-205.0
+LOLTMNT02_480507,mid,Cassiopeia,Akali,1,1579.0
+LOLTMNT02_480507,bot,Zeri,Ashe,1,34.0
+LOLTMNT02_480507,sup,Yuumi,Seraphine,1,198.0
+LOLTMNT02_480507,top,Yorick,Jayce,0,-1682.0
+LOLTMNT02_480507,jng,Jarvan IV,Lee Sin,0,205.0
+LOLTMNT02_480507,mid,Akali,Cassiopeia,0,-1579.0
+LOLTMNT02_480507,bot,Ashe,Zeri,0,-34.0
+LOLTMNT02_480507,sup,Seraphine,Yuumi,0,-198.0
+LOLTMNT02_480508,top,Galio,Rumble,1,729.0
+LOLTMNT02_480508,jng,Qiyana,Malphite,1,3054.0
+LOLTMNT02_480508,mid,Ryze,Hwei,1,1438.0
+LOLTMNT02_480508,bot,Yunara,Lucian,1,980.0
+LOLTMNT02_480508,sup,Lulu,Milio,1,357.0
+LOLTMNT02_480508,top,Rumble,Galio,0,-729.0
+LOLTMNT02_480508,jng,Malphite,Qiyana,0,-3054.0
+LOLTMNT02_480508,mid,Hwei,Ryze,0,-1438.0
+LOLTMNT02_480508,bot,Lucian,Yunara,0,-980.0
+LOLTMNT02_480508,sup,Milio,Lulu,0,-357.0
+LOLTMNT02_480511,top,Yone,Zaahen,0,-27.0
+LOLTMNT02_480511,jng,Aatrox,Naafiri,0,242.0
+LOLTMNT02_480511,mid,Locke,Viktor,0,-988.0
+LOLTMNT02_480511,bot,Twitch,Ezreal,0,-1700.0
+LOLTMNT02_480511,sup,Camille,Leona,0,179.0
+LOLTMNT02_480511,top,Zaahen,Yone,1,27.0
+LOLTMNT02_480511,jng,Naafiri,Aatrox,1,-242.0
+LOLTMNT02_480511,mid,Viktor,Locke,1,988.0
+LOLTMNT02_480511,bot,Ezreal,Twitch,1,1700.0
+LOLTMNT02_480511,sup,Leona,Camille,1,-179.0
+LOLTMNT02_482269,top,Rumble,Ornn,0,406.0
+LOLTMNT02_482269,jng,Jarvan IV,Qiyana,0,-1011.0
+LOLTMNT02_482269,mid,Aurora,Akali,0,538.0
+LOLTMNT02_482269,bot,Jhin,Corki,0,1738.0
+LOLTMNT02_482269,sup,Alistar,Nautilus,0,221.0
+LOLTMNT02_482269,top,Ornn,Rumble,1,-406.0
+LOLTMNT02_482269,jng,Qiyana,Jarvan IV,1,1011.0
+LOLTMNT02_482269,mid,Akali,Aurora,1,-538.0
+LOLTMNT02_482269,bot,Corki,Jhin,1,-1738.0
+LOLTMNT02_482269,sup,Nautilus,Alistar,1,-221.0
+LOLTMNT02_483314,top,K'Sante,Ambessa,0,-223.0
+LOLTMNT02_483314,jng,Lee Sin,Nocturne,0,-177.0
+LOLTMNT02_483314,mid,Orianna,Locke,0,220.0
+LOLTMNT02_483314,bot,Ezreal,Jhin,0,-447.0
+LOLTMNT02_483314,sup,Alistar,Shen,0,-316.0
+LOLTMNT02_483314,top,Ambessa,K'Sante,1,223.0
+LOLTMNT02_483314,jng,Nocturne,Lee Sin,1,177.0
+LOLTMNT02_483314,mid,Locke,Orianna,1,-220.0
+LOLTMNT02_483314,bot,Jhin,Ezreal,1,447.0
+LOLTMNT02_483314,sup,Shen,Alistar,1,316.0
+LOLTMNT02_483342,top,Renekton,Ambessa,1,808.0
+LOLTMNT02_483342,jng,Jarvan IV,Pantheon,1,29.0
+LOLTMNT02_483342,mid,Sylas,Akali,1,-1082.0
+LOLTMNT02_483342,bot,Ezreal,Ashe,1,844.0
+LOLTMNT02_483342,sup,Karma,Seraphine,1,489.0
+LOLTMNT02_483342,top,Ambessa,Renekton,0,-808.0
+LOLTMNT02_483342,jng,Pantheon,Jarvan IV,0,-29.0
+LOLTMNT02_483342,mid,Akali,Sylas,0,1082.0
+LOLTMNT02_483342,bot,Ashe,Ezreal,0,-844.0
+LOLTMNT02_483342,sup,Seraphine,Karma,0,-489.0
+LOLTMNT02_482292,top,Jax,Olaf,1,-1437.0
+LOLTMNT02_482292,jng,Jarvan IV,Nocturne,1,468.0
+LOLTMNT02_482292,mid,Orianna,Akali,1,93.0
+LOLTMNT02_482292,bot,Kalista,Miss Fortune,1,109.0
+LOLTMNT02_482292,sup,Renata Glasc,Neeko,1,306.0
+LOLTMNT02_482292,top,Olaf,Jax,0,1437.0
+LOLTMNT02_482292,jng,Nocturne,Jarvan IV,0,-468.0
+LOLTMNT02_482292,mid,Akali,Orianna,0,-93.0
+LOLTMNT02_482292,bot,Miss Fortune,Kalista,0,-109.0
+LOLTMNT02_482292,sup,Neeko,Renata Glasc,0,-306.0
+LOLTMNT02_482304,top,Olaf,K'Sante,1,-281.0
+LOLTMNT02_482304,jng,Vi,Jarvan IV,1,-389.0
+LOLTMNT02_482304,mid,Syndra,Viktor,1,112.0
+LOLTMNT02_482304,bot,Ziggs,Kalista,1,-1087.0
+LOLTMNT02_482304,sup,Poppy,Renata Glasc,1,-540.0
+LOLTMNT02_482304,top,K'Sante,Olaf,0,281.0
+LOLTMNT02_482304,jng,Jarvan IV,Vi,0,389.0
+LOLTMNT02_482304,mid,Viktor,Syndra,0,-112.0
+LOLTMNT02_482304,bot,Kalista,Ziggs,0,1087.0
+LOLTMNT02_482304,sup,Renata Glasc,Poppy,0,540.0
+LOLTMNT02_482313,top,Galio,Rumble,0,129.0
+LOLTMNT02_482313,jng,Lee Sin,Qiyana,0,-1119.0
+LOLTMNT02_482313,mid,Syndra,Viktor,0,563.0
+LOLTMNT02_482313,bot,Jhin,Aphelios,0,471.0
+LOLTMNT02_482313,sup,Rakan,Alistar,0,162.0
+LOLTMNT02_482313,top,Rumble,Galio,1,-129.0
+LOLTMNT02_482313,jng,Qiyana,Lee Sin,1,1119.0
+LOLTMNT02_482313,mid,Viktor,Syndra,1,-563.0
+LOLTMNT02_482313,bot,Aphelios,Jhin,1,-471.0
+LOLTMNT02_482313,sup,Alistar,Rakan,1,-162.0
+LOLTMNT02_482325,top,K'Sante,Jayce,0,-1596.0
+LOLTMNT02_482325,jng,Pantheon,Lee Sin,0,-1341.0
+LOLTMNT02_482325,mid,Syndra,LeBlanc,0,-17.0
+LOLTMNT02_482325,bot,Tristana,Jhin,0,862.0
+LOLTMNT02_482325,sup,Rakan,Alistar,0,-276.0
+LOLTMNT02_482325,top,Jayce,K'Sante,1,1596.0
+LOLTMNT02_482325,jng,Lee Sin,Pantheon,1,1341.0
+LOLTMNT02_482325,mid,LeBlanc,Syndra,1,17.0
+LOLTMNT02_482325,bot,Jhin,Tristana,1,-862.0
+LOLTMNT02_482325,sup,Alistar,Rakan,1,276.0
+LOLTMNT02_482335,top,K'Sante,Rumble,1,176.0
+LOLTMNT02_482335,jng,Nocturne,Lee Sin,1,535.0
+LOLTMNT02_482335,mid,Anivia,Ryze,1,-903.0
+LOLTMNT02_482335,bot,Ezreal,Kai'Sa,1,72.0
+LOLTMNT02_482335,sup,Alistar,Nautilus,1,69.0
+LOLTMNT02_482335,top,Rumble,K'Sante,0,-176.0
+LOLTMNT02_482335,jng,Lee Sin,Nocturne,0,-535.0
+LOLTMNT02_482335,mid,Ryze,Anivia,0,903.0
+LOLTMNT02_482335,bot,Kai'Sa,Ezreal,0,-72.0
+LOLTMNT02_482335,sup,Nautilus,Alistar,0,-69.0
+LOLTMNT02_482539,top,Ambessa,Rumble,1,282.0
+LOLTMNT02_482539,jng,Nocturne,Jarvan IV,1,951.0
+LOLTMNT02_482539,mid,Locke,Orianna,1,661.0
+LOLTMNT02_482539,bot,Kalista,Lucian,1,-906.0
+LOLTMNT02_482539,sup,Renata Glasc,Milio,1,-571.0
+LOLTMNT02_482539,top,Rumble,Ambessa,0,-282.0
+LOLTMNT02_482539,jng,Jarvan IV,Nocturne,0,-951.0
+LOLTMNT02_482539,mid,Orianna,Locke,0,-661.0
+LOLTMNT02_482539,bot,Lucian,Kalista,0,906.0
+LOLTMNT02_482539,sup,Milio,Renata Glasc,0,571.0
+LOLTMNT02_482559,top,Trundle,Olaf,1,578.0
+LOLTMNT02_482559,jng,Qiyana,Lee Sin,1,1141.0
+LOLTMNT02_482559,mid,Cassiopeia,Akali,1,-89.0
+LOLTMNT02_482559,bot,Kalista,Tristana,1,-493.0
+LOLTMNT02_482559,sup,Renata Glasc,Lulu,1,177.0
+LOLTMNT02_482559,top,Olaf,Trundle,0,-578.0
+LOLTMNT02_482559,jng,Lee Sin,Qiyana,0,-1141.0
+LOLTMNT02_482559,mid,Akali,Cassiopeia,0,89.0
+LOLTMNT02_482559,bot,Tristana,Kalista,0,493.0
+LOLTMNT02_482559,sup,Lulu,Renata Glasc,0,-177.0
+LOLTMNT02_482570,top,Jayce,K'Sante,0,-125.0
+LOLTMNT02_482570,jng,Nocturne,Lee Sin,0,-263.0
+LOLTMNT02_482570,mid,Orianna,Locke,0,-542.0
+LOLTMNT02_482570,bot,Kalista,Ezreal,0,308.0
+LOLTMNT02_482570,sup,Renata Glasc,Karma,0,-131.0
+LOLTMNT02_482570,top,K'Sante,Jayce,1,125.0
+LOLTMNT02_482570,jng,Lee Sin,Nocturne,1,263.0
+LOLTMNT02_482570,mid,Locke,Orianna,1,542.0
+LOLTMNT02_482570,bot,Ezreal,Kalista,1,-308.0
+LOLTMNT02_482570,sup,Karma,Renata Glasc,1,131.0
+LOLTMNT02_483571,top,Rumble,Galio,0,249.0
+LOLTMNT02_483571,jng,Lee Sin,Wukong,0,398.0
+LOLTMNT02_483571,mid,Cassiopeia,Syndra,0,393.0
+LOLTMNT02_483571,bot,Kalista,Yunara,0,968.0
+LOLTMNT02_483571,sup,Renata Glasc,Lulu,0,162.0
+LOLTMNT02_483571,top,Galio,Rumble,1,-249.0
+LOLTMNT02_483571,jng,Wukong,Lee Sin,1,-398.0
+LOLTMNT02_483571,mid,Syndra,Cassiopeia,1,-393.0
+LOLTMNT02_483571,bot,Yunara,Kalista,1,-968.0
+LOLTMNT02_483571,sup,Lulu,Renata Glasc,1,-162.0
+LOLTMNT02_482587,top,Shen,K'Sante,0,-724.0
+LOLTMNT02_482587,jng,Qiyana,Nocturne,0,1014.0
+LOLTMNT02_482587,mid,Locke,Orianna,0,617.0
+LOLTMNT02_482587,bot,Ezreal,Ashe,0,-1386.0
+LOLTMNT02_482587,sup,Alistar,Seraphine,0,-465.0
+LOLTMNT02_482587,top,K'Sante,Shen,1,724.0
+LOLTMNT02_482587,jng,Nocturne,Qiyana,1,-1014.0
+LOLTMNT02_482587,mid,Orianna,Locke,1,-617.0
+LOLTMNT02_482587,bot,Ashe,Ezreal,1,1386.0
+LOLTMNT02_482587,sup,Seraphine,Alistar,1,465.0
+LOLTMNT02_482599,top,Ambessa,Rumble,0,319.0
+LOLTMNT02_482599,jng,Pantheon,Qiyana,0,-948.0
+LOLTMNT02_482599,mid,Taliyah,Syndra,0,103.0
+LOLTMNT02_482599,bot,Jhin,Ezreal,0,-572.0
+LOLTMNT02_482599,sup,Alistar,Leona,0,77.0
+LOLTMNT02_482599,top,Rumble,Ambessa,1,-319.0
+LOLTMNT02_482599,jng,Qiyana,Pantheon,1,948.0
+LOLTMNT02_482599,mid,Syndra,Taliyah,1,-103.0
+LOLTMNT02_482599,bot,Ezreal,Jhin,1,572.0
+LOLTMNT02_482599,sup,Leona,Alistar,1,-77.0
+LOLTMNT02_482606,top,K'Sante,Jayce,1,258.0
+LOLTMNT02_482606,jng,Jarvan IV,Vi,1,-451.0
+LOLTMNT02_482606,mid,Viktor,Anivia,1,-947.0
+LOLTMNT02_482606,bot,Kalista,Caitlyn,1,-1516.0
+LOLTMNT02_482606,sup,Renata Glasc,Neeko,1,-368.0
+LOLTMNT02_482606,top,Jayce,K'Sante,0,-258.0
+LOLTMNT02_482606,jng,Vi,Jarvan IV,0,451.0
+LOLTMNT02_482606,mid,Anivia,Viktor,0,947.0
+LOLTMNT02_482606,bot,Caitlyn,Kalista,0,1516.0
+LOLTMNT02_482606,sup,Neeko,Renata Glasc,0,368.0
+LOLTMNT02_482620,top,K'Sante,Camille,0,811.0
+LOLTMNT02_482620,jng,Jarvan IV,Lee Sin,0,-284.0
+LOLTMNT02_482620,mid,Locke,Orianna,0,-920.0
+LOLTMNT02_482620,bot,Ezreal,Jhin,0,437.0
+LOLTMNT02_482620,sup,Karma,Nautilus,0,249.0
+LOLTMNT02_482620,top,Camille,K'Sante,1,-811.0
+LOLTMNT02_482620,jng,Lee Sin,Jarvan IV,1,284.0
+LOLTMNT02_482620,mid,Orianna,Locke,1,920.0
+LOLTMNT02_482620,bot,Jhin,Ezreal,1,-437.0
+LOLTMNT02_482620,sup,Nautilus,Karma,1,-249.0
+LOLTMNT02_483687,top,Kled,Olaf,1,-1264.0
+LOLTMNT02_483687,jng,Nocturne,Qiyana,1,-232.0
+LOLTMNT02_483687,mid,Annie,Lissandra,1,-691.0
+LOLTMNT02_483687,bot,Yunara,Kalista,1,1943.0
+LOLTMNT02_483687,sup,Lulu,Renata Glasc,1,1100.0
+LOLTMNT02_483687,top,Olaf,Kled,0,1264.0
+LOLTMNT02_483687,jng,Qiyana,Nocturne,0,232.0
+LOLTMNT02_483687,mid,Lissandra,Annie,0,691.0
+LOLTMNT02_483687,bot,Kalista,Yunara,0,-1943.0
+LOLTMNT02_483687,sup,Renata Glasc,Lulu,0,-1100.0
+LOLTMNT02_482761,top,Ambessa,Shen,1,818.0
+LOLTMNT02_482761,jng,Nocturne,Wukong,1,-700.0
+LOLTMNT02_482761,mid,Orianna,Akali,1,-169.0
+LOLTMNT02_482761,bot,Varus,Ezreal,1,-705.0
+LOLTMNT02_482761,sup,Nautilus,Karma,1,194.0
+LOLTMNT02_482761,top,Shen,Ambessa,0,-818.0
+LOLTMNT02_482761,jng,Wukong,Nocturne,0,700.0
+LOLTMNT02_482761,mid,Akali,Orianna,0,169.0
+LOLTMNT02_482761,bot,Ezreal,Varus,0,705.0
+LOLTMNT02_482761,sup,Karma,Nautilus,0,-194.0
+LOLTMNT02_483708,top,Jayce,Ornn,0,-934.0
+LOLTMNT02_483708,jng,Trundle,Lee Sin,0,-162.0
+LOLTMNT02_483708,mid,Anivia,Cassiopeia,0,-414.0
+LOLTMNT02_483708,bot,Ezreal,Kai'Sa,0,341.0
+LOLTMNT02_483708,sup,Karma,Nautilus,0,402.0
+LOLTMNT02_483708,top,Ornn,Jayce,1,934.0
+LOLTMNT02_483708,jng,Lee Sin,Trundle,1,162.0
+LOLTMNT02_483708,mid,Cassiopeia,Anivia,1,414.0
+LOLTMNT02_483708,bot,Kai'Sa,Ezreal,1,-341.0
+LOLTMNT02_483708,sup,Nautilus,Karma,1,-402.0
+LOLTMNT02_483716,top,Irelia,Gnar,1,667.0
+LOLTMNT02_483716,jng,Jarvan IV,Vi,1,467.0
+LOLTMNT02_483716,mid,Syndra,Diana,1,1977.0
+LOLTMNT02_483716,bot,Caitlyn,Yunara,1,1388.0
+LOLTMNT02_483716,sup,Bard,Lulu,1,940.0
+LOLTMNT02_483716,top,Gnar,Irelia,0,-667.0
+LOLTMNT02_483716,jng,Vi,Jarvan IV,0,-467.0
+LOLTMNT02_483716,mid,Diana,Syndra,0,-1977.0
+LOLTMNT02_483716,bot,Yunara,Caitlyn,0,-1388.0
+LOLTMNT02_483716,sup,Lulu,Bard,0,-940.0
+LOLTMNT02_482793,top,Olaf,Rumble,1,-1457.0
+LOLTMNT02_482793,jng,Xin Zhao,Qiyana,1,-420.0
+LOLTMNT02_482793,mid,Ahri,Anivia,1,468.0
+LOLTMNT02_482793,bot,Kalista,Jhin,1,244.0
+LOLTMNT02_482793,sup,Renata Glasc,Alistar,1,102.0
+LOLTMNT02_482793,top,Rumble,Olaf,0,1457.0
+LOLTMNT02_482793,jng,Qiyana,Xin Zhao,0,420.0
+LOLTMNT02_482793,mid,Anivia,Ahri,0,-468.0
+LOLTMNT02_482793,bot,Jhin,Kalista,0,-244.0
+LOLTMNT02_482793,sup,Alistar,Renata Glasc,0,-102.0
+LOLTMNT02_483730,top,Ambessa,Shen,1,561.0
+LOLTMNT02_483730,jng,Nocturne,Vi,1,136.0
+LOLTMNT02_483730,mid,Lissandra,Akali,1,714.0
+LOLTMNT02_483730,bot,Ashe,Yunara,1,-37.0
+LOLTMNT02_483730,sup,Seraphine,Lulu,1,249.0
+LOLTMNT02_483730,top,Shen,Ambessa,0,-561.0
+LOLTMNT02_483730,jng,Vi,Nocturne,0,-136.0
+LOLTMNT02_483730,mid,Akali,Lissandra,0,-714.0
+LOLTMNT02_483730,bot,Yunara,Ashe,0,37.0
+LOLTMNT02_483730,sup,Lulu,Seraphine,0,-249.0
+LOLTMNT02_482805,top,Camille,K'Sante,1,-255.0
+LOLTMNT02_482805,jng,Jayce,Maokai,1,619.0
+LOLTMNT02_482805,mid,Galio,Tristana,1,-1355.0
+LOLTMNT02_482805,bot,Ezreal,Lucian,1,-461.0
+LOLTMNT02_482805,sup,Nautilus,Milio,1,-769.0
+LOLTMNT02_482805,top,K'Sante,Camille,0,255.0
+LOLTMNT02_482805,jng,Maokai,Jayce,0,-619.0
+LOLTMNT02_482805,mid,Tristana,Galio,0,1355.0
+LOLTMNT02_482805,bot,Lucian,Ezreal,0,461.0
+LOLTMNT02_482805,sup,Milio,Nautilus,0,769.0
+LOLTMNT02_483824,top,Ambessa,Rumble,1,343.0
+LOLTMNT02_483824,jng,Vi,Qiyana,1,-663.0
+LOLTMNT02_483824,mid,Galio,Ryze,1,82.0
+LOLTMNT02_483824,bot,Jhin,Kai'Sa,1,-1660.0
+LOLTMNT02_483824,sup,Rakan,Alistar,1,316.0
+LOLTMNT02_483824,top,Rumble,Ambessa,0,-343.0
+LOLTMNT02_483824,jng,Qiyana,Vi,0,663.0
+LOLTMNT02_483824,mid,Ryze,Galio,0,-82.0
+LOLTMNT02_483824,bot,Kai'Sa,Jhin,0,1660.0
+LOLTMNT02_483824,sup,Alistar,Rakan,0,-316.0
+LOLTMNT02_483840,top,Ambessa,Rumble,1,-47.0
+LOLTMNT02_483840,jng,Jarvan IV,Lee Sin,1,181.0
+LOLTMNT02_483840,mid,Orianna,Viktor,1,390.0
+LOLTMNT02_483840,bot,Kai'Sa,Jhin,1,417.0
+LOLTMNT02_483840,sup,Nautilus,Alistar,1,114.0
+LOLTMNT02_483840,top,Rumble,Ambessa,0,47.0
+LOLTMNT02_483840,jng,Lee Sin,Jarvan IV,0,-181.0
+LOLTMNT02_483840,mid,Viktor,Orianna,0,-390.0
+LOLTMNT02_483840,bot,Jhin,Kai'Sa,0,-417.0
+LOLTMNT02_483840,sup,Alistar,Nautilus,0,-114.0
+LOLTMNT02_483861,top,Shen,Gnar,0,150.0
+LOLTMNT02_483861,jng,Lee Sin,Wukong,0,-172.0
+LOLTMNT02_483861,mid,Akali,Orianna,0,-117.0
+LOLTMNT02_483861,bot,Caitlyn,Kalista,0,829.0
+LOLTMNT02_483861,sup,Elise,Renata Glasc,0,731.0
+LOLTMNT02_483861,top,Gnar,Shen,1,-150.0
+LOLTMNT02_483861,jng,Wukong,Lee Sin,1,172.0
+LOLTMNT02_483861,mid,Orianna,Akali,1,117.0
+LOLTMNT02_483861,bot,Kalista,Caitlyn,1,-829.0
+LOLTMNT02_483861,sup,Renata Glasc,Elise,1,-731.0
+LOLTMNT02_482893,top,Jax,Kennen,0,-753.0
+LOLTMNT02_482893,jng,Vi,Trundle,0,-154.0
+LOLTMNT02_482893,mid,Locke,Galio,0,102.0
+LOLTMNT02_482893,bot,Miss Fortune,Ashe,0,-197.0
+LOLTMNT02_482893,sup,Nautilus,Seraphine,0,-498.0
+LOLTMNT02_482893,top,Kennen,Jax,1,753.0
+LOLTMNT02_482893,jng,Trundle,Vi,1,154.0
+LOLTMNT02_482893,mid,Galio,Locke,1,-102.0
+LOLTMNT02_482893,bot,Ashe,Miss Fortune,1,197.0
+LOLTMNT02_482893,sup,Seraphine,Nautilus,1,498.0
+LOLTMNT02_482911,top,Ambessa,Camille,0,419.0
+LOLTMNT02_482911,jng,Skarner,Lee Sin,0,-749.0
+LOLTMNT02_482911,mid,Orianna,Galio,0,904.0
+LOLTMNT02_482911,bot,Yunara,Lucian,0,-1668.0
+LOLTMNT02_482911,sup,Lulu,Nami,0,-291.0
+LOLTMNT02_482911,top,Camille,Ambessa,1,-419.0
+LOLTMNT02_482911,jng,Lee Sin,Skarner,1,749.0
+LOLTMNT02_482911,mid,Galio,Orianna,1,-904.0
+LOLTMNT02_482911,bot,Lucian,Yunara,1,1668.0
+LOLTMNT02_482911,sup,Nami,Lulu,1,291.0
+LOLTMNT02_483885,top,Kled,Olaf,1,1857.0
+LOLTMNT02_483885,jng,Pantheon,Nocturne,1,968.0
+LOLTMNT02_483885,mid,Akali,Annie,1,-158.0
+LOLTMNT02_483885,bot,Xayah,Jinx,1,1025.0
+LOLTMNT02_483885,sup,Rakan,Tahm Kench,1,-522.0
+LOLTMNT02_483885,top,Olaf,Kled,0,-1857.0
+LOLTMNT02_483885,jng,Nocturne,Pantheon,0,-968.0
+LOLTMNT02_483885,mid,Annie,Akali,0,158.0
+LOLTMNT02_483885,bot,Jinx,Xayah,0,-1025.0
+LOLTMNT02_483885,sup,Tahm Kench,Rakan,0,522.0
+LOLTMNT02_486159,top,Ambessa,Gnar,1,-798.0
+LOLTMNT02_486159,jng,Lee Sin,Qiyana,1,-516.0
+LOLTMNT02_486159,mid,Syndra,Akali,1,1092.0
+LOLTMNT02_486159,bot,Xayah,Kai'Sa,1,296.0
+LOLTMNT02_486159,sup,Nautilus,Alistar,1,-212.0
+LOLTMNT02_486159,top,Gnar,Ambessa,0,798.0
+LOLTMNT02_486159,jng,Qiyana,Lee Sin,0,516.0
+LOLTMNT02_486159,mid,Akali,Syndra,0,-1092.0
+LOLTMNT02_486159,bot,Kai'Sa,Xayah,0,-296.0
+LOLTMNT02_486159,sup,Alistar,Nautilus,0,212.0
+LOLTMNT02_486172,top,Gwen,Ornn,1,1332.0
+LOLTMNT02_486172,jng,Jarvan IV,Xin Zhao,1,-183.0
+LOLTMNT02_486172,mid,Orianna,Viktor,1,1033.0
+LOLTMNT02_486172,bot,Jhin,Ezreal,1,888.0
+LOLTMNT02_486172,sup,Karma,Seraphine,1,440.0
+LOLTMNT02_486172,top,Ornn,Gwen,0,-1332.0
+LOLTMNT02_486172,jng,Xin Zhao,Jarvan IV,0,183.0
+LOLTMNT02_486172,mid,Viktor,Orianna,0,-1033.0
+LOLTMNT02_486172,bot,Ezreal,Jhin,0,-888.0
+LOLTMNT02_486172,sup,Seraphine,Karma,0,-440.0
+LOLTMNT02_486183,top,Rumble,Ornn,0,-200.0
+LOLTMNT02_486183,jng,Nocturne,Vi,0,-71.0
+LOLTMNT02_486183,mid,Sylas,Aurora,0,-309.0
+LOLTMNT02_486183,bot,Ezreal,Yunara,0,-727.0
+LOLTMNT02_486183,sup,Karma,Lulu,0,-321.0
+LOLTMNT02_486183,top,Ornn,Rumble,1,200.0
+LOLTMNT02_486183,jng,Vi,Nocturne,1,71.0
+LOLTMNT02_486183,mid,Aurora,Sylas,1,309.0
+LOLTMNT02_486183,bot,Yunara,Ezreal,1,727.0
+LOLTMNT02_486183,sup,Lulu,Karma,1,321.0
+LOLTMNT02_486186,top,Zaahen,Olaf,0,-637.0
+LOLTMNT02_486186,jng,Lee Sin,Qiyana,0,152.0
+LOLTMNT02_486186,mid,Annie,Taliyah,0,-245.0
+LOLTMNT02_486186,bot,Jhin,Corki,0,696.0
+LOLTMNT02_486186,sup,Nautilus,Alistar,0,372.0
+LOLTMNT02_486186,top,Olaf,Zaahen,1,637.0
+LOLTMNT02_486186,jng,Qiyana,Lee Sin,1,-152.0
+LOLTMNT02_486186,mid,Taliyah,Annie,1,245.0
+LOLTMNT02_486186,bot,Corki,Jhin,1,-696.0
+LOLTMNT02_486186,sup,Alistar,Nautilus,1,-372.0
+LOLTMNT02_486192,top,K'Sante,Jayce,0,-1104.0
+LOLTMNT02_486192,jng,Xin Zhao,Trundle,0,273.0
+LOLTMNT02_486192,mid,LeBlanc,Orianna,0,-287.0
+LOLTMNT02_486192,bot,Lucian,Caitlyn,0,-2776.0
+LOLTMNT02_486192,sup,Milio,Lux,0,-127.0
+LOLTMNT02_486192,top,Jayce,K'Sante,1,1104.0
+LOLTMNT02_486192,jng,Trundle,Xin Zhao,1,-273.0
+LOLTMNT02_486192,mid,Orianna,LeBlanc,1,287.0
+LOLTMNT02_486192,bot,Caitlyn,Lucian,1,2776.0
+LOLTMNT02_486192,sup,Lux,Milio,1,127.0
+LOLTMNT02_486299,top,Galio,Rumble,1,665.0
+LOLTMNT02_486299,jng,Wukong,Jarvan IV,1,481.0
+LOLTMNT02_486299,mid,Cassiopeia,Syndra,1,-75.0
+LOLTMNT02_486299,bot,Tristana,Kai'Sa,1,-52.0
+LOLTMNT02_486299,sup,Nautilus,Alistar,1,260.0
+LOLTMNT02_486299,top,Rumble,Galio,0,-665.0
+LOLTMNT02_486299,jng,Jarvan IV,Wukong,0,-481.0
+LOLTMNT02_486299,mid,Syndra,Cassiopeia,0,75.0
+LOLTMNT02_486299,bot,Kai'Sa,Tristana,0,52.0
+LOLTMNT02_486299,sup,Alistar,Nautilus,0,-260.0
+LOLTMNT02_486309,top,Ambessa,Camille,0,-128.0
+LOLTMNT02_486309,jng,Lee Sin,Pantheon,0,1258.0
+LOLTMNT02_486309,mid,Ryze,Viktor,0,-253.0
+LOLTMNT02_486309,bot,Caitlyn,Yunara,0,2618.0
+LOLTMNT02_486309,sup,Karma,Lulu,0,375.0
+LOLTMNT02_486309,top,Camille,Ambessa,1,128.0
+LOLTMNT02_486309,jng,Pantheon,Lee Sin,1,-1258.0
+LOLTMNT02_486309,mid,Viktor,Ryze,1,253.0
+LOLTMNT02_486309,bot,Yunara,Caitlyn,1,-2618.0
+LOLTMNT02_486309,sup,Lulu,Karma,1,-375.0
+LOLTMNT02_486325,top,Gnar,Jayce,1,1129.0
+LOLTMNT02_486325,jng,Vi,Qiyana,1,934.0
+LOLTMNT02_486325,mid,Orianna,Viktor,1,-204.0
+LOLTMNT02_486325,bot,Ezreal,Jhin,1,-88.0
+LOLTMNT02_486325,sup,Nautilus,Alistar,1,186.0
+LOLTMNT02_486325,top,Jayce,Gnar,0,-1129.0
+LOLTMNT02_486325,jng,Qiyana,Vi,0,-934.0
+LOLTMNT02_486325,mid,Viktor,Orianna,0,204.0
+LOLTMNT02_486325,bot,Jhin,Ezreal,0,88.0
+LOLTMNT02_486325,sup,Alistar,Nautilus,0,-186.0
+LOLTMNT02_485267,top,K'Sante,Aatrox,0,287.0
+LOLTMNT02_485267,jng,Wukong,Jarvan IV,0,419.0
+LOLTMNT02_485267,mid,LeBlanc,Locke,0,928.0
+LOLTMNT02_485267,bot,Ashe,Lucian,0,-411.0
+LOLTMNT02_485267,sup,Seraphine,Milio,0,-300.0
+LOLTMNT02_485267,top,Aatrox,K'Sante,1,-287.0
+LOLTMNT02_485267,jng,Jarvan IV,Wukong,1,-419.0
+LOLTMNT02_485267,mid,Locke,LeBlanc,1,-928.0
+LOLTMNT02_485267,bot,Lucian,Ashe,1,411.0
+LOLTMNT02_485267,sup,Milio,Seraphine,1,300.0
+LOLTMNT02_486341,top,Renekton,Ambessa,1,766.0
+LOLTMNT02_486341,jng,Pantheon,Maokai,1,466.0
+LOLTMNT02_486341,mid,Syndra,Yone,1,236.0
+LOLTMNT02_486341,bot,Tristana,Kalista,1,1552.0
+LOLTMNT02_486341,sup,Lulu,Renata Glasc,1,-34.0
+LOLTMNT02_486341,top,Ambessa,Renekton,0,-766.0
+LOLTMNT02_486341,jng,Maokai,Pantheon,0,-466.0
+LOLTMNT02_486341,mid,Yone,Syndra,0,-236.0
+LOLTMNT02_486341,bot,Kalista,Tristana,0,-1552.0
+LOLTMNT02_486341,sup,Renata Glasc,Lulu,0,34.0
+LOLTMNT02_485366,top,Jayce,Ambessa,1,595.0
+LOLTMNT02_485366,jng,Trundle,Nocturne,1,742.0
+LOLTMNT02_485366,mid,Syndra,Sylas,1,539.0
+LOLTMNT02_485366,bot,Ashe,Ziggs,1,-332.0
+LOLTMNT02_485366,sup,Seraphine,Nautilus,1,-61.0
+LOLTMNT02_485366,top,Ambessa,Jayce,0,-595.0
+LOLTMNT02_485366,jng,Nocturne,Trundle,0,-742.0
+LOLTMNT02_485366,mid,Sylas,Syndra,0,-539.0
+LOLTMNT02_485366,bot,Ziggs,Ashe,0,332.0
+LOLTMNT02_485366,sup,Nautilus,Seraphine,0,61.0
+LOLTMNT02_485368,top,Rumble,Ornn,0,188.0
+LOLTMNT02_485368,jng,Jarvan IV,Xin Zhao,0,-951.0
+LOLTMNT02_485368,mid,Galio,Orianna,0,-170.0
+LOLTMNT02_485368,bot,Ezreal,Lucian,0,-1088.0
+LOLTMNT02_485368,sup,Karma,Nami,0,151.0
+LOLTMNT02_485368,top,Ornn,Rumble,1,-188.0
+LOLTMNT02_485368,jng,Xin Zhao,Jarvan IV,1,951.0
+LOLTMNT02_485368,mid,Orianna,Galio,1,170.0
+LOLTMNT02_485368,bot,Lucian,Ezreal,1,1088.0
+LOLTMNT02_485368,sup,Nami,Karma,1,-151.0
+LOLTMNT02_485371,top,Gnar,Tristana,0,-1522.0
+LOLTMNT02_485371,jng,Sejuani,Pantheon,0,-952.0
+LOLTMNT02_485371,mid,Viktor,Taliyah,0,-949.0
+LOLTMNT02_485371,bot,Yunara,Kalista,0,-960.0
+LOLTMNT02_485371,sup,Lulu,Renata Glasc,0,-284.0
+LOLTMNT02_485371,top,Tristana,Gnar,1,1522.0
+LOLTMNT02_485371,jng,Pantheon,Sejuani,1,952.0
+LOLTMNT02_485371,mid,Taliyah,Viktor,1,949.0
+LOLTMNT02_485371,bot,Kalista,Yunara,1,960.0
+LOLTMNT02_485371,sup,Renata Glasc,Lulu,1,284.0
+LOLTMNT02_486479,top,Olaf,K'Sante,0,-1043.0
+LOLTMNT02_486479,jng,Pantheon,Lee Sin,0,-85.0
+LOLTMNT02_486479,mid,Cassiopeia,Syndra,0,71.0
+LOLTMNT02_486479,bot,Jhin,Corki,0,345.0
+LOLTMNT02_486479,sup,Nautilus,Alistar,0,217.0
+LOLTMNT02_486479,top,K'Sante,Olaf,1,1043.0
+LOLTMNT02_486479,jng,Lee Sin,Pantheon,1,85.0
+LOLTMNT02_486479,mid,Syndra,Cassiopeia,1,-71.0
+LOLTMNT02_486479,bot,Corki,Jhin,1,-345.0
+LOLTMNT02_486479,sup,Alistar,Nautilus,1,-217.0
+LOLTMNT02_486481,top,Ambessa,Camille,1,-1655.0
+LOLTMNT02_486481,jng,Jarvan IV,Qiyana,1,344.0
+LOLTMNT02_486481,mid,Swain,Galio,1,282.0
+LOLTMNT02_486481,bot,Lucian,Xayah,1,869.0
+LOLTMNT02_486481,sup,Milio,Rakan,1,34.0
+LOLTMNT02_486481,top,Camille,Ambessa,0,1655.0
+LOLTMNT02_486481,jng,Qiyana,Jarvan IV,0,-344.0
+LOLTMNT02_486481,mid,Galio,Swain,0,-282.0
+LOLTMNT02_486481,bot,Xayah,Lucian,0,-869.0
+LOLTMNT02_486481,sup,Rakan,Milio,0,-34.0
+LOLTMNT02_486541,top,Renekton,Camille,1,1054.0
+LOLTMNT02_486541,jng,Wukong,Sejuani,1,301.0
+LOLTMNT02_486541,mid,Syndra,Cassiopeia,1,-85.0
+LOLTMNT02_486541,bot,Ashe,Zeri,1,261.0
+LOLTMNT02_486541,sup,Seraphine,Yuumi,1,-151.0
+LOLTMNT02_486541,top,Camille,Renekton,0,-1054.0
+LOLTMNT02_486541,jng,Sejuani,Wukong,0,-301.0
+LOLTMNT02_486541,mid,Cassiopeia,Syndra,0,85.0
+LOLTMNT02_486541,bot,Zeri,Ashe,0,-261.0
+LOLTMNT02_486541,sup,Yuumi,Seraphine,0,151.0
+LOLTMNT02_485476,top,Rumble,Ornn,1,957.0
+LOLTMNT02_485476,jng,Pantheon,Lee Sin,1,1859.0
+LOLTMNT02_485476,mid,Viktor,Anivia,1,408.0
+LOLTMNT02_485476,bot,Sivir,Ezreal,1,718.0
+LOLTMNT02_485476,sup,Lulu,Karma,1,151.0
+LOLTMNT02_485476,top,Ornn,Rumble,0,-957.0
+LOLTMNT02_485476,jng,Lee Sin,Pantheon,0,-1859.0
+LOLTMNT02_485476,mid,Anivia,Viktor,0,-408.0
+LOLTMNT02_485476,bot,Ezreal,Sivir,0,-718.0
+LOLTMNT02_485476,sup,Karma,Lulu,0,-151.0
+LOLTMNT02_485482,top,Rumble,Aurora,0,-550.0
+LOLTMNT02_485482,jng,Pantheon,Vi,0,138.0
+LOLTMNT02_485482,mid,Syndra,Cassiopeia,0,-242.0
+LOLTMNT02_485482,bot,Ezreal,Kai'Sa,0,-554.0
+LOLTMNT02_485482,sup,Alistar,Nautilus,0,-107.0
+LOLTMNT02_485482,top,Aurora,Rumble,1,550.0
+LOLTMNT02_485482,jng,Vi,Pantheon,1,-138.0
+LOLTMNT02_485482,mid,Cassiopeia,Syndra,1,242.0
+LOLTMNT02_485482,bot,Kai'Sa,Ezreal,1,554.0
+LOLTMNT02_485482,sup,Nautilus,Alistar,1,107.0
+LOLTMNT02_485488,top,Ambessa,Gnar,0,24.0
+LOLTMNT02_485488,jng,Qiyana,Lee Sin,0,-42.0
+LOLTMNT02_485488,mid,LeBlanc,Orianna,0,142.0
+LOLTMNT02_485488,bot,Caitlyn,Yunara,0,336.0
+LOLTMNT02_485488,sup,Karma,Lulu,0,502.0
+LOLTMNT02_485488,top,Gnar,Ambessa,1,-24.0
+LOLTMNT02_485488,jng,Lee Sin,Qiyana,1,42.0
+LOLTMNT02_485488,mid,Orianna,LeBlanc,1,-142.0
+LOLTMNT02_485488,bot,Yunara,Caitlyn,1,-336.0
+LOLTMNT02_485488,sup,Lulu,Karma,1,-502.0
+LOLTMNT02_486555,top,K'Sante,Renekton,1,-249.0
+LOLTMNT02_486555,jng,Nocturne,Cho'Gath,1,149.0
+LOLTMNT02_486555,mid,Taliyah,Ryze,1,26.0
+LOLTMNT02_486555,bot,Lucian,Kalista,1,1246.0
+LOLTMNT02_486555,sup,Milio,Renata Glasc,1,240.0
+LOLTMNT02_486555,top,Renekton,K'Sante,0,249.0
+LOLTMNT02_486555,jng,Cho'Gath,Nocturne,0,-149.0
+LOLTMNT02_486555,mid,Ryze,Taliyah,0,-26.0
+LOLTMNT02_486555,bot,Kalista,Lucian,0,-1246.0
+LOLTMNT02_486555,sup,Renata Glasc,Milio,0,-240.0
+LOLTMNT02_486564,top,Gnar,Rumble,1,217.0
+LOLTMNT02_486564,jng,Lee Sin,Jarvan IV,1,658.0
+LOLTMNT02_486564,mid,Orianna,Cassiopeia,1,284.0
+LOLTMNT02_486564,bot,Ezreal,Corki,1,-982.0
+LOLTMNT02_486564,sup,Nautilus,Alistar,1,20.0
+LOLTMNT02_486564,top,Rumble,Gnar,0,-217.0
+LOLTMNT02_486564,jng,Jarvan IV,Lee Sin,0,-658.0
+LOLTMNT02_486564,mid,Cassiopeia,Orianna,0,-284.0
+LOLTMNT02_486564,bot,Corki,Ezreal,0,982.0
+LOLTMNT02_486564,sup,Alistar,Nautilus,0,-20.0
+LOLTMNT02_486571,top,Olaf,K'Sante,1,525.0
+LOLTMNT02_486571,jng,Pantheon,Skarner,1,438.0
+LOLTMNT02_486571,mid,Locke,Syndra,1,130.0
+LOLTMNT02_486571,bot,Yunara,Caitlyn,1,194.0
+LOLTMNT02_486571,sup,Lulu,Karma,1,44.0
+LOLTMNT02_486571,top,K'Sante,Olaf,0,-525.0
+LOLTMNT02_486571,jng,Skarner,Pantheon,0,-438.0
+LOLTMNT02_486571,mid,Syndra,Locke,0,-130.0
+LOLTMNT02_486571,bot,Caitlyn,Yunara,0,-194.0
+LOLTMNT02_486571,sup,Karma,Lulu,0,-44.0
+LOLTMNT02_485703,top,Gnar,Ambessa,1,905.0
+LOLTMNT02_485703,jng,Qiyana,Vi,1,260.0
+LOLTMNT02_485703,mid,Syndra,Cassiopeia,1,336.0
+LOLTMNT02_485703,bot,Kai'Sa,Ezreal,1,-527.0
+LOLTMNT02_485703,sup,Nautilus,Rell,1,24.0
+LOLTMNT02_485703,top,Ambessa,Gnar,0,-905.0
+LOLTMNT02_485703,jng,Vi,Qiyana,0,-260.0
+LOLTMNT02_485703,mid,Cassiopeia,Syndra,0,-336.0
+LOLTMNT02_485703,bot,Ezreal,Kai'Sa,0,527.0
+LOLTMNT02_485703,sup,Rell,Nautilus,0,-24.0
+LOLTMNT02_485705,top,Vayne,Renekton,0,405.0
+LOLTMNT02_485705,jng,Wukong,Xin Zhao,0,696.0
+LOLTMNT02_485705,mid,Viktor,Orianna,0,-469.0
+LOLTMNT02_485705,bot,Yunara,Kalista,0,447.0
+LOLTMNT02_485705,sup,Lulu,Renata Glasc,0,-130.0
+LOLTMNT02_485705,top,Renekton,Vayne,1,-405.0
+LOLTMNT02_485705,jng,Xin Zhao,Wukong,1,-696.0
+LOLTMNT02_485705,mid,Orianna,Viktor,1,469.0
+LOLTMNT02_485705,bot,Kalista,Yunara,1,-447.0
+LOLTMNT02_485705,sup,Renata Glasc,Lulu,1,130.0
+LOLTMNT02_485710,top,Rumble,Ornn,0,514.0
+LOLTMNT02_485710,jng,Skarner,Jayce,0,-544.0
+LOLTMNT02_485710,mid,Yone,Annie,0,-1173.0
+LOLTMNT02_485710,bot,Ashe,Zeri,0,-1142.0
+LOLTMNT02_485710,sup,Seraphine,Yuumi,0,63.0
+LOLTMNT02_485710,top,Ornn,Rumble,1,-514.0
+LOLTMNT02_485710,jng,Jayce,Skarner,1,544.0
+LOLTMNT02_485710,mid,Annie,Yone,1,1173.0
+LOLTMNT02_485710,bot,Zeri,Ashe,1,1142.0
+LOLTMNT02_485710,sup,Yuumi,Seraphine,1,-63.0
+LOLTMNT05_234191,top,K'Sante,Aatrox,1,1326.0
+LOLTMNT05_234191,jng,Naafiri,Maokai,1,1198.0
+LOLTMNT05_234191,mid,Taliyah,Aurora,1,-355.0
+LOLTMNT05_234191,bot,Jhin,Lucian,1,-1048.0
+LOLTMNT05_234191,sup,Alistar,Milio,1,-179.0
+LOLTMNT05_234191,top,Aatrox,K'Sante,0,-1326.0
+LOLTMNT05_234191,jng,Maokai,Naafiri,0,-1198.0
+LOLTMNT05_234191,mid,Aurora,Taliyah,0,355.0
+LOLTMNT05_234191,bot,Lucian,Jhin,0,1048.0
+LOLTMNT05_234191,sup,Milio,Alistar,0,179.0
+LOLTMNT02_488030,top,Olaf,Jax,1,1510.0
+LOLTMNT02_488030,jng,Qiyana,Lee Sin,1,1479.0
+LOLTMNT02_488030,mid,Galio,Orianna,1,560.0
+LOLTMNT02_488030,bot,Jhin,Ezreal,1,-2143.0
+LOLTMNT02_488030,sup,Leona,Nautilus,1,-565.0
+LOLTMNT02_488030,top,Jax,Olaf,0,-1510.0
+LOLTMNT02_488030,jng,Lee Sin,Qiyana,0,-1479.0
+LOLTMNT02_488030,mid,Orianna,Galio,0,-560.0
+LOLTMNT02_488030,bot,Ezreal,Jhin,0,2143.0
+LOLTMNT02_488030,sup,Nautilus,Leona,0,565.0
+LOLTMNT02_488033,top,Sion,Jayce,1,-110.0
+LOLTMNT02_488033,jng,Jarvan IV,Wukong,1,-121.0
+LOLTMNT02_488033,mid,Viktor,Cassiopeia,1,1005.0
+LOLTMNT02_488033,bot,Ashe,Mel,1,1438.0
+LOLTMNT02_488033,sup,Seraphine,Pyke,1,868.0
+LOLTMNT02_488033,top,Jayce,Sion,0,110.0
+LOLTMNT02_488033,jng,Wukong,Jarvan IV,0,121.0
+LOLTMNT02_488033,mid,Cassiopeia,Viktor,0,-1005.0
+LOLTMNT02_488033,bot,Mel,Ashe,0,-1438.0
+LOLTMNT02_488033,sup,Pyke,Seraphine,0,-868.0
+LOLTMNT02_488039,top,Aurora,Gangplank,1,944.0
+LOLTMNT02_488039,jng,Pantheon,Trundle,1,-550.0
+LOLTMNT02_488039,mid,Taliyah,Anivia,1,-514.0
+LOLTMNT02_488039,bot,Xayah,Corki,1,525.0
+LOLTMNT02_488039,sup,Rakan,Alistar,1,63.0
+LOLTMNT02_488039,top,Gangplank,Aurora,0,-944.0
+LOLTMNT02_488039,jng,Trundle,Pantheon,0,550.0
+LOLTMNT02_488039,mid,Anivia,Taliyah,0,514.0
+LOLTMNT02_488039,bot,Corki,Xayah,0,-525.0
+LOLTMNT02_488039,sup,Alistar,Rakan,0,-63.0
+LOLTMNT02_487095,top,Ambessa,Rumble,1,222.0
+LOLTMNT02_487095,jng,Naafiri,Qiyana,1,-1461.0
+LOLTMNT02_487095,mid,Galio,Akali,1,532.0
+LOLTMNT02_487095,bot,Cassiopeia,Corki,1,276.0
+LOLTMNT02_487095,sup,Nautilus,Rell,1,15.0
+LOLTMNT02_487095,top,Rumble,Ambessa,0,-222.0
+LOLTMNT02_487095,jng,Qiyana,Naafiri,0,1461.0
+LOLTMNT02_487095,mid,Akali,Galio,0,-532.0
+LOLTMNT02_487095,bot,Corki,Cassiopeia,0,-276.0
+LOLTMNT02_487095,sup,Rell,Nautilus,0,-15.0
+LOLTMNT02_488087,top,Kennen,Gnar,0,1084.0
+LOLTMNT02_488087,jng,Jarvan IV,Lee Sin,0,-202.0
+LOLTMNT02_488087,mid,Ryze,Orianna,0,104.0
+LOLTMNT02_488087,bot,Yunara,Ezreal,0,-922.0
+LOLTMNT02_488087,sup,Lulu,Leona,0,529.0
+LOLTMNT02_488087,top,Gnar,Kennen,1,-1084.0
+LOLTMNT02_488087,jng,Lee Sin,Jarvan IV,1,202.0
+LOLTMNT02_488087,mid,Orianna,Ryze,1,-104.0
+LOLTMNT02_488087,bot,Ezreal,Yunara,1,922.0
+LOLTMNT02_488087,sup,Leona,Lulu,1,-529.0
+LOLTMNT02_488090,top,Olaf,Jax,0,-129.0
+LOLTMNT02_488090,jng,Pantheon,Trundle,0,-943.0
+LOLTMNT02_488090,mid,Viktor,Ahri,0,-271.0
+LOLTMNT02_488090,bot,Aphelios,Lucian,0,-1042.0
+LOLTMNT02_488090,sup,Thresh,Milio,0,-152.0
+LOLTMNT02_488090,top,Jax,Olaf,1,129.0
+LOLTMNT02_488090,jng,Trundle,Pantheon,1,943.0
+LOLTMNT02_488090,mid,Ahri,Viktor,1,271.0
+LOLTMNT02_488090,bot,Lucian,Aphelios,1,1042.0
+LOLTMNT02_488090,sup,Milio,Thresh,1,152.0
+LOLTMNT02_488135,top,Ornn,Rumble,1,-1247.0
+LOLTMNT02_488135,jng,Jarvan IV,Lee Sin,1,204.0
+LOLTMNT02_488135,mid,Viktor,Syndra,1,-622.0
+LOLTMNT02_488135,bot,Yunara,Ezreal,1,572.0
+LOLTMNT02_488135,sup,Lulu,Leona,1,433.0
+LOLTMNT02_488135,top,Rumble,Ornn,0,1247.0
+LOLTMNT02_488135,jng,Lee Sin,Jarvan IV,0,-204.0
+LOLTMNT02_488135,mid,Syndra,Viktor,0,622.0
+LOLTMNT02_488135,bot,Ezreal,Yunara,0,-572.0
+LOLTMNT02_488135,sup,Leona,Lulu,0,-433.0
+LOLTMNT02_487158,top,Ambessa,Olaf,0,549.0
+LOLTMNT02_487158,jng,Pantheon,Trundle,0,-164.0
+LOLTMNT02_487158,mid,Orianna,Cassiopeia,0,-1852.0
+LOLTMNT02_487158,bot,Tristana,Kai'Sa,0,-2060.0
+LOLTMNT02_487158,sup,Rell,Nautilus,0,-499.0
+LOLTMNT02_487158,top,Olaf,Ambessa,1,-549.0
+LOLTMNT02_487158,jng,Trundle,Pantheon,1,164.0
+LOLTMNT02_487158,mid,Cassiopeia,Orianna,1,1852.0
+LOLTMNT02_487158,bot,Kai'Sa,Tristana,1,2060.0
+LOLTMNT02_487158,sup,Nautilus,Rell,1,499.0
+LOLTMNT02_487168,top,K'Sante,Jayce,1,-715.0
+LOLTMNT02_487168,jng,Xin Zhao,Sejuani,1,-53.0
+LOLTMNT02_487168,mid,Anivia,Taliyah,1,-81.0
+LOLTMNT02_487168,bot,Ashe,Zeri,1,203.0
+LOLTMNT02_487168,sup,Seraphine,Yuumi,1,-386.0
+LOLTMNT02_487168,top,Jayce,K'Sante,0,715.0
+LOLTMNT02_487168,jng,Sejuani,Xin Zhao,0,53.0
+LOLTMNT02_487168,mid,Taliyah,Anivia,0,81.0
+LOLTMNT02_487168,bot,Zeri,Ashe,0,-203.0
+LOLTMNT02_487168,sup,Yuumi,Seraphine,0,386.0
+LOLTMNT02_487172,top,Renekton,Camille,0,1379.0
+LOLTMNT02_487172,jng,Wukong,Nocturne,0,288.0
+LOLTMNT02_487172,mid,Ahri,Annie,0,-276.0
+LOLTMNT02_487172,bot,Xayah,Miss Fortune,0,-1519.0
+LOLTMNT02_487172,sup,Rakan,Neeko,0,-446.0
+LOLTMNT02_487172,top,Camille,Renekton,1,-1379.0
+LOLTMNT02_487172,jng,Nocturne,Wukong,1,-288.0
+LOLTMNT02_487172,mid,Annie,Ahri,1,276.0
+LOLTMNT02_487172,bot,Miss Fortune,Xayah,1,1519.0
+LOLTMNT02_487172,sup,Neeko,Rakan,1,446.0
+LOLTMNT02_487213,top,Olaf,Kled,1,962.0
+LOLTMNT02_487213,jng,Qiyana,Vi,1,1788.0
+LOLTMNT02_487213,mid,Cassiopeia,Syndra,1,-367.0
+LOLTMNT02_487213,bot,Jhin,Xayah,1,103.0
+LOLTMNT02_487213,sup,Leona,Rakan,1,462.0
+LOLTMNT02_487213,top,Kled,Olaf,0,-962.0
+LOLTMNT02_487213,jng,Vi,Qiyana,0,-1788.0
+LOLTMNT02_487213,mid,Syndra,Cassiopeia,0,367.0
+LOLTMNT02_487213,bot,Xayah,Jhin,0,-103.0
+LOLTMNT02_487213,sup,Rakan,Leona,0,-462.0
+LOLTMNT02_488209,top,Gwen,Rumble,1,1421.0
+LOLTMNT02_488209,jng,Lee Sin,Nocturne,1,1010.0
+LOLTMNT02_488209,mid,Ahri,Sylas,1,624.0
+LOLTMNT02_488209,bot,Ashe,Lucian,1,347.0
+LOLTMNT02_488209,sup,Seraphine,Milio,1,645.0
+LOLTMNT02_488209,top,Rumble,Gwen,0,-1421.0
+LOLTMNT02_488209,jng,Nocturne,Lee Sin,0,-1010.0
+LOLTMNT02_488209,mid,Sylas,Ahri,0,-624.0
+LOLTMNT02_488209,bot,Lucian,Ashe,0,-347.0
+LOLTMNT02_488209,sup,Milio,Seraphine,0,-645.0
+LOLTMNT02_487214,top,Gnar,Camille,0,2315.0
+LOLTMNT02_487214,jng,Naafiri,Wukong,0,403.0
+LOLTMNT02_487214,mid,Locke,Taliyah,0,584.0
+LOLTMNT02_487214,bot,Ezreal,Yunara,0,-855.0
+LOLTMNT02_487214,sup,Alistar,Nautilus,0,194.0
+LOLTMNT02_487214,top,Camille,Gnar,1,-2315.0
+LOLTMNT02_487214,jng,Wukong,Naafiri,1,-403.0
+LOLTMNT02_487214,mid,Taliyah,Locke,1,-584.0
+LOLTMNT02_487214,bot,Yunara,Ezreal,1,855.0
+LOLTMNT02_487214,sup,Nautilus,Alistar,1,-194.0
+LOLTMNT02_488293,top,K'Sante,Rumble,1,607.0
+LOLTMNT02_488293,jng,Naafiri,Nocturne,1,300.0
+LOLTMNT02_488293,mid,Orianna,Locke,1,684.0
+LOLTMNT02_488293,bot,Corki,Xayah,1,-713.0
+LOLTMNT02_488293,sup,Nautilus,Rakan,1,-432.0
+LOLTMNT02_488293,top,Rumble,K'Sante,0,-607.0
+LOLTMNT02_488293,jng,Nocturne,Naafiri,0,-300.0
+LOLTMNT02_488293,mid,Locke,Orianna,0,-684.0
+LOLTMNT02_488293,bot,Xayah,Corki,0,713.0
+LOLTMNT02_488293,sup,Rakan,Nautilus,0,432.0
+LOLTMNT02_488295,top,Olaf,Camille,1,-681.0
+LOLTMNT02_488295,jng,Lee Sin,Qiyana,1,-1050.0
+LOLTMNT02_488295,mid,Syndra,LeBlanc,1,-221.0
+LOLTMNT02_488295,bot,Jhin,Kai'Sa,1,-518.0
+LOLTMNT02_488295,sup,Poppy,Alistar,1,295.0
+LOLTMNT02_488295,top,Camille,Olaf,0,681.0
+LOLTMNT02_488295,jng,Qiyana,Lee Sin,0,1050.0
+LOLTMNT02_488295,mid,LeBlanc,Syndra,0,221.0
+LOLTMNT02_488295,bot,Kai'Sa,Jhin,0,518.0
+LOLTMNT02_488295,sup,Alistar,Poppy,0,-295.0
+LOLTMNT02_488296,top,Gnar,Ambessa,1,938.0
+LOLTMNT02_488296,jng,Pantheon,Jarvan IV,1,303.0
+LOLTMNT02_488296,mid,Taliyah,Ahri,1,91.0
+LOLTMNT02_488296,bot,Ezreal,Sivir,1,-410.0
+LOLTMNT02_488296,sup,Nami,Karma,1,-70.0
+LOLTMNT02_488296,top,Ambessa,Gnar,0,-938.0
+LOLTMNT02_488296,jng,Jarvan IV,Pantheon,0,-303.0
+LOLTMNT02_488296,mid,Ahri,Taliyah,0,-91.0
+LOLTMNT02_488296,bot,Sivir,Ezreal,0,410.0
+LOLTMNT02_488296,sup,Karma,Nami,0,70.0
+LOLTMNT02_488304,top,Vayne,Renekton,0,-1384.0
+LOLTMNT02_488304,jng,Wukong,Skarner,0,-15.0
+LOLTMNT02_488304,mid,Akali,Viktor,0,-362.0
+LOLTMNT02_488304,bot,Lucian,Ashe,0,-685.0
+LOLTMNT02_488304,sup,Milio,Seraphine,0,-396.0
+LOLTMNT02_488304,top,Renekton,Vayne,1,1384.0
+LOLTMNT02_488304,jng,Skarner,Wukong,1,15.0
+LOLTMNT02_488304,mid,Viktor,Akali,1,362.0
+LOLTMNT02_488304,bot,Ashe,Lucian,1,685.0
+LOLTMNT02_488304,sup,Seraphine,Milio,1,396.0
+LOLTMNT01_482908,top,Olaf,Ambessa,0,-1610.0
+LOLTMNT01_482908,jng,Naafiri,Jarvan IV,0,-931.0
+LOLTMNT01_482908,mid,Cassiopeia,Galio,0,-149.0
+LOLTMNT01_482908,bot,Ziggs,Ashe,0,-664.0
+LOLTMNT01_482908,sup,Shen,Seraphine,0,-425.0
+LOLTMNT01_482908,top,Ambessa,Olaf,1,1610.0
+LOLTMNT01_482908,jng,Jarvan IV,Naafiri,1,931.0
+LOLTMNT01_482908,mid,Galio,Cassiopeia,1,149.0
+LOLTMNT01_482908,bot,Ashe,Ziggs,1,664.0
+LOLTMNT01_482908,sup,Seraphine,Shen,1,425.0
+LOLTMNT01_482909,top,Renekton,K'Sante,1,49.0
+LOLTMNT01_482909,jng,Nocturne,Wukong,1,-1051.0
+LOLTMNT01_482909,mid,Sylas,Locke,1,-2319.0
+LOLTMNT01_482909,bot,Lucian,Corki,1,-676.0
+LOLTMNT01_482909,sup,Nami,Leona,1,551.0
+LOLTMNT01_482909,top,K'Sante,Renekton,0,-49.0
+LOLTMNT01_482909,jng,Wukong,Nocturne,0,1051.0
+LOLTMNT01_482909,mid,Locke,Sylas,0,2319.0
+LOLTMNT01_482909,bot,Corki,Lucian,0,676.0
+LOLTMNT01_482909,sup,Leona,Nami,0,-551.0
+LOLTMNT01_484058,top,Rumble,Gnar,1,-190.0
+LOLTMNT01_484058,jng,Pantheon,Vi,1,-203.0
+LOLTMNT01_484058,mid,Ekko,Taliyah,1,-485.0
+LOLTMNT01_484058,bot,Miss Fortune,Ezreal,1,471.0
+LOLTMNT01_484058,sup,Rell,Poppy,1,199.0
+LOLTMNT01_484058,top,Gnar,Rumble,0,190.0
+LOLTMNT01_484058,jng,Vi,Pantheon,0,203.0
+LOLTMNT01_484058,mid,Taliyah,Ekko,0,485.0
+LOLTMNT01_484058,bot,Ezreal,Miss Fortune,0,-471.0
+LOLTMNT01_484058,sup,Poppy,Rell,0,-199.0
+LOLTMNT01_484077,top,Ambessa,Rumble,1,588.0
+LOLTMNT01_484077,jng,Qiyana,Naafiri,1,3618.0
+LOLTMNT01_484077,mid,Syndra,Orianna,1,1454.0
+LOLTMNT01_484077,bot,Jhin,Ezreal,1,1767.0
+LOLTMNT01_484077,sup,Nautilus,Alistar,1,718.0
+LOLTMNT01_484077,top,Rumble,Ambessa,0,-588.0
+LOLTMNT01_484077,jng,Naafiri,Qiyana,0,-3618.0
+LOLTMNT01_484077,mid,Orianna,Syndra,0,-1454.0
+LOLTMNT01_484077,bot,Ezreal,Jhin,0,-1767.0
+LOLTMNT01_484077,sup,Alistar,Nautilus,0,-718.0
+LOLTMNT01_484079,top,Yorick,Jayce,1,1063.0
+LOLTMNT01_484079,jng,Pantheon,Jarvan IV,1,201.0
+LOLTMNT01_484079,mid,Cassiopeia,Taliyah,1,-1715.0
+LOLTMNT01_484079,bot,Lucian,Xayah,1,-100.0
+LOLTMNT01_484079,sup,Milio,Rakan,1,-70.0
+LOLTMNT01_484079,top,Jayce,Yorick,0,-1063.0
+LOLTMNT01_484079,jng,Jarvan IV,Pantheon,0,-201.0
+LOLTMNT01_484079,mid,Taliyah,Cassiopeia,0,1715.0
+LOLTMNT01_484079,bot,Xayah,Lucian,0,100.0
+LOLTMNT01_484079,sup,Rakan,Milio,0,70.0
+LOLTMNT01_484083,top,Camille,Gnar,1,-1066.0
+LOLTMNT01_484083,jng,Wukong,Maokai,1,1928.0
+LOLTMNT01_484083,mid,Annie,Viktor,1,914.0
+LOLTMNT01_484083,bot,Ashe,Varus,1,3527.0
+LOLTMNT01_484083,sup,Seraphine,Rell,1,389.0
+LOLTMNT01_484083,top,Gnar,Camille,0,1066.0
+LOLTMNT01_484083,jng,Maokai,Wukong,0,-1928.0
+LOLTMNT01_484083,mid,Viktor,Annie,0,-914.0
+LOLTMNT01_484083,bot,Varus,Ashe,0,-3527.0
+LOLTMNT01_484083,sup,Rell,Seraphine,0,-389.0
+LOLTMNT01_484190,top,Trundle,Olaf,1,549.0
+LOLTMNT01_484190,jng,Skarner,Qiyana,1,272.0
+LOLTMNT01_484190,mid,Orianna,Locke,1,797.0
+LOLTMNT01_484190,bot,Ezreal,Jhin,1,77.0
+LOLTMNT01_484190,sup,Alistar,Nautilus,1,170.0
+LOLTMNT01_484190,top,Olaf,Trundle,0,-549.0
+LOLTMNT01_484190,jng,Qiyana,Skarner,0,-272.0
+LOLTMNT01_484190,mid,Locke,Orianna,0,-797.0
+LOLTMNT01_484190,bot,Jhin,Ezreal,0,-77.0
+LOLTMNT01_484190,sup,Nautilus,Alistar,0,-170.0
+LOLTMNT01_484195,top,Jayce,K'Sante,0,-952.0
+LOLTMNT01_484195,jng,Naafiri,Xin Zhao,0,-55.0
+LOLTMNT01_484195,mid,Viktor,Syndra,0,-246.0
+LOLTMNT01_484195,bot,Yunara,Lucian,0,567.0
+LOLTMNT01_484195,sup,Lulu,Milio,0,-41.0
+LOLTMNT01_484195,top,K'Sante,Jayce,1,952.0
+LOLTMNT01_484195,jng,Xin Zhao,Naafiri,1,55.0
+LOLTMNT01_484195,mid,Syndra,Viktor,1,246.0
+LOLTMNT01_484195,bot,Lucian,Yunara,1,-567.0
+LOLTMNT01_484195,sup,Milio,Lulu,1,41.0
+LOLTMNT01_485008,top,Jax,Anivia,0,-1147.0
+LOLTMNT01_485008,jng,Poppy,Wukong,0,-666.0
+LOLTMNT01_485008,mid,Taliyah,Ahri,0,-951.0
+LOLTMNT01_485008,bot,Ashe,Kalista,0,-870.0
+LOLTMNT01_485008,sup,Seraphine,Renata Glasc,0,-219.0
+LOLTMNT01_485008,top,Anivia,Jax,1,1147.0
+LOLTMNT01_485008,jng,Wukong,Poppy,1,666.0
+LOLTMNT01_485008,mid,Ahri,Taliyah,1,951.0
+LOLTMNT01_485008,bot,Kalista,Ashe,1,870.0
+LOLTMNT01_485008,sup,Renata Glasc,Seraphine,1,219.0
+LOLTMNT01_484199,top,Ambessa,Irelia,1,241.0
+LOLTMNT01_484199,jng,Lee Sin,Jarvan IV,1,-59.0
+LOLTMNT01_484199,mid,Cassiopeia,LeBlanc,1,622.0
+LOLTMNT01_484199,bot,Ziggs,Caitlyn,1,-355.0
+LOLTMNT01_484199,sup,Shen,Bard,1,301.0
+LOLTMNT01_484199,top,Irelia,Ambessa,0,-241.0
+LOLTMNT01_484199,jng,Jarvan IV,Lee Sin,0,59.0
+LOLTMNT01_484199,mid,LeBlanc,Cassiopeia,0,-622.0
+LOLTMNT01_484199,bot,Caitlyn,Ziggs,0,355.0
+LOLTMNT01_484199,sup,Bard,Shen,0,-301.0
+LOLTMNT01_484249,top,Renekton,Volibear,1,831.0
+LOLTMNT01_484249,jng,Vi,Shyvana,1,-596.0
+LOLTMNT01_484249,mid,Swain,Galio,1,247.0
+LOLTMNT01_484249,bot,Miss Fortune,Xayah,1,1357.0
+LOLTMNT01_484249,sup,Neeko,Rakan,1,292.0
+LOLTMNT01_484249,top,Volibear,Renekton,0,-831.0
+LOLTMNT01_484249,jng,Shyvana,Vi,0,596.0
+LOLTMNT01_484249,mid,Galio,Swain,0,-247.0
+LOLTMNT01_484249,bot,Xayah,Miss Fortune,0,-1357.0
+LOLTMNT01_484249,sup,Rakan,Neeko,0,-292.0
+LOLTMNT01_484306,top,Olaf,Ambessa,0,559.0
+LOLTMNT01_484306,jng,Wukong,Vi,0,-506.0
+LOLTMNT01_484306,mid,Galio,Cassiopeia,0,258.0
+LOLTMNT01_484306,bot,Ezreal,Kalista,0,-754.0
+LOLTMNT01_484306,sup,Nami,Renata Glasc,0,-332.0
+LOLTMNT01_484306,top,Ambessa,Olaf,1,-559.0
+LOLTMNT01_484306,jng,Vi,Wukong,1,506.0
+LOLTMNT01_484306,mid,Cassiopeia,Galio,1,-258.0
+LOLTMNT01_484306,bot,Kalista,Ezreal,1,754.0
+LOLTMNT01_484306,sup,Renata Glasc,Nami,1,332.0
+LOLTMNT01_485049,top,Sion,Rumble,1,-761.0
+LOLTMNT01_485049,jng,Nocturne,Pantheon,1,-897.0
+LOLTMNT01_485049,mid,Aurora,Sylas,1,-246.0
+LOLTMNT01_485049,bot,Yunara,Miss Fortune,1,1184.0
+LOLTMNT01_485049,sup,Lulu,Nautilus,1,375.0
+LOLTMNT01_485049,top,Rumble,Sion,0,761.0
+LOLTMNT01_485049,jng,Pantheon,Nocturne,0,897.0
+LOLTMNT01_485049,mid,Sylas,Aurora,0,246.0
+LOLTMNT01_485049,bot,Miss Fortune,Yunara,0,-1184.0
+LOLTMNT01_485049,sup,Nautilus,Lulu,0,-375.0
+LOLTMNT01_484310,top,Gnar,Gwen,1,934.0
+LOLTMNT01_484310,jng,Qiyana,Skarner,1,685.0
+LOLTMNT01_484310,mid,Akali,Mordekaiser,1,1317.0
+LOLTMNT01_484310,bot,Corki,Jhin,1,728.0
+LOLTMNT01_484310,sup,Alistar,Karma,1,-382.0
+LOLTMNT01_484310,top,Gwen,Gnar,0,-934.0
+LOLTMNT01_484310,jng,Skarner,Qiyana,0,-685.0
+LOLTMNT01_484310,mid,Mordekaiser,Akali,0,-1317.0
+LOLTMNT01_484310,bot,Jhin,Corki,0,-728.0
+LOLTMNT01_484310,sup,Karma,Alistar,0,382.0
+LOLTMNT01_485199,top,Ambessa,Olaf,1,702.0
+LOLTMNT01_485199,jng,Lee Sin,Qiyana,1,1339.0
+LOLTMNT01_485199,mid,Annie,Galio,1,52.0
+LOLTMNT01_485199,bot,Jhin,Yunara,1,704.0
+LOLTMNT01_485199,sup,Leona,Lulu,1,-94.0
+LOLTMNT01_485199,top,Olaf,Ambessa,0,-702.0
+LOLTMNT01_485199,jng,Qiyana,Lee Sin,0,-1339.0
+LOLTMNT01_485199,mid,Galio,Annie,0,-52.0
+LOLTMNT01_485199,bot,Yunara,Jhin,0,-704.0
+LOLTMNT01_485199,sup,Lulu,Leona,0,94.0
+LOLTMNT01_485200,top,Rumble,Gnar,1,-521.0
+LOLTMNT01_485200,jng,Xin Zhao,Jarvan IV,1,-389.0
+LOLTMNT01_485200,mid,Orianna,Syndra,1,-140.0
+LOLTMNT01_485200,bot,Tristana,Kai'Sa,1,-620.0
+LOLTMNT01_485200,sup,Alistar,Nautilus,1,51.0
+LOLTMNT01_485200,top,Gnar,Rumble,0,521.0
+LOLTMNT01_485200,jng,Jarvan IV,Xin Zhao,0,389.0
+LOLTMNT01_485200,mid,Syndra,Orianna,0,140.0
+LOLTMNT01_485200,bot,Kai'Sa,Tristana,0,620.0
+LOLTMNT01_485200,sup,Nautilus,Alistar,0,-51.0
+LOLTMNT01_485204,top,K'Sante,Camille,0,-878.0
+LOLTMNT01_485204,jng,Pantheon,Jayce,0,-1360.0
+LOLTMNT01_485204,mid,Aurora,Ahri,0,1204.0
+LOLTMNT01_485204,bot,Ashe,Lucian,0,252.0
+LOLTMNT01_485204,sup,Seraphine,Milio,0,447.0
+LOLTMNT01_485204,top,Camille,K'Sante,1,878.0
+LOLTMNT01_485204,jng,Jayce,Pantheon,1,1360.0
+LOLTMNT01_485204,mid,Ahri,Aurora,1,-1204.0
+LOLTMNT01_485204,bot,Lucian,Ashe,1,-252.0
+LOLTMNT01_485204,sup,Milio,Seraphine,1,-447.0
+LOLTMNT01_485206,top,Zaahen,Renekton,0,-865.0
+LOLTMNT01_485206,jng,Cho'Gath,Naafiri,0,-1094.0
+LOLTMNT01_485206,mid,Azir,Ryze,0,103.0
+LOLTMNT01_485206,bot,Ezreal,Caitlyn,0,-2106.0
+LOLTMNT01_485206,sup,Karma,Bard,0,376.0
+LOLTMNT01_485206,top,Renekton,Zaahen,1,865.0
+LOLTMNT01_485206,jng,Naafiri,Cho'Gath,1,1094.0
+LOLTMNT01_485206,mid,Ryze,Azir,1,-103.0
+LOLTMNT01_485206,bot,Caitlyn,Ezreal,1,2106.0
+LOLTMNT01_485206,sup,Bard,Karma,1,-376.0
+LOLTMNT02_487405,top,Olaf,K'Sante,1,-545.0
+LOLTMNT02_487405,jng,Lee Sin,Jarvan IV,1,65.0
+LOLTMNT02_487405,mid,Syndra,Locke,1,42.0
+LOLTMNT02_487405,bot,Corki,Kalista,1,-164.0
+LOLTMNT02_487405,sup,Nami,Renata Glasc,1,-314.0
+LOLTMNT02_487405,top,K'Sante,Olaf,0,545.0
+LOLTMNT02_487405,jng,Jarvan IV,Lee Sin,0,-65.0
+LOLTMNT02_487405,mid,Locke,Syndra,0,-42.0
+LOLTMNT02_487405,bot,Kalista,Corki,0,164.0
+LOLTMNT02_487405,sup,Renata Glasc,Nami,0,314.0
+LOLTMNT02_487406,top,Vayne,Gnar,0,-570.0
+LOLTMNT02_487406,jng,Cho'Gath,Naafiri,0,-1271.0
+LOLTMNT02_487406,mid,Orianna,Cassiopeia,0,-785.0
+LOLTMNT02_487406,bot,Ezreal,Ziggs,0,382.0
+LOLTMNT02_487406,sup,Karma,Camille,0,340.0
+LOLTMNT02_487406,top,Gnar,Vayne,1,570.0
+LOLTMNT02_487406,jng,Naafiri,Cho'Gath,1,1271.0
+LOLTMNT02_487406,mid,Cassiopeia,Orianna,1,785.0
+LOLTMNT02_487406,bot,Ziggs,Ezreal,1,-382.0
+LOLTMNT02_487406,sup,Camille,Karma,1,-340.0
+LOLTMNT02_487408,top,Ambessa,Jax,0,100.0
+LOLTMNT02_487408,jng,Wukong,Vi,0,-132.0
+LOLTMNT02_487408,mid,Annie,Viktor,0,-129.0
+LOLTMNT02_487408,bot,Jhin,Taliyah,0,519.0
+LOLTMNT02_487408,sup,Rakan,Alistar,0,180.0
+LOLTMNT02_487408,top,Jax,Ambessa,1,-100.0
+LOLTMNT02_487408,jng,Vi,Wukong,1,132.0
+LOLTMNT02_487408,mid,Viktor,Annie,1,129.0
+LOLTMNT02_487408,bot,Taliyah,Jhin,1,-519.0
+LOLTMNT02_487408,sup,Alistar,Rakan,1,-180.0
+LOLTMNT02_488489,top,Gwen,Aurora,1,265.0
+LOLTMNT02_488489,jng,Nocturne,Pantheon,1,-18.0
+LOLTMNT02_488489,mid,Twisted Fate,Akali,1,1209.0
+LOLTMNT02_488489,bot,Yunara,Xayah,1,-2064.0
+LOLTMNT02_488489,sup,Neeko,Lulu,1,187.0
+LOLTMNT02_488489,top,Aurora,Gwen,0,-265.0
+LOLTMNT02_488489,jng,Pantheon,Nocturne,0,18.0
+LOLTMNT02_488489,mid,Akali,Twisted Fate,0,-1209.0
+LOLTMNT02_488489,bot,Xayah,Yunara,0,2064.0
+LOLTMNT02_488489,sup,Lulu,Neeko,0,-187.0

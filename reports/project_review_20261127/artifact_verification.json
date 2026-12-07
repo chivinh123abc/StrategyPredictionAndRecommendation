@@ -1,0 +1,61 @@
+{
+  "canonical_counts": {
+    "rank_games": 1009,
+    "pro_games": 3000,
+    "pro_team_rows": 6000,
+    "player_rows": 30000
+  },
+  "draft": {
+    "manifest_and_metrics": "PASS",
+    "test_rows": 600,
+    "test_games": 600,
+    "metrics": {
+      "accuracy": 0.5516666666666666,
+      "roc_auc": 0.5628228167135705,
+      "log_loss": 0.6834454662112036,
+      "brier": 0.24517306465336788
+    }
+  },
+  "snowball": {
+    "manifest_and_metrics": "PASS",
+    "test_rows": 1374,
+    "test_games": 687,
+    "metrics": {
+      "accuracy": 0.6717612809315866,
+      "roc_auc": 0.7413188154306745,
+      "log_loss": 0.6003799700296283,
+      "brier": 0.20663597664525807
+    }
+  },
+  "sql_queries": {
+    "1": {
+      "status": "PASS",
+      "rows": 495
+    },
+    "2": {
+      "status": "PASS",
+      "rows": 122
+    },
+    "3": {
+      "status": "PASS",
+      "rows": 20
+    },
+    "4": {
+      "status": "PASS",
+      "rows": 15
+    },
+    "5": {
+      "status": "PASS",
+      "rows": 10
+    }
+  },
+  "sql5_totals": {
+    "1. Đấu Giải (Oracle Esports)": 4862,
+    "2. Solo Rank (Riot API)": 1009
+  },
+  "player_timeline_missing": [
+    30000,
+    24370
+  ],
+  "q4_groups_below_15_measured": 53
+}

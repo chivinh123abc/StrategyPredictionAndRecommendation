@@ -6,7 +6,6 @@ All methods share the same recent, legal candidate pool.
 import json
 from itertools import permutations
 from pathlib import Path
-import re
 import sys
 import argparse
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))

@@ -1,3 +1,196 @@
+07/12/2026 · Chỉnh độ tương phản và đường viền nút menu trên màn hình nhỏ, thêm khoảng cách giữa các mục. Thay đổi trình bày, không phát sinh phương pháp hay chức năng mới.
+
+07/12/2026 · Hai bài kiểm thử SQL trong `test_report_readiness.py` đóng kết nối SQLite trong bộ nhớ ngay khi dùng xong. Đây là sửa quản lý tài nguyên kiểm thử, không đổi kiến thức, phương pháp hay chức năng của dự án.
+
+## 04/12/2026 · Điều hướng web
+
+06/12/2026 · Bản chính hiển thị lý do cụ thể dưới tên tướng gợi ý cấm bằng dữ liệu giải thích sẵn có. Chỉ thay nhãn trình bày trong `web/src/App.tsx`; không phát sinh phương pháp hay chức năng xếp hạng mới.
+
+Auto Draft · Tối ưu kỹ thuật (NV) tại `src/api/app.py::recommend`. Lưu kết quả top 5 của một trạng thái theo advisor, cấu hình, toàn bộ draft và vai trò lọc. API vẫn xác thực phiên trước khi chốt lượt. Ba lần đối chứng trên ván hai trong `tests/fixtures/ban_pair_session.json` cho kết quả trả về giống nhau từng lượt; số lần chấm giảm 40 xuống 20, thời gian xử lý trung vị 20 thao tác sau màn hình đầu giảm 2,73 xuống 2,05 giây. Phép đo cục bộ, không bao gồm độ trễ mạng/giao diện hay đo độ chính xác chiến thuật. Hồi quy ở `tests/test_ui_api.py`.
+
+Trang Đội tuyển tích hợp ba CSV Oracle’s Elixir 2014–2016 qua `team_archive` trong `src/api/explorer.py` và API `/api/teams/directory`. Vận dụng làm sạch và tổng hợp thống kê: kiểm tra hai phía và một đội thắng, loại ID trùng kho, ghép tuyển thủ theo ván/phía/đội/kết quả, loại vị trí mâu thuẫn. Tướng đã chơi được đếm từ dòng tuyển thủ. Đã đối chiếu tổng ván, tổng thắng và top 5 tướng từng đội với CSV từng năm: 918, 1.815, 4.214 ván. Cùng 3.000 ván trong SQLite, phạm vi danh mục đội là 9.947 ván, các năm 2014–2016 và 2025–2026. Trang Tướng và thuật toán draft vẫn sử dụng kho riêng. Dữ liệu không xác lập thứ tự pick từ đội hình cuối.
+
+Danh sách đội tuyển căn logo, tên, giải và thành tích theo các hàng chung bằng CSS Grid. Kiểm thử bố cục trong `web/e2e/portal.spec.ts` đạt ở 390 và 1440 px. Thay đổi trình bày, không phát sinh kiến thức, phương pháp hay chức năng mới.
+
+Danh mục và hồ sơ đội dùng logo PandaScore lưu cục bộ cho 76/76 tên đội. `src/01_data_pipeline/sync_team_logos.py` ghép tên với danh mục LoL của PandaScore, ghi ảnh vào `web/public/team-logos` và bảng tra vào `web/src/team-logos.json`. Thay đổi nhận diện giao diện (NV); ảnh đại diện cho logo tại lần đồng bộ, không phân theo năm đấu và không ảnh hưởng thống kê.
+
+Hồ sơ đội bổ sung tuyển thủ đã thi đấu từ bảng tuyển thủ sạch. API `/api/teams/{team}/players` lọc ID ván theo năm, giải và nhóm theo tên tuyển thủ, vị trí để đếm ván, ván thắng và ba tướng thường chọn. `TeamPlayers` hiển thị số liệu lịch sử theo bộ lọc. Đã đối chiếu 76 đội: tổng lượt tuyển thủ và tổng lượt thắng của tuyển thủ đều bằng năm lần số tương ứng của đội. Đây là ứng dụng thống kê mô tả, không xác nhận đội hình đăng ký hiện hành.
+
+05/12/2026 · Trang Đội tuyển dùng thống kê mô tả theo năm và giải. `src/api/app.py` lọc ván trước khi `club_records` đếm lượt chọn, kết quả và lấy năm ván gần nhất. `web/src/Portal.tsx` hiển thị thẻ đội, tỷ lệ thắng và hồ sơ theo cùng bộ lọc. Kết quả API toàn kho gồm 76 tên đội, 6.000 lượt đội thi đấu và 3.000 lượt thắng trong 3.000 ván. Tỷ lệ tính theo ván, chỉ đại diện cho kho đang xét.
+
+05/12/2026 · Danh mục và hồ sơ Tướng kết hợp khu vực thi đấu, năm và patch. `src/api/app.py` lọc kho ván qua `region_leagues` trước khi tổng hợp lượt chọn/cấm/thắng và lịch sử. `web/src/Portal.tsx` dùng kết quả cho thẻ, bảng theo patch, đội và ván gần nhất. Đối chiếu toàn kho: LCK 812, LPL 1.092, LCP 474, quốc tế 622 (Worlds, MSI, EWC). Đây là phân nhóm mô tả theo giải tổ chức, không phân theo quốc tịch đội.
+
+05/12/2026 · Danh mục Tướng trong `web/src/Portal.tsx` hiển thị số ván cho từng năm/patch từ `/api/site` và số tướng theo vị trí danh mục khớp tên tìm kiếm. Có thể xếp theo tỷ lệ thắng quan sát; tướng thiếu mẫu đứng cuối. Thay đổi trình bày và sắp xếp thống kê hiện có (NV), không thêm phương pháp ước lượng.
+
+05/12/2026 · Hồ sơ tướng dùng `/api/champions/{name}/history` và `ChampionEvidence` để hiển thị tối đa năm đội chọn nhiều nhất và năm ván được chọn gần nhất theo năm/patch. Thống kê mô tả trên kho đấu giải: đếm theo đội, tỷ lệ thắng bằng số ván thắng chia số lần đội chọn tướng. Lượt cấm không tạo quan sát kết quả cho tướng.
+
+05/12/2026 · Danh mục và hồ sơ Tướng có chung bộ lọc năm–patch. `src/api/app.py` tổng hợp lượt chọn/cấm/thắng theo patch từ kho 3.000 ván, `web/src/Portal.tsx` hiển thị ba chỉ số trên thẻ và bảng theo patch trong hồ sơ. Đã đối chiếu tổng qua các patch với từng năm cho 173 tướng. Đây là vận dụng thống kê mô tả hiện có; tỷ lệ thắng lấy mẫu số là số ván tướng được chọn trong kỳ, gộp các vai trò.
+
+05/12/2026 · Đã bổ sung bộ lọc năm cho trang Tướng và tỷ lệ thắng trên thẻ danh mục, trang chủ. Đối chiếu tổng chọn/cấm/thắng của 173 tướng theo năm khớp toàn kho.
+
+Khám phá đấu giải đã bỏ ghi chú nguồn, cách đếm và hướng dẫn mở ván khỏi giao diện. Thay đổi trình bày; phần truy vết nguồn và phương pháp trong sổ kiến thức vẫn áp dụng.
+
+Trang Khám phá đấu giải tập trung vào đội hình theo vai trò, kết quả và tần suất chọn. `web/src/Explorer.tsx` ẩn lượt cấm và thứ tự draft; pick có tên nhưng thiếu vai trò được ghi “Chưa rõ vị trí”. Đây là thay đổi trình bày. Đã kiểm tra hai ván HLL và AL, mỗi ván hiển thị mười tướng.
+
+05/12/2026 · Mục nguồn ở Khám phá đấu giải phân rã mẫu số theo tệp sau lọc, mỗi gameid thuộc đúng một nguồn. Đã kiểm tra API và trình duyệt ở cổng 8000: CSV 2025 có 10.041 gameid, CSV 2026 có 9.951, giao hai tập rỗng. Ở HLL, ván LOLTMNT01_490357 có đủ đội hình nhưng thiếu lượt cấm và thứ tự chọn; ở AL, LOLTMNT05_237029 có đủ cả ba phần. Đây là mô tả độ phủ của kho cục bộ, không phải số ván huấn luyện Draft.
+
+05/12/2026 · Khám phá đấu giải ghép tướng từ hàng tuyển thủ Oracle’s Elixir theo ID ván, phía, đội và vị trí; bỏ vị trí có nhiều quan sát mâu thuẫn. Dùng đối chiếu nhóm và đếm tần số đã có của dự án trong `src/api/explorer.py`. Cả 19.992 ván có đủ 10 tướng theo vị trí; 216 lượt đội–ván thiếu toàn bộ thứ tự chọn nhưng có đủ đội hình. `web/src/Explorer.tsx` trình bày đội hình, thứ tự chọn và lượt cấm riêng. Tần số chọn tính một lần mỗi tướng mỗi ván trên hợp các quan sát, lượt cấm chỉ tính khi ghi nhận. Nguồn thiếu toàn bộ lượt cấm ở 198 lượt đội–ván. Đã kiểm tra Team Phantasma – Alpha Impact trên trình duyệt ở 375 và 1280 px.
+
+05/12/2026 · Biểu tượng tải lịch căn giữa phần vùng trống đang nhìn thấy và thu nhỏ theo chiều cao khả dụng. Đây là thay đổi bố cục, không ảnh hưởng kiến thức hoặc dữ liệu.
+
+05/12/2026 · Vòng xoay lịch nằm trong vùng trống ở mép đang tải. Kiểm thử vị trí ở cả hai mép; thay đổi chỉ ảnh hưởng trình bày.
+
+05/12/2026 · Tăng kích thước biểu tượng tải và căn giữa khung lịch; đây là thay đổi trình bày, không ảnh hưởng kiến thức hay dữ liệu.
+
+05/12/2026 · Lịch đấu hiển thị vòng xoay khi tải thêm trang; thay đổi trình bày này giữ nguyên phương pháp và dữ liệu trong sổ kiến thức.
+
+05/12/2026 · Dòng thời gian căn giữa trận có giờ gần hiện tại nhất trong ngày hôm nay (UTC+7); nếu ngày trống, xét cả trận trước và sau trong lịch đang tải. Đã bỏ hai dòng thời điểm cập nhật và số loạt đã tải khỏi giao diện. Kiểm thử vị trí cuộn trong `web/e2e/schedule.spec.ts` đạt.
+
+05/12/2026 · Căn ô tích và tên giải trên cùng hàng trong menu lọc lịch đấu. Đây là sửa bố cục CSS; phương pháp và dữ liệu trong sổ kiến thức giữ nguyên.
+
+05/12/2026 · Tra cứu lịch sử mở rộng qua `src/api/explorer.py`: đọc tệp Oracle’s Elixir theo khối, chọn hàng cấp đội, xác nhận hai phía và một đội thắng, ghép theo gameid với dữ liệu SQLite. Đối chiếu toàn bộ (gameid, giải, mùa) của hai CSV khớp 19.992 ván, 56 nhãn giải, 104 nhóm giải–mùa. API explore hỗ trợ lọc đội trước khi phân trang; tập phân tích Draft dùng luồng cũ. Trang Lịch thi đấu mở các ván có trạng thái finished trong trường games của từng loạt PandaScore theo ID và liên kết sang kho Oracle. Đối chiếu mùa 2025: PandaScore có 555 ván LCK, 817 LPL, 292 LCP; Oracle theo nhãn giải/mùa có 555, 805, 273. Các chênh lệch tổng chưa xác định từng ván thiếu; phạm vi giải, năm và cách ghi nhận có thể khác. Năm kiểm thử giao diện lịch đấu đạt.
+
+05/12/2026 · Lịch đấu tra giải theo danh mục PandaScore, gửi ID giải và khoảng năm theo giờ Việt Nam trước khi phân trang. Triển khai trong `src/api/schedule.py` và `web/src/Schedule.tsx`. Backend đã xác nhận Worlds 2025 có 41 ID riêng biệt (25 + 16), gồm 1 Play-In, 33 Swiss (nguồn ghi Group Stage) và 7 Playoffs. Số liệu là loạt trận. Phạm vi phụ thuộc lịch PandaScore và năm dương lịch đã chọn. [Thể thức Riot](https://lolesports.com/en-US/season/113470241010388072/handbook/113470241010912366).
+
+05/12/2026 · Lịch PandaScore phân trang theo giờ lên lịch và ID vì một số trận đã đấu thiếu giờ bắt đầu thực tế. Giao diện hiển thị số loạt trận đã tải và tổng theo X-Total khi nguồn cung cấp. Đối chiếu API: hai trang đầu đã đấu có 50 ID riêng biệt trong tổng 47.606; hai trang sắp đấu có đủ 48/48 ID. Đây là phạm vi của nguồn tại lần kiểm tra. Bộ lọc giải phía trình duyệt vẫn chỉ xét các trang đã tải. Minh chứng triển khai: `src/api/schedule.py`, `src/01_data_pipeline/schedule_data_contract.py`, `web/src/Schedule.tsx`.
+
+05/12/2026 · Lịch đấu tải trước một trang theo hướng cuộn khi còn tối đa ba chiều cao khung lịch, rồi dùng lại yêu cầu khi gần mép. Backend cho phép ba nhóm lịch đọc PandaScore đồng thời. Bốn kiểm thử trong `web/e2e/schedule.spec.ts` đạt với nguồn mô phỏng. Tốc độ mạng thực tế tùy PandaScore. Đây là cải tiến giao diện và truy xuất dữ liệu.
+
+05/12/2026 · Lịch đấu tự lấy trang kế tiếp theo hướng cuộn, kể cả khi người dùng tiếp tục cuộn ở mép của danh sách ngắn. Đây là hành vi giao diện trong `web/src/Schedule.tsx`, phụ thuộc nguồn còn trang dữ liệu. Ba kiểm thử trong `web/e2e/schedule.spec.ts` đã đạt, gồm cả giữ vị trí khi chèn trận cũ.
+
+Đã gỡ liên kết ngoài khỏi tiêu đề trang Lịch thi đấu. Đây là chỉnh sửa giao diện, không ảnh hưởng phương pháp xử lý dữ liệu trong sổ kiến thức.
+
+Dòng thời gian lịch đấu mở tại ngày hiện tại theo UTC+7. API PandaScore được phân trang theo nguồn và số trang trong `src/api/schedule.py`; `web/src/Schedule.tsx` ghép theo ID, xếp theo ngày và giữ vị trí khi chèn trận cũ. Bộ lọc giải áp dụng trên các trang đã tải. Đã xác nhận hai trang lịch sử có 100 ID khác nhau; kiểm thử cuộn hai chiều và quay về hôm nay tại `web/e2e/schedule.spec.ts`. Đây là xử lý và hiển thị lịch, phụ thuộc phạm vi dữ liệu PandaScore cung cấp.
+
+Lịch thi đấu đã bổ sung ba nhóm trận, logo đội và tỷ số loạt trận từ PandaScore. Backend ghép điểm theo ID đội và lưu đệm riêng từng nhóm.
+
+Tám trang dùng liên kết hash và đánh dấu trang hiện hành. Menu thu gọn trên màn hình hẹp hỗ trợ bàn phím. Thẻ lối tắt và danh mục có phản hồi khi trỏ hoặc lấy tiêu điểm.
+
+## Đánh giá toàn bộ tướng · 29/11/2026
+
+Đã rà định danh, vai trò, thẻ đội hình, phân cụm và gate nghiệm thu. Phân tích 173 tướng, 29.995 lượt ban, replay 22.170 lượt. Luật áp dụng chung ở AGENTS/AI_RULES. [Minh chứng và giới hạn](../reports/champion_scope/REPORT.md).
+
+### Auto ban tập trung theo vai trò · 29/11/2026
+
+MR-25/NV · Đã tái hiện T1–Gen.G, so 5.995 chuỗi ban đội-ván và thử hai chính sách trên 522 lượt ban pha đầu. Dùng groupby/count MH-10/11; ngưỡng gán vai trò, giảm điểm lặp và kết hợp hạng khi đã ban hai lần là policy nhóm tự thiết kế. `BanPlanner.recommend` giải thích sự tập trung và phương án khác vị trí; xếp hạng mặc định vẫn V5. 30 test ban đạt. [Cách tái lập, JSON và giới hạn](../reports/ban_role_concentration/REPORT.md).
+
+### Đối tác đường dưới ở lượt chọn đầu · 29/11/2026
+
+MR-23/NV · `pair_reservation.py` và Inspector hiển thị đối tác đủ mẫu còn mở/đã khóa/ngoài danh sách cho cả hai vai trò. MH-10/11 dùng thống kê theo vai trò và cùng đội. Phép giảm điểm theo phần lịch sử cặp bị khóa là policy nhóm tự thiết kế, chỉ thử ngoại tuyến. [Đối chứng T1 và Worlds, mã tái lập, kết quả và giới hạn](../reports/pick_partner_availability/REPORT.md). 10 test giữ cặp và build TypeScript/Vite đã đạt.
+
+## Đối chiếu môn học và tài liệu bảo vệ ngày 29/11/2026
+
+Hoàn tất đối chiếu sáu chương, khóa ván CSV/SQLite và số mẫu sạch. [Bản trình bày](../docs/TRINH_BAY_DO_AN_TU_DU_LIEU_DEN_GOI_Y.md) và bản Word cùng tên ghi nguồn thu, tập phân tích, đối chứng và phân vai. Thay đổi tài liệu, không huấn luyện lại.
+
+## Thử nghiệm cải thiện độ chính xác ngày 29/11/2026
+
+Thêm ba script replay, dữ liệu hạng từng lượt, chỉ số theo tướng và [báo cáo](../reports/draft_accuracy_20261129/REPORT.md). Phạm vi thay đổi là evaluator và tài liệu.
+
+## Xem xét trộn Pro–Rank — 2026-11-29
+
+Thêm reports/pro_rank_mixing_review_20261129/{audit.py,audit.json,REPORT.md}. AuditreadonlyvàhashPASS:Pro3000latest14/11UTC(15/11VN)patch16.20;Rankruntime2029played23–25/11toàn16.23;0gametrướcProlatest,0đồngpatch/time. Phânbiệtbenchmarkcũ83/261gamesvớisnapshot2029;khôngchạylạithửchuyểnmiềnvôhiệuvìdữliệutươnglai. ĐềxuấtRankchỉbổsungmatchup,khôngpoolcounts/WR hoặcchọnweighttheocảmtính; giữPrometa/ban/roster/co-pick. Chưaápdụngcôngthứcmới/chưacóprospectiveoutput. MR-22/AI đồngbộ; khôngproduct/DB/model/retrain/restartAPI/commit/push/Word.
+
+## Cải thiện chung draft — 2026-11-28 (hoàn tất đợt evidence/metrics/đối chứng)
+
+Đã tích hợp ban_history.py/draft_quality.py, APIfields ban_pool_evidence/ban_history và UI hai mục thu gọn. Pool evidence độc lập pick theo patch/pha, loại unavailable/protected, không gánrole/WR giả. Missingtrace trả outside_contextual_pool=null thayKeyError; lầnfulltestfail thật giữunittest.log, saufix238testsfinalOK/159,970s trongunittest_after_fix.log,2targetedAPIrealexit0,14EdgePASS/2,8phút, TS/VitebuildPASS. PowerShell stderr-formatting khiếnwrapperexit1 dù unittestOK, validation.jsonghi rõ. Replay108query/12series/LCK-LPL-WLDS/6patch/47champ,12skiproleunknown; predeclared RR-unionmicroR5=44,44%vs37,96%,macro35,44%vs31,89%,coverage88,89%vs82,41%,series7/4/1. Gatepha2macrofail35,12%vs35,71%; không áp dụngranking/retune/chuyểnscopehồitố. Checktemporal/legal/tier/micro/macro/MRR/hashPASS,8coremodulehashcũ và30pickstatesgiữnguyên. Protocol/selection/results/queries/checks/REPORT/validation/pick/live/logs đãcó. API8000 mớiđãxácminh98patchgames/50poolcandidates,8367testdừng. ĐồngbộMR-25/ADR-051/AI/guide; khôngDB/model/retrain/commit/push/Word. Chỉbổsung evidencevà nghiệmthu chung, không nhận mọi champ tăng hoặc tối ưu chiến thuật.
+
+## Hybrid ban pha1 — 2026-11-28 (hoàn tất, không áp dụng)
+
+Theo user làm rõ mục tiêu mọi champ/toàn dự án: thêm diagnose_champions.py, champion_diagnostics.json/csv và GENERAL_DIAGNOSIS.md. Phân tích hậu nghiệm toàn bộ target, không tune: confirmation42tướng14tốt/21bằng/7kém,23tướngn<5; developmentmacro34,53%→23,40% dùmicro tăng. Minh chứng cần cả micro/macro, nhiều mốc và nhóm dữ liệu; Akali chỉ case hồi quy. Định hướng poolban/phase-context/cặp/APbot/pick/pha2/UI là dự kiến, chưa có replay mới; giữ productv5/DB/models. MR-25 cập nhật.
+
+Thêm protocol/policy/collect/evaluate_hybrid/check/make_report tại `reports/ban_hybrid_trial_20261128`; lần replay cũ ngắt trước output cuối, chạy lại với collect.log hoàn tất522query và ba baseline khớp bản cũ. Grid12cấu hình chọn development174lượt, persistselection trướcconfirmation348. Chọn a=1,b=0,25,mởpool: developmentR5=43,68%, confirmationR1/R3/R5=20,40%/49,43%/61,49%, MRR5=0,357854. V5R5=47,99%, baselinepha1=63,22%; hybrid214hits vs167/220. Akali5/9(v5 3/9), ban1/2/3R5=62,93%/66,38%/55,17%, đều hơnv5; so baselinepha1 pairedseries9win2tie11loss. FAIL2gateđãchốt: không hơn baseline tốt nhất2đpt, winseries<thua; không áp dụng hoặcretune. Check độc lập metrics/temporal/legal/hash và purepolicyties/missing/expansion/tier PASS. Report/output và sổMR-25 đồng bộ; source sản phẩm/DB/model không đổi, không restartAPI/retrain/commit/push/Word. Phép thử retrieval hồi cứu không chứng minh tối ưu/tăng thắng; không chạy fulltest/build sản phẩm khi không tích hợp prototype.
+
+## Đối chứng ban pha1 — 2026-11-28 (hoàn tất)
+
+Evaluator ngoài sản phẩm với protocol chốt trước metrics, Worlds2026patch16.20,3methodv5/counttổng/countpha1 cùngpool/tier; history finished trướcseries,43series/87ván/522query,3serieswarmup loại. Test348query:Recall@5=47,99%/59,77%/63,22%,phasegain15,23đpt/53hits,pairedseries16win4tie2loss. ValidationphaseR5=37,36% thấp hơnv5=37,93%;9Akali test phase1=1/9top5,v5=3/9,total=6/9. Chưa thayv5bằngcountđơnđộc hoặcfitweighttrêntestđãxem. check.py độc lập kiểm tra thời gian/pool/rank/Recall/MRR/coverage/hash PASS, output/report/ledger đầyđủ. Không đổi sản phẩm/DB/model/API/retrain/commit/push/Word. Đo retrievalretrospective, khôngoptimalban/win-uplift; nguồn/grouping chưaVODverified.
+
+## Audit ban-slot Worlds — 2026-11-28
+
+Read-only query: Worlds2026patch16.20 có35ban/98ván, slots8/5/3/8/11, phađầu16/phasa19; Worlds2025chỉ5ban/96. Gen.G tựban3toànpha2, đối thủ chốngGen.G4lần gồm3pha1; không dùng nhầm hướng. ToànWorlds206ván/46occurrences, raw/clean `(gameid,team,slot)` khớp, DBhash không đổi. Report/JSON/CSV/query ở reports/akali_worlds_ban_slots_20261128; MR-25 bổ sung. Lượt5export làban3blue; v5chưa có ban-slot/phase historical signal. Không sửa scoring/config/product/DB/model, không retrain/restartAPI/commit/push; chỉ bổ sung bằng chứng và giới hạn, Word không xuất lại.
+
+## Audit Akali ban priority — 2026-11-28
+
+Theo câu hỏi user, read-only audit đúng snapshot ALL của export: Akali ban52/128=40,625%, patch16.20 35/98=35,714%, last20 11/20=55%; không gần0 trong kho này. Raw SQLite và cleaned caseIDs khớp. Slot/mastery/content tạo ròng0,118499điểm UI từ loss địch0,509522−selfcost0,391023; meta/historical chung triệt tiêu trong riêng trạng thái. Query/arithmetic/hash PASS; report/JSON/CSV/script ở reports/akali_ban_audit_20261128. MR-25 bổ sung minh chứng và giới hạn source đến14/11, không nhận optimalban/live meta. Không phát sinh thay đổi phương pháp/chức năng/score sản phẩm; không retrain/restartAPI/commit/push, không xuất lại Word.
+
+## Sửa v4 theo export thực tế — 2026-11-28 (đã kiểm chứng)
+
+V4 chỉ loại pair bonus, base vẫn chứa history cặp. Tái hiện đúngexport ván2turn5/10locks: Ashe top1,21bot/20Seraphine/1Braum,0mẫu với partner pool hợp lệ. V5 thêm tier evidence theo min_games/dependency60% có sẵn, chỉ hạ khi mọi role đóng góp thiếu mẫu (role flex cần đủ mẫu/loss riêng để cứu). Rawscore/base/breakdown giữ nguyên; auto review-only API/CLI chặn dù test pick, manual cho phép. Turn5top1Akali/Ashe55. VERIFIED:232unittest PASS (158,503giây),7targeted gate PASS,15Edge PASS, build PASS;30baseline pick/hash DB/model không đổi. Input/source/before/after/log tại reports/ban_repro_20261128; MR-25/ADR-050/AI/guide đồng bộ. API8000 cũ khớp snapshotuser/v4; Windows chặn dừng trong sandbox, quyền dừng được chấp nhận rồi restart v5 PID32444 và live_after top1Akali; test8367 dừng. Lịch sử không tự viết lại. Không đổi pick/legacy/DB/model/retrain/commit/push.
+
+## Contextual ban v4 — 2026-11-27 (đã kiểm chứng)
+
+Theo yêu cầu user, thay v3 giảm nền bằng base utility + joint bot/sup option utility. Cặp đủ mẫu/association dương hai chiều, min lift/min nền, top-k cố định tính một lần cấp đội; tách net breakdown và self-cost. Không cộng future pair khi đã có ally bot/sup. Source/output v3 giữ trước sửa; phát hiện cache thiếu first_side, thêm key và regression. So sánh chính thức replay frozen v3/planner mới từng trạng thái tránh cache bias, không ghi đè before.json:32trạng thái/21tập top5 đổi. VERIFIED:222unittest toàn bộ PASS (181,316giây),9targeted pair/cache PASS (1test mới, tổng223riêng biệt),14Edge PASS, build PASS;30baseline pick không đổi ranking/score, hash DB/snapshot/hai model giữ nguyên. MR-25 v4/ADR-049/AI/guide/report đồng bộ, trace CLI có pair_pool_impact, server8367 dừng. Không sửa pick/legacy/Rank/DB/model/retrain/commit/push. Chưa chứng minh tăng thắng; Word giữ mốc trước.
+
+## Tra bằng chứng ban cả Ashe và Seraphine — 2026-11-27
+
+Đã chạy query.py trên3.000ván Pro (10/05/2025–14/11/2026):262ván ban Ashe,171ván ban Seraphine,4ván ban cả hai (1cùng đội/3khác đội). Case cùng đội Team WE–Weibo 07/05/2026 có Ashe ban1 và Seraphine ban5; không có cùng đội ban cả hai ở phase1. Raw/clean IDs và hash DB khớp; report/JSON/CSV tại reports/ashe_seraphine_double_ban_20261127. Bổ sung bằng chứng MR-25, không thay phương pháp/chức năng/score, không retrain hoặc commit/push. Chưa đo tác động mất lợi thế; không lấy kết quả trận làm bằng chứng nhân quả.
+
+
+## Ban contextual theo cặp còn khả dụng — 2026-11-27 (đã kiểm chứng hành vi)
+
+- Thêm `ban_pair_availability.py`, dùng role counts/pair counts/effective lift và min_games hiện có; không luật riêng theo tên tướng, không thêm model hoặc trọng số fit từ ví dụ.
+- Trong pool ban, factor = 1 − tổng n_pair/n_role × (1 − 1/effective_lift) của đối tác mất khả dụng (n đạt ngưỡng, lift>1). Đây là phân bổ heuristic do nhóm thiết kế, không phải phần sức mạnh đo được. Khi counterpart đã chọn, giữ composition hiện có để tránh tính hai lần.
+- Tính lại pool hai đội sau từng giả định ban, gồm mất đối tác ở role khác; giữ ngưỡng supported/sparse trước giả định, capacity cố định và chi phí tự cấm. Version v3 cập nhật identity; pick/legacy không đổi. Baseline 8 trạng thái tại reports/ban_pair_availability_20261127; VERIFIED: 221 unittest và 13 Edge workflows sau sửa fixture top5/targeted retry; build PASS, 30 baseline pick giữ nguyên ranking/score, hash DB/model không đổi. Log lần đầu và retry giữ riêng; report/checks tại reports/ban_pair_availability_20261127. Sổ MR-25/ADR-048/AI/guide đã đồng bộ; server8367 đã dừng.
+
+
+## Rà AP bot và cơ hội chọn đầu draft — 2026-11-27 (đã kiểm chứng)
+
+- Đổi nhãn role bot thành Đường dưới ở UI/CLI; thêm chọn role tay để AP bot không bị auto đẩy mid khi mid còn trống. Auto inference hiện có giữ nguyên, explicit role đã được API hỗ trợ.
+- Thêm draft_opportunities.py và opening_context với lịch pick liên tiếp, presence/cặp còn mở từ lịch sử. Đây là giải thích, không đổi raw score/pair tier hay gán Tier1 cho tướng cụ thể. API identity thêm context version.
+- Lưu trước sửa 30 trạng thái/6 ván trong reports/ap_bot_priority_20261127/before.json. VERIFIED: ranking/score trước/sau trùng khớp, 213 unittest PASS (170,644 giây), TS/Vite build PASS; 12/12 kịch bản Edge PASS (3 AP bot/context, 5 Pro, 4 Rank). DB/model hash giữ nguyên. Cập nhật ADR-047, architecture, guide và sổ NV-26; [report](../reports/ap_bot_priority_20261127/REPORT.md). Không đổi DB/model/thu thêm dữ liệu/retrain/commit/push.
+
+## Thêm UI Rank — 2026-11-27 (đã kiểm chứng)
+
+- Thêm `rank_workspace.py`, API catalog/matchups và `RankWorkspace.tsx`; chuyển mode trên App, giữ phiên draft qua localStorage. Đọc snapshot riêng, không gộp Pro hoặc gọi Riot.
+- Tái sử dụng aggregate/Wilson/resource CI; tổng quan role gộp đối thủ từ observations gốc, kèo cụ thể giữ hướng; sắp giảm dần theo games/winrate/GD15. GD15 chỉ xếp khi số đo đạt ngưỡng người dùng. Evidence threshold 5 vẫn riêng với display threshold, nên hiện n=1 không nhận đủ mẫu.
+- Config Rank chuyển từ planned sang descriptive_matchup_workspace; full draft optimizer vẫn chưa có. Nguồn 2.029 trận, không tạo score mới hoặc thay Pro.
+- VERIFIED: 205 unittest PASS (181,661 giây), TS/Vite build PASS. Edge xác minh 9 kịch bản (5 Pro, 4 Rank): lượt đầu 8 pass/1 fail vì test giả định sai tổng trận tướng là n kèo; sửa test chọn cặp thật n<5 và chạy lại mobile PASS. Ảnh desktop/mobile, export và log lưu riêng ở reports/ui_rank_20261127/. DB canonical, snapshot và hai model không đổi hash.
+- Cập nhật guide, AI/architecture/database/ADR-046, sổ NV-25, mục lục báo cáo và phạm vi hiện hành. Không retrain, thu thêm dữ liệu, đổi điểm Pro hoặc commit/push. Không xuất lại Word trong đợt UI này; report/ảnh Rank được giữ riêng.
+
+## Hoàn thiện trên kho Rank hiện có — 2026-11-27 (đã kiểm chứng)
+
+- API dùng chung validated_session trước mọi tính toán; identity bao gồm nội dung Rank/catalog, runtime đọc DB snapshot riêng. Thêm freeze_rank_evidence.py dùng SQLite backup + exporter sẵn có, không gọi mạng.
+- Snowball kết luận theo dấu hiệu số, không suy nguyên nhân/tương đương; có trạng thái nhóm rỗng/suy biến/thiếu điều kiện xấp xỉ Z (ngưỡng kỳ vọng 5 là điều kiện làm việc bảo thủ, không ngưỡng tối ưu). SQL4 dùng gold_n>=15 và benchmark theo lượt chơi đo được; SQL5 cùng góc nhìn Blue, đơn vị trận.
+- Snapshot mới: 2.029 trận, 20.290 observations, 8.294 cặp pooled; 940/256/60/2 cặp đạt n>=5/10/20/50. Cặp n>=5 bao phủ 42,91% observations. Public snapshot/manifest và DB private backup riêng; runtime dùng backup. Không gộp cohort này vào 1.009 trận Rank canonical.
+- Kiểm chứng: 196 unittest PASS (187,262 giây), TS/Vite build PASS, 5 Edge workflows PASS. Browser lượt đầu thất bại 1/5 vì parser thời gian vượt 30 giây; đã chuyển sang xử lý cột, giữ nguyên max(qualification, ingestion) và hash normalized Rank `178eb856...`. Provider load 1,672 giây. Hai model/test metrics và DB canonical SHA `20e3d973...` không đổi. Extreme-lead CLI trả `insufficient_samples`, không crash.
+- Xuất lại SQL4/5, hai CSV Snowball, Word 14 hình và Markdown; thêm guide, đồng bộ AI/architecture/database/ADR-045/sổ kiến thức. Artifact ở `reports/current_data_20261127/`. Đọc lại Word, kiểm 39 link PASS. Ảnh browser cuối lưu riêng; ba ảnh lịch sử bị lượt test đầu làm mới đã khôi phục về trạng thái trước phiên. Server test đã dừng. Không retrain, đổi điểm Pro, chạy collector hoặc commit/push.
+
+## Rà soát tính khả thi, lập luận và code — 2026-11-27
+
+- Thêm `reports/project_review_20261127/{REPORT.md,audit_probes.py,probe_results.json,verify_artifacts.py,artifact_verification.json}`. Tái hiện snapshot guard không áp dụng cho explain, kết luận thống kê sai chiều và cohort rỗng; ghi các giới hạn chính sách và truy vết nguồn.
+- Kiểm chứng: 188 unittest PASS/142.667s; web TS/Vite build PASS; hai model khớp dữ liệu và metrics đã lưu; SQL Q1–Q5 PASS. SQL4 có 53 nhóm đủ 15 trận tổng nhưng dưới 15 số đo vàng; SQL5 đếm 4.862 dòng đội Pro và 1.009 trận Rank. Kho Rank hiện có 2.029 trận so với summary 2.023 và mốc lịch sử báo cáo 975.
+- Đồng bộ PROJECT_STATE/TASKS/sổ kiến thức. No-impact về phương pháp/chức năng sản phẩm: chỉ review, script kiểm chứng và tài liệu; không sửa runtime/DB/model/công thức, không retrain hoặc xuất lại Word, không commit/push. Các đề xuất sửa đều CHƯA HIỆN THỰC.
+
+## Tối ưu tiết kiệm request cho Rank Collector — 2026-11-25
+
+- Cập nhật `RiotClient` (`src/01_data_pipeline/ranked_matchups.py`) từ throttle toàn cục sang `per-host` (`self.last_request[host]`) để các cụm routing độc lập (`asia`, `europe`, `americas`, `sea`) không chờ nhau.
+- Cập nhật `src/01_data_pipeline/update_rank_evidence.py`: tự làm mới `bootstrap()` Master+ mỗi 15 phút ngay trong vòng lặp `session()`, `early-exit` trong `qualify()` khi gặp người chơi đầu tiên dưới ngưỡng `MASTER`/lỗi, tách in tiến độ nhẹ (mỗi 5 trận) khỏi `export_tables()` (`--export-interval 300`, `--pause-seconds 10`, `min_interval=1.25s/host`), và cho phép `next_job()` thử tối đa 10 seed liên tiếp trên mỗi khu vực khi gặp seed trống/trùng thay vì dừng `idle` sớm.
+- Bổ sung 2 ca test trong `tests/test_rank_lake.py`; `tests/test_rank*.py` (`72/72`) PASS.
+- **No-impact note (`AI/KNOWLEDGE_RULES.md` §4):** Chỉ tối ưu kỹ thuật thu thập API/cache (giữ nguyên chuẩn lọc 10 người Master+, giữ nguyên `timeline` và schema DB), không đổi phương pháp khoa học, công thức chấm điểm hay model; không retrain, không commit/push.
+
+## Thêm tùy chọn `My Team` cho Web UI & API — 2026-11-25
+
+- Bổ sung `CUSTOM_TEAM = 'My Team'` vào đầu danh sách `teams` của mọi khu vực trong `src/api/app.py` và bảo đảm `rosters[side] = {}` để không áp `mastery` / `content` của tuyển thủ Pro lên đội người dùng.
+- Cập nhật `web/src/App.tsx` (hiển thị `My Team · Đội của tôi`, giữ lựa chọn `My Team` khi đổi khu vực, chú thích slot đội hình) và build lại `web/dist` PASS.
+- Thêm test hồi quy trong `tests/test_ui_api.py` (`20/20` PASS).
+- **No-impact note (`AI/KNOWLEDGE_RULES.md` §4):** Chỉ bổ sung tùy chọn đội trung lập trên UI/API (tận dụng cơ chế `roster={}` sẵn có), không thay đổi phương pháp khoa học, công thức chấm điểm, DB hay model; không retrain, không commit/push.
+
+## Xuất lại Báo cáo Word (.docx) trọng tâm KHDL & số liệu chốt — 2026-11-25
+
+- Cập nhật `scratch/build_final_report_docx.py` và xuất lại `reports/final_report/BAO_CAO_CUOI_KY_PTIT.docx` (`4,727.9 KB`, `116` đoạn, `15` bảng, `13` ảnh nhúng): đồng bộ mốc đóng băng `975` trận Rank (`0` còn số `935`), bổ sung `bot_reservation_v2` (`0.5550` Val / `0.5281` Test, mặc định `ALL`) và bổ sung sâu phần cơ sở lý thuyết Chương 1–6 theo slide bài giảng.
+- **No-impact note (`AI/KNOWLEDGE_RULES.md` §4):** Không phát sinh thay đổi kiến thức/phương pháp/chức năng mới; không sửa code ứng dụng/DB/model, không retrain, không commit/push.
+
+## Đặt khu vực mặc định `ALL` thay vì `WLDS` — 2026-11-25
+
+- Đổi `region` mặc định sang `'ALL'` trong `src/api/app.py` và `web/src/App.tsx`, giữ `'WLDS'` tường minh trong các ca test Worlds của `tests/test_ui_api.py`.
+- Build lại `web/dist` và khởi động lại web server tại `http://127.0.0.1:8000`.
+- **No-impact note (`AI/KNOWLEDGE_RULES.md` §4):** Chỉ đổi giá trị mặc định chọn khu vực trên UI/API, không phát sinh thay đổi kiến thức/phương pháp/chức năng mới; không retrain, không commit/push.
+
+## Nâng cấp MR-24 (`bot_reservation_v2`): mất đối tác & an toàn chia 2 phase — 2026-11-24
+
+- Cập nhật `src/07_recommender/pair_reservation.py` lên `PAIR_SAFETY_VERSION = bot_reservation_v2` (`PAIR_DEPENDENCY_THRESHOLD = 0.60`): gỡ điều kiện chờ địch lộ đủ `bot`+`sup`, thêm trạng thái `partner_pool_wiped` (`priority_tier = 2`), thêm `mismatched_dependent_pair` (`priority_tier = 2`) khi ghép tướng phụ thuộc cặp (`>= 60%`) với đồng đội `bot`/`sup` có `0` trận đi cùng (khắc phục case ván 3 Corki + Seraphine/Rakan), và bảo vệ chia 2 phase (`budget > 0` tại `T11`/`T12`) mà không phạt oan tướng linh hoạt (`dep < 0.60`).
+- Đối chứng 520 trạng thái WLDS (`scratch/check_mismatched_pair.py`): Val Recall@5 `0.5350 → 0.5550` / MRR@5 `0.2903 → 0.3007`, Test Recall@5 `0.5094 → 0.5281` / MRR@5 `0.3144 → 0.3239`.
+- Cập nhật `tests/test_pair_reservation.py`, `tests/test_ui_api.py`, sổ kiến thức mục 29 (MR-24), ADR-044 và khởi chạy lại Web UI local tại `http://127.0.0.1:8000`. Không đổi DB/model, không retrain, không commit/push.
+
 ## Dừng collector Rank nền & chốt số liệu báo cáo — 2026-11-24
 
 - Dừng tiến trình `update_rank_evidence.py --watch` (PID `29828` / `7992`), xác nhận không còn tiến trình nền.
@@ -25,7 +218,7 @@
 
 ## Thu gọn toàn bộ Hiểu lựa chọn — 2026-11-24 (NV-24)
 
-Inspector React thêm `collapsed` state và nút **Thu gọn toàn bộ** ở header. Khi collapsed, unmount toàn bộ body (tên, cảnh báo, lý do, thành phần, bảng nguồn, footer), chỉ giữ header nhỏ có nút Mở rộng / Đóng; `timeline y` giảm khi collapse. Khi mở rộng sẽ khôi phục body như cũ, selection không đổi, hành vi click-only và deselect cũ giữ nguyên. CSS header button dùng flex cùng `aria-expanded`/`aria-controls`. Build TS/Vite PASS; Edge 1 workflow PASS (`body` absent, header < 100px, timeline gần hơn, reopen body > 100px, close/deselect/reset/reload). Minh chứng: `reports/ui_inspector_collapse/{REPORT.md,browser.log}`. Chỉ thay đổi UI presentation (NV-24), không đổi khoa học/API/score/schema/model nên không chạy lại Python test hay retrain; không commit/push.
+Inspector React thêm `collapsed` state và nút **Thu gọn toàn bộ** ở header. Khi collapsed, unmount toàn bộ body (tên, cảnh báo, lý do, thành phần, bảng nguồn, footer), chỉ giữ header nhỏ có nút Mở rộng / Đóng; `timeline y` giảm khi collapse. Khi mở rộng sẽ khôi phục body như cũ, selection không đổi, hành vi click-only và deselect cũ giữ nguyên. CSS header button dùng flex cùng `aria-expanded`/`aria-controls`. Build TS/Vite PASS; Edge 1 workflow PASS (`body` absent, header < 100px, timeline gần hơn, reopen body > 100px, close/deselect/reset/reload). Minh chứng: `reports/archive/ui_inspector_collapse/{REPORT.md,browser.log}`. Chỉ thay đổi UI presentation (NV-24), không đổi khoa học/API/score/schema/model nên không chạy lại Python test hay retrain; không commit/push.
 
 ## Hiểu lựa chọn ẩn mặc định và click-toggle — 2026-11-24 (NV-24)
 
@@ -37,11 +230,11 @@ CSS breakpoint 3 cột hạ từ `1200px` xuống `900px`, cột co giãn đối
 
 ## Làm rõ hai khu nằm hai bên khung giữa — 2026-11-24 (NV-24)
 
-User làm rõ bố cục desktop: Gợi ý ở cột trái | hai đội hình ở giữa | Chọn tay ở cột phải, cả 3 cùng hàng. CSS Grid `>= 1200px` đã đổi `grid-template-areas`, hai đội vẫn xếp role dọc, căn giữa; setup trên và inspector dưới. Màn nhỏ responsive giữ nguyên. Không đổi logic/API/score/DB/model; chỉ trình bày NV-24 nên không retrain hay chạy lại Python. TS/Vite build PASS, Edge centered-board test PASS. Minh chứng: `reports/ui_flanking_choices/{REPORT.md,browser.log,desktop.png,mobile.png}`. Sổ mục 30 (NV-24) bổ sung mốc làm rõ; không commit/push.
+User làm rõ bố cục desktop: Gợi ý ở cột trái | hai đội hình ở giữa | Chọn tay ở cột phải, cả 3 cùng hàng. CSS Grid `>= 1200px` đã đổi `grid-template-areas`, hai đội vẫn xếp role dọc, căn giữa; setup trên và inspector dưới. Màn nhỏ responsive giữ nguyên. Không đổi logic/API/score/DB/model; chỉ trình bày NV-24 nên không retrain hay chạy lại Python. TS/Vite build PASS, Edge centered-board test PASS. Minh chứng: `reports/archive/ui_flanking_choices/{REPORT.md,browser.log,desktop.png,mobile.png}`. Sổ mục 30 (NV-24) bổ sung mốc làm rõ; không commit/push.
 
 ## Căn giữa lại bảng tướng theo bố cục cũ — 2026-11-24 (NV-24)
 
-Theo user chỉnh hướng: bỏ 5 pick cards nằm ngang mới thêm, giữ hai đội Blue/Red ở giữa (`max-width: 1000px`), mỗi đội 5 role hàng dọc với portrait `47px`. Setup trên đầu, gợi ý trái / manual phải, inspector dưới giữ nguyên; drag và auto-role không đổi. Chỉ CSS trình bày, không ảnh hưởng kiến thức khoa học/algorithm/DB/model/API nên không retrain hoặc chạy lại Python tests. TS/Vite build PASS, Edge centered-board test PASS. Minh chứng: `reports/ui_centered_board/{REPORT.md,browser.log,desktop.png,mobile.png}`; sổ mục 30 (NV-24) bổ sung mốc mới. Không commit/push.
+Theo user chỉnh hướng: bỏ 5 pick cards nằm ngang mới thêm, giữ hai đội Blue/Red ở giữa (`max-width: 1000px`), mỗi đội 5 role hàng dọc với portrait `47px`. Setup trên đầu, gợi ý trái / manual phải, inspector dưới giữ nguyên; drag và auto-role không đổi. Chỉ CSS trình bày, không ảnh hưởng kiến thức khoa học/algorithm/DB/model/API nên không retrain hoặc chạy lại Python tests. TS/Vite build PASS, Edge centered-board test PASS. Minh chứng: `reports/archive/ui_centered_board/{REPORT.md,browser.log,desktop.png,mobile.png}`; sổ mục 30 (NV-24) bổ sung mốc mới. Không commit/push.
 
 ## UI gọn / kiểm kèo đã lộ / Renekton / First Selection — 2026-11-24 (MR-12 sửa, NV-24)
 
@@ -61,7 +254,7 @@ Tách gợi ý và chọn tay thành 2 panel đồng hiện với nút confirm r
 
 ## UI React + TypeScript local đã chạy — 2026-11-24 (NV-21)
 
-Thêm `web/` (React/TS/Vite, CSS thuần) và `src/api/app.py` (FastAPI adapter), tái sử dụng `DraftState`/`DraftAdvisor`/`BanPlanner`, default pick `current`, ban `contextual`/`legacy`. Build/typecheck PASS; 154 Python tests PASS (8 API mới); browser Edge thật PASS một ván → ván 2 khóa 10, đổi đường/undo/archive/export/reload/mobile 390px. `start_ui.ps1` build và serve local `127.0.0.1:8000`; hướng dẫn `docs/UI_REACT_TYPESCRIPT.md`, minh chứng `reports/ui_demo/`. Sổ mục 27 (NV-21), ADR-040, constitution `1.3.0`.
+Thêm `web/` (React/TS/Vite, CSS thuần) và `src/api/app.py` (FastAPI adapter), tái sử dụng `DraftState`/`DraftAdvisor`/`BanPlanner`, default pick `current`, ban `contextual`/`legacy`. Build/typecheck PASS; 154 Python tests PASS (8 API mới); browser Edge thật PASS một ván → ván 2 khóa 10, đổi đường/undo/archive/export/reload/mobile 390px. `start_ui.ps1` build và serve local `127.0.0.1:8000`; hướng dẫn `docs/UI_REACT_TYPESCRIPT.md`, minh chứng `reports/archive/ui_demo/`. Sổ mục 27 (NV-21), ADR-040, constitution `1.3.0`.
 
 ## So sánh điểm đơn giản, không đổi default và BO5 minh họa — 2026-11-24
 
@@ -135,7 +328,7 @@ VERIFIED:57testsPASS;2seriesT1–Gen.GWorldscutoff13/11patchdataset16.20đều5d
 
 ## Bản chạy contextual riêng T1–Gen.G — 2026-11-24
 
-VERIFIED RUN ONLY: đã chạy contextual riêng theo yêu cầu, xuất reports/t1_geng_contextual_20261124/{QUICK_VIEW.md,REPORT.md,series.json,game_1..5.json/log,checks.json}. Worlds cutoff13/11 patchdataset16.20, T1Blue/Gen.GRed,first-pickluânphiên, test chọn số1thiếutincậy.5draft/100actions/50uniquePicks,locks0/10/20/30/40; validate_game vàBan1–5/Pick1–5PASS.38pickreview_required giữnhãn. Không kiến thức/phương pháp mới, không đổi code/model/DB hoặctrain; MR-13/NV-08 vẫn áp dụng. Không gọi đây là tối ưu hoặc có tỉ số thắng/thua.
+VERIFIED RUN ONLY: đã chạy contextual riêng theo yêu cầu, xuất reports/archive/t1_geng_contextual_20261124/{QUICK_VIEW.md,REPORT.md,series.json,game_1..5.json/log,checks.json}. Worlds cutoff13/11 patchdataset16.20, T1Blue/Gen.GRed,first-pickluânphiên, test chọn số1thiếutincậy.5draft/100actions/50uniquePicks,locks0/10/20/30/40; validate_game vàBan1–5/Pick1–5PASS.38pickreview_required giữnhãn. Không kiến thức/phương pháp mới, không đổi code/model/DB hoặctrain; MR-13/NV-08 vẫn áp dụng. Không gọi đây là tối ưu hoặc có tỉ số thắng/thua.
 
 ## Hoàn tất3mục ban ngữ cảnh, rollout phản ứng và đối chiếu5draft — 2026-11-24
 
@@ -143,11 +336,11 @@ VERIFIED: ban_planner.py/BanPlanner có contextual pool loss địch trừ self-
 
 57testsPASS; so3seriesT1–Gen.GWorlds cùngcutoff13/11patchdataset16.20/rosters/lịchfirstpick, testoverrideTrue theoủyquyền. Mỗi5draft100actions50uniquePicks, khóa0/10/20/30/40; 583branchpaths/295rootreplay hợp lệ, sâu tốiđa9<12. Tập6ban đầu:legacy1tập lặp5ván, contextual5,lookahead5; Jaccard1/.471/.145, khôngclaimđadạng=tốthơn. Lookahead~.471s/banmean,p95.787s,max1.371s trênlầnchạy;cócache. 23/50ban kháccontexttop1. Giữ2response chỉphủmean21.1%khốihỗtrợ,min5.8%;48/50sensitivityboundsoverlap. 41/50pickvẫnthiếucontextđủmẫu. Chưaindependentbanqualitybenchmark/counterevaluator/fullflex hoặcfullBO5plannerđểdànhtướng.
 
-Artifacts: reports/ban_strategy_comparison/COMPARISON.md,comparison.json,checks.json và{legacy,contextual,lookahead}/{QUICK_VIEW.md,REPORT.md,series.json,game_1..5.json/log}. Sổkiếnthứcmục14/MR-13/KH-02 cậpnhật; docs/BAN_NGU_CANH_VA_LOOKAHEAD.md. KhôngđổiDB/schema/raw, khôngtrainmodel, khôngcommit/push. Trạngtháidừngtrướcđượcusergiaotiếprõ3mục; phạmvihoànthànhtạibảnrolloutgiớihạnnày.
+Artifacts: reports/archive/ban_strategy_comparison/COMPARISON.md,comparison.json,checks.json và{legacy,contextual,lookahead}/{QUICK_VIEW.md,REPORT.md,series.json,game_1..5.json/log}. Sổkiếnthứcmục14/MR-13/KH-02 cậpnhật; docs/BAN_NGU_CANH_VA_LOOKAHEAD.md. KhôngđổiDB/schema/raw, khôngtrainmodel, khôngcommit/push. Trạngtháidừngtrướcđượcusergiaotiếprõ3mục; phạmvihoànthànhtạibảnrolloutgiớihạnnày.
 
 ## Test đủ5draft T1–Gen.G theo yêu cầu — 2026-11-24
 
-VERIFIED: thêm --allow-statistical-auto cho series, defaultFalse không đổi. User yêu cầu test thiếu tin cậy vẫn chọn số1; toàn bộ5ván chạyTrue, không manualreviewstop nhưng vẫn giữreview_required/counterstatus/coverage. Worlds cutoff13/11 patchdataset16.20.100actions/50uniquePicks, locks0/10/20/30/40 vàvalidate_gamePASS; 38pick thiếu đối đầu đủ mẫu có nhãn. Report dùng đúng tên2đội vàBan1..5/Pick1..5mỗiđội kèmturn1..20. reports/t1_geng_bo5_test_20261124/REPORT.md,QUICK_VIEW.md,series.json,checks.json. Khôngtạo tỉsố hoặc chứngminhcounter/tốiưu. Khôngfitmodel/đổiDB hoặcphươngphápthốngkê. Lượt này chỉ mởtestoverride trongdriver vàđánh sốreport; khôngtiếptụcsearch/planner.
+VERIFIED: thêm --allow-statistical-auto cho series, defaultFalse không đổi. User yêu cầu test thiếu tin cậy vẫn chọn số1; toàn bộ5ván chạyTrue, không manualreviewstop nhưng vẫn giữreview_required/counterstatus/coverage. Worlds cutoff13/11 patchdataset16.20.100actions/50uniquePicks, locks0/10/20/30/40 vàvalidate_gamePASS; 38pick thiếu đối đầu đủ mẫu có nhãn. Report dùng đúng tên2đội vàBan1..5/Pick1..5mỗiđội kèmturn1..20. reports/archive/t1_geng_bo5_test_20261124/REPORT.md,QUICK_VIEW.md,series.json,checks.json. Khôngtạo tỉsố hoặc chứngminhcounter/tốiưu. Khôngfitmodel/đổiDB hoặcphươngphápthốngkê. Lượt này chỉ mởtestoverride trongdriver vàđánh sốreport; khôngtiếptụcsearch/planner.
 
 ## Chạy lại BO5 T1–Gen.G — 2026-11-24
 
@@ -157,7 +350,7 @@ Giới hạn xác nhận: Trundle vẫn được chọn ởván2trước khiđ�
 
 ## Hoàn tất phạm vi Trundle/các lựa chọn tương tự, dừng phát triển tiếp — 2026-11-24
 
-VERIFIED: enemy_evidence/evaluate_enemy_context xét mọi role địch, giữ n/CI/coverage và trạng thái mechanical_counter:not_evaluated. Audit50pick đúng state vàtop5, không blacklist tên. Actual Trundle ván2lượt20 vẫn topheuristic nhưng coverage0cũng như alternatives; không có căn cứ xác nhận counter/tướng thay thế tối ưu. Mặc định auto khi địch đủ5và pick thiếu mọi đối đầu đủ mẫu sẽ dừng trướcapply, lưu manual_review/completefalse vàCLIexit3; chọn tay được phép, demoonegame có --allow-statistical-auto rõ nghĩa. Exactcase giữ19actions/jungletrống; CLI casePantheon cũng dừng19actions. 51testsPASS, checks reports/tactical_review_checks.json; docs/RA_SOAT_LUA_CHON_THEO_DOI_HINH.md và sổ kiến thức mục11. Seriesdriver dừng khi cầnreview; các5draft trước đó là lịch sử trướcgate, không được gọicounterđãxác nhận.
+VERIFIED: enemy_evidence/evaluate_enemy_context xét mọi role địch, giữ n/CI/coverage và trạng thái mechanical_counter:not_evaluated. Audit50pick đúng state vàtop5, không blacklist tên. Actual Trundle ván2lượt20 vẫn topheuristic nhưng coverage0cũng như alternatives; không có căn cứ xác nhận counter/tướng thay thế tối ưu. Mặc định auto khi địch đủ5và pick thiếu mọi đối đầu đủ mẫu sẽ dừng trướcapply, lưu manual_review/completefalse vàCLIexit3; chọn tay được phép, demoonegame có --allow-statistical-auto rõ nghĩa. Exactcase giữ19actions/jungletrống; CLI casePantheon cũng dừng19actions. 51testsPASS, checks reports/archive/tactical_review_checks.json; docs/RA_SOAT_LUA_CHON_THEO_DOI_HINH.md và sổ kiến thức mục11. Seriesdriver dừng khi cầnreview; các5draft trước đó là lịch sử trướcgate, không được gọicounterđãxác nhận.
 
 Theo chỉ đạo mới, DỪNG sau khi hoàn tất phạm vi trên. Trước chỉ đạo dừng đã dựng4120draftstate/206ván/93seriesWorlds và fit OpponentModel CUDA, validation/time-series split train142/val22/holdout42ván; 840query phát triển R5=.3917 so slot=.2202. Cácmodel/dataset/forecastartifact được giữ, đã ghi sổ; không tiếp tục phát triển hoặc retrain sau thu hẹp phạm vi. Predictor mô phỏng hành vi, không là evaluator cơ chế hoặc planner. Opponent/search/BO5 và nguồn cơ chế patch-specific còn backlog. Không sửa rawDB/schema, không commit/push.
 
@@ -189,17 +382,17 @@ VERIFIED: DraftMetaSnapshot thống kê đủ 10 cặp role (20 chiều) trên g
 
 Audit Worlds200lượt: Recall@5 cũ30%, recent-presence30%, mới36%, MRR@5=0.21225; CI mô tả chênh với baseline[+1,+12]điểm phần trăm. Đây là tập phát triển nhỏ đã xem, chưa phải final test độc lập/đánh giá tăng thắng; chưa tái dựng Fearless series trong benchmark. Candidate coverage86%. Không tải dữ liệu mới, sửa schema/raw DB hoặc huấn luyện ML.
 
-Nguồn hiện hành: docs/WORLDS_ROLE_PAIR_REVIEW.md, reports/worlds_draft_role_pairs.json, reports/worlds_role_pair_checks.json, reports/wlds_draft_policy_evaluation.json; baseline cũ được giữ trong reports/worlds_replay_before_role_pairs.json. LCK và hybrid ghi bên dưới là các mốc lịch sử trước sửa composition.
+Nguồn hiện hành: docs/WORLDS_ROLE_PAIR_REVIEW.md, reports/archive/worlds_draft_role_pairs.json, reports/archive/worlds_role_pair_checks.json, reports/wlds_draft_policy_evaluation.json; baseline cũ được giữ trong reports/archive/worlds_replay_before_role_pairs.json. LCK và hybrid ghi bên dưới là các mốc lịch sử trước sửa composition.
 
 ## Rà soát LCK và meta theo patch — 2026-11-23
 
-VERIFIED: snapshot patch/thời gian chung trong draft_meta.py; presence/slot/player share có decay 21 ngày, cửa sổ 60 ngày; bỏ percentile, giảm cosine, matchup theo phân phối role một-một. Lineup lấy từ trận gần nhất, không là live roster. CLI có as-of/patch/freshness guard/used-champions. Phiên lịch sử bỏ dự báo model để tránh model fit sau cutoff. LCK local đến 2026-09-13, patch dataset16.16, 153 ván cửa sổ/80 ván patch; không có dữ liệu mới được tải. 31 unit tests và 6 CLI scenarios PASS (LCK/LPL/ALL, Red first, previous-game pool, stale-data rejection, missing-patch rejection); checks: reports/lck_meta_checks.json. Replay đóng băng trước 20 trận/200 lượt: Recall@5 policy28.5%, recent-presence27%, long-history24%; CI chênh [-1.5,+4.5] điểm phần trăm, chưa chứng minh ưu thế hoặc tăng thắng. Coverage84.5%, chưa replay đầy đủ Fearless series. Chi tiết docs/LCK_DRAFT_REVIEW.md; reports/lck_draft_policy_evaluation.json. Không sửa raw DB/schema hoặc huấn luyện ML.
+VERIFIED: snapshot patch/thời gian chung trong draft_meta.py; presence/slot/player share có decay 21 ngày, cửa sổ 60 ngày; bỏ percentile, giảm cosine, matchup theo phân phối role một-một. Lineup lấy từ trận gần nhất, không là live roster. CLI có as-of/patch/freshness guard/used-champions. Phiên lịch sử bỏ dự báo model để tránh model fit sau cutoff. LCK local đến 2026-09-13, patch dataset16.16, 153 ván cửa sổ/80 ván patch; không có dữ liệu mới được tải. 31 unit tests và 6 CLI scenarios PASS (LCK/LPL/ALL, Red first, previous-game pool, stale-data rejection, missing-patch rejection); checks: reports/archive/lck_meta_checks.json. Replay đóng băng trước 20 trận/200 lượt: Recall@5 policy28.5%, recent-presence27%, long-history24%; CI chênh [-1.5,+4.5] điểm phần trăm, chưa chứng minh ưu thế hoặc tăng thắng. Coverage84.5%, chưa replay đầy đủ Fearless series. Chi tiết docs/LCK_DRAFT_REVIEW.md; reports/lck_draft_policy_evaluation.json. Không sửa raw DB/schema hoặc huấn luyện ML.
 
 ## Bản hybrid trước sửa — lịch sử, đã thay policy bên dưới
 
 ## Giả lập hybrid ban/pick — 2026-11-23
 
-VERIFIED: giả lập hybrid 20 lượt đã tích hợp historical + content-based/cosine; 24 tests PASS và 5 smoke scenarios hoàn tất 20 tướng khác nhau. Giữ lựa chọn đội/phe, lọc đường, why, chọn tay, swap, wishlist, auto và lưu JSON căn cứ. Pick tối đa điểm weighted rank aggregation; ban theo chênh top1/top2 đối thủ trên bảng hiện tại. Màu phe độc lập thứ tự draft qua --first-pick. Không tuyên bố tối ưu toàn cục/tăng thắng, không đổi benchmark cũ hay huấn luyện model mới. Hướng dẫn: docs/GIA_LAP_BAN_PICK.md; checks: reports/draft_simulator_checks.json.
+VERIFIED: giả lập hybrid 20 lượt đã tích hợp historical + content-based/cosine; 24 tests PASS và 5 smoke scenarios hoàn tất 20 tướng khác nhau. Giữ lựa chọn đội/phe, lọc đường, why, chọn tay, swap, wishlist, auto và lưu JSON căn cứ. Pick tối đa điểm weighted rank aggregation; ban theo chênh top1/top2 đối thủ trên bảng hiện tại. Màu phe độc lập thứ tự draft qua --first-pick. Không tuyên bố tối ưu toàn cục/tăng thắng, không đổi benchmark cũ hay huấn luyện model mới. Hướng dẫn: docs/GIA_LAP_BAN_PICK.md; checks: reports/archive/draft_simulator_checks.json.
 
 
 ## Cập nhật Chương 6 — 2026-11-23
@@ -785,3 +978,41 @@ Tất cả các thay đổi quan trọng về code, CSDL và tài liệu kiến 
 ---
 
 2026-11-23 — Đang triển khai integrity remediation: không thay đổi raw SQLite/schema; snapshot sạch dùng chung, giữ chênh lệch âm và ngoại lai hợp lệ; Snowball chỉ dùng macro thực đo; lựa chọn model bằng validation log loss, calibration độc lập, test theo nhóm trận; Draft encoding chỉ dùng lịch sử trước block. Chưa công bố kết quả cho đến khi kiểm thử.
+29/11/2026 — Bỏ ngưỡng gán vị trí 60% và ngưỡng số lần trùng để hiển thị lựa chọn khác trong diễn giải ban. Bổ sung evaluator hồi quy logistic theo tập ứng viên trên dữ liệu Worlds trước series và kết quả theo tướng, slot.
+
+
+- 06/12/2026 · Đổi nhãn My Team thành Đội vô danh trên web. Tái sử dụng định danh phiên và cơ chế roster rỗng hiện có.
+
+- 06/12/2026 · Bộ chọn và API cho phép hai bên cùng dùng đội vô danh.
+
+- 06/12/2026 · Pro Draft thêm kế hoạch theo phe, tướng và vị trí. API và UI cùng sử dụng kế hoạch cho gợi ý và Auto.
+
+- Chuyển kế hoạch chọn tướng từ phần thiết lập vào từng hàng vị trí trong bàn draft.
+
+- NV · Giao diện kế hoạch Pro Draft hiển thị chân dung từ danh mục hiện có trong bộ chọn và trên bàn (web/src/App.tsx, ChampionPortrait). Thay đổi cách hiển thị, giữ phương pháp và dữ liệu chấm điểm hiện hành.
+
+- Sửa fallback kế hoạch không còn khả thi và hiển thị vị trí bị mất; thử ngoại tuyến dự báo pick kế tiếp từ tiền tố ban.
+
+- Đã chạy thử lấy mẫu Top 5 theo lượt ban lịch sử, so 348 lượt đấu giải và 464 pha cấm mô phỏng.
+
+- 06/12/2026: lưu đối chứng theo series tại reports/series_opening_trial, gồm mã, dữ liệu kết quả và báo cáo.
+
+- 06/12/2026: đưa thử nghiệm xếp hạng ban theo series vào tùy chọn Pro Draft.
+
+- Pro Draft 06/12/2026 — Mẫu đối đầu chỉ phân hạng khi bằng điểm trong cùng nhóm ưu tiên. Hiện số thắng/thua, số ván dẫn vàng phút 15 trên số ván đo được và số lần đi cùng đồng đội. Quy tắc áp dụng cho mọi tướng và vị trí. Minh chứng trong reports/lane_sample_review/.
+
+- 06/12/2026. Đã thêm tùy chọn giữ phương án qua pha cấm và thống kê số đối tác còn mở. Đối chứng 114 lượt WLDS, Top 5 60 → 59, giữ mặc định cũ. Xem reports/partner_ban_windows/ và sổ kiến thức.
+
+- 06/12/2026. Phiên web mới dùng số mũ phối hợp 1,5 khi chấm pick, có thể tắt. Đối chứng trước/sau ở reports/own_composition/, Top 1 tăng 6/555 lượt trên Worlds 16.20.
+
+- 06/12/2026. Pro Draft tính thêm số ghép và số ghép kỳ vọng đúng vai trò từ kho CSV cùng mùa trước cửa sổ gần đây. Các trường dẫn xuất ở bộ nhớ, SQLite gốc giữ nguyên. Đã nối API/UI và đối chứng WLDS/ALL. Xem reports/season_pair_trial/ và sổ kiến thức.
+
+- Thử riêng trọng số ghép bot/sup 1,25. Bổ sung replay phân nhóm lượt ghép cặp; mức cải thiện nhỏ, giữ mặc định Pro Draft. Xem reports/lane_partner_weight/.
+
+- Đã so sánh ngoại tuyến +50% với +25% và 0% cho cặp chung đường. Xem reports/lane_partner_weight/{all,wlds}/plus50. Giữ cấu hình web hiện hành.
+
+- Áp dụng hệ số 1,25 cho quan hệ chung đường khi bật ưu tiên đội hình ở web Pro và phiên bản hóa snapshot. Đánh giá Worlds và hai patch LCK ở reports/pro_draft_overall/REPORT.md.
+
+- 07/12/2026. Pro Draft mới tự chọn series cho sáu lượt cấm đầu, contextual cho phần còn lại. Đã giản lược thiết lập UI, dọn mã và file kiểm thử tạm; chi tiết trong sổ kiến thức và docs/UI_REACT_TYPESCRIPT.md.
+
+- 07/12/2026. Tổ chức lại mục lục reports/README.md và gom minh chứng BO5, UI, chẩn đoán cũ vào reports/archive/. Đây là thay đổi vị trí tài liệu và xóa trạng thái chạy Playwright tạm; không phát sinh thay đổi kiến thức, phương pháp hoặc số liệu.

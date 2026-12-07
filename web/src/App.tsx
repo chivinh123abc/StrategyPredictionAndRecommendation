@@ -1,12 +1,20 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { DragEvent } from 'react'
 import { request } from './api'
+import RankWorkspace from './RankWorkspace'
+import Explorer from './Explorer'
+import Schedule from './Schedule'
+import Portal, {pages, type Page} from './Portal'
+import SiteNav from './SiteNav'
+import ChampionPortrait from './ChampionPortrait'
 import type { Candidate, Catalog, Champion, Explanation, GameInput, Role, Session, Settings, Side, SourceComparison, SourceStats, View } from './types'
 
 const ROLES: Role[] = ['top', 'jng', 'mid', 'bot', 'sup']
-const ROLE: Record<Role, string> = { top: 'Top', jng: 'Rừng', mid: 'Mid', bot: 'Xạ thủ', sup: 'Hỗ trợ' }
+const ROLE: Record<Role, string> = { top: 'Top', jng: 'Rừng', mid: 'Mid', bot: 'Đường dưới', sup: 'Hỗ trợ' }
+const sameNamedTeam = (team: string, other: string) => team !== 'My Team' && team === other
+const teamLabel = (team: string) => team === 'My Team' ? 'Đội vô danh' : team
 const STORAGE = 'draft-lab-session-v1'
-const initial = (): Session => ({ settings: { region: 'WLDS', blue_team: 'T1', red_team: 'Gen.G', ban_strategy: 'contextual', as_of: null, allow_statistical_auto: false }, completed: [], current: { first_side: 'blue', history: [], swaps: [] } })
+const initial = (): Session => ({ settings: { prioritize_team: true, region: 'ALL', blue_team: 'T1', red_team: 'Gen.G', ban_strategy: 'series', as_of: null, allow_statistical_auto: false }, completed: [], current: { first_side: 'blue', history: [], swaps: [] } })
 function saved(): Session {
   try { const data = JSON.parse(localStorage.getItem(STORAGE) || 'null'); if (data?.version === 1 && Array.isArray(data.session?.current?.history) && Array.isArray(data.session?.completed) && typeof data.session?.settings?.blue_team === 'string' && typeof data.session?.settings?.red_team === 'string' && ['blue', 'red'].includes(data.session.current.first_side)) return data.session } catch { /* A new draft remains available if browser storage is unavailable. */ }
   return initial()
@@ -15,17 +23,33 @@ const points = (row: Candidate) => (row.ranking_score ?? row.priority_pct ?? 0).
 const percent = (n: number | null | undefined) => n == null ? '—' : `${(n * 100).toFixed(1)}%`
 const signed = (n: unknown) => typeof n !== 'number' ? '—' : `${n > 0 ? '+' : ''}${Math.round(n).toLocaleString('vi-VN')}`
 const date = (value: string) => new Date(value).toLocaleDateString('vi-VN')
+function banPoints(n:number) {
+  return (n*100).toLocaleString('vi-VN',{maximumSignificantDigits:3})
+}
+
+function banSummary(row: Candidate, strategy: Settings['ban_strategy']) {
+  if (strategy === 'legacy') return 'Ưu tiên theo lịch sử (Legacy)'
+  const v=row.ban_value_breakdown
+  if (!v) return 'Thiếu dữ liệu phân tích tác động của lượt cấm'
+  const effects=[]
+  if(v.enemy_base_loss>0)effects.push('Hạn chế lựa chọn địch +'+banPoints(v.enemy_base_loss))
+  if(v.enemy_pair_loss>0)effects.push('Phá cặp địch +'+banPoints(v.enemy_pair_loss))
+  const cost=v.own_base_cost+v.own_pair_cost
+  if(cost>0)effects.push('Chi phí tự cấm '+banPoints(cost))
+  return effects.join(' · ')||'Chưa thấy lợi ích cấm ở lượt này'
+}
+
 function laneSummary(row: Candidate) {
   const lane = row.lane_review
   if (!lane?.opponent) return null
   const pro = row.matchup_source_comparison?.find(p => p.role === row.role && p.opponent === lane.opponent)?.pro
-  return `Kèo ${lane.opponent}: n=${lane.games} · WR trận ${percent(lane.winrate)} · Cận dưới 95% ${percent(lane.ranking_confidence_bound)}${pro ? ` · GD15 ${signed(pro.gold_diff_15_mean)} (n=${pro.gold_diff_15_n ?? 0})` : ''}`
+  return `Kèo ${lane.opponent}: ${lane.games} ván · ${lane.wins ?? 0} thắng, ${lane.losses ?? 0} thua · Cận dưới 95% ${percent(lane.ranking_confidence_bound)}${pro ? ` · GD15 ${signed(pro.gold_diff_15_mean)}${pro.gold_diff_15_n ? ` · Dẫn vàng ${pro.gold_ahead_15_games}/${pro.gold_diff_15_n} ván` : ' · Chưa có số liệu phút 15'}` : ''}`
 }
 function list(value: string | undefined): string { try { return JSON.parse(value || '[]').join(', ') || 'Chưa có mẫu' } catch { return 'Chưa rõ' } }
 
 function Portrait({ name, lookup, small = false }: { name?: string; lookup: Map<string, Champion>; small?: boolean }) {
   const champion = name ? lookup.get(name) : undefined
-  return <span className={`portrait ${small ? 'small' : ''}`}><span aria-hidden="true">{champion?.label.slice(0, 2).toUpperCase() || '—'}</span>{champion && <img src={champion.image} alt="" draggable={false} loading="lazy" onError={event => { event.currentTarget.style.display = 'none' }} />}</span>
+  return <ChampionPortrait name={champion?.label} image={champion?.image} small={small} />
 }
 
 function SourceTable({ row }: { row: SourceComparison }) {
@@ -51,13 +75,27 @@ function Inspector({ advice, title, notice, onClose }: { advice: Candidate | nul
     {!collapsed && <div id="inspector-body">
     <h2>{title}</h2>
     {!advice ? <p className="empty-copy">{notice || 'Chọn một gợi ý để xem lý do và số mẫu. Bạn cũng có thể bấm vào một lượt trong lịch sử.'}</p> : <>
-      {advice.review_required && <div className="warning">Thiếu bằng chứng đối đầu đủ mẫu. Lựa chọn này chưa được xác nhận là counter.</div>}
+      {advice.ban_evidence?.requires_review && <div className="warning" data-testid="ban-evidence-review"><strong>Hạ ưu tiên ban: thiếu mẫu ngoài cặp</strong><p>{advice.ban_evidence.reason}</p><p>Điểm nền không chứng minh giá trị độc lập khi đối tác chính đã mất. Chỉ chọn tay nếu có lý do bổ sung; chế độ test pick không bỏ qua kiểm tra ban này.</p></div>}
+      {advice.review_required && !advice.ban_evidence && <div className="warning">Thiếu bằng chứng đối đầu đủ mẫu. Lựa chọn này chưa được xác nhận là counter.</div>}
+      {advice.ban_history && <details data-testid="ban-history"><summary>Lịch sử ban · patch {advice.ban_history.patch || 'chưa có'}</summary><p>{advice.ban_history.ban_games}/{advice.ban_history.games} trận bị ban · Pha đầu: {advice.ban_history.phase1_ban_games} · Pha sau: {advice.ban_history.phase2_ban_games}</p><p>Đếm theo trận trong đúng phạm vi dữ liệu đang xem. Chưa cộng vào điểm ban; tần suất không phải bằng chứng ban tối ưu.</p></details>}
       {advice.lane_review?.requires_review && <div className="warning" data-testid="lane-review"><strong>Kèo cùng đường chưa đủ căn cứ</strong><p>{advice.lane_review.reason}</p><p>Chỉ xác nhận tay hoặc bật chế độ test mới chấp nhận lựa chọn này.</p></div>}
-      {advice.lane_review?.opponent && <p className="micro">Cận dưới CI95 của WR cả trận: {percent(advice.lane_review.ranking_confidence_bound)} (tham khảo). Kèo dưới 5 mẫu không được dùng Wilson để đảo thứ tự điểm tổng; vẫn cần xem lại trước khi tự chốt.</p>}
-      {advice.pair_reservation?.reason && <div className={advice.pair_reservation.status === 'secure_now' ? 'pair-safe-note' : 'warning'}><strong>{advice.pair_reservation.status === 'secure_now' ? 'Ưu tiên giữ cặp bot' : 'Kiểm tra cặp bot'}</strong><p>{advice.pair_reservation.reason}</p>{advice.pair_reservation.supported_partners && <p>Đối tác đủ mẫu: {advice.pair_reservation.supported_partners.map(p => `${p.champion} (n=${p.games})`).join(', ') || 'Chưa có'}</p>}{advice.pair_reservation.pair_evidence && <p>n={advice.pair_reservation.pair_evidence.games} · WR cả trận {percent(advice.pair_reservation.pair_evidence.winrate)} · CI95 {advice.pair_reservation.pair_evidence.ci95_wilson.map(percent).join('–')}</p>}</div>}
+      {advice.lane_review?.opponent && <p className="micro">Cận dưới CI95 của WR cả trận: {percent(advice.lane_review.ranking_confidence_bound)} (tham khảo). Số mẫu đối đầu chỉ phân hạng khi điểm tổng bằng nhau.</p>}
+      {advice.pair_reservation?.reason && <div className={advice.pair_reservation.status === 'secure_now' ? 'pair-safe-note' : 'warning'}><strong>{advice.pair_reservation.status === 'secure_now' ? 'Ưu tiên giữ cặp bot' : 'Kiểm tra cặp bot'}</strong><p>{advice.pair_reservation.reason}</p>{advice.pair_reservation.role_games == null && advice.pair_reservation.supported_partners && <p>Đối tác đủ mẫu: {advice.pair_reservation.supported_partners.map(p => `${p.champion} (n=${p.games})`).join(', ') || 'Chưa có'}</p>}{advice.pair_reservation.pair_evidence && <p>n={advice.pair_reservation.pair_evidence.games} · WR cả trận {percent(advice.pair_reservation.pair_evidence.winrate)} · CI95 {advice.pair_reservation.pair_evidence.ci95_wilson.map(percent).join('–')}</p>}</div>}
+      {!!advice.season_partners?.length && <section className="evidence-note"><strong>Phối hợp với đội mình</strong>
+        {advice.season_partners.map(p => <p key={p.ally_role}>{p.ally} · {p.games} ván cùng đội trong mẫu gần đây · {p.season_pair_games}/{p.season_anchor_games} ván ghép trong lịch sử trước đó của đồng đội (cùng mùa, mọi giải)</p>)}
+      </section>}
       {advice.historical && <div className="fact-grid"><div><span>Lịch sử tướng / role</span><strong>{advice.historical.games}<small> trận</small></strong></div><div><span>Thắng cả trận</span><strong>{percent(advice.historical.winrate)}</strong></div></div>}
+      {advice.pair_reservation?.role_games != null && <section className="evidence-note">
+        <strong>Đối tác đường dưới trong {advice.pair_reservation.role_games} ván</strong>
+        <p>Còn chọn được · {advice.pair_reservation.supported_partners?.map(p => `${p.champion} (${p.games} ván)`).join(', ') || 'Chưa có cặp đủ mẫu'}</p>
+        {advice.pair_reservation.enemy_bans_before_next_own_pick > 0 && <p>Nếu đối thủ dồn {advice.pair_reservation.enemy_bans_before_next_own_pick} lượt cấm vào các đối tác này, còn ít nhất {advice.pair_reservation.worst_case_partners_remaining} lựa chọn sau các lượt cấm.</p>}
+        {advice.pair_reservation.ban_window && <p>Khi áp lại các cặp ban 4–5 từng xuất hiện ở cùng bên chọn trước/sau, còn ít nhất một đối tác trong {advice.pair_reservation.ban_window.windows-advice.pair_reservation.ban_window.wiped}/{advice.pair_reservation.ban_window.windows} trường hợp.</p>}
+        {!!advice.pair_reservation.blocked_partners?.length && <p>{advice.pair_reservation.blocked_partners.map(p => `${p.champion} (${p.games} ván, ${p.reason === 'unavailable' ? 'đã bị khóa' : 'ngoài danh sách ứng viên'})`).join(', ')}</p>}
+      </section>}
       <div className="reason-list">{(advice.reasons || (advice.reason ? [advice.reason] : [])).slice(0, 3).map((reason, i) => <p key={i}>{reason}</p>)}</div>
-      {advice.score_components && <details><summary>Thành phần điểm</summary><div className="components">{Object.entries(advice.score_components).map(([key, part]) => <div key={key}><span>{key}</span><b>{part.value.toFixed(3)} <small>× {part.weight}</small></b></div>)}</div><p>Điểm ưu tiên, không phải xác suất thắng. Vàng/XP/CS đầu trận hiện dùng để giải thích, chưa cộng vào điểm gốc. Kèo đã lộ được kiểm tra số mẫu riêng. Nhóm cùng mức bằng chứng xếp theo điểm gốc; Wilson của kèo ít mẫu chỉ để tham khảo.</p></details>}
+      {advice.ban_value_breakdown && <details data-testid="ban-value-breakdown"><summary>Điểm ban: nền, cặp và chi phí tự cấm</summary><p>Lợi ích nền: {(advice.ban_value_breakdown.enemy_base_loss * 100).toFixed(3)} · Lợi ích phá cặp còn mở: {(advice.ban_value_breakdown.enemy_pair_loss * 100).toFixed(3)}</p><p>Chi phí tự cấm nền: {(advice.ban_value_breakdown.own_base_cost * 100).toFixed(3)} · Chi phí mất cặp của mình: {(advice.ban_value_breakdown.own_pair_cost * 100).toFixed(3)}</p><p>Ưu tiên ban ròng: {(advice.ban_value_breakdown.net_priority * 100).toFixed(3)} = lợi ích nền + phá cặp − hai chi phí. Giá trị cặp tính một lần cho cả đội; cặp đã mất không được tính lại. Đây là điểm heuristic, không phải xác suất thắng.</p></details>}
+      {!!advice.ban_partner_availability?.length && <details data-testid="ban-partner-availability"><summary>Đối tác còn khả dụng khi xét ban</summary>{advice.ban_partner_availability.map(p => <div key={`${p.side}:${p.role}`}><p>{p.side === 'enemy' ? 'Đối thủ' : 'Đội mình'} · {ROLE[p.role]} · Điểm nền giữ nguyên: {p.base_score.toFixed(3)} · {p.available_partner_count} đối tác còn khả dụng</p><p>{p.historical_partners.map(a => `${a.champion} (n=${a.games}, ${a.available ? 'còn khả dụng' : a.blocked_reason === 'out_of_pool' ? 'ngoài pool hiện tại' : 'đã cấm/chọn/khóa'})`).join(' · ')}</p></div>)}<p>Phần cặp được tính riêng ở cấp đội, dựa trên association lịch sử đủ mẫu; chưa chứng minh phối hợp cơ chế hay tăng thắng. Cặp đã bị phá không làm giảm điểm nền của tướng.</p></details>}
+      {advice.score_components && <details><summary>Thành phần điểm</summary><div className="components">{Object.entries(advice.score_components).map(([key, part]) => <div key={key}><span>{key === 'composition' ? 'Tần suất phối hợp đội mình' : key === 'matchup' ? 'Đối đầu đội địch' : key}</span>{key === 'composition' && advice.composition_lift != null ? <b>{advice.composition_lift.toFixed(3)} <small>mũ {part.weight}</small></b> : <b>{part.value.toFixed(3)} <small>× {part.weight}</small></b>}</div>)}</div><p>Điểm ưu tiên, không phải xác suất thắng. Vàng/XP/CS đầu trận hiện dùng để giải thích, chưa cộng vào điểm gốc. Kèo đã lộ được kiểm tra số mẫu riêng. Nhóm cùng mức bằng chứng xếp theo điểm gốc; Wilson của kèo ít mẫu chỉ để tham khảo.</p></details>}
       {(advice.matchup_source_comparison || []).map(row => <SourceTable key={`${row.role}:${row.opponent}`} row={row} />)}
       {!advice.matchup_source_comparison?.length && <p className="empty-copy">{advice.historical ? 'Chưa có đối thủ cùng vị trí được hỗ trợ để hiển thị bảng Pro / Rank.' : 'Gợi ý ban dựa trên lịch sử và pool lựa chọn. Không có tỷ lệ thắng được gán cho lượt ban.'}</p>}
     </>}
@@ -67,6 +105,25 @@ function Inspector({ advice, title, notice, onClose }: { advice: Candidate | nul
 }
 
 export default function App() {
+  const readMode = () => location.hash.slice(1)
+  const [mode, setMode] = useState(readMode)
+  const [slug,rawEntity] = mode.split('/')
+  const page:Page = Object.hasOwn(pages,slug) ? slug as Page : 'home'
+  let entity = ''
+  try { entity = decodeURIComponent(rawEntity || '') } catch { entity = rawEntity }
+  useEffect(() => {
+    const update = () => { setMode(readMode()); window.scrollTo(0,0) }
+    window.addEventListener('hashchange',update)
+    return () => window.removeEventListener('hashchange',update)
+  },[])
+  useEffect(()=>{document.title=pages[page]+' · Draft Lab'},[page])
+  return <>
+    <SiteNav page={page}/>
+    {page === 'schedule' ? <Schedule/> : page === 'pro' ? <ProWorkspace /> : page === 'rank' ? <RankWorkspace /> : page === 'explore' ? <Explorer /> : <Portal page={page} entity={entity}/>}
+  </>
+}
+
+function ProWorkspace() {
   const [session, setSession] = useState<Session>(saved)
   const [catalog, setCatalog] = useState<Catalog | null>(null)
   const [view, setView] = useState<View | null>(null)
@@ -77,32 +134,42 @@ export default function App() {
   const [inspection, setInspection] = useState<Explanation | null>(null)
   const [inspectorOpen, setInspectorOpen] = useState(false)
   const [onlyRole, setOnlyRole] = useState<Role | null>(null)
+  const planSide = session.settings.plan_side || 'blue'
+  const goals=session.settings.pick_goals || []
+  const goalDialog = useRef<HTMLDialogElement>(null)
+  const [goalRole,setGoalRole] = useState<Role | null>(null)
+  const [goalSearch,setGoalSearch] = useState('')
+  const goalOptions = (catalog?.champions || []).filter(c => !goals.some(g => g.champion === c.name) && c.label.toLocaleLowerCase().includes(goalSearch.trim().toLocaleLowerCase()))
   const [manual, setManual] = useState(false)
   const [search, setSearch] = useState('')
   const [manualName, setManualName] = useState('')
+  const [manualRoleOverride, setManualRoleOverride] = useState<Role | null>(null)
   const [dragging, setDragging] = useState<{side: Side; champion: string} | null>(null)
   const [displayIndex, setDisplayIndex] = useState(session.completed.length)
   const [automating, setAutomating] = useState(false)
   const [nextFirstSide, setNextFirstSide] = useState<Side | ''>('')
   const autoRef = useRef(false)
   const generation = useRef(0)
+  useEffect(() => () => { autoRef.current = false }, [])
   const lookup = useMemo(() => new Map(catalog?.champions.map(champion => [champion.name, champion]) || []), [catalog])
   const label = (name: string) => lookup.get(name)?.label || name
   const activeIndex = session.completed.length
   const archive = displayIndex !== activeIndex
   const game = view?.games[displayIndex]
   const turn = archive ? null : view?.turn
-  const names = { blue: session.settings.blue_team, red: session.settings.red_team }
+  const bothAnonymous = session.settings.blue_team === 'My Team' && session.settings.red_team === 'My Team'
+  const names = bothAnonymous ? { blue: 'Đội vô danh xanh', red: 'Đội vô danh đỏ' } : { blue: teamLabel(session.settings.blue_team), red: teamLabel(session.settings.red_team) }
   const teams = catalog?.regions.find(r => r.code === session.settings.region)?.teams || []
   const lockedSettings = session.current.history.length > 0 || session.completed.length > 0
   const unavailable = new Set(game ? [...game.used_champions, ...game.bans.blue, ...game.bans.red, ...Object.values(game.picks.blue), ...Object.values(game.picks.red)] : [])
   const manualPlacement = view?.role_preferences?.[manualName]?.find(p => turn && !game?.picks[turn.side][p.role])
-  const manualRole = manualPlacement?.role
+  const manualRole = manualRoleOverride ?? manualPlacement?.role
+  const chosenRoleGames = view?.role_preferences?.[manualName]?.find(p => p.role === manualRoleOverride)?.games || 0
 
   function accept(next: View) {
     setView(next); setSession(next.session); setOnlyRole(next.only_role); setDisplayIndex(next.session.completed.length)
     setSelected(null); setInspection(null); setInspectorOpen(false); setManual(false); setManualName(''); setSearch(''); setDragging(null); setError('')
-    setNextFirstSide('')
+    setNextFirstSide(''); setManualRoleOverride(null)
     try { localStorage.setItem(STORAGE, JSON.stringify({ version: 1, session: next.session })) } catch { /* Export remains available. */ }
   }
 
@@ -130,8 +197,8 @@ export default function App() {
     if (key !== 'allow_statistical_auto') next.snapshot_id = null
     if (key === 'region') {
       const available = catalog?.regions.find(r => r.code === value)?.teams || []
-      next.settings.blue_team = available.includes(next.settings.blue_team) ? next.settings.blue_team : available[0]
-      next.settings.red_team = available.includes(next.settings.red_team) && next.settings.red_team !== next.settings.blue_team ? next.settings.red_team : available.find(t => t !== next.settings.blue_team) || available[0]
+      if (!available.includes(next.settings.blue_team)) next.settings.blue_team = available.find(t => !sameNamedTeam(t, next.settings.red_team)) || available[0]
+      if (!available.includes(next.settings.red_team) || sameNamedTeam(next.settings.red_team, next.settings.blue_team)) next.settings.red_team = available.find(t => !sameNamedTeam(t, next.settings.blue_team)) || available[0]
     }
     if (key === 'allow_statistical_auto') setSession(next)
     void submit('/draft/view', next)
@@ -182,7 +249,7 @@ export default function App() {
   }
 
   function download() {
-    const file = new Blob([JSON.stringify({ version: 1, session, scope: view?.scope, configuration: view?.configuration, boards: view?.games, interpretation: 'Draft demo; no game results or causal win uplift.' }, null, 2)], { type: 'application/json' })
+    const file = new Blob([JSON.stringify({ version: 1, session, scope: view?.scope, explanation_sources: view?.explanation_sources, configuration: view?.configuration, boards: view?.games, interpretation: 'Draft demo; no game results or causal win uplift.' }, null, 2)], { type: 'application/json' })
     const url = URL.createObjectURL(file); const anchor = document.createElement('a'); anchor.href = url; anchor.download = 'draft-lab-bo5.json'; anchor.click(); URL.revokeObjectURL(url)
   }
 
@@ -193,8 +260,11 @@ export default function App() {
       <div className="header-actions"><button className="quiet" onClick={download}>↓ Xuất JSON</button><button className="outline" onClick={() => { setManual(false); void submit('/draft/view', initial(), {}, null) }} disabled={busy}>↻ Phiên mới</button></div>
     </header>
 
-    <div className="page-title"><div><span className="eyebrow">PHÒNG TẬP CHIẾN THUẬT</span><h1>Mỗi lượt chọn, một căn cứ.</h1><p>Chuẩn bị draft cùng dữ liệu lịch sử, theo dõi cả chuỗi Fearless.</p></div>{view && <div className="data-stamp"><span className="status-dot" />{view.scope.region} <b>PATCH {view.scope.dataset_patch}</b><small>Dữ liệu đến {date(view.scope.data_through)} · {view.scope.history_games} trận trong cửa sổ</small></div>}</div>
-    {view && <div className="configuration-strip" data-testid="configuration">Ban: <b>{view.configuration.ban_strategy}</b> · Pick: <b>{view.configuration.pick_scoring}{view.configuration.pair_safety ? ' + giữ cặp bot' : ''}{view.configuration.lane_review_policy ? ' + kiểm kèo' : ''}</b> · Mốc cố định: <b>{session.settings.as_of}</b> · Phiên dữ liệu <code title={view.configuration.snapshot_id}>{view.configuration.snapshot_id.slice(0, 12)}</code><small>Contextual v2 · Điểm ưu tiên, không phải xác suất thắng</small></div>}
+    <div className="page-title"><h1>Pro Draft <small>· Fearless BO5</small></h1>{view && <div className="data-stamp"><span className="status-dot" />{view.scope.region} <b>PATCH {view.scope.dataset_patch}</b><small>Dữ liệu đến {date(view.scope.data_through)} · {view.scope.history_games} trận trong cửa sổ</small></div>}</div>
+    {view && <div className="configuration-strip" data-testid="configuration">
+      <span>Cấm · <b>{session.settings.ban_strategy === 'series' ? '6 lượt đầu theo series, sau đó theo ngữ cảnh' : session.settings.ban_strategy === 'legacy' ? 'Lịch sử (phiên cũ)' : 'Contextual v5 (phiên cũ)'}</b></span>
+      <span title={view.configuration.snapshot_id}>Phiên dữ liệu <code>{view.configuration.snapshot_id.slice(0, 12)}</code></span>
+    </div>}
     {error && <div className="error-banner" role="alert"><span>{error}</span>{!view && <button onClick={() => setRetry(n => n + 1)} disabled={busy}>Thử lại</button>}</div>}
 
     <div className="workspace">
@@ -205,16 +275,16 @@ export default function App() {
         </div>
         <div className="setup-fields">
         <label>Giải / khu vực<select value={session.settings.region} disabled={busy || lockedSettings} onChange={e => setting('region', e.target.value as Settings['region'])}>{(catalog?.regions || [{ code: 'WLDS', teams: [], games: 0 }]).map(r => <option key={r.code} value={r.code}>{r.code === 'WLDS' ? 'Worlds · WLDS' : r.code}</option>)}</select></label>
-        <label>Đội xanh<select aria-label="Đội xanh" value={session.settings.blue_team} disabled={busy || lockedSettings} onChange={e => setting('blue_team', e.target.value)}>{teams.map(t => <option key={t} disabled={t === session.settings.red_team}>{t}</option>)}</select></label>
-        <label>Đội đỏ<select aria-label="Đội đỏ" value={session.settings.red_team} disabled={busy || lockedSettings} onChange={e => setting('red_team', e.target.value)}>{teams.map(t => <option key={t} disabled={t === session.settings.blue_team}>{t}</option>)}</select></label>
+        <label>Đội xanh<select aria-label="Đội xanh" value={session.settings.blue_team} disabled={busy || lockedSettings} onChange={e => setting('blue_team', e.target.value)}>{teams.map(t => <option key={t} value={t} disabled={sameNamedTeam(t, session.settings.red_team)}>{t === 'My Team' ? teamLabel(t) + ' · Không có dữ liệu riêng' : t}</option>)}</select></label>
+        <label>Đội đỏ<select aria-label="Đội đỏ" value={session.settings.red_team} disabled={busy || lockedSettings} onChange={e => setting('red_team', e.target.value)}>{teams.map(t => <option key={t} value={t} disabled={sameNamedTeam(t, session.settings.blue_team)}>{t === 'My Team' ? teamLabel(t) + ' · Không có dữ liệu riêng' : t}</option>)}</select></label>
         <label>Đội chọn trước<select aria-label="Đội chọn trước" value={session.current.first_side} disabled={busy || session.current.history.length > 0} onChange={e => void submit('/draft/view', { ...session, current: { ...session.current, first_side: e.target.value as Side } })}><option value="blue">{names.blue} · Xanh</option><option value="red">{names.red} · Đỏ</option></select></label>
-        <label>Cách gợi ý ban<select value={session.settings.ban_strategy} disabled={busy || lockedSettings} onChange={e => setting('ban_strategy', e.target.value as Settings['ban_strategy'])}><option value="contextual">Contextual · Theo ngữ cảnh</option><option value="legacy">Legacy · Theo lịch sử</option></select></label>
         <label>Mốc dữ liệu lịch sử<input type="date" value={session.settings.as_of || ''} disabled={busy || lockedSettings} onChange={e => setting('as_of', e.target.value || null)} /></label>
         </div>
         <div className="setup-footer">
-        <p className="micro">Blue/Red chọn trước theo từng ván, có thể cùng bên suốt BO5. Không tự luân phiên.</p>
         <p className="muted">{game?.used_champions.length || 0} tướng bị khóa từ các ván trước. Ban thường được đặt lại mỗi ván.</p>
         {game && game.used_champions.length > 0 && <details><summary>Xem tướng đã dùng</summary><div className="locked-list">{game.used_champions.map(c => <span key={c}>{label(c)}</span>)}</div></details>}
+        <label className="checkbox"><input type="checkbox" checked={!!session.settings.prioritize_team} disabled={busy || lockedSettings} onChange={e => setting('prioritize_team', e.target.checked)} /><span>Ưu tiên phối hợp đội mình <small>(trọng số cặp đường dưới +25%)</small></span></label>
+        {session.settings.ban_strategy !== 'legacy' && <label className="checkbox"><input type="checkbox" checked={!!session.settings.protect_options} disabled={busy || lockedSettings} onChange={e => setting('protect_options', e.target.checked)} /><span>Giữ phương án qua pha cấm</span></label>}
         <label className="checkbox"><input type="checkbox" checked={session.settings.allow_statistical_auto} disabled={busy} onChange={e => setting('allow_statistical_auto', e.target.checked)} /><span>Cho phép chọn thiếu bằng chứng <small>(chỉ test)</small></span></label>
         </div>
       </aside>
@@ -223,16 +293,36 @@ export default function App() {
         <section className="turn-bar" aria-live="polite" data-testid="current-turn"><div><span className="eyebrow">{archive ? `ĐANG XEM VÁN ${displayIndex + 1}` : `VÁN ${activeIndex + 1} / 5`}</span><h2>{archive ? 'Lịch sử draft' : turn ? <><span className={`side-dot ${turn.side}`} />{names[turn.side]} <span className="turn-kind">{turn.action === 'ban' ? 'cấm' : 'chọn'} {turn.number}</span></> : view ? 'Đã hoàn tất draft' : 'Đang nạp lịch sử…'}</h2></div><div className="turn-counter">{game?.history.length || 0}<span>/20 lượt</span></div></section>
         <div className="teams-grid">{(['blue', 'red'] as Side[]).map(side => <section key={side} className={`team-panel ${side} ${turn?.side === side ? 'acting' : ''}`} aria-label={`Bảng đội ${side === 'blue' ? 'xanh' : 'đỏ'}`}>
           <div className="team-heading"><span>{side === 'blue' ? 'BLUE SIDE' : 'RED SIDE'}</span><strong>{names[side]}</strong>{turn?.side === side && <span className="turn-chip">Đến lượt</span>}</div>
+          <div className="board-plan-heading">
+            <label><input type="radio" name="draft-plan-side" checked={planSide === side} disabled={busy || lockedSettings} onChange={() => setting('plan_side',side)} />Lập kế hoạch cho {side === 'blue' ? 'bên xanh' : 'bên đỏ'}</label>
+            {planSide === side && <span>{goals.length}/5 mục tiêu</span>}
+            {!archive && planSide === side && !!view?.missing_plan_roles?.length && <small>Thiếu mục tiêu ở {view.missing_plan_roles.map(r => ROLE[r]).join(', ')} · Các tướng còn mở được xét theo bàn draft.</small>}
+          </div>
           <div className="ban-slots">{Array.from({ length: 5 }, (_, index) => { const champion = game?.bans[side][index]; return <div key={index} className={`ban-slot ${index === 3 ? 'phase-two' : ''} ${turn?.action === 'ban' && turn.side === side && turn.number === index + 1 ? 'next' : ''}`} title={champion ? label(champion) : `Ban ${index + 1}`}><Portrait name={champion} lookup={lookup} small /><span>B{index + 1}</span></div> })}</div>
-          <div className="role-slots">{ROLES.map(role => { const champion = game?.picks[side][role]; return <div data-testid={`slot-${side}-${role}`} className={`role-slot ${champion ? 'filled' : ''} ${dragging?.side === side ? 'drop-zone' : ''}`} key={role} draggable={!!champion && !busy && !archive} onDragStart={event => { if (!champion) return; setDragging({side,champion}); event.dataTransfer.setData('application/x-draft-slot', JSON.stringify({side,champion})); event.dataTransfer.effectAllowed='move' }} onDragEnd={() => setDragging(null)} onDragOver={event => { if (!busy && !archive) { event.preventDefault(); event.dataTransfer.dropEffect='move' } }} onDrop={event => dropChampion(event,side,role)}><span className="role-glyph" title={ROLE[role]}>{role === 'jng' ? 'J' : role.slice(0, 1).toUpperCase()}</span><Portrait name={champion} lookup={lookup} /><div className="slot-copy"><span>{ROLE[role]}</span><strong>{champion ? label(champion) : 'Chưa chọn'}</strong><small>{view?.rosters[side]?.[role] || 'Chưa có hồ sơ tuyển thủ'}</small></div>{champion && <select className="swap-select" aria-label={`Đổi vị trí ${label(champion)}`} value={role} disabled={busy || archive} onChange={e => void submit('/draft/swap', session, { side, champion, target_role: e.target.value })}>{ROLES.map(r => <option key={r} value={r}>{ROLE[r]}</option>)}</select>}</div> })}</div>
+          <div className="role-slots">{ROLES.map(role => { const champion = game?.picks[side][role]; return <div data-testid={`slot-${side}-${role}`} className={`role-slot ${champion ? 'filled' : ''} ${dragging?.side === side ? 'drop-zone' : ''}`} key={role} draggable={!!champion && !busy && !archive} onDragStart={event => { if (!champion) return; setDragging({side,champion}); event.dataTransfer.setData('application/x-draft-slot', JSON.stringify({side,champion})); event.dataTransfer.effectAllowed='move' }} onDragEnd={() => setDragging(null)} onDragOver={event => { if (!busy && !archive) { event.preventDefault(); event.dataTransfer.dropEffect='move' } }} onDrop={event => dropChampion(event,side,role)}><span className="role-glyph" title={ROLE[role]}>{role === 'jng' ? 'J' : role.slice(0, 1).toUpperCase()}</span><Portrait name={champion} lookup={lookup} /><div className="slot-copy"><span>{ROLE[role]}</span><strong>{champion ? label(champion) : 'Chưa chọn'}</strong><small>{view?.rosters[side]?.[role] || (session.settings[side === 'blue' ? 'blue_team' : 'red_team'] === 'My Team' ? 'Không có hồ sơ tuyển thủ' : 'Chưa có hồ sơ tuyển thủ')}</small></div>{champion && <select className="swap-select" aria-label={`Đổi vị trí ${label(champion)}`} value={role} disabled={busy || archive} onChange={e => void submit('/draft/swap', session, { side, champion, target_role: e.target.value })}>{ROLES.map(r => <option key={r} value={r}>{ROLE[r]}</option>)}</select>}
+            {side === planSide && <div className="board-role-goals">
+              {goals.filter(g => g.role === role).map(g => {
+                const status = champion === g.champion ? 'Đã chọn' : unavailable.has(g.champion) ? 'Đã bị lấy hoặc khóa' : champion ? 'Vị trí đã có tướng' : view?.goal_eligibility?.[g.champion] === false ? 'Thiếu dữ liệu vị trí' : 'Còn mở'
+                return <div className="board-goal" key={g.champion}><span title={label(g.champion)} aria-label={`${label(g.champion)} · ${status}`} role="img"><Portrait name={g.champion} lookup={lookup} small /><small>{status}</small></span>{!lockedSettings && <button type="button" disabled={busy} aria-label={`Bỏ mục tiêu ${label(g.champion)}`} onClick={() => setting('pick_goals',goals.filter(t => t.champion !== g.champion))}>×</button>}</div>
+              })}
+              {!lockedSettings && goals.length < 5 && <button className="goal-add" aria-haspopup="dialog" aria-label={`Thêm mục tiêu ${ROLE[role]} bên ${side === 'blue' ? 'xanh' : 'đỏ'}`} disabled={busy} onClick={() => {setGoalRole(role); setGoalSearch(''); goalDialog.current?.showModal()}}>+ Mục tiêu</button>}
+            </div>}
+          </div> })}</div>
           <div className="team-footer">{Object.keys(game?.picks[side] || {}).length}/5 vị trí <span>Kéo thả tướng để đổi đường · Menu hỗ trợ bàn phím/chạm</span></div>
         </section>)}</div>
 
+        <dialog ref={goalDialog} className="goal-picker" onClose={() => setGoalRole(null)} aria-labelledby="goal-picker-title">
+          <header><h2 id="goal-picker-title">Mục tiêu · {goalRole && ROLE[goalRole]}</h2><button className="quiet" aria-label="Đóng" onClick={() => goalDialog.current?.close()}>×</button></header>
+          <input autoFocus aria-label="Tìm tướng mục tiêu" placeholder="Tìm tướng…" value={goalSearch} onChange={e => setGoalSearch(e.target.value)} />
+          {goalRole && <div className="goal-options">{goalOptions.map(c => <button key={c.name} type="button" title={c.label} aria-label={c.label} disabled={busy || lockedSettings || goals.length >= 5} onClick={() => {goalDialog.current?.close(); setting('pick_goals',[...goals,{champion:c.name,role:goalRole}])}}><Portrait name={c.name} lookup={lookup} /></button>)}{!goalOptions.length && <p>Không tìm thấy tướng.</p>}</div>}
+        </dialog>
         <section className={`panel recommendations ${archive || !turn ? 'no-manual' : ''}`} aria-label="Gợi ý từ hệ thống"><div className="recommend-heading"><div><span className="eyebrow">LỰA CHỌN THAM KHẢO</span><h2>{archive ? 'Bản ghi đã hoàn tất' : turn ? `Gợi ý ${turn.action === 'ban' ? 'cấm' : 'chọn'}` : 'Sẵn sàng cho ván tiếp theo'}</h2></div></div>
+          {!archive && view?.opening_context && <details className="opening-context" data-testid="opening-context"><summary>{view.opening_context.actor_has_first_pick ? 'Bên chọn trước' : 'Bên chọn sau'} · {view.opening_context.slot} · {view.opening_context.consecutive_own_picks} lượt chọn liên tiếp</summary><p>Trước khối chọn kế tiếp của bạn, đối thủ có {view.opening_context.opponent_picks_before_next_block} lượt pick và {view.opening_context.opponent_bans_before_next_block} lượt ban. Màu phe độc lập với quyền chọn trước.</p><p><strong>Hiện diện lịch sử còn mở:</strong> {view.opening_context.open_priorities.map(p => `${p.champion} (${percent(p.presence)}, n=${p.role_games})`).join(' · ') || 'Chưa có ứng viên đủ điều kiện'}. Đây không phải nhãn Tier 1 đã xác nhận.</p><p><strong>Cặp bot–sup đủ mẫu còn khả dụng ({view.opening_context.supported_bot_pair_count}):</strong></p>{view.opening_context.supported_bot_pairs.map(p => <p key={`${p.bot}:${p.support}`}>{p.bot} + {p.support} · n={p.games} · {p.can_complete_this_block ? 'Có thể hoàn tất trong khối chọn hiện tại' : 'Cần chờ lượt sau để lấy đủ cặp'}</p>)}<p>Đường dưới có thể là AD hoặc AP. Cặp dựa vào role/lịch sử, chưa xác nhận cơ chế phối hợp hay lợi thế thắng; hiện chưa có phép đo tách sát thương vật lý/phép để đánh giá cân bằng sát thương Pro.</p></details>}
           {!archive && turn && <>
-            <div className="recommend-meta"><span>Top {view?.recommendations.length || 0} · {view?.configuration.lane_review_policy ? 'Xét giữ cặp / kèo đủ mẫu, rồi điểm gốc' : 'Điểm ưu tiên, không phải % thắng'}</span>{turn.action === 'pick' && <select aria-label="Lọc vị trí gợi ý" value={onlyRole || ''} disabled={busy} onChange={e => void submit('/draft/view', session, {}, (e.target.value || null) as Role | null)}><option value="">Mọi vị trí trống</option>{ROLES.filter(r => !game?.picks[turn.side][r]).map(r => <option key={r} value={r}>{ROLE[r]}</option>)}</select>}</div>
-              <div className="candidate-list">{view?.recommendations.map((row, index) => <button key={`${row.champion}:${row.role}`} data-testid={`candidate-${index}`} className={`candidate ${!manual && selected?.champion === row.champion && selected.role === row.role ? 'selected' : ''}`} disabled={busy} onClick={() => { const deselect = !manual && selected?.champion === row.champion && selected.role === row.role; setManual(false); setSelected(deselect ? null : row); setInspection(null); setInspectorOpen(!deselect) }}><span className="rank">{String(index + 1).padStart(2, '0')}</span><Portrait name={row.champion} lookup={lookup} small /><div className="candidate-copy"><strong>{label(row.champion)}</strong><small>{row.role ? `${ROLE[row.role]} · ${row.games ?? 0} trận` : 'Pool ban theo lịch sử'}</small>{laneSummary(row) && <small className="lane-summary">{laneSummary(row)}</small>}</div>{row.pair_reservation?.status === 'secure_now' ? <span className="badge">Giữ cặp trước ban</span> : row.lane_review?.status === 'observed_lane' ? <span className="badge">Kèo đủ mẫu</span> : row.evidence_status === 'sparse_candidate' ? <span className="badge warning-text">Ít mẫu</span> : row.review_required ? <span className="badge warning-text">Thiếu đối đầu</span> : null}<b className="candidate-score">{points(row)}<small>điểm gốc</small></b></button>)}</div>
+            <div className="recommend-meta"><span>Top {view?.recommendations.length || 0} · {turn.action === 'ban' ? (session.settings.ban_strategy === 'series' && turn.turn <= 6 ? 'Lượt cấm của đội trong series và trên patch' : session.settings.ban_strategy !== 'legacy' ? `${goals.length && !view?.missing_plan_roles?.length && turn.side === session.settings.plan_side ? 'Bảo vệ kế hoạch · ' : ''}Tác động của lượt cấm lên ${names[turn.side === 'blue' ? 'red' : 'blue']}` : 'Ưu tiên theo lịch sử (Legacy)') : view?.configuration.lane_review_policy ? 'Xét giữ cặp, rồi điểm tổng' : 'Điểm ưu tiên, không phải % thắng'}</span>{turn.action === 'pick' && <select aria-label="Lọc vị trí gợi ý" value={onlyRole || ''} disabled={busy} onChange={e => void submit('/draft/view', session, {}, (e.target.value || null) as Role | null)}><option value="">Mọi vị trí trống</option>{ROLES.filter(r => !game?.picks[turn.side][r]).map(r => <option key={r} value={r}>{ROLE[r]}</option>)}</select>}</div>
+              <div className="candidate-list">{view?.recommendations.map((row, index) => <button key={`${row.champion}:${row.role}`} data-testid={`candidate-${index}`} className={`candidate ${!manual && selected?.champion === row.champion && selected.role === row.role ? 'selected' : ''}`} disabled={busy} onClick={() => { const deselect = !manual && selected?.champion === row.champion && selected.role === row.role; setManual(false); setSelected(deselect ? null : row); setInspection(null); setInspectorOpen(!deselect) }}><span className="rank">{String(index + 1).padStart(2, '0')}</span><Portrait name={row.champion} lookup={lookup} small /><div className="candidate-copy"><strong>{label(row.champion)}</strong><small>{row.role ? `${ROLE[row.role]} · ${row.games ?? 0} trận` : banSummary(row, session.settings.ban_strategy)}</small>{turn.action === 'ban' && row.opponent_pick_scenario?.leading_remaining && <small>Sau khi cấm · {label(row.opponent_pick_scenario.leading_remaining)} còn mở ở lượt {row.opponent_pick_scenario.slot} của đối thủ</small>}{row.series_opening && <small>{row.series_opening.previous} lần đội cấm ở ván trước · {row.series_opening.slot} lần cấm đúng lượt trên patch</small>}{row.pair_reservation?.protected_score != null && <small>Điểm sau khi xét mất đối tác · {row.pair_reservation.protected_score.toLocaleString('vi-VN')}</small>}{row.pair_reservation?.ban_window && row.pair_reservation.supported_partner_count !== undefined && <small>{row.pair_reservation.supported_partner_count} đối tác còn mở · nếu bị cấm tập trung còn {row.pair_reservation.worst_case_partners_remaining}</small>}{row.user_preference && <small>Ưu tiên theo kế hoạch</small>}{row.plan_matchup && <small>Gặp {label(row.plan_matchup.target)} · thắng {row.plan_matchup.wins}/{row.plan_matchup.games} ván cùng vị trí</small>}{row.pair_reservation?.pair_evidence && <small>Cùng đồng đội đường dưới · {row.pair_reservation.pair_evidence.games} ván · {row.pair_reservation.pair_evidence.wins} thắng</small>}{laneSummary(row) && <small className="lane-summary">{laneSummary(row)}</small>}</div>{row.pair_reservation?.status === 'secure_now' ? <span className="badge">Giữ cặp trước ban</span> : row.pair_reservation?.pair_evidence?.games === 0 ? <span className="badge warning-text">Cặp chưa có mẫu</span> : row.evidence_status === 'sparse_candidate' ? <span className="badge warning-text">Ít mẫu</span> : row.ban_evidence?.requires_review ? <span className="badge warning-text">Thiếu mẫu ngoài cặp</span> : row.review_required ? <span className="badge warning-text">Thiếu đối đầu</span> : null}<b className="candidate-score">{points(row)}<small>{turn.action === 'ban' ? 'điểm ban' : 'điểm tổng'}</small></b></button>)}</div>
               {!view?.recommendations.length && <p className="empty-copy">Không có gợi ý đủ điều kiện trong pool này. Bạn có thể chọn tay.</p>}
+              {turn.action === 'ban' && view?.ban_pool_evidence && <details className="ban-history-pool" data-testid="ban-history-pool"><summary>Lịch sử ban độc lập · {view.ban_pool_evidence.candidates.length} tướng còn mở</summary><p className="micro">Patch {view.ban_pool_evidence.patch} · {view.ban_pool_evidence.games} trận · tối thiểu {view.ban_pool_evidence.minimum_ban_games} trận bị ban. Danh sách này chưa cộng vào điểm gợi ý. Tướng ngoài pool ngữ cảnh vẫn có thể xem xét khi chọn tay.</p>{view.ban_pool_evidence.candidates.map(c => <p className="micro" key={c.champion}><strong>{label(c.champion)}</strong> · {c.ban_games} trận ban · pha đầu {c.phase1_ban_games}, pha sau {c.phase2_ban_games}{c.outside_contextual_pool ? ' · ngoài pool ngữ cảnh' : ''}</p>)}</details>}
             <div className="action-row"><button className={`primary ${turn.side}`} disabled={busy || !selected} onClick={() => void submit('/draft/action', session, { champion: selected?.champion, role: turn.action === 'pick' ? selected?.role : null })}>{busy && !automating ? 'Đang tính…' : `${turn.action === 'ban' ? 'Cấm' : 'Chọn'} ${selected ? label(selected.champion) : 'tướng'}${selected?.role ? ` · ${ROLE[selected.role]}` : ''}`}</button>{automating ? <button className="outline" onClick={() => { autoRef.current = false }}>Dừng sau lượt này</button> : <button className="outline" disabled={busy || !view?.recommendations.length} onClick={() => void autoGame()}>Tự draft ván</button>}</div>
           </>}
           {archive && <p className="empty-copy">Ván này chỉ để xem lại. Chọn ván {activeIndex + 1} để tiếp tục thao tác.</p>}
@@ -241,9 +331,9 @@ export default function App() {
 
         {!archive && turn && <section className="panel manual-choice" aria-label="Chọn tướng thủ công"><span className="eyebrow">LỰA CHỌN CỦA BẠN</span><h2>Chọn tay</h2><p className="micro">Tìm và xác nhận tướng riêng, đồng thời đối chiếu với danh sách gợi ý ở trên.</p>
           <div className="manual-controls"><label>Tìm tướng<input aria-label="Tìm tướng" value={search} onChange={e => setSearch(e.target.value)} placeholder="Tên tướng…" /></label></div>
-          {turn.action === 'pick' && <p className="placement-note" data-testid="manual-placement">{manualName ? manualPlacement ? `Tự xếp ${ROLE[manualPlacement.role]} · ${manualPlacement.games} lần quan sát. Bỏ qua các vị trí đã có tướng; có thể kéo đổi sau khi chọn.` : 'Không có vị trí đã quan sát còn trống. Kéo đổi đội hình để tạo chỗ hoặc chọn tướng khác.' : 'Tự xếp vào vị trí phổ biến nhất còn trống theo dữ liệu Pro của phiên.'}</p>}
-          <div className="champion-grid">{catalog?.champions.filter(c => `${c.label} ${c.name}`.toLocaleLowerCase().includes(search.toLocaleLowerCase())).map(c => <button key={c.name} title={unavailable.has(c.name) ? 'Đã cấm, chọn hoặc khóa Fearless' : c.label} className={manualName === c.name ? 'selected' : ''} disabled={busy || unavailable.has(c.name)} onClick={() => { const deselect = manual && manualName === c.name; setManual(true); setManualName(deselect ? '' : c.name); setSelected(null); setInspection(null); setInspectorOpen(!deselect) }}><Portrait name={c.name} lookup={lookup} small /><span>{c.label}</span></button>)}</div>
-          <div className="action-row"><button className={`primary ${turn.side}`} disabled={busy || !manualName || (turn.action === 'pick' && !manualRole)} onClick={() => void submit('/draft/action', session, { champion: manualName, role: null })}>{turn.action === 'ban' ? 'Xác nhận cấm' : 'Xác nhận chọn'} {manualName ? label(manualName) : 'tướng'}{turn.action === 'pick' && manualRole ? ` · ${ROLE[manualRole]}` : ''}</button></div>
+          {turn.action === 'pick' && <><label>Vị trí khi chọn tay<select aria-label="Vị trí chọn tay" value={manualRoleOverride || ''} disabled={busy} onChange={e => setManualRoleOverride((e.target.value || null) as Role | null)}><option value="">Tự xếp theo lịch sử</option>{ROLES.filter(r => !game?.picks[turn.side][r]).map(r => <option key={r} value={r}>{ROLE[r]}</option>)}</select></label><p className="placement-note" data-testid="manual-placement">{manualRoleOverride ? `Bạn chỉ định ${ROLE[manualRoleOverride]} · ${chosenRoleGames} lần quan sát trong phiên. Vị trí bot không bắt buộc là xạ thủ AD; thiếu mẫu không tạo điểm giả.` : manualName ? manualPlacement ? `Tự xếp ${ROLE[manualPlacement.role]} · ${manualPlacement.games} lần quan sát. Bỏ qua các vị trí đã có tướng; có thể kéo đổi sau khi chọn.` : 'Không có vị trí đã quan sát còn trống. Có thể chỉ định vị trí tay hoặc kéo đổi đội hình.' : 'Tự xếp theo lịch sử. Có thể chỉ định Đường dưới để chọn AP bot khi các vị trí khác vẫn trống.'}</p></>}
+          <div className="champion-grid">{catalog?.champions.filter(c => `${c.label} ${c.name}`.toLocaleLowerCase().includes(search.toLocaleLowerCase())).map(c => <button key={c.name} title={unavailable.has(c.name) ? 'Đã cấm, chọn hoặc khóa Fearless' : c.label} className={manualName === c.name ? 'selected' : ''} disabled={busy || unavailable.has(c.name)} onClick={() => { const deselect = manual && manualName === c.name; setManual(true); setManualName(deselect ? '' : c.name); setManualRoleOverride(null); setSelected(null); setInspection(null); setInspectorOpen(!deselect) }}><Portrait name={c.name} lookup={lookup} small /><span>{c.label}</span></button>)}</div>
+          <div className="action-row"><button className={`primary ${turn.side}`} disabled={busy || !manualName || (turn.action === 'pick' && !manualRole)} onClick={() => void submit('/draft/action', session, { champion: manualName, role: turn.action === 'pick' ? manualRoleOverride : null })}>{turn.action === 'ban' ? 'Xác nhận cấm' : 'Xác nhận chọn'} {manualName ? label(manualName) : 'tướng'}{turn.action === 'pick' && manualRole ? ` · ${ROLE[manualRole]}` : ''}</button></div>
         </section>}
 
         <section className="panel timeline"><div className="section-line"><h2>Diễn biến ván {displayIndex + 1}</h2><button className="quiet" disabled={busy || archive || !session.current.history.length} onClick={undo}>← Hoàn tác ban/pick</button></div><p className="micro">Bấm vào một lượt để tính lại bằng chứng từ trạng thái trước lượt đó.</p><div className="timeline-grid">{view?.schedule.map(step => { const move = game?.history[step.turn - 1]; return <button key={step.turn} className={`timeline-step ${step.side} ${move ? 'done' : ''} ${turn?.turn === step.turn ? 'now' : ''}`} disabled={busy || !move} onClick={() => void inspectTurn(step.turn)} title={move ? `${names[step.side]} ${step.action} ${step.number}: ${label(move.champion)}` : `Lượt ${step.turn}`}><span>{step.turn.toString().padStart(2, '0')} · {step.action === 'ban' ? 'B' : 'P'}{step.number}</span>{move ? <Portrait name={move.champion} lookup={lookup} small /> : <i>—</i>}</button> })}</div></section>

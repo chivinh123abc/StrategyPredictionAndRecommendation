@@ -1,0 +1,50 @@
+{
+  "validation": {
+    "v5": {
+      "n": 174,
+      "hits5": 66,
+      "macro5": 0.3453131703131703,
+      "winner_more": 7,
+      "loser_more": 13,
+      "tied": 9
+    },
+    "trial": {
+      "n": 174,
+      "hits5": 50,
+      "macro5": 0.1969004719004719,
+      "winner_more": 10,
+      "loser_more": 9,
+      "tied": 10
+    },
+    "immediate_reply": {
+      "n": 29,
+      "covered": 21,
+      "top1": 6,
+      "top5": 14
+    }
+  },
+  "test": {
+    "v5": {
+      "n": 348,
+      "hits5": 167,
+      "macro5": 0.2519171256586148,
+      "winner_more": 29,
+      "loser_more": 19,
+      "tied": 10
+    },
+    "trial": {
+      "n": 348,
+      "hits5": 168,
+      "macro5": 0.27800410680035825,
+      "winner_more": 32,
+      "loser_more": 17,
+      "tied": 9
+    },
+    "immediate_reply": {
+      "n": 58,
+      "covered": 53,
+      "top1": 27,
+      "top5": 45
+    }
+  }
+}

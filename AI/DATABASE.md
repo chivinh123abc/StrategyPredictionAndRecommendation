@@ -1,3 +1,24 @@
+## Contextual ban evidence output v5 — 2026-11-28
+
+No DB/schema/model mutation. ban_evidence exposes priority tier/requires_review, contributing role counts, blocked supported pair counts/share and usable partner observations in current eligible pool. Uses existing role_counts/pair_counts and role pools, not a new standalone strength dataset. API/CLI history preserves evidence and UI explains counts. V4 raw utilities remain unchanged; identity v5 invalidates stale sessions. Exact user session copied to a local regression fixture; attachment kept read-only. [Report](../reports/ban_repro_20261128/REPORT.md).
+
+## Contextual ban v4 output — 2026-11-27 (lịch sử)
+
+No DB/schema/model mutation. Reuses existing role-pair counts/effective lift and role candidate pools. Public ban_value_breakdown separates enemy base/pair loss, own weighted access costs and net. ban_partner_availability now exposes base_preserved/available_partner_count instead of v3 factor/adjusted_score. Trace adds pair_pool_impact; v4 identity rejects stale sessions. This is policy/output versioning, not a migration or measured synergy dataset. [Report](../reports/ban_pair_marginal_20261127/REPORT.md).
+
+## Contextual ban pair availability — 2026-11-27 (lịch sử v3)
+
+No schema/data changes. Uses existing snapshot role_counts, pair_counts, eligible and effective_lift; API/trace adds ban_partner_availability and before/after pool allocations. No physical/magic labels or causal synergy data added. Contextual v3 session identity is a policy/output version, not a DB migration. [Details](../reports/ban_pair_availability_20261127/REPORT.md).
+
+
+## Rank workspace output — 2026-11-27
+
+No schema/data mutation. Rank API reuses `ranked_evidence_report.db` and shared source identity. `kind=role_overview` has opponent=null and aggregates original role/champion observations; `kind=directed_matchups` retains opponent. Metadata includes filtered unique games/observations, eligible/returned rows and display filters. Public rows contain canonical champion IDs, aggregate n/WR/CI/resources/source lists, never PUUID. Queue/tier remain separate. JSON export includes identity/filter/visible rows; CSV exports visible rows with n/CI. Evidence threshold5 is separate from user display threshold. Full Rank draft remains unimplemented.
+
+## Separate report snapshot of Rank evidence — 2026-11-27
+
+`data/database/ranked_evidence_report.db`: SQLite backup of existing live evidence store, 2.029 accepted games/20.290 observations; same schema, no live/canonical writes. Private DB SHA-256 and public file hashes in [manifest](../reports/rank_snapshot_20261127/manifest.json); public observations exclude PUUID. Runtime explanations use this snapshot, not mutable live collector output. Dataset patch16.23: KR640/NA1 605/EUW1 564/VN2 220. This cohort is separate from 1.009 Rank games used by canonical ML/statistics. SQL4 now exports gold_n/cs_n and thresholds on gold_n; SQL5 uses one Blue perspective per match for both sources (2.431 Pro/1.009 Rank), with observation_side/unit metadata. No schema/index changes or retraining.
+
 ## Role preferences and lane-review JSON — 2026-11-24
 
 SQL, schema và Pro DB hash không đổi. View trả `role_preferences = {champion: [{role, games}]}` giảm dần theo số trận Pro đã quan sát trong scope. Action `role: null` ở manual pick → tự suy role trống đã quan sát tiếp theo và lưu role thực tế vào `Move`. Swap ghi `after_turn` như cũ, thứ tự history không đổi. Row `lane_review = {role, opponent, games, winrate, ci95_wilson, status, requires_review, ranking_confidence_bound, ranking_basis, assignment_source, version, reason}`; blind có `games=null`, kèo đã biết nhưng chưa quan sát có `games=0` và metrics `null`, không impute. API config/fingerprint thêm `lane_review_policy` và `manual_role_policy`. Outputs tại `reports/ui_lane_revision/`, công khai không chứa player IDs hay API keys.
@@ -12,7 +33,7 @@ SQL, schema và Pro DB SHA `20e3d973...` không đổi. Session thêm trường 
 
 ## UI JSON contracts, không đổi DB — 2026-11-24
 
-Canonical SQLite read-only, schema và hash không đổi (`20e3d973...`); không nhập thêm Rank vào Pro. Request `Session = {settings, completed <= 4, current}`; `Game = {first_side, history <= 20, swaps}`; `Swap = {side, champion, to, after_turn}`; trường thừa bị từ chối, server tự suy picks/bans/locks. View trả session, states, lượt đánh số, schedule, recommendations, scope, rosters, thresholds và `series_complete`. Browser `draft-lab-session-v1 = {version: 1, session}` chỉ lưu inputs, được replay và validate khi load. Export `draft-lab-bo5.json = {version, session, scope, boards, interpretation}`; file export thật tại `reports/ui_demo/export.json`. Không có server-side persistence mới. Public advice whitelist không chứa PUUID/API key; float `NaN`/`Inf` thành `null`, không giả số `0`. API chỉ phục vụ static `web/dist`, không mở project root, DB hay `.env`. Đây là NV-21 output contract, không thêm kiến thức thống kê.
+Canonical SQLite read-only, schema và hash không đổi (`20e3d973...`); không nhập thêm Rank vào Pro. Request `Session = {settings, completed <= 4, current}`; `Game = {first_side, history <= 20, swaps}`; `Swap = {side, champion, to, after_turn}`; trường thừa bị từ chối, server tự suy picks/bans/locks. View trả session, states, lượt đánh số, schedule, recommendations, scope, rosters, thresholds và `series_complete`. Browser `draft-lab-session-v1 = {version: 1, session}` chỉ lưu inputs, được replay và validate khi load. Export `draft-lab-bo5.json = {version, session, scope, boards, interpretation}`; file export thật tại `reports/archive/ui_demo/export.json`. Không có server-side persistence mới. Public advice whitelist không chứa PUUID/API key; float `NaN`/`Inf` thành `null`, không giả số `0`. API chỉ phục vụ static `web/dist`, không mở project root, DB hay `.env`. Đây là NV-21 output contract, không thêm kiến thức thống kê.
 
 ## Scoring selector and demo report fields, no DB change — 2026-11-24
 
@@ -72,7 +93,7 @@ Không thay đổi dữ liệu/schema/index hoặc model khi bỏ lookahead. Ch�
 
 ## 24/11/2026 — BanPlanner không đổi dữ liệu/schema
 
-Ban ngữ cảnh/rollout tái sử dụng DraftMetaSnapshot sạch trong bộ nhớ và model hành động đã lưu; không tạo bảng, không đổi rawSQLite/index, không tải dữ liệu hoặc fitmodelmới. Thêm JSONtrace/Markdowncomparison trong reports/ban_strategy_comparison, không là bảng dữ liệu mới. CutoffWorlds13/11patchdataset16.20 giữ nguyên trong cả3chếđộ.
+Ban ngữ cảnh/rollout tái sử dụng DraftMetaSnapshot sạch trong bộ nhớ và model hành động đã lưu; không tạo bảng, không đổi rawSQLite/index, không tải dữ liệu hoặc fitmodelmới. Thêm JSONtrace/Markdowncomparison trong reports/archive/ban_strategy_comparison, không là bảng dữ liệu mới. CutoffWorlds13/11patchdataset16.20 giữ nguyên trong cả3chếđộ.
 
 > **TRẠNG THÁI ƯU TIÊN — Integrity v2, 2026-11-23.** Dự án đang triển khai theo roadmap; API/web chưa triển khai là công việc kế hoạch. Các tuyên bố cũ bên dưới như “100% Zero-Hardcode”, “hoàn thành 85% về chất lượng”, kết quả model cũ và kết luận nhân quả không còn là trạng thái nghiệm thu. Nguồn hiện hành: [INTEGRITY_V2.md](../docs/INTEGRITY_V2.md), [đánh giá ML](../src/06_machine_learning/evaluation_report.md), [benchmark recommender](../reports/recommender_evaluation.json).
 
@@ -212,5 +233,11 @@ Tệp triển khai: [`src/03_database_sql/queries.sql`](../src/03_database_sql/q
 - `idx_tp_champ_pos`: `tournament_players(champion, position)`
 - `idx_tp_game_pos_side`: `tournament_players(gameid, position, side)` *(Tối ưu hóa Q1 Self-JOIN)*
 - `idx_tp_game_side_pos`: `tournament_players(gameid, side, position)` *(Tối ưu hóa Q2 Duo JOIN)*
+# General draft evidence outputs — 2026-11-28
+
+Không đổi SQLite/schema/model. `ban_history.py` chỉ đọc bảng matches/players đã giới hạn trong dated snapshot: membership patch_games và patch_role_counts. Đếm ban một lần/game theo tổng/pha; không ghi DB hoặc gán role từ tên tướng. `reports/general_draft_20261128/{protocol,selection,results,checks,pick_regression}.json`, queries.jsonl/REPORT.md và logs replay/pick/browser đã có. Replay108query/12series/3vùng/6patch/47target,12query loại vì role không suy được từ history. Runtime evidence trả API, không tự tạo dataset mới. Hash DB/Rank snapshot/hai model giữ nguyên. ADR-051/MR-25.
 
 
+- Pro Draft 06/12/2026 — Mẫu đối đầu chỉ phân hạng khi bằng điểm trong cùng nhóm ưu tiên. Hiện số thắng/thua, số ván dẫn vàng phút 15 trên số ván đo được và số lần đi cùng đồng đội. Quy tắc áp dụng cho mọi tướng và vị trí. Minh chứng trong reports/lane_sample_review/.
+
+- 06/12/2026. Pro Draft tính thêm số ghép và số ghép kỳ vọng đúng vai trò từ kho CSV cùng mùa trước cửa sổ gần đây. Các trường dẫn xuất ở bộ nhớ, SQLite gốc giữ nguyên. Đã nối API/UI và đối chứng WLDS/ALL. Xem reports/season_pair_trial/ và sổ kiến thức.

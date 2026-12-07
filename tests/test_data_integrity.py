@@ -1,6 +1,5 @@
 """Regression tests for signed data, leakage boundaries and honest outputs."""
 from pathlib import Path
-import importlib.util
 import sys
 import unittest
 import numpy as np
@@ -8,11 +7,11 @@ import pandas as pd
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path[:0]=[str(ROOT/'src'),str(ROOT/'src/06_machine_learning'),str(ROOT/'src/07_recommender')]
-from analysis_data import load_clean_tables,clean_ranked,complete_10min
+from analysis_data import load_clean_tables,complete_10min
 from validation import split_groups,calibrate,fingerprint,check_gpu
 from snowball_model import load_integrated_10min_dataset,SnowballFeaturePipeline,LolSnowballPredictionSystem
 from draft_model import DraftFeatureEngineering,historical_training_features,load_pivoted_draft_data,LolDraftPredictionSystem
-from historical_recommender import HistoricalRecommender,wilson
+from historical_recommender import HistoricalRecommender
 
 
 class IntegrityTests(unittest.TestCase):

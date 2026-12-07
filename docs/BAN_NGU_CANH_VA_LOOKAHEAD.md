@@ -77,11 +77,11 @@ Ban trong `game_N.json` có:
 
 Kết quả và số liệu lấy trực tiếp từ:
 
-- [COMPARISON.md](../reports/ban_strategy_comparison/COMPARISON.md): bảng sáu ban đầu trước/sau, Jaccard/lặp, latency, độ bất định.
-- [comparison.json](../reports/ban_strategy_comparison/comparison.json): metrics, replay checks, hash nguồn.
-- [Lookahead QUICK_VIEW](../reports/ban_strategy_comparison/lookahead/QUICK_VIEW.md): đúng100lượt để tự đánh giá.
-- [Lookahead REPORT](../reports/ban_strategy_comparison/lookahead/REPORT.md): thêm lý do/nhánh từng ban; `game_1.json`…`game_5.json` và log cùng thư mục.
-- [Legacy QUICK_VIEW](../reports/ban_strategy_comparison/legacy/QUICK_VIEW.md), [Contextual QUICK_VIEW](../reports/ban_strategy_comparison/contextual/QUICK_VIEW.md): đối chiếu trước/sau và ablation không search.
+- [COMPARISON.md](../reports/archive/ban_strategy_comparison/COMPARISON.md): bảng sáu ban đầu trước/sau, Jaccard/lặp, latency, độ bất định.
+- [comparison.json](../reports/archive/ban_strategy_comparison/comparison.json): metrics, replay checks, hash nguồn.
+- [Lookahead QUICK_VIEW](../reports/archive/ban_strategy_comparison/lookahead/QUICK_VIEW.md): đúng100lượt để tự đánh giá.
+- [Lookahead REPORT](../reports/archive/ban_strategy_comparison/lookahead/REPORT.md): thêm lý do/nhánh từng ban; `game_1.json`…`game_5.json` và log cùng thư mục.
+- [Legacy QUICK_VIEW](../reports/archive/ban_strategy_comparison/legacy/QUICK_VIEW.md), [Contextual QUICK_VIEW](../reports/archive/ban_strategy_comparison/contextual/QUICK_VIEW.md): đối chiếu trước/sau và ablation không search.
 
 Đã replay583đường nhánh thuộc295root trên trạng thái gốc, kiểm tra đúng lượt và loại tướng đã khóa; sâu tối đa9plies ở lần chạy này, dưới budget12. Search chọn khác top ngữ cảnh ở23/50lượt ban. Model chỉ phủ trung bình khoảng21.1% khối phản ứng có hỗ trợ bằng hai nhánh giữ lại; thấp nhất5.8%. **48/50lượt có khoảng nhạy chồng lấn ứng viên khác**, nên không được khẳng định root được chọn chắc chắn tốt hơn. Model phản ứng chưa calibrated và evaluator vẫn là proxy.
 
@@ -91,11 +91,11 @@ Regression:57testsPASS, gồm6test mới về first-pick/self-denial, Fearless/p
 
 ```powershell
 # Cách mới, giữ test chọn top1 khi thiếu tin cậy
-.\.venv\Scripts\python.exe src/07_recommender/simulate_fearless_series.py --blue-team T1 --red-team Gen.G --region WLDS --as-of 2026-11-13 --patch 16.20 --games 5 --allow-statistical-auto --ban-strategy lookahead --ban-response-model models/opponent_model.pkl --output-dir reports/ban_strategy_comparison/lookahead
+.\.venv\Scripts\python.exe src/07_recommender/simulate_fearless_series.py --blue-team T1 --red-team Gen.G --region WLDS --as-of 2026-11-13 --patch 16.20 --games 5 --allow-statistical-auto --ban-strategy lookahead --ban-response-model models/opponent_model.pkl --output-dir reports/archive/ban_strategy_comparison/lookahead
 
 # Đối chứng: đổi chiến lược và thư mục output
-.\.venv\Scripts\python.exe src/07_recommender/simulate_fearless_series.py --blue-team T1 --red-team Gen.G --region WLDS --as-of 2026-11-13 --patch 16.20 --games 5 --allow-statistical-auto --ban-strategy legacy --output-dir reports/ban_strategy_comparison/legacy
-.\.venv\Scripts\python.exe src/07_recommender/simulate_fearless_series.py --blue-team T1 --red-team Gen.G --region WLDS --as-of 2026-11-13 --patch 16.20 --games 5 --allow-statistical-auto --ban-strategy contextual --output-dir reports/ban_strategy_comparison/contextual
+.\.venv\Scripts\python.exe src/07_recommender/simulate_fearless_series.py --blue-team T1 --red-team Gen.G --region WLDS --as-of 2026-11-13 --patch 16.20 --games 5 --allow-statistical-auto --ban-strategy legacy --output-dir reports/archive/ban_strategy_comparison/legacy
+.\.venv\Scripts\python.exe src/07_recommender/simulate_fearless_series.py --blue-team T1 --red-team Gen.G --region WLDS --as-of 2026-11-13 --patch 16.20 --games 5 --allow-statistical-auto --ban-strategy contextual --output-dir reports/archive/ban_strategy_comparison/contextual
 
 # Validate3series, replay nhánh và xuất báo cáo so sánh
 .\.venv\Scripts\python.exe src/07_recommender/compare_ban_strategies.py

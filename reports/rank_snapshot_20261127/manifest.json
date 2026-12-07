@@ -1,0 +1,28 @@
+{
+  "schema": "report-rank-snapshot-v1",
+  "frozen_at": "2026-11-27T07:28:54.074775+00:00",
+  "source_db": "ranked_evidence.db",
+  "snapshot_db": "ranked_evidence_report.db",
+  "private_db_sha256": "486b8694494c8fca1afbb722552d5b18acbfcf9cf7013fcc1a88d7c24a589ae6",
+  "dataset_sha256": "23e12c1edf1a1f32d859a8e0532fa140170762f21d5c331f2116818f65c96476",
+  "games": 2029,
+  "observations": 20290,
+  "files_sha256": {
+    "all_matchups.csv": "4bdd17091c960e073d6b1b9d6070a5f4385ce7f237f1a8315b1b8ac13e6585fd",
+    "best_full_game_matchups.csv": "99e08e87010e2321bf0922851626326fb69286605909c5d6d8a4836b82fef209",
+    "coverage.png": "a9b0d9b53bf02f97cc495c2fde688642b220bfbde164af7c0855593f713b39b9",
+    "coverage_by_role.csv": "ed329abc53875f83cdba228c3dbba3495599c1ff01ccf67f3e4b16faaacaffa1",
+    "coverage_summary.json": "65779aad60653f3ffa9270cf15b87ed93bf856c5af177c132ed5287fb61032f8",
+    "early_gold_advantages.csv": "261701b11dc2a206a614d04d43dedd898edac0060e8b985a81274ef28fded799",
+    "games_by_platform_patch.csv": "88c883b506c0e7ba68a490ca98782345b6d802c61527e10ee17436a60faa2a85",
+    "matchup_collection_progress.csv": "93715d85002c74742e2424bbe1d5e648cc3603f841fdc5f21fdadb6b4db1ae35",
+    "observations.csv": "12753b5bba7faa68e1dde8207bd32df04e8e6a967ac053840778111f92f8f32a",
+    "pooled_all_matchups.csv": "e2b4fcd8602c9dacb5ebdd34e9e98dff6ef8ead2bb7e8714cbb4918cb6d238b6",
+    "pooled_best_full_game_matchups.csv": "160e13aa8619f107b18ab5e0a8bc3a2e4b184998ae869223d3f53bae64d7b135",
+    "pooled_early_gold_advantages.csv": "14b673de6849dd83b8f4b64969761dfad04bec316ecbdd44a94e664ffe399bf0",
+    "pooled_unfavorable_full_game_matchups.csv": "74f10f7965f6f73ef2203ef4b97ebad610f543b717f745f9a8e67014279dd3e4",
+    "REPORT.md": "315a649ff61c3b5d158af55c6b31de85ab84e07af8617dced81afc162ae9b970",
+    "summary.json": "f3f77c4b2715a14faf292cbaed33e14374ac515c2329166d8fc5e2aa74fcdcdc",
+    "unfavorable_full_game_matchups.csv": "72ee826c50d8033facd73500a2838c9d16a434c376d556f2ededd3ed3b5503ae"
+  }
+}

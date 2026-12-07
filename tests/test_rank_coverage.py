@@ -1,5 +1,4 @@
-import copy
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 import json
 from pathlib import Path
 import sys
@@ -13,7 +12,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src/01_data_pipeline'))
 from ranked_matchups import RiotClient, RiotError
-from rank_coverage import load_cohort, observations, coverage_tables, chronological_plan, build, SCOPE
+from rank_coverage import load_cohort, observations, coverage_tables, chronological_plan, build
 from rank_eligibility import read_policy
 from collect_rank_snapshots import collect_run
 from collect_rank_batches import campaign

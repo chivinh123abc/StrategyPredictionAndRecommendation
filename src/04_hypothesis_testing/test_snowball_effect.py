@@ -1,314 +1,151 @@
-"""
-================================================================================
-MODULE 04: THỐNG KÊ SUY DIỄN & KIỂM ĐỊNH GIẢ THUYẾT (HYPOTHESIS TESTING)
-Task 2.2: Kiểm định Two-sample Independent t-test & Z-test về Hiệu Quả Lăn Cầu Tuyết (Snowball Lead)
-Giáo trình: Chương 1 - Thống kê suy diễn & Kiểm định giả thuyết (TS. Thái Tuyết Hải)
-================================================================================
-"""
+﻿"""Observed snowball cohorts: two-sided tests with explicit unavailable states.
 
-import sys
+The original 1,009-game Rank cohort stays separate from matchup evidence.
+Chapter 1 application; no causal attribution or equivalence claim.
+"""
 import argparse
+from pathlib import Path
 import sys
-from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-import sqlite3
-from pathlib import Path
-import pandas as pd
+
 import numpy as np
+import pandas as pd
 from scipy import stats
 
-# Thêm thư mục gốc vào sys.path để nạp src.config
-current_file = Path(__file__).resolve()
-base_dir = current_file.parent.parent.parent
-if str(base_dir) not in sys.path:
-    sys.path.insert(0, str(base_dir))
-
+ROOT = Path(__file__).resolve().parents[2]
+sys.path[:0] = [str(ROOT), str(ROOT / 'src')]
 from src.config.settings import OUTPUT_DB, PROCESSED_DATA_DIR
+from analysis_data import open_clean_connection
 
 
 class SnowballHypothesisTester:
-    """
-    Class thực hiện Kiểm định Thống kê So sánh Đa chiều về Hiệu quả Lăn Cầu Tuyết (Snowball Lead):
-    "Hiệu quả lăn cầu tuyết (khi dẫn >= 2,000 vàng lúc 10 phút) giữa Đấu Giải Chuyên Nghiệp 
-     và Đấu Rank Thách Đấu có sự khác biệt có ý nghĩa thống kê hay không?"
-     
-    Bao gồm 3 bài toán kiểm định thống kê:
-      1. Two-sample Proportion Z-test: So sánh Tỷ lệ thắng (Winrate Conversion Rate).
-      2. Two-sample Independent Welch's t-test: So sánh Thời lượng kết thúc trận đấu (Game Duration).
-      3. Levene's Test for Variance: So sánh Tính ổn định / Kiểm soát trận đấu (Stability & Dispersion).
-    """
+    def __init__(self, db_path=OUTPUT_DB, alpha=.05, lead_gold=2000):
+        if not 0 < alpha < 1 or lead_gold <= 0:
+            raise ValueError('alpha must be in (0,1); lead_gold must be positive')
+        self.db_path, self.alpha, self.lead_gold = Path(db_path), alpha, lead_gold
 
-    def __init__(self, db_path: Path = OUTPUT_DB, alpha: float = 0.05, lead_gold: int = 2000):
-        self.db_path = Path(db_path)
-        self.alpha = alpha
-        self.lead_gold = lead_gold
+    def load_data(self):
+        conn = open_clean_connection(self.db_path)
+        try:
+            pro = pd.read_sql_query('''SELECT gameid,side,teamname,league,result,
+                gamelength/60.0 AS duration_min,golddiffat10 AS gold_diff
+                FROM tournament_matches_10min WHERE golddiffat10>=?''', conn, params=[self.lead_gold])
+            rank = pd.read_sql_query('''SELECT gameId,
+                CASE WHEN blueGoldDiff>0 THEN 'Blue' ELSE 'Red' END AS lead_side,server,
+                CASE WHEN blueGoldDiff>0 THEN blueWins ELSE 1-blueWins END AS result,
+                gameDuration/60.0 AS duration_min,ABS(blueGoldDiff) AS gold_diff
+                FROM matches_10min WHERE ABS(blueGoldDiff)>=?''', conn, params=[self.lead_gold])
+            return pro, rank
+        finally:
+            conn.close()
 
-    def load_data(self) -> tuple[pd.DataFrame, pd.DataFrame]:
-        """
-        Trích xuất các trận đấu có đội dẫn vàng lúc 10 phút từ CSDL SQLite:
-        - Pro Play (bảng tournament_matches): datacompleteness == 'complete' và golddiffat10 >= lead_gold
-        - Solo Rank (bảng matches_10min): blueGoldDiff >= lead_gold HOẶC blueGoldDiff <= -lead_gold
-        """
-        conn = __import__('analysis_data', fromlist=['open_clean_connection']).open_clean_connection(self.db_path)
+    def _record(self, name, pro, rank, unit, stat_name):
+        return dict(test_name=name, pro_sample_size=len(pro), rank_sample_size=len(rank),
+            pro_metric=None, rank_metric=None, metric_unit=unit, stat_value=None,
+            stat_name=stat_name, p_value=None, reject_h0=None, status='insufficient_samples',
+            conclusion='Không đủ mẫu để kiểm định; không đưa ra kết luận khác biệt.',
+            interpretation='Observational association; repeated players/teams and patch confounding remain.')
 
-        # 1. Đấu Giải Chuyên Nghiệp (Pro Play)
-        q_pro = f"""
-        SELECT gameid, side, teamname, league, result, 
-               gamelength / 60.0 AS duration_min, 
-               golddiffat10 AS gold_diff
-        FROM tournament_matches_10min
-        WHERE datacompleteness = 'complete' AND golddiffat10 >= {self.lead_gold}
-        """
-        df_pro = pd.read_sql_query(q_pro, conn)
+    def _finish(self, row, statistic, p, description):
+        if not np.isfinite(statistic) or not np.isfinite(p):
+            row.update(status='degenerate_data', conclusion='Dữ liệu suy biến; không đưa ra kết luận kiểm định.')
+            return row
+        reject = bool(p < self.alpha)
+        row.update(status='ok', stat_value=round(float(statistic), 4), p_value=float(p), reject_h0=reject,
+            conclusion=(f'Bác bỏ H0 (p={p:.6g}); {description}. Chỉ là liên hệ quan sát.' if reject else
+                        f'Chưa đủ bằng chứng bác bỏ H0 (p={p:.6g}); không chứng minh hai nhóm tương đương.'))
+        return row
 
-        # 2. Solo Rank Đỉnh Cao (Riot API)
-        q_rank_blue = f"""
-        SELECT gameId, 'Blue' AS lead_side, server, blueWins AS result, 
-               gameDuration / 60.0 AS duration_min, 
-               blueGoldDiff AS gold_diff
-        FROM matches_10min
-        WHERE blueGoldDiff >= {self.lead_gold}
-        """
-        df_rank_blue = pd.read_sql_query(q_rank_blue, conn)
+    def test_winrate_difference(self, df_pro, df_rank):
+        pro, rank = df_pro.result.dropna(), df_rank.result.dropna()
+        row = self._record('1. So sánh tỷ lệ thắng khi dẫn vàng (Two-sample Z-test)', pro, rank, '% Winrate', 'Z-score')
+        if any(not x.isin([0, 1]).all() for x in (pro, rank)):
+            raise ValueError('Results must be binary')
+        row.update(pro_metric=round(float(pro.mean()*100), 2) if len(pro) else None,
+                   rank_metric=round(float(rank.mean()*100), 2) if len(rank) else None)
+        if min(len(pro), len(rank)) < 2:
+            return row
+        pooled = float((pro.sum()+rank.sum())/(len(pro)+len(rank)))
+        if min(len(x)*p for x in (pro, rank) for p in (pooled, 1-pooled)) < 5:
+            row.update(status='insufficient_normal_approximation',
+                       conclusion='Không đủ số thắng/thua kỳ vọng cho xấp xỉ Z; không kết luận từ p-value.')
+            return row
+        se = np.sqrt(pooled*(1-pooled)*(1/len(pro)+1/len(rank)))
+        z = float((pro.mean()-rank.mean())/se)
+        direction = 'cao hơn' if pro.mean() > rank.mean() else 'thấp hơn' if pro.mean() < rank.mean() else 'bằng'
+        return self._finish(row, z, 2*stats.norm.sf(abs(z)), f'tỷ lệ thắng Pro {direction} Rank trong mẫu')
 
-        q_rank_red = f"""
-        SELECT gameId, 'Red' AS lead_side, server, (1 - blueWins) AS result, 
-               gameDuration / 60.0 AS duration_min, 
-               (-blueGoldDiff) AS gold_diff
-        FROM matches_10min
-        WHERE blueGoldDiff <= -{self.lead_gold}
-        """
-        df_rank_red = pd.read_sql_query(q_rank_red, conn)
+    def _durations(self, df_pro, df_rank, name, unit, stat_name):
+        values = [pd.to_numeric(f.duration_min, errors='coerce').dropna() for f in (df_pro, df_rank)]
+        values = [v[np.isfinite(v)] for v in values]
+        return (*values, self._record(name, *values, unit, stat_name))
 
-        df_rank = pd.concat([df_rank_blue, df_rank_red], ignore_index=True)
-        conn.close()
+    def test_duration_difference(self, df_pro, df_rank):
+        pro, rank, row = self._durations(df_pro, df_rank, '2. So sánh thời lượng (Welch t-test)', 'phút (mean)', 't-statistic')
+        row.update(pro_metric=round(float(pro.mean()), 2) if len(pro) else None,
+                   rank_metric=round(float(rank.mean()), 2) if len(rank) else None)
+        if min(len(pro), len(rank)) < 2:
+            return row
+        if pro.var()+rank.var() == 0:
+            row.update(status='degenerate_data', conclusion='Hai nhóm có phương sai bằng 0; không áp dụng Welch t-test.')
+            return row
+        statistic, p = stats.ttest_ind(pro, rank, equal_var=False)
+        diff = float(pro.mean()-rank.mean())
+        direction = 'dài hơn' if diff > 0 else 'ngắn hơn' if diff < 0 else 'bằng'
+        return self._finish(row, statistic, p, f'thời lượng Pro {direction} Rank {abs(diff):.2f} phút')
 
-        return df_pro, df_rank
+    def test_variance_stability(self, df_pro, df_rank):
+        pro, rank, row = self._durations(df_pro, df_rank, '3. So sánh phương sai thời lượng (Levene)', 'phút (std)', 'Levene Stat')
+        row.update(pro_metric=round(float(pro.std()), 2) if len(pro)>1 else None,
+                   rank_metric=round(float(rank.std()), 2) if len(rank)>1 else None)
+        if min(len(pro), len(rank)) < 2:
+            return row
+        deviations = [np.abs(v-v.median()) for v in (pro, rank)]
+        if sum(float(v.var()) for v in deviations) == 0:
+            row.update(status='degenerate_data', conclusion='Độ lệch tuyệt đối suy biến; không áp dụng Levene.')
+            return row
+        statistic, p = stats.levene(pro, rank)
+        direction = 'cao hơn' if pro.std() > rank.std() else 'thấp hơn' if pro.std() < rank.std() else 'bằng'
+        return self._finish(row, statistic, p, f'độ lệch chuẩn thời lượng Pro {direction} Rank trong mẫu; không đo kỷ luật thi đấu')
 
-    def test_winrate_difference(self, df_pro: pd.DataFrame, df_rank: pd.DataFrame) -> dict:
-        """
-        Kiểm định 1: Two-sample Proportion Z-test so sánh tỷ lệ chuyển hóa chiến thắng (Winrate).
-        H0: p_pro = p_rank (Tỷ lệ thắng khi dẫn vàng của Đấu Giải và Solo Rank là như nhau)
-        H1: p_pro != p_rank (Có sự khác biệt về tỷ lệ thắng)
-        """
-        n_pro = len(df_pro)
-        n_rank = len(df_rank)
-        
-        wins_pro = int(df_pro['result'].sum())
-        wins_rank = int(df_rank['result'].sum())
-        
-        p_pro = wins_pro / n_pro if n_pro > 0 else 0.0
-        p_rank = wins_rank / n_rank if n_rank > 0 else 0.0
-        
-        # Pooled Proportion
-        p_pooled = (wins_pro + wins_rank) / (n_pro + n_rank)
-        se_pooled = np.sqrt(p_pooled * (1 - p_pooled) * (1 / n_pro + 1 / n_rank))
-        
-        z_stat = (p_pro - p_rank) / se_pooled if se_pooled > 0 else 0.0
-        p_value = 2.0 * (1.0 - stats.norm.cdf(abs(z_stat)))
-        
-        return {
-            "test_name": f"1. So sánh Tỷ lệ thắng khi dẫn >= {self.lead_gold}g (Two-sample Z-test)",
-            "pro_sample_size": n_pro,
-            "rank_sample_size": n_rank,
-            "pro_metric": round(p_pro * 100.0, 2),
-            "rank_metric": round(p_rank * 100.0, 2),
-            "metric_unit": "% Winrate",
-            "stat_value": round(z_stat, 4),
-            "stat_name": "Z-score",
-            "p_value": p_value,
-            "reject_h0": p_value < self.alpha,
-            "conclusion": (
-                f"Bác bỏ H0 (p={p_value:.4f} < {self.alpha}): Có sự khác biệt có ý nghĩa thống kê."
-                if p_value < self.alpha else
-                f"Chưa đủ bằng chứng bác bỏ H0 (p={p_value:.4f} >= {self.alpha}): Khả năng chuyển hóa chiến thắng "
-                f"khi dẫn lớn ở cả 2 môi trường đều cực kỳ cao (~{p_pooled*100:.1f}%), sự chênh lệch là ngẫu nhiên."
-            )
-        }
+    def run_multi_tier_analysis(self):
+        rows = []
+        for lead in [1000, 1500, 2000, 3000]:
+            tester = type(self)(self.db_path, self.alpha, lead)
+            pro, rank = tester.load_data()
+            win = tester.test_winrate_difference(pro, rank)
+            duration = tester.test_duration_difference(pro, rank)
+            rows.append(dict(tier_gold_lead=f'>=+{lead}g', pro_matches=len(pro),
+                pro_winrate_pct=win['pro_metric'], pro_duration_avg=round(float(pro.duration_min.mean()), 1) if len(pro) else None,
+                rank_matches=len(rank), rank_winrate_pct=win['rank_metric'],
+                rank_duration_avg=round(float(rank.duration_min.mean()), 1) if len(rank) else None,
+                duration_diff_min=round(float(pro.duration_min.mean()-rank.duration_min.mean()), 1) if len(pro) and len(rank) else None,
+                duration_t_stat=duration['stat_value'], duration_p_value=duration['p_value'],
+                winrate_z_score=win['stat_value'], winrate_p_value=win['p_value'],
+                duration_status=duration['status'], winrate_status=win['status']))
+        return pd.DataFrame(rows)
 
-    def test_duration_difference(self, df_pro: pd.DataFrame, df_rank: pd.DataFrame) -> dict:
-        """
-        Kiểm định 2: Two-sample Independent Welch's t-test so sánh Thời lượng trận đấu (Duration).
-        H0: mu_pro = mu_rank (Thời gian kết thúc trận đấu khi dẫn vàng là như nhau)
-        H1: mu_pro != mu_rank (Thời gian kết thúc trận đấu có sự khác biệt có ý nghĩa)
-        """
-        dur_pro = df_pro['duration_min']
-        dur_rank = df_rank['duration_min']
-        
-        mean_pro = dur_pro.mean()
-        mean_rank = dur_rank.mean()
-        
-        std_pro = dur_pro.std()
-        std_rank = dur_rank.std()
-        
-        # Welch's t-test (không giả định phương sai bằng nhau)
-        t_stat, p_value = stats.ttest_ind(dur_pro, dur_rank, equal_var=False)
-        
-        diff = mean_pro - mean_rank
-        
-        return {
-            "test_name": f"2. So sánh Thời lượng kết thúc trận khi dẫn >= {self.lead_gold}g (Welch's t-test)",
-            "pro_sample_size": len(dur_pro),
-            "rank_sample_size": len(dur_rank),
-            "pro_metric": round(mean_pro, 2),
-            "rank_metric": round(mean_rank, 2),
-            "metric_unit": "phút (mean)",
-            "stat_value": round(t_stat, 4),
-            "stat_name": "t-statistic",
-            "p_value": p_value,
-            "reject_h0": p_value < self.alpha,
-            "conclusion": (
-                f"Bác bỏ H0 cực kỳ mạnh mẽ (p={p_value:.2e} < {self.alpha}): Trận Solo Rank kết thúc "
-                f"nhanh hơn Đấu Giải trung bình {diff:.1f} phút (do văn hóa đầu hàng sớm FF15 và snowball dồn dập)."
-                if p_value < self.alpha else
-                f"Chưa đủ bằng chứng bác bỏ H0 (p={p_value:.4f})."
-            )
-        }
-
-    def test_variance_stability(self, df_pro: pd.DataFrame, df_rank: pd.DataFrame) -> dict:
-        """
-        Kiểm định 3: Levene's Test kiểm định tính đồng nhất phương sai (Đo lường độ ổn định kiểm soát trận).
-        H0: sigma_pro^2 = sigma_rank^2 (Độ biến thiên thời gian kết thúc trận là như nhau)
-        H1: sigma_pro^2 != sigma_rank^2 (Solo Rank có độ bất định / phân tán cao hơn)
-        """
-        dur_pro = df_pro['duration_min']
-        dur_rank = df_rank['duration_min']
-        
-        std_pro = dur_pro.std()
-        std_rank = dur_rank.std()
-        
-        lev_stat, p_value = stats.levene(dur_pro, dur_rank)
-        
-        return {
-            "test_name": "3. So sánh Tính Ổn Định / Kỷ Luật Thời Gian Trận Đấu (Levene's Variance Test)",
-            "pro_sample_size": len(dur_pro),
-            "rank_sample_size": len(dur_rank),
-            "pro_metric": round(std_pro, 2),
-            "rank_metric": round(std_rank, 2),
-            "metric_unit": "phút (std)",
-            "stat_value": round(lev_stat, 4),
-            "stat_name": "Levene Stat",
-            "p_value": p_value,
-            "reject_h0": p_value < self.alpha,
-            "conclusion": (
-                f"Bác bỏ H0 (p={p_value:.2e} < {self.alpha}): Đấu Giải có độ lệch chuẩn thời gian "
-                f"(std = {std_pro:.1f}p) thấp hơn và ổn định hơn Solo Rank (std = {std_rank:.1f}p) rõ rệt."
-                if p_value < self.alpha else
-                f"Chưa đủ bằng chứng bác bỏ H0 (p={p_value:.4f})."
-            )
-        }
-
-    def run_multi_tier_analysis(self) -> pd.DataFrame:
-        """Phân tích kiểm định so sánh theo nhiều phân tầng dẫn vàng (+1000g, +1500g, +2000g, +3000g)"""
-        tiers = [1000, 1500, 2000, 3000]
-        results = []
-
-        conn = __import__('analysis_data', fromlist=['open_clean_connection']).open_clean_connection(self.db_path)
-        for t in tiers:
-            # Pro
-            q_p = f"SELECT result, gamelength/60.0 AS dur FROM tournament_matches WHERE datacompleteness='complete' AND golddiffat10 >= {t}"
-            df_p = pd.read_sql_query(q_p, conn)
-            
-            # Rank
-            q_r1 = f"SELECT blueWins AS result, gameDuration/60.0 AS dur FROM matches_10min WHERE blueGoldDiff >= {t}"
-            q_r2 = f"SELECT (1-blueWins) AS result, gameDuration/60.0 AS dur FROM matches_10min WHERE blueGoldDiff <= -{t}"
-            df_r = pd.concat([pd.read_sql_query(q_r1, conn), pd.read_sql_query(q_r2, conn)], ignore_index=True)
-
-            if len(df_p) > 0 and len(df_r) > 0:
-                # Winrate
-                p_p = df_p['result'].mean()
-                p_r = df_r['result'].mean()
-                p_pool = (df_p['result'].sum() + df_r['result'].sum()) / (len(df_p) + len(df_r))
-                se_pool = np.sqrt(p_pool * (1 - p_pool) * (1/len(df_p) + 1/len(df_r)))
-                z_prop = (p_p - p_r) / se_pool if se_pool > 0 else 0.0
-                pval_prop = 2 * (1 - stats.norm.cdf(abs(z_prop)))
-
-                # Duration
-                t_stat, pval_dur = stats.ttest_ind(df_p['dur'], df_r['dur'], equal_var=False)
-
-                results.append({
-                    "tier_gold_lead": f">=+{t}g",
-                    "pro_matches": len(df_p),
-                    "pro_winrate_pct": round(p_p * 100.0, 2),
-                    "pro_duration_avg": round(df_p['dur'].mean(), 1),
-                    "rank_matches": len(df_r),
-                    "rank_winrate_pct": round(p_r * 100.0, 2),
-                    "rank_duration_avg": round(df_r['dur'].mean(), 1),
-                    "duration_diff_min": round(df_p['dur'].mean() - df_r['dur'].mean(), 1),
-                    "duration_t_stat": round(t_stat, 2),
-                    "duration_p_value": pval_dur,
-                    "winrate_z_score": round(z_prop, 2),
-                    "winrate_p_value": pval_prop
-                })
-
-        conn.close()
-        return pd.DataFrame(results)
-
-    def display_report(self, export: bool = True):
-        """In toàn bộ Báo cáo Kiểm định Giả thuyết Lăn Cầu Tuyết (Snowball Lead Report)"""
-        df_pro, df_rank = self.load_data()
-        
-        res1 = self.test_winrate_difference(df_pro, df_rank)
-        res2 = self.test_duration_difference(df_pro, df_rank)
-        res3 = self.test_variance_stability(df_pro, df_rank)
-        
-        tests_summary = pd.DataFrame([res1, res2, res3])
-        tier_summary = self.run_multi_tier_analysis()
-
-        print("=" * 100)
-        print(f"📊 BÁO CÁO KIỂM ĐỊNH LIÊN HỆ TRONG DỮ LIỆU QUAN SÁT: HIỆU QUẢ LĂN CẦU TUYẾT (SNOWBALL LEAD >= {self.lead_gold}G)")
-        print(f"   • Đối tượng so sánh: Đấu Giải Chuyên Nghiệp (Pro Play) vs Đấu Solo Rank Thách Đấu (Solo Queue)")
-        print(f"   • Phương pháp: Two-sample Welch's t-test (Thời lượng) & Two-sample Z-test (Tỷ lệ thắng)")
-        print(f"   • Mức ý nghĩa: alpha = {self.alpha}")
-        print("=" * 100)
-
-        print("\n1. BẢNG KẾT QUẢ 3 PHÉP KIỂM ĐỊNH THỐNG KÊ SUY DIỄN (CHƯƠNG 1):")
-        for i, r in tests_summary.iterrows():
-            pval_str = f"< 0.0001***" if r['p_value'] < 0.0001 else f"{r['p_value']:.4f}"
-            print(f"\n   [{i+1}] {r['test_name']}:")
-            print(f"       • Đấu Giải (Pro Play): {r['pro_metric']} {r['metric_unit']} (n = {r['pro_sample_size']})")
-            print(f"       • Solo Rank          : {r['rank_metric']} {r['metric_unit']} (n = {r['rank_sample_size']})")
-            print(f"       • Giá trị kiểm định  : {r['stat_name']} = {r['stat_value']:+.4f} | p-value = {pval_str}")
-            print(f"       • Quyết định         : {'✅ BÁC BỎ H0 (Có ý nghĩa thống kê)' if r['reject_h0'] else '❌ CHƯA ĐỦ BẰNG CHỨNG BÁC BỎ H0'}")
-            print(f"       • Kết luận nghiệp vụ : {r['conclusion']}")
-
-        print("\n" + "=" * 100)
-        print("2. BẢNG PHÂN TẦNG HIỆU QUẢ LĂN CẦU TUYẾT THEO MỐC VÀNG DẪN TRƯỚC (10 PHÚT):")
-        print("-" * 100)
-        display_tier = tier_summary[[
-            'tier_gold_lead', 'pro_matches', 'pro_winrate_pct', 'pro_duration_avg',
-            'rank_matches', 'rank_winrate_pct', 'rank_duration_avg', 'duration_diff_min'
-        ]].copy()
-        display_tier.columns = [
-            'Mốc Dẫn Vàng', 'Trận Pro', 'Pro Winrate %', 'Pro Thời Lượng',
-            'Trận Rank', 'Rank Winrate %', 'Rank Thời Lượng', 'Chênh Lệch Thời Lượng'
-        ]
-        print(display_tier.to_string(index=False))
-        print("-" * 100)
-
-        print("\nDIỄN GIẢI: nghiên cứu quan sát, không phải thử nghiệm A/B ngẫu nhiên.")
-        print(f"Winrate dẫn vàng: Pro={res1['pro_metric']}%, Rank={res1['rank_metric']}%; p={res1['p_value']:.6g}")
-        print("Không suy ra dẫn vàng đảm bảo chiến thắng hoặc khác biệt do môi trường thi đấu gây ra.")
-        print("Phân tầng nhiều ngưỡng là khám phá; chưa hiệu chỉnh đa kiểm định và chưa kiểm soát team/player/patch.")
-
+    def display_report(self, export=True):
+        pro, rank = self.load_data()
+        summary = pd.DataFrame([self.test_winrate_difference(pro, rank),
+            self.test_duration_difference(pro, rank), self.test_variance_stability(pro, rank)])
+        tiers = self.run_multi_tier_analysis()
+        print(summary.to_string(index=False))
+        print(tiers.to_string(index=False))
+        print('Quan sát, không phải A/B ngẫu nhiên. Phân tầng là khám phá, chưa hiệu chỉnh đa kiểm định hoặc kiểm soát team/player/patch.')
         if export:
-            out_file = Path(PROCESSED_DATA_DIR) / "hypothesis_test_2_snowball.csv"
-            tier_summary.to_csv(out_file, index=False, encoding="utf-8-sig")
-            print(f"\n💾 Đã lưu kết quả phân tích kiểm định ra tệp CSV: {out_file}")
-        print("=" * 100)
+            summary.to_csv(Path(PROCESSED_DATA_DIR)/'hypothesis_test_2_snowball_tests.csv', index=False, encoding='utf-8-sig')
+            tiers.to_csv(Path(PROCESSED_DATA_DIR)/'hypothesis_test_2_snowball.csv', index=False, encoding='utf-8-sig')
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Task 2.2: Two-sample t-test & Z-test Hiệu Quả Lăn Cầu Tuyết (Snowball Lead)")
-    parser.add_argument("--db", type=str, default=str(OUTPUT_DB), help="Đường dẫn CSDL SQLite")
-    parser.add_argument("--lead", type=int, default=2000, help="Mốc chênh lệch vàng dẫn trước (mặc định: 2000g)")
-    parser.add_argument("--alpha", type=float, default=0.05, help="Mức ý nghĩa alpha (mặc định: 0.05)")
-    parser.add_argument("--no-export", action="store_true", help="Không xuất file CSV")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--db', type=Path, default=OUTPUT_DB)
+    parser.add_argument('--lead', type=int, default=2000)
+    parser.add_argument('--alpha', type=float, default=.05)
+    parser.add_argument('--no-export', action='store_true')
     args = parser.parse_args()
-
-    tester = SnowballHypothesisTester(db_path=Path(args.db), alpha=args.alpha, lead_gold=args.lead)
-    tester.display_report(export=not args.no_export)
+    SnowballHypothesisTester(args.db, args.alpha, args.lead).display_report(not args.no_export)
 
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     main()

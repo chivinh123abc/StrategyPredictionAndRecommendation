@@ -17,7 +17,7 @@ from ranked_matchups import METRICS,write_json
 from historical_recommender import evidence
 
 CATALOG=ROOT/'data/raw/riot_matchups_study/champion_16.20.1.json'
-RANK_DB=ROOT/'data/database/ranked_evidence.db'
+RANK_DB=ROOT/'data/database/ranked_evidence_report.db'
 
 
 def pro_observations(matches,players,catalog):
@@ -67,13 +67,14 @@ def read_rank_snapshot(path=RANK_DB):
         records=c.execute('''SELECT o.row_json,j.updated_at FROM observations o
             JOIN jobs j ON j.match_id=o.match_id WHERE j.status='accepted'
             ORDER BY o.match_id,o.team_id,o.role''').fetchall()
-    data=[]
-    for raw,recorded in records:
-        row=json.loads(raw)
-        # Original qualification availability alone can predate timeline ingestion.
-        row['available_at']=max(pd.to_datetime(row['available_at'],utc=True),pd.to_datetime(recorded,unit='s',utc=True)).isoformat()
-        data.append(row)
-    return pd.DataFrame(data)
+    rows=pd.DataFrame([json.loads(raw) for raw,_ in records])
+    if rows.empty:return rows
+    # Qualification can predate timeline ingestion. Convert full columns once,
+    # preserving the same per-observation maximum without 40k scalar parsers.
+    qualified=pd.to_datetime(rows.available_at,utc=True,format='ISO8601')
+    recorded=pd.Series(pd.to_datetime([stamp for _,stamp in records],unit='s',utc=True),index=rows.index)
+    rows['available_at']=qualified.where(qualified.ge(recorded),recorded).map(lambda value:value.isoformat())
+    return rows
 
 
 def normalize_rank(rows,catalog):
@@ -108,7 +109,7 @@ class SourceView:
         if key not in self.cache:
             group=self.groups.get(key)
             if group is None:
-                row={**evidence(0,0),'evidence_status':'missing','early_status':'missing'}
+                row={**evidence(0,0),'gold_ahead_15_games':0,'evidence_status':'missing','early_status':'missing'}
                 for metric in METRICS:
                     row.update({f'{metric}_n':0,f'{metric}_mean':None,
                         f'{metric}_mean_ci95_low':None,f'{metric}_mean_ci95_high':None})
@@ -140,6 +141,13 @@ class MatchupExplanations:
         self.catalog=ChampionCatalog.read(catalog_path)
         raw=read_rank_snapshot(rank_db) if rank_rows is None else rank_rows
         self.rank_rows,self.unknown_rank_games=normalize_rank(raw,self.catalog)
+        # Content identity is stable across server restarts; wall-clock time is not.
+        stable=self.rank_rows.sort_values(['match_id','team_id','role']) if len(self.rank_rows) else self.rank_rows
+        self.source_identity={'rank_sha256':hashlib.sha256(stable.to_json(orient='records',date_format='iso').encode()).hexdigest(),
+            'catalog_sha256':hashlib.sha256(Path(catalog_path).read_bytes()).hexdigest(),
+            'rank_games':int(self.rank_rows.match_id.nunique()) if len(self.rank_rows) else 0,
+            'rank_observations':len(self.rank_rows),'rank_source':Path(rank_db).name,
+            'historical_rank_verified':False,'affects_main_score':False}
         self.rank_frozen_at=pd.Timestamp.now(tz='UTC').isoformat()
         self.contexts={}
 

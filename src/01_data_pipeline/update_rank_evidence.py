@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import time
 
-from ranked_matchups import ROOT, RiotClient, RiotError, write_json, extract_match, METRICS
+from ranked_matchups import ROOT, RiotClient, RiotError, write_json, extract_match
 from rank_eligibility import read_policy, utc, TIERS
 from collect_rank_snapshots import parse_snapshot, classify_match
 from rank_coverage import ROLE_MAP
@@ -53,7 +53,6 @@ def process_job(lake, client, job, policy, raw):
             lake.db.execute('UPDATE jobs SET detail_path=?,detail_fetched_at=? WHERE match_id=?',(str(detail_path),fetched_at,mid))
     info = detail['info']
     ended = max(info['gameStartTimestamp']/1000+info['gameDuration'],(info.get('gameEndTimestamp') or 0)/1000)
-    defaults = policy['snapshot_collection']
     # Preserve an already qualified cohort when resuming a delayed timeline download.
     saved = json.loads(job['evidence_json']) if job['evidence_json'] else None
     if saved:
@@ -103,6 +102,8 @@ def qualify(lake,client,detail,platform,policy,raw,ended,fetched_at):
     if invalid:
         return {'status':'rejected','match_id':mid,'reasons':invalid},{},now().isoformat(),0
     snaps, fresh = {}, 0
+    floor = TIERS.index(policy['pro']['rank_tier_floor'])
+    # Check cached Master+ snapshots first (0 API calls), and stop fetching as soon as a below-floor player rejects the match.
     for p in info['participants']:
         try:
             record, fetched = fetch_snapshot(lake,client,platform,p,ended,raw)
@@ -113,8 +114,10 @@ def qualify(lake,client,detail,platform,policy,raw,ended,fetched_at):
             record = {'puuid':p['puuid'],'platform':platform.upper(),'queue':'RANKED_SOLO_5x5',
                       'kind':'snapshot','observed_at':now().isoformat(),'tier':None,'status':'api_error'}
         snaps[(platform.upper(),p['puuid'])] = record
-        if record.get('status')=='ok' and TIERS.index(record['tier']) >= TIERS.index(policy['pro']['rank_tier_floor']):
+        if record.get('status')=='ok' and TIERS.index(record['tier']) >= floor:
             lake.add_seed(platform,p['puuid'],record['tier'],'observed_participant',record['observed_at'])
+        elif record.get('status')!='ok' or TIERS.index(record['tier']) < floor:
+            break
     classification = classify_match(detail,snaps,policy,now(),defaults['max_match_age_hours'],defaults['max_snapshot_spread_minutes'])
     available = max([utc(fetched_at)] + [utc(r['observed_at']) for r in snaps.values()]).isoformat()
     return classification,snaps,available,fresh
@@ -196,8 +199,18 @@ def next_job(lake,client,routes,policy):
                 (SELECT 1 FROM observations o WHERE o.match_id=jobs.match_id))) ORDER BY rowid LIMIT 1''',
                 (time.time(),platform)).fetchone()
         job=pending()
-        if job is None:
-            discover_seed(lake,client,{platform:routes[platform]},policy)
+        attempts=0
+        while job is None and attempts<10:
+            max_req=getattr(client,'max_requests',None)
+            attempts_used=getattr(client,'request_attempts',0)
+            deadline=getattr(client,'deadline',None)
+            if isinstance(max_req,int) and isinstance(attempts_used,int) and attempts_used>=max_req:
+                break
+            if isinstance(deadline,(int,float)) and time.monotonic()>=deadline:
+                break
+            if not discover_seed(lake,client,{platform:routes[platform]},policy):
+                break
+            attempts+=1
             job=pending()
         if job is not None:
             lake.set_meta('scheduler:last_platform',platform)
@@ -211,20 +224,20 @@ def session(args):
     policy = read_policy(args.policy)
     routes = {p:SERVER_METADATA[p]['region'] for p in args.platforms}
     sid = now().strftime('%Y%m%dT%H%M%S%fZ')
-    client = RiotClient(RIOT_API_KEY,min_interval=1.3,max_requests=args.max_requests,deadline=time.monotonic()+args.max_minutes*60)
+    client = RiotClient(RIOT_API_KEY,min_interval=1.25,max_requests=args.max_requests,deadline=time.monotonic()+args.max_minutes*60)
     with exclusive_writer(args.db):
         lake = RankLake(args.db,policy)
         started = now().isoformat(); processed=0; fresh=0; stop='idle'; last_export=time.monotonic()
         with lake.db: lake.db.execute('INSERT INTO sessions(session_id,started_at,status) VALUES(?,?,?)',(sid,started,'running'))
         try:
             import_snapshot_runs(lake,args.old_reports,args.old_private,policy)
-            export_tables(lake,args.output,args.min_games,args.target_games_per_matchup)
             bootstrap(lake,client,args.platforms,args.raw)
             while True:
                 if client.request_attempts>=args.max_requests:
                     stop='request_budget_exhausted'; break
                 if time.monotonic()>=client.deadline:
                     stop='session_time_limit'; break
+                bootstrap(lake,client,args.platforms,args.raw)
                 job=next_job(lake,client,routes,policy)
                 if job is None: break
                 try:
@@ -236,10 +249,11 @@ def session(args):
                 except (ValueError,KeyError,TypeError,StopIteration):
                     lake.persist_result(job['match_id'],{'status':'rejected','reasons':['invalid_match_or_timeline_payload']},now().isoformat(),[])
                     processed+=1
-                if processed and (processed%5==0 or time.monotonic()-last_export>=60):
+                if processed and processed%5==0:
+                    print(json.dumps({'processed_this_session':processed,'http_attempts':client.request_attempts,**lake.counts()}),flush=True)
+                if processed and time.monotonic()-last_export>=args.export_interval:
                     export_tables(lake,args.output,args.min_games,args.target_games_per_matchup)
                     last_export=time.monotonic()
-                    print(json.dumps({'processed_this_session':processed,'http_attempts':client.request_attempts,**lake.counts()}),flush=True)
         except RiotError as exc:
             stop=exc.reason_code if exc.status_code is None else f'http_{exc.status_code}'
         except KeyboardInterrupt:
@@ -270,10 +284,11 @@ def main():
     p.add_argument('--min-games',type=int,default=5)
     p.add_argument('--target-games-per-matchup',type=int,default=None,help='Optional legacy manual progress target; no fixed quota by default, never claims U.GG parity.')
     p.add_argument('--watch',action='store_true',help='Repeat bounded sessions until stopped or auth/service failure; no lifetime match cap.')
-    p.add_argument('--pause-seconds',type=float,default=60)
+    p.add_argument('--pause-seconds',type=float,default=10)
+    p.add_argument('--export-interval',type=float,default=300,help='Seconds between intermediate CSV table exports (always exports at session end).')
     p.add_argument('--export-only',action='store_true')
     a=p.parse_args(); a.platforms=list(dict.fromkeys(a.platforms.lower().split(',')))
-    if not set(a.platforms)<= {'kr','vn2','tw2','na1','euw1'} or not(1<=a.max_requests<=10000 and 0<a.max_minutes<=240 and a.min_games>=1 and a.pause_seconds>=1 and (a.target_games_per_matchup is None or a.target_games_per_matchup>=1)):
+    if not set(a.platforms)<= {'kr','vn2','tw2','na1','euw1'} or not(1<=a.max_requests<=50000 and 0<a.max_minutes<=240 and a.min_games>=1 and a.pause_seconds>=1 and a.export_interval>=10 and (a.target_games_per_matchup is None or a.target_games_per_matchup>=1)):
         p.error('Invalid platform/session limits')
     if a.export_only:
         from rank_matchup_tables import export_tables

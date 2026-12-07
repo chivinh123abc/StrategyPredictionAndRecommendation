@@ -53,6 +53,8 @@ def aggregate(rows,min_games=5,pooled=False,target_games=None):
         row['patch_gd15_details']=json.dumps({str(p):{'n':int(v['count']),'mean':float(v['mean'])} for p,v in patch_means.iterrows()},sort_keys=True)
         for metric in METRICS:
             values=pd.to_numeric(group[metric],errors='coerce').dropna() if metric in group else pd.Series(dtype=float)
+            if metric=='gold_diff_15':
+                row['gold_ahead_15_games']=int(values.gt(0).sum())
             count=len(values); mean=float(values.mean()) if count else None
             sd=float(values.std(ddof=1)) if count>1 else None
             half=float(t.ppf(.975,count-1)*sd/np.sqrt(count)) if count>1 else None

@@ -1,0 +1,62 @@
+.site-nav {
+  background: linear-gradient(110deg, #152334, #101a27 60%);
+  border-bottom: 1px solid #354455;
+}
+.site-nav-inner {
+  max-width: 1700px;
+  margin: auto;
+  padding: 0 clamp(16px, 2.5vw, 44px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  min-height: 64px;
+}
+.site-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .16em;
+  color: #f3f5f8;
+  text-decoration: none;
+  white-space: nowrap;
+  font: 700 24px/1 'Barlow Condensed', sans-serif;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+}
+.site-brand b { color: #e2c490; }
+.site-mark {
+  width: 32px; height: 32px; margin-right: 6px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 2px;
+  background: #e2c490; border-radius: 8px;
+}
+.site-mark i { background: #172435; width: 4px; height: 11px; transform: skew(-15deg); }
+.site-mark i:nth-child(2) { height: 18px; }
+.site-links { display: flex; align-items: stretch; align-self: stretch; gap: 2px; }
+.site-links a {
+  display: flex; align-items: center; position: relative;
+  padding: 0 clamp(8px, .85vw, 16px);
+  color: #bdcad7; font-size: 13px; font-weight: 500; text-decoration: none;
+}
+.site-links a:hover { background: #203042; color: white; }
+.site-links a[aria-current] { color: #f0d29f; background: #1e2a38; }
+.site-links a[aria-current]::after {
+  content: ''; position: absolute; inset: auto 10px 0; height: 3px;
+  background: #e2c490; border-radius: 3px 3px 0 0;
+}
+.site-nav :focus-visible { outline: 2px solid #eed09a; outline-offset: -3px; }
+button.site-nav-toggle { display: none; }
+@media (max-width: 1100px) {
+  .site-nav-inner { flex-wrap: wrap; gap: 0 8px; min-height: 58px; }
+  button.site-nav-toggle {
+    display: inline-flex; align-items: center; gap: 12px; min-height: 44px;
+    padding: 0 12px; border: 1px solid #425365; border-radius: 8px;
+    background: #182638; color: #edf1f5;
+  }
+  button.site-nav-toggle[aria-expanded="true"] { border-color: #c6ab7c; }
+  .menu-bars { width: 18px; height: 12px; border-block: 2px solid currentColor; display: grid; align-items: center; }
+  .menu-bars::before { content: ''; height: 2px; background: currentColor; }
+  .site-links { display: none; width: 100%; padding: 6px 0 12px; border-top: 1px solid #354455; }
+  .site-links[data-open="true"] { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 4px 8px; }
+  .site-links a { min-height: 44px; padding: 8px 12px; border-radius: 5px; }
+  .site-links a[aria-current]::after { inset: 10px auto 10px 0; height: auto; width: 3px; }
+}

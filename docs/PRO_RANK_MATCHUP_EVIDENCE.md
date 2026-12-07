@@ -1,5 +1,9 @@
 # Bằng chứng đối đầu Pro / Rank và thử nghiệm contextual
 
+**Workspace Rank 27/11/2026:** ngoài bảng Pro/Rank trong draft giải, đã có [UI Rank riêng](UI_RANK.md) tái sử dụng thống kê snapshot, không trộn Pro. `rank_workspace.py` cung cấp tổng quan role và kèo có hướng, không phải scorer mới. Config Rank hiện là `descriptive_matchup_workspace`; phần full Rank draft vẫn chưa triển khai.
+
+**Nguồn runtime cập nhật 27/11/2026:** `MatchupExplanations` đọc `ranked_evidence_report.db` riêng, 2.029 trận/20.290 observations theo [snapshot](../reports/rank_snapshot_20261127/manifest.json). API identity chứa hash nội dung Rank và catalog; thời điểm khởi tạo reader chỉ là metadata. Chuyển thời gian theo cột giữ nguyên `available_at=max(qualification,ingestion)` và lọc cutoff. Các benchmark cũ bên dưới giữ mốc lịch sử, chưa phải kiểm chứng cải thiện từ snapshot mới.
+
 Cập nhật 24/11/2026. Ba phần: thống kê Pro thật, giải thích gợi ý bằng hai nguồn riêng, và thử nghiệm tín hiệu Rank không đổi bản chính.
 
 ## Thống kê Pro

@@ -6,7 +6,7 @@ Lookahead và ban-response-model đã gỡ khỏi runtime/CLI. Dùng `--ban-stra
 
 `--ban-strategy contextual` xét loss pool2đội/roster/firstpick/Fearless. `--ban-strategy lookahead --ban-response-model models/opponent_model.pkl` thêm6root/2firstopponentresponses vàgreedyrollout đến3pick/max12plies; đây khôngphảifullBO5planner. Dùngđượctrongcảsimulator1vánvàdriver5ván, `legacy`vẫnmặcđịnh. Cho test đủ5ván thêm`--allow-statistical-auto` theoủyquyềnngườidùng, giữnguyênnhãnthiếutin cậy.
 
-[Côngthức/giới hạn/lệnhchạy](BAN_NGU_CANH_VA_LOOKAHEAD.md), [so sánh trước/sau](../reports/ban_strategy_comparison/COMPARISON.md), [Ban/Pick100lượt](../reports/ban_strategy_comparison/lookahead/QUICK_VIEW.md). `why N`xemchi phítựbanvànhánhđáp trả;JSONgiữmọiroot/branch,selected/omittedmass vàsensitivitybounds. 57testsPASS,15draft/150picks (50khácnhau trongmỗiseries), khôngcóbằngchứngtăngthắng.
+[Côngthức/giới hạn/lệnhchạy](BAN_NGU_CANH_VA_LOOKAHEAD.md), [so sánh trước/sau](../reports/archive/ban_strategy_comparison/COMPARISON.md), [Ban/Pick100lượt](../reports/archive/ban_strategy_comparison/lookahead/QUICK_VIEW.md). `why N`xemchi phítựbanvànhánhđáp trả;JSONgiữmọiroot/branch,selected/omittedmass vàsensitivitybounds. 57testsPASS,15draft/150picks (50khácnhau trongmỗiseries), khôngcóbằngchứngtăngthắng.
 
 ## Hiện hành24/11/2026 — gate kiểm tra lựa chọn thiếu căn cứ
 
@@ -124,4 +124,4 @@ Chương 6: content-based item/user profiles, cosine; hybrid rank aggregation l�
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
-Kiểm chứng bao gồm: lượt A/B độc lập màu phe, 20 hành động, không trùng tướng/vị trí, swap, lọc đường/why, thao tác từ cả Blue/Red, cold-start, EOF không tự chọn, lưu/tải JSON và cách tính điểm. Biên bản smoke test CLI: `reports/draft_simulator_checks.json`.
+Kiểm chứng bao gồm: lượt A/B độc lập màu phe, 20 hành động, không trùng tướng/vị trí, swap, lọc đường/why, thao tác từ cả Blue/Red, cold-start, EOF không tự chọn, lưu/tải JSON và cách tính điểm. Biên bản smoke test CLI: `reports/archive/draft_simulator_checks.json`.

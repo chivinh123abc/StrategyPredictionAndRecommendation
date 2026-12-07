@@ -1,0 +1,57 @@
+"""Once-per-team pair option value, separate from contextual base utility.
+
+The bounded option-value formula is a policy, not measured causal synergy.
+"""
+from math import isfinite
+
+
+def supported_pairs(snapshot,minimum):
+    """Read each pair once, requiring support in both directions."""
+    result=[]
+    for (role,bot,ally_role,support),games in getattr(snapshot,'pair_counts',{}).items():
+        if role!='bot' or ally_role!='sup' or bot==support or games<minimum:continue
+        forward=snapshot.pair_evidence('bot',bot,'sup',support,minimum)
+        reverse=snapshot.pair_evidence('sup',support,'bot',bot,minimum)
+        lifts=[forward.get('effective_lift'),reverse.get('effective_lift')]
+        if any(v is None or not isfinite(v) or v<=1 for v in lifts):continue
+        count=min(games,forward['games'],reverse['games'])
+        if count<minimum:continue
+        lift=min(lifts)
+        result.append({'bot':bot,'support':support,'games':int(count),
+            'effective_lift':lift,'association_factor':1-1/lift})
+    return sorted(result,key=lambda r:(r['bot'],r['support']))
+
+
+def pair_pool_value(pools,picks,evidence,capacity):
+    if 'bot' in picks or 'sup' in picks:
+        return {'status':'fixed_partner_already_scored','value':0.,'options':[]}
+    bots={r['champion']:max(0.,r['score']) for r in pools.get('bot',[])}
+    supports={r['champion']:max(0.,r['score']) for r in pools.get('sup',[])}
+    options=[]
+    for pair in evidence:
+        if pair['bot'] not in bots or pair['support'] not in supports:continue
+        value=min(bots[pair['bot']],supports[pair['support']])*pair['association_factor']
+        options.append({**pair,'option_value':value})
+    options.sort(key=lambda r:(-r['option_value'],-r['games'],r['bot'],r['support']))
+    # Top-k are alternative options, not simultaneous bot lanes.
+    value=sum(r['option_value'] for r in options[:capacity])/capacity
+    return {'status':'available_options' if options else 'no_supported_available_pair',
+            'value':float(value),'options':options}
+
+
+def candidate_partners(role,champion,base_score,pools,picks,unavailable,evidence):
+    """Describe available/lost partners without changing the candidate score."""
+    if role not in ['bot','sup'] or 'bot' in picks or 'sup' in picks:return None
+    other='sup' if role=='bot' else 'bot'
+    partner_names={r['champion'] for r in pools.get(other,[])}
+    rows=[]
+    for pair in evidence:
+        if pair['bot' if role=='bot' else 'support']!=champion:continue
+        partner=pair['support' if role=='bot' else 'bot']
+        rows.append({'champion':partner,'games':pair['games'],'effective_lift':pair['effective_lift'],
+            'available':partner in partner_names,
+            'blocked_reason':'unavailable' if partner in unavailable else 'out_of_pool' if partner not in partner_names else None})
+    if not rows:return None
+    return {'role':role,'base_score':base_score,'base_preserved':True,
+        'available_partner_count':sum(r['available'] for r in rows),
+        'historical_partners':sorted(rows,key=lambda r:(-r['games'],r['champion']))}

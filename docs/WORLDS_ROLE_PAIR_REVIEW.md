@@ -43,10 +43,10 @@ Gen.G–Bilibili Gaming, cutoff **13/11/2026**, patch **dataset16.20**, 106 ván
 | Bot | Ezreal | Kai'Sa |
 | Support | Karma | Nautilus |
 
-Lineup đọc từ trận gần nhất trước cutoff, không gọi là live roster. Phiên này không ép phải chọn Lucian để làm đẹp ví dụ. Dữ liệu và căn cứ: `reports/worlds_draft_role_pairs.json`; kiểm tra hai thứ tự chọn: `reports/worlds_role_pair_checks.json`.
+Lineup đọc từ trận gần nhất trước cutoff, không gọi là live roster. Phiên này không ép phải chọn Lucian để làm đẹp ví dụ. Dữ liệu và căn cứ: `reports/archive/worlds_draft_role_pairs.json`; kiểm tra hai thứ tự chọn: `reports/archive/worlds_role_pair_checks.json`.
 
 ```powershell
-.\.venv\Scripts\python.exe src/07_recommender/simulate_draft_match.py --auto --region WLDS --blue-team "Gen.G" --red-team "Bilibili Gaming" --as-of 2026-11-13 --patch 16.20 --save-session reports/worlds_draft_role_pairs.json
+.\.venv\Scripts\python.exe src/07_recommender/simulate_draft_match.py --auto --region WLDS --blue-team "Gen.G" --red-team "Bilibili Gaming" --as-of 2026-11-13 --patch 16.20 --save-session reports/archive/worlds_draft_role_pairs.json
 ```
 
 Bỏ `--auto` để tự điều khiển. `why N` xem căn cứ cặp của ứng viên. `--used-champions` nhập pool bị khóa từ các ván trước; chưa có planner Fearless tự động cho cả series.
@@ -64,7 +64,7 @@ Bỏ `--auto` để tự điều khiển. `why N` xem căn cứ cặp của ứn
 
 CI95 bootstrap theo ván cho chênh Recall@5 policy mới so với recent presence: **[+1,+12] điểm phần trăm**, 300 mẫu bootstrap. Đây là CI mô tả trong audit nhỏ, chưa phản ánh việc dùng lại tập phát triển hoặc phụ thuộc giữa các ván trong series. Coverage vẫn86%; 14% lựa chọn thực tế ngoài candidate pool. Benchmark chưa dựng lại Fearless pool từ các ván trước. Không đánh giá tác động lên xác suất thắng hay chất lượng lượt cấm.
 
-Chi tiết: `reports/worlds_replay_before_role_pairs.json`, `reports/wlds_draft_policy_evaluation.json`.
+Chi tiết: `reports/archive/worlds_replay_before_role_pairs.json`, `reports/wlds_draft_policy_evaluation.json`.
 
 ```powershell
 .\.venv\Scripts\python.exe src/07_recommender/evaluate_draft_policy.py --region WLDS

@@ -1,0 +1,16 @@
+{
+  "experiment": "general_ban_quality_v1",
+  "status": "predeclared before new replay metrics",
+  "regions": ["LCK", "LPL", "WLDS"],
+  "year": 2026,
+  "sample": "Four eligible reconstructed series per region at evenly spaced chronological indices; evaluate earliest game only. Series needs >=10 prior-finished target-patch games and latest prior snapshot patch equal to target. No label-based selection.",
+  "history": "Only same-region games finished strictly before earliest target-series start; all target-series games excluded; freeze all feature sources and scaling.",
+  "phases": [1, 2],
+  "roles": "Infer only revealed picks jointly from frozen history; never use final target-game role labels.",
+  "methods": ["v5", "phase_frequency", "reciprocal_rank_union"],
+  "trial": "Union contextual candidates and >=5 target-patch ban-game candidates. Sort existing v5 tiers first. Sum reciprocal average-tied ranks of contextual score and phase ban frequency, equal weight, missing context contributes zero. No champion-name rules or tuned coefficients.",
+  "metrics": ["micro_Recall1/3/5", "macro_champion_Recall5", "MRR5", "coverage", "per_champion", "region", "patch", "phase", "time_block", "history_support"],
+  "adoption": "Trial must at least match v5 micro R5 and macro R5 overall, by region and phase; improve overall R5 over v5; match or beat phase baseline overall on both micro and macro; series wins >= losses versus v5. Also require legality, no leakage, no bypass existing evidence tier and pick/full-flow regression before product ranking adoption.",
+  "selection": "Single predeclared trial, no tuning on replay outcomes; no Akali-specific gate.",
+  "limits": "Retrospective descriptive sample, overlapping previously audited Worlds data, no pristine blind test or causal win claim. Reconstructed series/order/Hard Fearless not VOD-verified; report skips and actual patch coverage. Sparse per-champion groups are descriptive only. Prior failed experiment preserved. Pick quality not measured by ban retrieval."
+}

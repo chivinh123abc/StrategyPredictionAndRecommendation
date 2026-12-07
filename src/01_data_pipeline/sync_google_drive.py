@@ -340,7 +340,7 @@ class GoogleDriveDataSyncer:
 
         # Bước 1: Đồng bộ file năm mới nhất
         print(f">>> [BƯỚC 1: ĐỒNG BỘ MÙA GIẢI MỚI NHẤT {latest_year}]")
-        synced = self.sync_file(filename=latest_filename, force=force)
+        self.sync_file(filename=latest_filename, force=force)
         dest_path = os.path.join(self.raw_dir, latest_filename)
 
         active_dataset = os.path.join(self.raw_dir, "esports_active_matches.csv")

@@ -1,5 +1,9 @@
 # AI WORKING RULES & PROJECT PROTOCOL
 
+### Phạm vi đánh giá bắt buộc khi chỉnh ban/pick
+
+Bắt đầu từ toàn bộ tập ứng viên hợp lệ, mọi tướng và vai trò quan sát được. Truy vết ví dụ người dùng thành một cơ chế tổng quát. So baseline trên cùng lượt và cùng lịch sử, báo micro/macro theo tướng, độ phủ, số mẫu và các nhóm suy giảm theo pha/patch/giải khi có thể. Không chọn luật, dữ liệu thu, hệ số hoặc gate triển khai chỉ vì một tướng/cặp/đội cải thiện. Cho phép định danh/alias chính thức, bộ lọc do người dùng chọn và fixture có tên để tái hiện lỗi. Test trường hợp cụ thể phải đi kèm kiểm tra tính tổng quát khi thay đổi logic chung. Bảo toàn giao thức và số liệu lịch sử, ghi riêng kết quả tái đánh giá theo quy tắc mới.
+
 ## Phạm vi vừa sức môn học — yêu cầu24/11/2026
 
 Ưu tiên nội dung Chương1–6 và một số mở rộng giải thích được. Xem [phạm vi hiện hành](../docs/PHAM_VI_DO_AN_VUA_SUC.md). Giữ một luồng dữ liệu/demo rõ ràng, tái sử dụng module có sẵn; không tự thêm framework/model/chiến lược/nhánh nghiên cứu hoặc dựng lại lookahead/globalBO5. Legacy/contextual và thao tác draft/Fearless hiện có được giữ, không nhận là tối ưu toàn cục. Prototype/evaluator nghiên cứu giữ để truy vết, không coi tất cả là hạng mục phải phát triển thành sản phẩm.
@@ -117,3 +121,4 @@ Sau khi xong task, báo cáo theo mẫu:
 
 ## 9. MỤC TIÊU CUỐI CÙNG
 **ALGORITHMIC GENERALITY > STATISTICAL RIGOR > CORRECTNESS > CONSISTENCY > TRACEABILITY > SPEED.**
+Khi đánh giá chiến thuật cấm/chọn, dùng phân bố quan sát và công bố cỡ mẫu. Mọi ngưỡng, trọng số hoặc giới hạn theo vai trò đề xuất cho xếp hạng phải được so với baseline đơn giản trên các series muộn hơn trước khi dùng làm mặc định. Luật hợp lệ của draft vẫn căn cứ vào thể thức giải.

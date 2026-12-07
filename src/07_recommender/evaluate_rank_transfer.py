@@ -16,8 +16,8 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / 'src'), str(ROOT / 'src/01_data_pipeline')]
 from analysis_data import load_clean_tables, DB_PATH
-from rank_data_contract import ChampionCatalog, normalize_observations
-from ranked_matchups import load_rank, write_json, METRICS
+from rank_data_contract import ChampionCatalog
+from ranked_matchups import load_rank, write_json
 from historical_recommender import HistoricalRecommender, evidence
 from draft_advisor import DraftAdvisor
 from draft_meta import MetaPolicy

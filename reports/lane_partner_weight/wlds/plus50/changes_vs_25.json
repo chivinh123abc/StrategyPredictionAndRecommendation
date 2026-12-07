@@ -1,0 +1,22 @@
+{
+  "all": {
+    "top1": {
+      "gained": 0,
+      "lost": 0
+    },
+    "top5": {
+      "gained": 0,
+      "lost": 0
+    }
+  },
+  "partner": {
+    "top1": {
+      "gained": 0,
+      "lost": 0
+    },
+    "top5": {
+      "gained": 0,
+      "lost": 0
+    }
+  }
+}

@@ -8,7 +8,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src/01_data_pipeline'))
-from rank_eligibility import assess_match, participant_evidence, read_policy, audit, utc
+from rank_eligibility import assess_match, read_policy, audit, utc
 from test_ranked_matchups import fixture
 
 

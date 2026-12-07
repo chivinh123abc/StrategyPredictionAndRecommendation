@@ -1,0 +1,34 @@
+{
+  "browser": "PASS",
+  "browser_tests": 15,
+  "unchanged_db_model_sha256": {
+    "data/database/lol_live_data.db": "20e3d9739b271283f35a1ba33f345e3593bafe4e31212906d35939d91b2f740c",
+    "data/database/ranked_evidence_report.db": "486b8694494c8fca1afbb722552d5b18acbfcf9cf7013fcc1a88d7c24a589ae6",
+    "models/draft_model.pkl": "8e79a94a55fd4e947877cdfc99c7f06d242b39f04c81a731afb759c8ab35b6f8",
+    "models/snowball_model.pkl": "ba125a673d3ec8361a5e814e76f2533f501d08f90aa4aa88d942d975f2e41673"
+  },
+  "python": "PASS",
+  "python_tests": 232,
+  "build": "PASS",
+  "replayed_turns": [
+    1,
+    3,
+    5
+  ],
+  "new_turn5_top": "Akali",
+  "ashe_raw_score_unchanged": true,
+  "ashe_turn5_rank": 55,
+  "pick_baseline_states": 30,
+  "pick_rankings_and_scores_unchanged": true,
+  "standalone_targeted_tests": 7,
+  "live_port8000_version": "fixed_capacity_standalone_evidence_v5",
+  "live_user_case_browser": "PASS",
+  "live_port8000_top5": [
+    "Akali",
+    "Galio",
+    "Pantheon",
+    "Qiyana",
+    "Ezreal"
+  ],
+  "docs_missing_local_links": []
+}

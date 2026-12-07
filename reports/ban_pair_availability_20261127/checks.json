@@ -1,0 +1,22 @@
+{
+  "python": "PASS_AFTER_TARGETED_FIXTURE_RETRY",
+  "python_tests": 221,
+  "python_initial_fixture_errors": 1,
+  "python_corrected_fixture_retry_passed": 1,
+  "browser": "PASS_AFTER_TARGETED_FIXTURE_RETRY",
+  "browser_tests": 13,
+  "browser_initial_fixture_failures": 1,
+  "browser_corrected_fixture_retry_passed": 1,
+  "build": "PASS",
+  "controlled_ban_states": 8,
+  "pick_baseline_states": 30,
+  "pick_ranking_scores_unchanged": true,
+  "unchanged_db_model_sha256": {
+    "data/database/lol_live_data.db": "20e3d9739b271283f35a1ba33f345e3593bafe4e31212906d35939d91b2f740c",
+    "data/database/ranked_evidence_report.db": "486b8694494c8fca1afbb722552d5b18acbfcf9cf7013fcc1a88d7c24a589ae6",
+    "models/draft_model.pkl": "8e79a94a55fd4e947877cdfc99c7f06d242b39f04c81a731afb759c8ab35b6f8",
+    "models/snowball_model.pkl": "ba125a673d3ec8361a5e814e76f2533f501d08f90aa4aa88d942d975f2e41673"
+  },
+  "fixture_correction": "Ashe is not necessarily in top five after a partner ban; inspect the manually chosen ban from pre-action history instead.",
+  "docs_missing_local_links": []
+}

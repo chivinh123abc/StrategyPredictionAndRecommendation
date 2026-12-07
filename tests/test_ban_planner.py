@@ -29,6 +29,42 @@ def planner(**kwargs):
 
 
 class BanPlannerTests(unittest.TestCase):
+    def test_reply_uses_opponent_slot_and_removes_locked_or_hypothetically_banned_champions(self):
+        p=planner()
+        p.snapshot.slot_counts={('F1','mid_0'):9,('F1','jng_0'):6,('F1','sup_0'):3,('S1','top_0'):20}
+        state=DraftState(first_side='red',used_champions=['mid_0'])
+        state.apply('red','ban','other')
+        rows=p.recommend(state,'blue',top_k=100)
+        reply=next(r for r in rows if r['champion']=='jng_0')['opponent_pick_scenario']
+        self.assertEqual(reply['slot'],'F1')
+        self.assertEqual(reply['leading_remaining'],'sup_0')
+        self.assertAlmostEqual(reply['blocked_share'],2/3)
+
+    def test_flex_role_evidence_includes_rare_roles_and_small_samples(self):
+        p=planner()
+        p.snapshot.role_counts={('jng','A'):8,('mid','jng_0'):2,('jng','jng_0'):1,('bot','bot_0'):1}
+        s=DraftState()
+        for champ in ('A','other'):
+            s.apply(*s.schedule[len(s.history)],champ)
+        rows=p.recommend(s,'blue',top_k=100)
+        reason=next(r['reason'] for r in rows if r['champion']=='jng_0')
+        for fragment in ('đường giữa 2/3','rừng 1/3','bot_0'):
+            self.assertIn(fragment,reason)
+        self.assertNotIn('lượt cấm thứ',reason)
+
+    def test_third_ban_same_observed_role_explains_context_and_alternative(self):
+        p=planner()
+        p.snapshot.role_counts={('jng','A'):7,('jng','B'):7,('jng','jng_0'):7,('mid','mid_0'):7}
+        s=DraftState()
+        for champ in ('A','other1','B','other2'):
+            s.apply(*s.schedule[len(s.history)],champ)
+        expected=[r['champion'] for r in p.contextual(s,'blue')]
+        rows=p.recommend(s,'blue',top_k=len(expected))
+        self.assertEqual([r['champion'] for r in rows],expected)
+        reason=next(r['reason'] for r in rows if r['champion']=='jng_0')
+        self.assertIn('thứ 3',reason)
+        self.assertIn('mid_0',reason)
+
     def test_removing_a_backup_cannot_increase_short_pool_value(self):
         p=planner()
         rows=[{'score':.9},{'score':.6}]

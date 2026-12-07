@@ -4,7 +4,7 @@ Private PUUIDs are used in memory for distinct counts only. Rejected candidates
 define an observed-name audit universe, never add evidence to accepted counts.
 """
 import argparse
-from collections import Counter, defaultdict
+from collections import defaultdict
 import hashlib
 import json
 from pathlib import Path

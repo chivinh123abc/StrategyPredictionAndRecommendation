@@ -44,6 +44,15 @@ class SnapshotTests(unittest.TestCase):
         s=self.snapshot(as_of='2026-09-30',patch='16.15')
         self.assertEqual(set(s.matches.gameid),{'earlier'})
 
+    def test_in_progress_game_cannot_supply_current_patch_or_picks(self):
+        _,matches,players=frames()
+        matches['gamelength']=1800
+        def snapshot(time):
+            return DraftMetaSnapshot(region='LCK',policy=MetaPolicy(as_of=time),
+                                     tables=(None,matches,players))
+        self.assertEqual(snapshot('2026-08-31T00:29:59Z').target_patch,'16.15')
+        self.assertEqual(snapshot('2026-08-31T00:30:00Z').target_patch,'16.16')
+
     def test_decay_presence_counts_once_per_game_and_patch_activity(self):
         s=self.snapshot(as_of='2026-08-31')
         self.assertAlmostEqual(s.game_weights['earlier'],.5)

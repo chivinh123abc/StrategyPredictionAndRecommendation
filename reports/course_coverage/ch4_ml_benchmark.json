@@ -1,0 +1,241 @@
+{
+  "classification_minute10": {
+    "data_fingerprint": "f97b96ec9b0eebc2b6284dbc35b599a90748a43da6cb7cf86623a863d363d092",
+    "split_policy": {
+      "0": "grouped_random_no_event_timestamp",
+      "1": "chronological_event_time"
+    },
+    "train_rows": 4818,
+    "val_rows": 688,
+    "test_rows": 1374,
+    "features": [
+      "golddiffat10",
+      "xpdiffat10",
+      "csdiffat10",
+      "killsat10",
+      "deathsat10",
+      "kill_diff",
+      "kda_ratio",
+      "is_blue_side",
+      "is_pro_play"
+    ],
+    "gridsearch_cv5": {
+      "decision_tree_best_max_depth": 4,
+      "decision_tree_best_cv_auc": 0.739,
+      "svm_rbf_best_C": 0.1,
+      "svm_rbf_best_cv_auc": 0.7438
+    },
+    "models": [
+      {
+        "model": "Bagging (DecisionTree)",
+        "cv5_roc_auc": 0.7466,
+        "val_accuracy": 0.7224,
+        "val_roc_auc": 0.7825,
+        "test_accuracy": 0.6652,
+        "test_f1": 0.6647,
+        "test_roc_auc": 0.7413,
+        "test_log_loss": 0.6
+      },
+      {
+        "model": "SVM (Linear, C=1.0)",
+        "cv5_roc_auc": 0.7502,
+        "val_accuracy": 0.7151,
+        "val_roc_auc": 0.7847,
+        "test_accuracy": 0.6761,
+        "test_f1": 0.6768,
+        "test_roc_auc": 0.7406,
+        "test_log_loss": 0.5995
+      },
+      {
+        "model": "Random Forest (100 trees)",
+        "cv5_roc_auc": 0.7466,
+        "val_accuracy": 0.7297,
+        "val_roc_auc": 0.7798,
+        "test_accuracy": 0.6652,
+        "test_f1": 0.6652,
+        "test_roc_auc": 0.7387,
+        "test_log_loss": 0.6022
+      },
+      {
+        "model": "Stacking (NB + SVM + RF -> LogReg)",
+        "cv5_roc_auc": 0.7488,
+        "val_accuracy": 0.718,
+        "val_roc_auc": 0.7793,
+        "test_accuracy": 0.6739,
+        "test_f1": 0.6706,
+        "test_roc_auc": 0.7384,
+        "test_log_loss": 0.6042
+      },
+      {
+        "model": "Gradient Boosting",
+        "cv5_roc_auc": 0.7429,
+        "val_accuracy": 0.7064,
+        "val_roc_auc": 0.7735,
+        "test_accuracy": 0.6725,
+        "test_f1": 0.6725,
+        "test_roc_auc": 0.7383,
+        "test_log_loss": 0.6018
+      },
+      {
+        "model": "Naive Bayes (GaussianNB)",
+        "cv5_roc_auc": 0.7465,
+        "val_accuracy": 0.7108,
+        "val_roc_auc": 0.7701,
+        "test_accuracy": 0.6667,
+        "test_f1": 0.6498,
+        "test_roc_auc": 0.7348,
+        "test_log_loss": 0.9393
+      },
+      {
+        "model": "SVM (RBF, C=0.1)",
+        "cv5_roc_auc": 0.7438,
+        "val_accuracy": 0.7108,
+        "val_roc_auc": 0.7695,
+        "test_accuracy": 0.6761,
+        "test_f1": 0.6773,
+        "test_roc_auc": 0.73,
+        "test_log_loss": 0.6118
+      },
+      {
+        "model": "AdaBoost",
+        "cv5_roc_auc": 0.7457,
+        "val_accuracy": 0.7166,
+        "val_roc_auc": 0.7833,
+        "test_accuracy": 0.655,
+        "test_f1": 0.655,
+        "test_roc_auc": 0.7297,
+        "test_log_loss": 0.6073
+      },
+      {
+        "model": "Decision Tree (Entropy, depth=4)",
+        "cv5_roc_auc": 0.739,
+        "val_accuracy": 0.7209,
+        "val_roc_auc": 0.7781,
+        "test_accuracy": 0.6608,
+        "test_f1": 0.6491,
+        "test_roc_auc": 0.7279,
+        "test_log_loss": 0.6107
+      }
+    ],
+    "existing_xgboost_reference": {
+      "model": "XGBoost CUDA (existing MR-07 reference)",
+      "test_accuracy": 0.6718,
+      "test_roc_auc": 0.7413,
+      "test_log_loss": 0.6004
+    },
+    "bias_variance_curve": {
+      "depths": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "train_roc_auc": [
+        0.6806,
+        0.7313,
+        0.7489,
+        0.7553,
+        0.7621,
+        0.7744,
+        0.7862,
+        0.8083,
+        0.8385,
+        0.8627,
+        0.886,
+        0.9106,
+        0.9322,
+        0.9517,
+        0.9642
+      ],
+      "val_roc_auc": [
+        0.7137,
+        0.7567,
+        0.772,
+        0.7781,
+        0.778,
+        0.7634,
+        0.7516,
+        0.7311,
+        0.7151,
+        0.7061,
+        0.691,
+        0.6654,
+        0.6641,
+        0.6697,
+        0.6342
+      ],
+      "figure": "reports/figures/fig_ch4_bias_variance.png"
+    }
+  },
+  "regression_duration": {
+    "target": "duration_min (Pro Blue-side unique games)",
+    "features": [
+      "abs_golddiffat10",
+      "abs_xpdiffat10",
+      "abs_csdiffat10",
+      "total_kills_10",
+      "golddiffat10",
+      "xpdiffat10"
+    ],
+    "train_games": 1944,
+    "test_games": 487,
+    "lasso_zeroed_coefficients": 16,
+    "lasso_total_coefficients": 28,
+    "models": [
+      {
+        "model": "Simple Linear Regression (|GoldDiff10|)",
+        "train_r2": 0.0352,
+        "test_r2": 0.0444,
+        "test_rmse_min": 5.1851,
+        "test_mae_min": 4.0445
+      },
+      {
+        "model": "Multiple Linear Regression (6 features)",
+        "train_r2": 0.0482,
+        "test_r2": 0.0463,
+        "test_rmse_min": 5.1797,
+        "test_mae_min": 4.0259
+      },
+      {
+        "model": "Polynomial Regression (degree=2)",
+        "train_r2": 0.0585,
+        "test_r2": 0.0343,
+        "test_rmse_min": 5.2122,
+        "test_mae_min": 4.0774
+      },
+      {
+        "model": "Ridge Regression (L2, alpha=10.0, deg=2)",
+        "train_r2": 0.0585,
+        "test_r2": 0.0346,
+        "test_rmse_min": 5.2114,
+        "test_mae_min": 4.0759
+      },
+      {
+        "model": "Lasso Regression (L1, alpha=0.15, deg=2)",
+        "train_r2": 0.0484,
+        "test_r2": 0.0383,
+        "test_rmse_min": 5.2014,
+        "test_mae_min": 4.0588
+      },
+      {
+        "model": "Baseline (Mean Duration)",
+        "train_r2": 0.0,
+        "test_r2": -0.0002,
+        "test_rmse_min": 5.3046,
+        "test_mae_min": 4.1574
+      }
+    ],
+    "limitation": "Minute-10 snowball explains part of game length variance, while late-game Baron/Elder fights remain unobserved at minute 10."
+  }
+}

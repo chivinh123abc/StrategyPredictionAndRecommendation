@@ -2,6 +2,7 @@
 from collections import Counter
 from functools import lru_cache
 from copy import deepcopy
+from datetime import datetime, timezone
 import json
 import hashlib
 import math
@@ -13,24 +14,26 @@ from typing import Annotated, Literal
 import numpy as np
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 ROOT=Path(__file__).resolve().parents[2]
 sys.path[:0]=[str(ROOT/'src'),str(ROOT/'src/07_recommender'),str(ROOT/'src/01_data_pipeline')]
 from analysis_data import load_clean_tables
-from draft_advisor import DraftAdvisor,AdvisorPolicy,ROLES
+from draft_advisor import DraftAdvisor,AdvisorPolicy,ROLES,CONTENT_MODEL_VERSION
 from historical_recommender import evidence
 from draft_meta import MetaPolicy,region_leagues
-from season_pairs import archive_scope
+from season_pairs import archive_scope, archive_files
 from simulate_draft_match import DraftState,draft_schedule as draft_schedule,pick_candidates,needs_tactical_review
 from ban_planner import BanPlanner,CONTEXTUAL_BAN_VERSION
 from pair_reservation import PAIR_SAFETY_VERSION
+from pick_continuation import PICK_CONTINUATION_VERSION
 from draft_safety import role_preferences,infer_free_role,LANE_REVIEW_VERSION,MANUAL_ROLE_VERSION
 from rank_data_contract import ChampionCatalog
 from matchup_evidence import CATALOG,MatchupExplanations
 from rank_workspace import RankWorkspace
 from draft_opportunities import opening_context,OPPORTUNITY_VERSION
 from ban_history import ban_history_for,BAN_HISTORY_VERSION
+from post_draft_analysis import analyze_completed_draft
 from .explorer import archive, explore, history_archive, team_archive
 from .schedule import fixture_feed, find_leagues
 from fastapi import Query
@@ -58,11 +61,23 @@ class Settings(Input):
     region:Region='ALL'
     blue_team:str=Field(default='T1',min_length=1,max_length=80)
     red_team:str=Field(default='Gen.G',min_length=1,max_length=80)
-    ban_strategy:Literal['legacy','contextual','series']='series'
-    as_of:str|None=Field(default=None,pattern=r'^\d{4}-\d{2}-\d{2}$')
+    ban_strategy:Literal['legacy','contextual','series']='contextual'
+    as_of:str|None=Field(default=None,pattern=r'^\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}:\d{2}(?:\.\d{1,6})?(?:Z|[+-]\d{2}:\d{2}))?$')
+    lookback_days:Literal[60,120,180]=60
     protect_options:bool=False
+    plan_next:bool=True
     prioritize_team:bool=False
+    light_personalization:bool=False
+    weighted_seasons:bool=False
+    pick_meta:Literal['presence','role_presence','common_pick']='presence'
     allow_statistical_auto:bool=False
+
+    @field_validator('as_of')
+    @classmethod
+    def valid_cutoff(cls,value):
+        if value is not None:
+            datetime.fromisoformat(value)
+        return value
 
 
 class Move(Input):
@@ -139,8 +154,12 @@ def clean(value):
 def public_advice(row):
     fields={'series_opening','plan_matchup','user_preference','champion','role','priority_pct','ranking_score','games','historical','reason','reasons','opponent_pick_scenario',
         'review_required','evidence_status','cosine_similarity','enemy_context_coverage',
-        'composition_lift','score_components','score_kind','mechanical_counter_status','selection_basis','matchup_source_comparison','pair_reservation','lane_review','ban_partner_availability','ban_value_breakdown','ban_evidence','ban_history'}
+        'pick_order_score','continuation','base_priority','composition_lift','score_components','score_kind','mechanical_counter_status','selection_basis','matchup_source_comparison','pair_reservation','lane_review','ban_partner_availability','ban_value_breakdown','ban_evidence','ban_history'}
     output={key:value for key,value in row.items() if key in fields}
+    for pair in row.get('composition_evidence',[]):
+        if {row.get('role'),pair.get('ally_role')}=={'bot','sup'}:
+            output['lane_partner_sample']={k:pair[k] for k in ('ally','games','anchor_games','wins')}
+            break
     season=[{k:e[k] for k in ('ally','ally_role','games','season_pair_games','season_anchor_games')}
             for e in row.get('composition_evidence',[]) if 'season_pair_games' in e
             and e['status']!='insufficient_anchor_history']
@@ -172,10 +191,12 @@ def registry():
         'rank_mode':'descriptive_workspace_and_supplementary_pro_evidence','pick_scoring':'current'}
 
 
-@lru_cache(maxsize=4)
-def advisor_for(region,as_of):
+@lru_cache(maxsize=8)
+def advisor_for(region,as_of,weighted_seasons=False,pick_meta='presence',light_personalization=False,lookback_days=60):
     source_fingerprint()
-    advisor=DraftAdvisor(policy=AdvisorPolicy(candidate_min_games=1,season_pairs=True,lane_partner_weight=1.25),meta_policy=MetaPolicy(as_of=as_of),
+    advisor=DraftAdvisor(policy=AdvisorPolicy(candidate_min_games=1,season_pairs=True,lane_partner_weight=1.25,
+                         archive_decay=.75 if weighted_seasons else None,pick_meta=pick_meta,light_personalization=light_personalization),
+                         meta_policy=MetaPolicy(as_of=as_of,lookback_days=lookback_days),
                          matchup_explanations=explanations_for_server())
     advisor.context(region)
     return advisor
@@ -231,7 +252,7 @@ def states_for(session):
 
 
 def context(settings):
-    advisor=advisor_for(settings.region,settings.as_of)
+    advisor=advisor_for(settings.region,settings.as_of,light_personalization=settings.light_personalization,lookback_days=settings.lookback_days)
     snapshot=advisor.context(settings.region)[0]
     names={'blue':settings.blue_team,'red':settings.red_team};rosters={}
     for side,name in names.items():
@@ -248,7 +269,7 @@ def recommend(state,settings,only_role=None,top_k=5,completed=()):
     if state.complete:return []
     side,_=state.schedule[len(state.history)]
     if only_role in state.picks[side]:only_role=None
-    advisor=advisor_for(settings.region,settings.as_of)
+    advisor=advisor_for(settings.region,settings.as_of,light_personalization=settings.light_personalization,lookback_days=settings.lookback_days)
     series_opening=settings.ban_strategy=='series' and len(state.history)<6
     prior=Counter(move.champion for game in completed for move in game.history[:6]
                   if move.side==side and move.action=='ban') if series_opening else Counter()
@@ -258,6 +279,8 @@ def recommend(state,settings,only_role=None,top_k=5,completed=()):
         key=(advisor,settings.model_dump_json(),json.dumps(state.as_dict()),only_role,tuple(sorted(prior.items())))
         if settings.prioritize_team and state.schedule[len(state.history)][1]=='pick':
             key+=(archive_scope(advisor.context(settings.region)[0])[2],)
+        if settings.weighted_seasons and state.schedule[len(state.history)][1]=='pick':
+            key+=(archive_files(advisor.context(settings.region)[0].anchor.year),)
         cached=_last_advice
         if cached is not None and cached[0]==key:
             return deepcopy(cached[1])
@@ -292,13 +315,16 @@ def missing_plan_roles(state,settings):
 def score_turn(state,settings,only_role,top_k):
     advisor,snapshot,names,rosters=context(settings)
     side,action=state.schedule[len(state.history)]
+    if action=='pick' and (settings.weighted_seasons or settings.pick_meta!='presence'):
+        advisor=advisor_for(settings.region,settings.as_of,settings.weighted_seasons,settings.pick_meta,settings.light_personalization,settings.lookback_days)
     goals={g.champion:g.role for g in settings.pick_goals if side==settings.plan_side
            and g.role not in state.picks[side] and g.champion not in state.unavailable}
     if missing_plan_roles(state,settings):
         goals={}
     if action=='pick':return pick_candidates(advisor,state,side,rosters[side],settings.region,only_role=only_role,
         role_goals=goals, protect_options=settings.protect_options, prioritize_team=settings.prioritize_team,
-        pair_safety=settings.ban_strategy in ('contextual','series'))[:top_k]
+        pair_safety=settings.ban_strategy in ('contextual','series'),
+        plan_next=settings.plan_next and settings.ban_strategy!='legacy')[:top_k]
     if settings.ban_strategy in ('contextual','series'):
         anchors=dict(goals)
         if side==settings.plan_side:
@@ -341,10 +367,7 @@ def validated_session(session):
     """Pin and validate the same source/configuration before every computation."""
     session=session.model_copy(deep=True)
     if session.settings.as_of is None:
-        # Pin a date on the first response, rather than silently moving the
-        # cutoff each time a saved browser session is reopened.
-        from datetime import datetime, timezone
-        session.settings.as_of=datetime.now(timezone.utc).date().isoformat()
+        session.settings.as_of=datetime.now(timezone.utc).isoformat(timespec='seconds')
     goals=session.settings.pick_goals
     if len({goal.champion for goal in goals}) != len(goals):
         raise ValueError('Mỗi tướng chỉ xuất hiện một lần trong kế hoạch')
@@ -357,6 +380,7 @@ def validated_session(session):
         raise HTTPException(409,'Dữ liệu Pro đã đổi. Hãy xuất phiên cũ và khởi động lại API để nạp dữ liệu mới.')
     identity={'source_sha256':source_sha256,
               'scope':snapshot.metadata(),'pick_scoring':advisor.policy.scoring,
+              'content_model':CONTENT_MODEL_VERSION if advisor.policy.hybrid_cf_weight>0 else 'content_based_only',
               'candidate_min_games':advisor.policy.candidate_min_games,'evidence_min_games':advisor.policy.min_games,
               'ban_strategy':session.settings.ban_strategy,'contextual_version':CONTEXTUAL_BAN_VERSION,
               'pair_safety':PAIR_SAFETY_VERSION if session.settings.ban_strategy in ('contextual','series') else None,
@@ -367,9 +391,18 @@ def validated_session(session):
               'explanation_sources':advisor.matchup_explanations.source_identity}
     if session.settings.protect_options and session.settings.ban_strategy!='legacy':
         identity['protect_options']='concentrated_bans_v1'
+    if session.settings.plan_next and session.settings.ban_strategy!='legacy':
+        path,stop,version=archive_scope(snapshot)
+        identity['pick_continuation']=[PICK_CONTINUATION_VERSION,path.name,stop.isoformat(),version]
     if session.settings.prioritize_team:
         archive_path,archive_stop,archive_version=archive_scope(snapshot)
         identity['pick_composition']=['season_prior_v1',advisor.policy.lane_partner_weight,archive_path.name,archive_stop.isoformat(),archive_version]
+    if session.settings.weighted_seasons:
+        identity['weighted_seasons']=[.75,[(p.name,v) for p,v in archive_files(snapshot.anchor.year)]]
+    if session.settings.light_personalization:
+        identity['personalization']='reduced_player_own_team_slot_v1'
+    if session.settings.pick_meta!='presence':
+        identity['pick_meta']=session.settings.pick_meta
     if goals:
         identity['pick_plan']=[session.settings.plan_side,[goal.model_dump() for goal in goals]]
     snapshot_id=hashlib.sha256(json.dumps(identity,sort_keys=True,default=str).encode()).hexdigest()
@@ -415,6 +448,7 @@ def make_view(session,only_role=None):
         'explanation_sources':advisor.matchup_explanations.source_identity,
         'candidate_min_games':advisor.policy.candidate_min_games,'evidence_min_games':advisor.policy.min_games,
         'series_complete':len(states)==5 and state.complete,
+        'post_draft_analysis':[analyze_completed_draft(s,advisor,snapshot,names,session.settings.region) if s.complete else None for s in states],
         'score_notice':'Điểm ưu tiên thống kê, không phải xác suất thắng hoặc counter đã xác nhận.'})
 
 
@@ -662,6 +696,8 @@ def explain(payload:ExplainRequest):
         before=restore(previous,original.used_champions)
         move=original.history[payload.turn-1]
         if move['action']=='pick':
+            if session.settings.weighted_seasons or session.settings.pick_meta!='presence':
+                advisor=advisor_for(session.settings.region,session.settings.as_of,session.settings.weighted_seasons,session.settings.pick_meta,session.settings.light_personalization,session.settings.lookback_days)
             enemy='red' if move['side']=='blue' else 'blue'
             slot=('F' if move['side']==before.first_side else 'S')+str(len(before.picks[move['side']])+1)
             rows=advisor.recommend_picks(move['role'],before.picks[move['side']],before.picks[enemy],before.unavailable,
@@ -672,7 +708,7 @@ def explain(payload:ExplainRequest):
         if selected and move['action']=='pick' and session.settings.ban_strategy in ('contextual','series'):
             guarded=pick_candidates(advisor,before,move['side'],rosters[move['side']],
                 session.settings.region,only_role=move['role'],pair_safety=True,protect_options=session.settings.protect_options,
-                prioritize_team=session.settings.prioritize_team)
+                prioritize_team=session.settings.prioritize_team,plan_next=session.settings.plan_next)
             selected=next((r for r in guarded if r['champion']==move['champion']),selected)
         return clean({'move':move,'advice':public_advice(selected) if selected else None,'notice':None if selected else 'Lựa chọn tay ngoài pool gợi ý có dữ liệu; không tạo điểm giả.'})
 

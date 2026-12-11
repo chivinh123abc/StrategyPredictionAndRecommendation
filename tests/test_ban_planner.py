@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 import sys
 import unittest
+import pandas as pd
 
 sys.path[:0]=[str(Path(__file__).resolve().parents[1]/'src'),str(Path(__file__).resolve().parents[1]/'src/07_recommender')]
 from ban_planner import BanPlanner,ContextualBanPolicy
@@ -29,6 +30,19 @@ def planner(**kwargs):
 
 
 class BanPlannerTests(unittest.TestCase):
+    def test_own_bans_use_same_slot_and_pick_side_against_other_teams(self):
+        p=planner()
+        p.snapshot.matches=pd.DataFrame([
+            ('direct','A',1,'Shared'),('direct','B',0,'Other'),
+            ('other','A',1,'Independent'),('other','C',0,'Other'),
+            ('second','A',0,'WrongSide'),('missing','A',1,'NoBan'),
+        ],columns=['gameid','teamname','firstPick','ban1'])
+        p.snapshot.game_weights={'direct':1.,'other':.5,'second':1.,'missing':1.}
+        p.names.update(blue='a',red='b')
+        self.assertEqual(p.own_bans(DraftState(),'blue'),({'Independent':.5},.5,{'Independent':1}))
+        p.names['blue']='unobserved'
+        self.assertEqual(p.own_bans(DraftState(),'blue'),({},0.,{}))
+
     def test_reply_uses_opponent_slot_and_removes_locked_or_hypothetically_banned_champions(self):
         p=planner()
         p.snapshot.slot_counts={('F1','mid_0'):9,('F1','jng_0'):6,('F1','sup_0'):3,('S1','top_0'):20}

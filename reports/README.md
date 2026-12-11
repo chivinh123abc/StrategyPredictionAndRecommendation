@@ -11,6 +11,8 @@
 
 ## Minh chứng cho các quyết định trong bản demo
 
+- **Phương án lượt pick kế tiếp cho mọi vị trí.** [Đối chứng 616 lượt tại LCK và Worlds](pick_continuation/REPORT.md).
+
 - **Sáu lượt cấm đầu theo series.** [So sánh trên 348 lượt cấm ở Worlds](series_opening_trial/REPORT.md).
 - **Phối hợp đội hình và cặp chung đường.** [Đối chứng nền cùng mùa](season_pair_trial/all/metrics.json) và [kết quả theo lượt ở ba mức 0%, +25%, +50%](lane_partner_weight/all/plus50/three_weights.csv).
 - **Dữ liệu Rank.** [Phạm vi và độ phủ của bộ dữ liệu dùng viết báo cáo](rank_snapshot_20261127/ANALYSIS.md).
@@ -23,3 +25,12 @@ Các bảng [Corki + Leona](corki_leona_2025_2026.csv) và [Corki + Nami](corki_
 ## Lịch sử phát triển
 
 [Kho lưu trữ](archive/README.md) chứa các ảnh UI cũ, phiên BO5 minh họa và kết quả chẩn đoán đã được thay thế. Một số thư mục mang ngày chạy vẫn nằm ở vị trí cũ vì script đánh giá hoặc báo cáo cuối kỳ dùng dữ liệu bên trong. Ví dụ, các phép replay Worlds đọc danh sách ván và mốc chia thời gian trong [bộ đối chứng theo pha](ban_phase_comparison_20261128/results.json).
+
+- 07/12/2026 · Đã triển khai điểm hiện diện theo vai trò cho phiên web mới, sửa bố cục thẻ gợi ý và hiển thị mẫu ghép theo đồng đội. Đối chứng theo lượt và theo tướng có trong [báo cáo Fearless](../reports/fearless_role_meta/REPORT.md).
+
+- Pro Draft đã hỗ trợ chọn mốc trước từng ván đến giây, tương thích phiên cũ dùng ngày UTC. Bộ phát lại cập nhật dữ liệu sau mỗi ván đủ điều kiện. [Đối chứng theo thời gian](../reports/rolling_worlds/REPORT.md).
+- Đã triển khai tần suất pick theo vị trí và đồng đội cho phiên Pro mới; đánh giá trên 1.834 lượt. [Đối chứng pick phổ biến](../reports/common_pick/REPORT.md).
+
+### 07/12/2026 · Hồ sơ đội trong Pro Draft
+
+Đối chứng mức cá nhân hóa, 1.274 lượt cấm và 1.229 lượt chọn trên mẫu ALL. [Kết quả và giới hạn](team_profile/REPORT.md).

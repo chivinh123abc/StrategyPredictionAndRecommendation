@@ -8,7 +8,7 @@ import unittest
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src/07_recommender'))
 from draft_advisor import DraftAdvisor, AdvisorPolicy, ROLES
-from simulate_draft_match import DraftState, draft_schedule, run_pro_tournament_draft_simulation, TEAM_PRESETS
+from simulate_draft_match import DraftState, draft_schedule, run_pro_tournament_draft_simulation
 from recommender_engine import RecommenderEngine
 
 
@@ -68,7 +68,7 @@ class DraftAdvisorTests(unittest.TestCase):
         self.assertTrue(all('matchup' not in r['score_components'] and 'content' not in r['score_components'] for r in blind))
 
     def test_bans_use_only_unfilled_enemy_roles_and_legal_champions(self):
-        rows=self.advisor.recommend_bans(TEAM_PRESETS['T1'],{'mid':'Azir'},
+        rows=self.advisor.recommend_bans({'mid':'Faker'},{'mid':'Azir'},
                                         {'jng':'Vi'},banned={'Ahri'},region='LCK',protected={'Jinx'})
         self.assertTrue(rows)
         for row in rows:
@@ -108,6 +108,18 @@ class DraftAdvisorTests(unittest.TestCase):
             result=run_pro_tournament_draft_simulation(region='LCK',input_fn=eof,engine=self.engine,advisor=self.advisor)
         self.assertFalse(result['complete'])
         self.assertEqual(result['history'],[])
+
+    def test_missing_rosters_do_not_personalize_named_or_anonymous_teams(self):
+        from unittest.mock import patch
+        snapshot = self.advisor.context('LCK')[0]
+        def eof(_):
+            raise EOFError
+        with patch.object(snapshot, 'roster', return_value=None), redirect_stdout(io.StringIO()):
+            result = run_pro_tournament_draft_simulation('T1', 'Anonymous', region='LCK',
+                input_fn=eof, engine=self.engine, advisor=self.advisor)
+        for side in ('blue', 'red'):
+            self.assertEqual(result['rosters'][side], {})
+            self.assertEqual(result['roster_sources'][side]['kind'], 'no_recent_observation')
 
     def test_public_engine_wrapper_and_invalid_policy(self):
         self.assertTrue(self.engine.recommend_draft_picks('mid',{}, {},player_name='Faker',region='LCK'))

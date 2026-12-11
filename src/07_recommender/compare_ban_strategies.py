@@ -60,7 +60,9 @@ def summarize(directory=ROOT/'reports/legacy_contextual_comparison'):
            '', '| Chế độ | Draft hoàn thành | Pick không lặp | Tập6ban đầu khác nhau | Jaccard trung bình |','|---|---:|---:|---:|---:|']
     for name,m in metrics.items():
         lines.append(f"| {name} | {m['completed_games']} | {m['unique_picks']} | {m['distinct_opening_ban_sets']}/5 | {m['mean_pairwise_opening_jaccard']:.3f} |")
-    lines+=['','| Ván | Legacy:T1Ban1–3 | Legacy:Gen.GBan1–3 | Contextual:T1Ban1–3 | Contextual:Gen.GBan1–3 |',
+    columns = [f"{label}: {run['games'][0]['teams'][side]} Ban 1–3"
+               for label,run in [('Legacy',a),('Contextual',b)] for side in ('blue','red')]
+    lines+=['','| Ván | '+' | '.join(columns)+' |',
             '|---:|---|---|---|---|']
     for n,(x,y)in enumerate(zip(a['games'],b['games']),1):
         lines.append(f"| {n} | {', '.join(x['bans']['blue'][:3])} | {', '.join(x['bans']['red'][:3])} | {', '.join(y['bans']['blue'][:3])} | {', '.join(y['bans']['red'][:3])} |")

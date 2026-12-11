@@ -3,6 +3,51 @@ import { mkdir, readFile } from 'node:fs/promises'
 
 const artifacts = process.env.DRAFT_UI_ARTIFACTS || '../reports/ui_inspector_toggle'
 
+test('Pro Draft shows a legal next teammate for a consecutive pick', async ({page}) => {
+  await page.goto('/#pro')
+  await expect(page.getByLabel(/Xét lượt chọn kế tiếp/)).toHaveCount(0)
+  await expect.poll(() => page.evaluate(() =>
+    JSON.parse(localStorage.getItem('draft-lab-session-v1') || '{}').session?.settings.plan_next
+  )).toBe(true)
+  await page.evaluate(() => {
+    const key = 'draft-lab-session-v1'
+    const saved = JSON.parse(localStorage.getItem(key)!)
+    saved.session.snapshot_id = null
+    saved.session.current.history = ['Ashe','Nocturne','Qiyana','Vi','Olaf','Lee Sin','Cassiopeia']
+      .map((champion,i) => ({champion, side:i%2?'red':'blue', action:i===6?'pick':'ban', role:i===6?'mid':null}))
+    localStorage.setItem(key,JSON.stringify(saved))
+  })
+  const reloaded = page.waitForResponse(r => r.url().endsWith('/api/draft/view') && r.ok())
+  await page.reload()
+  await expect(page.getByTestId('candidate-0')).toContainText('Lượt sau')
+  const card = page.getByTestId('candidate-0')
+  const top = (await (await reloaded).json()).recommendations[0]
+  const expected = (top.pick_order_score * 100).toLocaleString('vi-VN', {maximumFractionDigits: 2})
+  await expect(card.locator('.candidate-score')).toHaveText(expected + 'điểm hai lượt')
+  for (const width of [390, 1024, 1512]) {
+    await page.setViewportSize({width, height: 900})
+    const evidence = await card.locator('.candidate-evidence').boundingBox()
+    const header = await card.locator('.candidate-copy').boundingBox()
+    const bounds = await card.boundingBox()
+    expect(evidence!.width).toBeGreaterThan(bounds!.width * .85)
+    expect(evidence!.y).toBeGreaterThanOrEqual(header!.y + header!.height - 1)
+    const title = card.locator('.candidate-copy strong')
+    // Reproduce a single long word while keeping the actual score, badge and evidence.
+    const fits = await title.evaluate(node => {
+      const original = node.textContent
+      node.textContent = 'Tristana'
+      const range = document.createRange()
+      range.selectNodeContents(node)
+      const rect = range.getBoundingClientRect()
+      const score = node.closest('button')!.querySelector('.candidate-score')!.getBoundingClientRect()
+      const ok = range.getClientRects().length === 1 && rect.right <= score.left
+      node.textContent = original
+      return ok
+    })
+    expect(fits).toBe(true)
+  }
+})
+
 test('real draft: ban/pick, evidence, flex, undo, next game, export and restore', async ({ page }) => {
   const browserErrors: string[] = []
   page.on('pageerror', error => browserErrors.push(error.message))
@@ -12,7 +57,7 @@ test('real draft: ban/pick, evidence, flex, undo, next game, export and restore'
   await expect(page.getByTestId('current-turn')).toContainText('cấm 1')
   await expect(page.getByRole('region', { name: 'Chọn tướng thủ công' })).toBeVisible()
   await expect(page.getByRole('region', { name: 'Gợi ý từ hệ thống' })).toBeVisible()
-  await expect(page.getByTestId('configuration')).toContainText('6 lượt đầu theo series')
+  await expect(page.getByTestId('configuration')).toContainText('Theo ngữ cảnh (Contextual)')
   await expect(page.getByLabel('Cách gợi ý ban')).toHaveCount(0)
   const setupBox = await page.locator('.setup').boundingBox()
   const recommendationBox = await page.locator('.recommendations').boundingBox()
@@ -121,7 +166,7 @@ test('changed snapshot preserves input export and can start a fresh session', as
   await expect(page.getByRole('button', { name: /Xuất JSON/ })).toBeEnabled()
   await page.getByRole('button', { name: /Phiên mới/ }).click()
   await expect(page.getByTestId('candidate-0')).toBeVisible()
-  await expect(page.getByLabel('Tìm tướng')).toBeVisible()
+  await expect(page.getByLabel('Tìm tướng', {exact: true})).toBeVisible()
 })
 
 test('Red may select first; exposed bot lane displays partner reservation', async ({ page }) => {
@@ -200,12 +245,12 @@ test('late top suggestion exposes Galio zero samples and Renekton two-game winra
   expect(response.status()).toBe(200)
   await page.evaluate(session => localStorage.setItem('draft-lab-session-v1',JSON.stringify({version:1,session})),(await response.json()).session)
   await page.reload()
-  await expect(page.getByTestId('candidate-0')).toContainText('Gnar')
+  await expect(page.locator('.candidate').filter({hasText:'Galio'})).toContainText('Gặp Ambessa · chưa có ván đối đầu')
   await page.locator('.candidate').filter({hasText:'Galio'}).click()
   await expect(page.getByTestId('lane-review')).toContainText('0 mẫu Pro')
   await page.locator('.candidate').filter({hasText:'Renekton'}).click()
   await expect(page.getByTestId('lane-review')).toContainText('2 mẫu Pro')
-  await expect(page.locator('.candidate').filter({hasText:'Renekton'})).toContainText('WR trận 100.0%')
+  await expect(page.locator('.candidate').filter({hasText:'Renekton'})).toContainText('2 ván · 2 thắng')
   await expect(page.locator('.candidate').filter({hasText:'Renekton'})).toContainText('GD15 +787')
   await mkdir(artifacts, { recursive: true })
   await page.screenshot({path:`${artifacts}/lane-audit.png`,fullPage:true})

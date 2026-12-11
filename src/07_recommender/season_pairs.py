@@ -1,6 +1,7 @@
 """Same-season teammate observations strictly before the recent draft window."""
 from functools import lru_cache
 from itertools import combinations
+from collections import Counter
 from pathlib import Path
 
 import numpy as np
@@ -17,7 +18,7 @@ def archive_scope(snapshot):
     return path, stop, (path.stat().st_mtime_ns if path.is_file() else None)
 
 
-@lru_cache(maxsize=6)
+@lru_cache(maxsize=24)
 def season_counts(path, stop, version, major):
     if version is None:
         return {}, {}, 0
@@ -25,7 +26,7 @@ def season_counts(path, stop, version, major):
     data = pd.read_csv(path,usecols=cols,dtype={'patch':str})
     dates = pd.to_datetime(data.date,utc=True,errors='coerce')
     data = data.loc[(dates < stop) & dates.dt.year.eq(int(path.name[:4])) &
-                    data.patch.str.split('.').str[0].eq(major) & data.side.isin(['Blue','Red']) &
+                    (data.patch.str.split('.').str[0].eq(major) if major else True) & data.side.isin(['Blue','Red']) &
                     data.position.isin(ROLES) & data.result.isin([0,1]) & data.gamelength.ge(600),
                     ['gameid','side','position','champion']].dropna().drop_duplicates()
     # Reject ambiguous lineups before pivoting into one row per team and game.
@@ -46,7 +47,44 @@ def snapshot_counts(snapshot):
     return season_counts(path,stop,version,snapshot.target_patch.split('.')[0])
 
 
-def seasonal_evidence(counts, prior, ev):
+@lru_cache(maxsize=8)
+def weighted_archive(stop, year, decay, files):
+    """Pool early seasons before normalizing, so their combined mass is capped."""
+    buckets=[(Counter(),Counter(),0) for _ in range(4)]
+    for path,version in files:
+        season=int(path.name[:4])
+        index=min(year-season,3)
+        end=min(stop,pd.Timestamp(year=season+1,month=1,day=1,tz='UTC'))
+        singles,pairs,total=season_counts(path,end,version,None)
+        a,b,n=buckets[index]
+        a.update(singles)
+        b.update(pairs)
+        buckets[index]=(a,b,n+total)
+    observed=[(decay**i,a,b,n) for i,(a,b,n) in enumerate(buckets) if n]
+    if not observed:
+        return {},{},0
+    # Express pooled rates in team appearances on the newest available scale.
+    scale=observed[0][3]/sum(w for w,_,_,_ in observed)
+    singles,pairs=Counter(),Counter()
+    for weight,a,b,n in observed:
+        factor=scale*weight/n
+        singles.update({k:v*factor for k,v in a.items()})
+        pairs.update({k:v*factor for k,v in b.items()})
+    return singles,pairs,observed[0][3]
+
+
+def archive_files(year):
+    return tuple((p,p.stat().st_mtime_ns) for p in sorted(RAW.glob('*_LoL_esports_match_data_from_OraclesElixir.csv'))
+                if p.name[:4].isdigit() and int(p.name[:4])<=year)
+
+
+def multi_season_counts(snapshot,decay):
+    _,stop,_=archive_scope(snapshot)
+    year=snapshot.anchor.year
+    return weighted_archive(stop,year,decay,archive_files(year))
+
+
+def seasonal_evidence(counts, prior, ev, weighted=False):
     singles,pairs,total = counts
     role,champ,ally_role,ally = (ev[k] for k in ('role','champion','ally_role','ally'))
     n = pairs.get((role,champ,ally_role,ally),0)
@@ -61,5 +99,6 @@ def seasonal_evidence(counts, prior, ev):
     season_lift = (n + prior) / (expected + prior)
     share = prior / (prior + ev['weighted_anchor_games'])
     combined = float(np.exp((1-share)*np.log(recent) + share*np.log(season_lift)))
-    return {**ev,'season_pair_games':n,'season_anchor_games':anchor,
-            'season_expected_games':expected,'recent_lift':recent,'effective_lift':combined}
+    prefix='weighted_archive' if weighted else 'season'
+    return {**ev,f'{prefix}_pair_games':n,f'{prefix}_anchor_games':anchor,
+            f'{prefix}_expected_games':expected,'recent_lift':recent,'effective_lift':combined}

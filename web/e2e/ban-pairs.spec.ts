@@ -37,7 +37,7 @@ test('a broken pair adds no second denial bonus and the base stays visible', asy
   await breakdown.locator('summary').click()
   await expect(breakdown).toContainText('Lợi ích phá cặp còn mở: 0.000')
   await expect(breakdown).toContainText('Chi phí tự cấm nền')
-  await expect(page.getByTestId('configuration')).toContainText('Contextual v5')
+  await expect(page.getByTestId('configuration')).toContainText('Theo ngữ cảnh (Contextual)')
   await mkdir(artifacts, {recursive: true})
   await page.screenshot({path: `${artifacts}/blocked-partner.png`, fullPage: true})
 })

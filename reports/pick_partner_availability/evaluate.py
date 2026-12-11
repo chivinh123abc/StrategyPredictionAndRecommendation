@@ -14,7 +14,7 @@ from draft_meta import MetaPolicy
 from draft_states import build_states
 from historical_recommender import HistoricalRecommender
 from pair_reservation import reserve_pairs
-from simulate_draft_match import DraftState, roster_for
+from simulate_draft_match import DraftState
 
 
 def compare(advisor, region, state, roster):
@@ -39,11 +39,13 @@ def main():
     _, matches, players = load_clean_tables()
     current = DraftAdvisor(meta_policy=MetaPolicy(as_of='2026-11-29'),explain_matchups=False)
     scenarios = {}
+    # Fixed input of the published November lockout experiment.
+    fixture_roster = dict(top='Doran', jng='Oner', mid='Faker', bot='Peyz', sup='Keria')
     for blocked in ([], ['Alistar'], ['Karma'], ['Alistar','Karma'], ['Milio']):
         state = DraftState()
         state.history = [{} for _ in range(6)]
         state.used_champions = blocked
-        base, _ = compare(current,'ALL',state,roster_for('T1'))
+        base, _ = compare(current,'ALL',state,fixture_roster)
         scenarios[str(blocked)] = {r['champion']:{'base':r['ranking_score'],'trial':round(100*r['trial'],2),
             'pair':r['pair_reservation'],'components':r['score_components']}
             for r in base if r['champion'] in ('Lucian','Ezreal')}

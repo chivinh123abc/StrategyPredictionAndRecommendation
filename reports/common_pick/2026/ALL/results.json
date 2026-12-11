@@ -1,0 +1,785 @@
+{
+  "overall": {
+    "turns": 1229,
+    "in_pool": 1139,
+    "champions": 111,
+    "rolling": {
+      "top1": 264,
+      "top5": 675,
+      "macro5": 0.3723
+    },
+    "trial": {
+      "top1": 267,
+      "top5": 680,
+      "macro5": 0.3736
+    }
+  },
+  "sampling": {
+    "EWC": {
+      "source_games": 232,
+      "valid_games": 227,
+      "sampled_games": 18
+    },
+    "LCK": {
+      "source_games": 502,
+      "valid_games": 501,
+      "sampled_games": 36
+    },
+    "LCP": {
+      "source_games": 301,
+      "valid_games": 298,
+      "sampled_games": 33
+    },
+    "LPL": {
+      "source_games": 674,
+      "valid_games": 664,
+      "sampled_games": 33
+    },
+    "MSI": {
+      "source_games": 71,
+      "valid_games": 71,
+      "sampled_games": 3
+    },
+    "WLDS": {
+      "source_games": 110,
+      "valid_games": 110,
+      "sampled_games": 6
+    }
+  },
+  "league": {
+    "EWC": {
+      "turns": 176,
+      "in_pool": 168,
+      "champions": 70,
+      "rolling": {
+        "top1": 34,
+        "top5": 91,
+        "macro5": 0.4482
+      },
+      "trial": {
+        "top1": 38,
+        "top5": 93,
+        "macro5": 0.4488
+      }
+    },
+    "LCK": {
+      "turns": 334,
+      "in_pool": 311,
+      "champions": 87,
+      "rolling": {
+        "top1": 67,
+        "top5": 174,
+        "macro5": 0.4121
+      },
+      "trial": {
+        "top1": 63,
+        "top5": 176,
+        "macro5": 0.4076
+      }
+    },
+    "LCP": {
+      "turns": 306,
+      "in_pool": 268,
+      "champions": 92,
+      "rolling": {
+        "top1": 61,
+        "top5": 159,
+        "macro5": 0.4077
+      },
+      "trial": {
+        "top1": 61,
+        "top5": 160,
+        "macro5": 0.4065
+      }
+    },
+    "LPL": {
+      "turns": 325,
+      "in_pool": 315,
+      "champions": 86,
+      "rolling": {
+        "top1": 85,
+        "top5": 202,
+        "macro5": 0.5252
+      },
+      "trial": {
+        "top1": 86,
+        "top5": 202,
+        "macro5": 0.518
+      }
+    },
+    "MSI": {
+      "turns": 30,
+      "in_pool": 28,
+      "champions": 25,
+      "rolling": {
+        "top1": 6,
+        "top5": 20,
+        "macro5": 0.62
+      },
+      "trial": {
+        "top1": 6,
+        "top5": 19,
+        "macro5": 0.58
+      }
+    },
+    "WLDS": {
+      "turns": 58,
+      "in_pool": 49,
+      "champions": 46,
+      "rolling": {
+        "top1": 11,
+        "top5": 29,
+        "macro5": 0.4601
+      },
+      "trial": {
+        "top1": 13,
+        "top5": 30,
+        "macro5": 0.4819
+      }
+    }
+  },
+  "common": {
+    "False": {
+      "turns": 617,
+      "in_pool": 543,
+      "champions": 109,
+      "rolling": {
+        "top1": 81,
+        "top5": 224,
+        "macro5": 0.2964
+      },
+      "trial": {
+        "top1": 80,
+        "top5": 221,
+        "macro5": 0.296
+      }
+    },
+    "True": {
+      "turns": 612,
+      "in_pool": 596,
+      "champions": 52,
+      "rolling": {
+        "top1": 183,
+        "top5": 451,
+        "macro5": 0.7468
+      },
+      "trial": {
+        "top1": 187,
+        "top5": 459,
+        "macro5": 0.752
+      }
+    }
+  },
+  "role": {
+    "bot": {
+      "turns": 245,
+      "in_pool": 233,
+      "champions": 26,
+      "rolling": {
+        "top1": 36,
+        "top5": 120,
+        "macro5": 0.2879
+      },
+      "trial": {
+        "top1": 39,
+        "top5": 123,
+        "macro5": 0.3044
+      }
+    },
+    "jng": {
+      "turns": 251,
+      "in_pool": 236,
+      "champions": 25,
+      "rolling": {
+        "top1": 49,
+        "top5": 157,
+        "macro5": 0.4767
+      },
+      "trial": {
+        "top1": 48,
+        "top5": 160,
+        "macro5": 0.4732
+      }
+    },
+    "mid": {
+      "turns": 245,
+      "in_pool": 229,
+      "champions": 26,
+      "rolling": {
+        "top1": 42,
+        "top5": 114,
+        "macro5": 0.3303
+      },
+      "trial": {
+        "top1": 46,
+        "top5": 114,
+        "macro5": 0.3232
+      }
+    },
+    "sup": {
+      "turns": 249,
+      "in_pool": 227,
+      "champions": 29,
+      "rolling": {
+        "top1": 95,
+        "top5": 159,
+        "macro5": 0.4696
+      },
+      "trial": {
+        "top1": 94,
+        "top5": 157,
+        "macro5": 0.4659
+      }
+    },
+    "top": {
+      "turns": 239,
+      "in_pool": 214,
+      "champions": 34,
+      "rolling": {
+        "top1": 42,
+        "top5": 125,
+        "macro5": 0.2513
+      },
+      "trial": {
+        "top1": 40,
+        "top5": 126,
+        "macro5": 0.252
+      }
+    }
+  },
+  "sparse": {
+    "False": {
+      "turns": 1154,
+      "in_pool": 1098,
+      "champions": 97,
+      "rolling": {
+        "top1": 262,
+        "top5": 667,
+        "macro5": 0.4437
+      },
+      "trial": {
+        "top1": 265,
+        "top5": 672,
+        "macro5": 0.4453
+      }
+    },
+    "True": {
+      "turns": 75,
+      "in_pool": 41,
+      "champions": 50,
+      "rolling": {
+        "top1": 2,
+        "top5": 8,
+        "macro5": 0.115
+      },
+      "trial": {
+        "top1": 2,
+        "top5": 8,
+        "macro5": 0.115
+      }
+    }
+  },
+  "game_number": {
+    "1": {
+      "turns": 391,
+      "in_pool": 376,
+      "champions": 80,
+      "rolling": {
+        "top1": 77,
+        "top5": 216,
+        "macro5": 0.4185
+      },
+      "trial": {
+        "top1": 80,
+        "top5": 222,
+        "macro5": 0.4211
+      }
+    },
+    "2": {
+      "turns": 386,
+      "in_pool": 356,
+      "champions": 90,
+      "rolling": {
+        "top1": 94,
+        "top5": 210,
+        "macro5": 0.4451
+      },
+      "trial": {
+        "top1": 93,
+        "top5": 211,
+        "macro5": 0.4517
+      }
+    },
+    "3": {
+      "turns": 339,
+      "in_pool": 305,
+      "champions": 96,
+      "rolling": {
+        "top1": 71,
+        "top5": 191,
+        "macro5": 0.4376
+      },
+      "trial": {
+        "top1": 73,
+        "top5": 190,
+        "macro5": 0.4314
+      }
+    },
+    "4": {
+      "turns": 93,
+      "in_pool": 83,
+      "champions": 61,
+      "rolling": {
+        "top1": 18,
+        "top5": 44,
+        "macro5": 0.4563
+      },
+      "trial": {
+        "top1": 17,
+        "top5": 43,
+        "macro5": 0.4399
+      }
+    },
+    "5": {
+      "turns": 20,
+      "in_pool": 19,
+      "champions": 18,
+      "rolling": {
+        "top1": 4,
+        "top5": 14,
+        "macro5": 0.6667
+      },
+      "trial": {
+        "top1": 4,
+        "top5": 14,
+        "macro5": 0.6667
+      }
+    }
+  },
+  "patch": {
+    "15.19": {
+      "turns": 30,
+      "in_pool": 22,
+      "champions": 27,
+      "rolling": {
+        "top1": 2,
+        "top5": 16,
+        "macro5": 0.5185
+      },
+      "trial": {
+        "top1": 2,
+        "top5": 16,
+        "macro5": 0.5185
+      }
+    },
+    "16.01": {
+      "turns": 64,
+      "in_pool": 60,
+      "champions": 42,
+      "rolling": {
+        "top1": 11,
+        "top5": 35,
+        "macro5": 0.4802
+      },
+      "trial": {
+        "top1": 12,
+        "top5": 34,
+        "macro5": 0.4583
+      }
+    },
+    "16.02": {
+      "turns": 83,
+      "in_pool": 78,
+      "champions": 50,
+      "rolling": {
+        "top1": 20,
+        "top5": 40,
+        "macro5": 0.4233
+      },
+      "trial": {
+        "top1": 21,
+        "top5": 41,
+        "macro5": 0.4383
+      }
+    },
+    "16.03": {
+      "turns": 85,
+      "in_pool": 82,
+      "champions": 47,
+      "rolling": {
+        "top1": 16,
+        "top5": 47,
+        "macro5": 0.5053
+      },
+      "trial": {
+        "top1": 16,
+        "top5": 49,
+        "macro5": 0.516
+      }
+    },
+    "16.06": {
+      "turns": 28,
+      "in_pool": 24,
+      "champions": 22,
+      "rolling": {
+        "top1": 5,
+        "top5": 17,
+        "macro5": 0.5682
+      },
+      "trial": {
+        "top1": 4,
+        "top5": 16,
+        "macro5": 0.5455
+      }
+    },
+    "16.07": {
+      "turns": 115,
+      "in_pool": 111,
+      "champions": 49,
+      "rolling": {
+        "top1": 27,
+        "top5": 73,
+        "macro5": 0.5628
+      },
+      "trial": {
+        "top1": 29,
+        "top5": 76,
+        "macro5": 0.5798
+      }
+    },
+    "16.08": {
+      "turns": 120,
+      "in_pool": 114,
+      "champions": 57,
+      "rolling": {
+        "top1": 33,
+        "top5": 71,
+        "macro5": 0.5041
+      },
+      "trial": {
+        "top1": 31,
+        "top5": 71,
+        "macro5": 0.5041
+      }
+    },
+    "16.09": {
+      "turns": 120,
+      "in_pool": 104,
+      "champions": 62,
+      "rolling": {
+        "top1": 24,
+        "top5": 61,
+        "macro5": 0.4675
+      },
+      "trial": {
+        "top1": 26,
+        "top5": 59,
+        "macro5": 0.4433
+      }
+    },
+    "16.10": {
+      "turns": 120,
+      "in_pool": 110,
+      "champions": 59,
+      "rolling": {
+        "top1": 26,
+        "top5": 66,
+        "macro5": 0.5126
+      },
+      "trial": {
+        "top1": 26,
+        "top5": 69,
+        "macro5": 0.5362
+      }
+    },
+    "16.11": {
+      "turns": 60,
+      "in_pool": 57,
+      "champions": 46,
+      "rolling": {
+        "top1": 13,
+        "top5": 31,
+        "macro5": 0.471
+      },
+      "trial": {
+        "top1": 15,
+        "top5": 31,
+        "macro5": 0.4565
+      }
+    },
+    "16.13": {
+      "turns": 57,
+      "in_pool": 54,
+      "champions": 37,
+      "rolling": {
+        "top1": 9,
+        "top5": 31,
+        "macro5": 0.5068
+      },
+      "trial": {
+        "top1": 8,
+        "top5": 30,
+        "macro5": 0.4797
+      }
+    },
+    "16.14": {
+      "turns": 86,
+      "in_pool": 82,
+      "champions": 46,
+      "rolling": {
+        "top1": 17,
+        "top5": 46,
+        "macro5": 0.4913
+      },
+      "trial": {
+        "top1": 16,
+        "top5": 48,
+        "macro5": 0.513
+      }
+    },
+    "16.15": {
+      "turns": 87,
+      "in_pool": 84,
+      "champions": 51,
+      "rolling": {
+        "top1": 20,
+        "top5": 55,
+        "macro5": 0.6046
+      },
+      "trial": {
+        "top1": 19,
+        "top5": 54,
+        "macro5": 0.5948
+      }
+    },
+    "16.16": {
+      "turns": 86,
+      "in_pool": 80,
+      "champions": 49,
+      "rolling": {
+        "top1": 23,
+        "top5": 43,
+        "macro5": 0.4337
+      },
+      "trial": {
+        "top1": 22,
+        "top5": 42,
+        "macro5": 0.4235
+      }
+    },
+    "16.17": {
+      "turns": 60,
+      "in_pool": 57,
+      "champions": 43,
+      "rolling": {
+        "top1": 13,
+        "top5": 30,
+        "macro5": 0.469
+      },
+      "trial": {
+        "top1": 15,
+        "top5": 31,
+        "macro5": 0.4922
+      }
+    },
+    "16.20": {
+      "turns": 28,
+      "in_pool": 20,
+      "champions": 25,
+      "rolling": {
+        "top1": 5,
+        "top5": 13,
+        "macro5": 0.48
+      },
+      "trial": {
+        "top1": 5,
+        "top5": 13,
+        "macro5": 0.48
+      }
+    }
+  },
+  "turn": {
+    "7": {
+      "turns": 129,
+      "in_pool": 127,
+      "champions": 40,
+      "rolling": {
+        "top1": 36,
+        "top5": 95,
+        "macro5": 0.5602
+      },
+      "trial": {
+        "top1": 38,
+        "top5": 98,
+        "macro5": 0.5827
+      }
+    },
+    "8": {
+      "turns": 127,
+      "in_pool": 124,
+      "champions": 48,
+      "rolling": {
+        "top1": 18,
+        "top5": 64,
+        "macro5": 0.4561
+      },
+      "trial": {
+        "top1": 19,
+        "top5": 64,
+        "macro5": 0.4412
+      }
+    },
+    "9": {
+      "turns": 127,
+      "in_pool": 123,
+      "champions": 53,
+      "rolling": {
+        "top1": 31,
+        "top5": 69,
+        "macro5": 0.4714
+      },
+      "trial": {
+        "top1": 29,
+        "top5": 67,
+        "macro5": 0.4462
+      }
+    },
+    "10": {
+      "turns": 127,
+      "in_pool": 123,
+      "champions": 52,
+      "rolling": {
+        "top1": 17,
+        "top5": 50,
+        "macro5": 0.3514
+      },
+      "trial": {
+        "top1": 17,
+        "top5": 53,
+        "macro5": 0.3499
+      }
+    },
+    "11": {
+      "turns": 127,
+      "in_pool": 121,
+      "champions": 53,
+      "rolling": {
+        "top1": 49,
+        "top5": 78,
+        "macro5": 0.5516
+      },
+      "trial": {
+        "top1": 46,
+        "top5": 80,
+        "macro5": 0.5736
+      }
+    },
+    "12": {
+      "turns": 126,
+      "in_pool": 122,
+      "champions": 63,
+      "rolling": {
+        "top1": 29,
+        "top5": 70,
+        "macro5": 0.5235
+      },
+      "trial": {
+        "top1": 29,
+        "top5": 68,
+        "macro5": 0.5054
+      }
+    },
+    "17": {
+      "turns": 125,
+      "in_pool": 106,
+      "champions": 67,
+      "rolling": {
+        "top1": 9,
+        "top5": 51,
+        "macro5": 0.3413
+      },
+      "trial": {
+        "top1": 12,
+        "top5": 51,
+        "macro5": 0.3413
+      }
+    },
+    "18": {
+      "turns": 118,
+      "in_pool": 109,
+      "champions": 58,
+      "rolling": {
+        "top1": 17,
+        "top5": 60,
+        "macro5": 0.4807
+      },
+      "trial": {
+        "top1": 17,
+        "top5": 59,
+        "macro5": 0.4578
+      }
+    },
+    "19": {
+      "turns": 115,
+      "in_pool": 97,
+      "champions": 58,
+      "rolling": {
+        "top1": 37,
+        "top5": 79,
+        "macro5": 0.6647
+      },
+      "trial": {
+        "top1": 36,
+        "top5": 79,
+        "macro5": 0.6647
+      }
+    },
+    "20": {
+      "turns": 108,
+      "in_pool": 87,
+      "champions": 54,
+      "rolling": {
+        "top1": 21,
+        "top5": 59,
+        "macro5": 0.4727
+      },
+      "trial": {
+        "top1": 24,
+        "top5": 61,
+        "macro5": 0.4912
+      }
+    }
+  },
+  "phase": {
+    "1": {
+      "turns": 763,
+      "in_pool": 740,
+      "champions": 88,
+      "rolling": {
+        "top1": 180,
+        "top5": 426,
+        "macro5": 0.4109
+      },
+      "trial": {
+        "top1": 178,
+        "top5": 430,
+        "macro5": 0.4071
+      }
+    },
+    "2": {
+      "turns": 466,
+      "in_pool": 399,
+      "champions": 106,
+      "rolling": {
+        "top1": 84,
+        "top5": 249,
+        "macro5": 0.4148
+      },
+      "trial": {
+        "top1": 89,
+        "top5": 250,
+        "macro5": 0.4139
+      }
+    }
+  }
+}

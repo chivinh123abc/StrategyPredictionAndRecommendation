@@ -1,0 +1,498 @@
+{
+  "chapter_1_distributions_clt": {
+    "descriptive_and_skewness": {
+      "golddiffat10": {
+        "n": 2431,
+        "mean": 126.044,
+        "median": 103.0,
+        "std": 1225.619,
+        "q1": -662.0,
+        "q3": 873.0,
+        "iqr": 1535.0,
+        "skewness": 0.1501,
+        "skew_direction": "approximately_symmetric"
+      },
+      "xpdiffat10": {
+        "n": 2431,
+        "mean": 97.549,
+        "median": 70.0,
+        "std": 904.501,
+        "q1": -483.0,
+        "q3": 676.5,
+        "iqr": 1159.5,
+        "skewness": 0.1225,
+        "skew_direction": "approximately_symmetric"
+      },
+      "csdiffat10": {
+        "n": 2431,
+        "mean": 2.918,
+        "median": 3.0,
+        "std": 22.732,
+        "q1": -12.0,
+        "q3": 18.0,
+        "iqr": 30.0,
+        "skewness": 0.0089,
+        "skew_direction": "approximately_symmetric"
+      },
+      "gamelength_min": {
+        "n": 2431,
+        "mean": 32.417,
+        "median": 31.6,
+        "std": 5.203,
+        "q1": 28.667,
+        "q3": 35.5,
+        "iqr": 6.833,
+        "skewness": 0.8096,
+        "skew_direction": "right_skewed"
+      }
+    },
+    "central_limit_theorem": {
+      "variable": "gamelength_min",
+      "population_n": 2431,
+      "population_mean": 32.4175,
+      "population_std": 5.2033,
+      "population_skewness": 0.8096,
+      "sample_size_n": 30,
+      "resamples": 1000,
+      "sample_means_mean": 32.4114,
+      "sample_means_std_empirical": 0.9621,
+      "theoretical_se_sigma_over_sqrt_n": 0.95,
+      "sample_means_skewness": 0.0505
+    }
+  },
+  "chapter_2_prep_methods": {
+    "sampling_srswor_vs_stratified": {
+      "population_games": 3000,
+      "sample_fraction": 0.1,
+      "trials": 200,
+      "true_league_proportions": {
+        "EWC": 0.0883,
+        "LCK": 0.2707,
+        "LCP": 0.158,
+        "LPL": 0.364,
+        "MSI": 0.0503,
+        "WLDs": 0.0687
+      },
+      "srswor_mean_tvd": 0.04297,
+      "srswor_max_tvd": 0.09933,
+      "stratified_mean_tvd": 0.00235,
+      "stratified_max_tvd": 0.00235
+    },
+    "imputation_masked_benchmark": {
+      "mean_imputation": {
+        "masked_cells": 1100,
+        "std_mae": 0.7757,
+        "std_rmse": 0.9815,
+        "golddiffat10_mae": 932.4,
+        "golddiffat10_rmse": 1225.91
+      },
+      "median_imputation": {
+        "masked_cells": 1100,
+        "std_mae": 0.7738,
+        "std_rmse": 0.9799,
+        "golddiffat10_mae": 931.44,
+        "golddiffat10_rmse": 1224.85
+      },
+      "knn_imputation_k5": {
+        "masked_cells": 1100,
+        "std_mae": 0.5577,
+        "std_rmse": 0.7284,
+        "golddiffat10_mae": 458.76,
+        "golddiffat10_rmse": 593.22
+      },
+      "iterative_mice_imputation": {
+        "masked_cells": 1100,
+        "std_mae": 0.3912,
+        "std_rmse": 0.5064,
+        "golddiffat10_mae": 322.93,
+        "golddiffat10_rmse": 408.97
+      }
+    },
+    "feature_subset_selection": {
+      "n_games": 2431,
+      "candidate_features": [
+        "golddiffat10",
+        "xpdiffat10",
+        "csdiffat10",
+        "killsat10",
+        "deathsat10",
+        "kill_diff",
+        "kda_ratio"
+      ],
+      "n_selected": 3,
+      "forward_selection_top3": [
+        "golddiffat10",
+        "xpdiffat10",
+        "csdiffat10"
+      ],
+      "backward_elimination_top3": [
+        "golddiffat10",
+        "xpdiffat10",
+        "csdiffat10"
+      ],
+      "note": "Evaluated with 5-fold CV ROC-AUC using LogisticRegression on clean Pro Blue-side minute-10 records."
+    }
+  },
+  "chapter_5_extended_sql": {
+    "q6_exists_teams_in_both_domestic_and_worlds": {
+      "row_count": 16,
+      "preview": [
+        {
+          "teamname": "Anyone's Legend"
+        },
+        {
+          "teamname": "Bilibili Gaming"
+        },
+        {
+          "teamname": "CTBC Flying Oyster"
+        },
+        {
+          "teamname": "Dplus Kia"
+        },
+        {
+          "teamname": "Gen.G"
+        },
+        {
+          "teamname": "Hanwha Life Esports"
+        },
+        {
+          "teamname": "Invictus Gaming"
+        },
+        {
+          "teamname": "JD Gaming"
+        },
+        {
+          "teamname": "KT Rolster"
+        },
+        {
+          "teamname": "MVK Esports"
+        }
+      ]
+    },
+    "q7_not_exists_picked_never_banned_champions": {
+      "row_count": 9,
+      "preview": [
+        {
+          "champion": "Aurelion Sol",
+          "pick_games": 7
+        },
+        {
+          "champion": "Taric",
+          "pick_games": 6
+        },
+        {
+          "champion": "Graves",
+          "pick_games": 4
+        },
+        {
+          "champion": "Janna",
+          "pick_games": 4
+        },
+        {
+          "champion": "Samira",
+          "pick_games": 4
+        },
+        {
+          "champion": "Hecarim",
+          "pick_games": 3
+        },
+        {
+          "champion": "Rammus",
+          "pick_games": 3
+        },
+        {
+          "champion": "Vel'Koz",
+          "pick_games": 3
+        },
+        {
+          "champion": "Zac",
+          "pick_games": 3
+        }
+      ]
+    },
+    "q8_except_worlds_champions_not_in_lck": {
+      "row_count": 6,
+      "preview": [
+        {
+          "champion": "Diana"
+        },
+        {
+          "champion": "Kassadin"
+        },
+        {
+          "champion": "Swain"
+        },
+        {
+          "champion": "Twitch"
+        },
+        {
+          "champion": "Vel'Koz"
+        },
+        {
+          "champion": "Volibear"
+        }
+      ]
+    },
+    "q9_scalar_and_correlated_subquery_above_league_avg": {
+      "row_count": 12,
+      "preview": [
+        {
+          "league": "LCK",
+          "teamname": "Gen.G",
+          "games": 167,
+          "winrate_pct": 75.45,
+          "avg_min": 32.35,
+          "global_avg_min": 32.39
+        },
+        {
+          "league": "LCP",
+          "teamname": "Team Secret Whales",
+          "games": 127,
+          "winrate_pct": 70.08,
+          "avg_min": 32.08,
+          "global_avg_min": 32.39
+        },
+        {
+          "league": "LPL",
+          "teamname": "Bilibili Gaming",
+          "games": 226,
+          "winrate_pct": 67.7,
+          "avg_min": 32.59,
+          "global_avg_min": 32.39
+        },
+        {
+          "league": "WLDs",
+          "teamname": "T1",
+          "games": 37,
+          "winrate_pct": 67.57,
+          "avg_min": 33.9,
+          "global_avg_min": 32.39
+        },
+        {
+          "league": "MSI",
+          "teamname": "T1",
+          "games": 44,
+          "winrate_pct": 63.64,
+          "avg_min": 32.41,
+          "global_avg_min": 32.39
+        },
+        {
+          "league": "LPL",
+          "teamname": "Anyone's Legend",
+          "games": 218,
+          "winrate_pct": 60.55,
+          "avg_min": 32.45,
+          "global_avg_min": 32.39
+        },
+        {
+          "league": "MSI",
+          "teamname": "Bilibili Gaming",
+          "games": 38,
+          "winrate_pct": 60.53,
+          "avg_min": 33.18,
+          "global_avg_min": 32.39
+        },
+        {
+          "league": "LCK",
+          "teamname": "T1",
+          "games": 175,
+          "winrate_pct": 60.0,
+          "avg_min": 32.52,
+          "global_avg_min": 32.39
+        },
+        {
+          "league": "LPL",
+          "teamname": "Top Esports",
+          "games": 208,
+          "winrate_pct": 58.17,
+          "avg_min": 31.65,
+          "global_avg_min": 32.39
+        },
+        {
+          "league": "LCK",
+          "teamname": "Hanwha Life Esports",
+          "games": 162,
+          "winrate_pct": 58.02,
+          "avg_min": 32.33,
+          "global_avg_min": 32.39
+        }
+      ]
+    }
+  },
+  "chapter_5x_advanced_pandas": {
+    "pivot_table_league_by_side_winrate": {
+      "EWC": {
+        "Blue": 0.5396,
+        "Red": 0.4604
+      },
+      "LCK": {
+        "Blue": 0.5345,
+        "Red": 0.4655
+      },
+      "LCP": {
+        "Blue": 0.5633,
+        "Red": 0.4367
+      },
+      "LPL": {
+        "Blue": 0.5229,
+        "Red": 0.4771
+      },
+      "MSI": {
+        "Blue": 0.5894,
+        "Red": 0.4106
+      },
+      "WLDs": {
+        "Blue": 0.5388,
+        "Red": 0.4612
+      }
+    },
+    "multiindex_league_year": [
+      {
+        "league": "EWC",
+        "year": 2025,
+        "team_games": 66,
+        "avg_duration_min": 31.24
+      },
+      {
+        "league": "EWC",
+        "year": 2026,
+        "team_games": 464,
+        "avg_duration_min": 32.25
+      },
+      {
+        "league": "LCK",
+        "year": 2025,
+        "team_games": 620,
+        "avg_duration_min": 32.41
+      },
+      {
+        "league": "LCK",
+        "year": 2026,
+        "team_games": 1004,
+        "avg_duration_min": 32.21
+      },
+      {
+        "league": "LCP",
+        "year": 2025,
+        "team_games": 346,
+        "avg_duration_min": 32.61
+      },
+      {
+        "league": "LCP",
+        "year": 2026,
+        "team_games": 602,
+        "avg_duration_min": 32.43
+      },
+      {
+        "league": "LPL",
+        "year": 2025,
+        "team_games": 836,
+        "avg_duration_min": 32.16
+      },
+      {
+        "league": "LPL",
+        "year": 2026,
+        "team_games": 1348,
+        "avg_duration_min": 32.41
+      },
+      {
+        "league": "MSI",
+        "year": 2025,
+        "team_games": 160,
+        "avg_duration_min": 32.57
+      },
+      {
+        "league": "MSI",
+        "year": 2026,
+        "team_games": 142,
+        "avg_duration_min": 32.54
+      },
+      {
+        "league": "WLDs",
+        "year": 2025,
+        "team_games": 192,
+        "avg_duration_min": 32.62
+      },
+      {
+        "league": "WLDs",
+        "year": 2026,
+        "team_games": 220,
+        "avg_duration_min": 33.68
+      }
+    ],
+    "groupby_filter_kept_rows": 29275,
+    "groupby_filter_total_rows": 30000,
+    "groupby_transform_top2_dmg_above_role_mean": [
+      {
+        "position": "bot",
+        "champion": "Ziggs",
+        "games": 171,
+        "avg_gold_vs_role": -433.3,
+        "avg_dmg_vs_role": 5171.1
+      },
+      {
+        "position": "bot",
+        "champion": "Smolder",
+        "games": 41,
+        "avg_gold_vs_role": -568.4,
+        "avg_dmg_vs_role": 5128.0
+      },
+      {
+        "position": "jng",
+        "champion": "Jayce",
+        "games": 46,
+        "avg_gold_vs_role": 2882.7,
+        "avg_dmg_vs_role": 12607.3
+      },
+      {
+        "position": "jng",
+        "champion": "Dr. Mundo",
+        "games": 66,
+        "avg_gold_vs_role": 481.4,
+        "avg_dmg_vs_role": 7776.6
+      },
+      {
+        "position": "mid",
+        "champion": "Ziggs",
+        "games": 26,
+        "avg_gold_vs_role": 1098.1,
+        "avg_dmg_vs_role": 9776.6
+      },
+      {
+        "position": "mid",
+        "champion": "Viktor",
+        "games": 330,
+        "avg_gold_vs_role": -133.8,
+        "avg_dmg_vs_role": 6212.0
+      },
+      {
+        "position": "sup",
+        "champion": "Lux",
+        "games": 38,
+        "avg_gold_vs_role": 1509.8,
+        "avg_dmg_vs_role": 4981.3
+      },
+      {
+        "position": "sup",
+        "champion": "Neeko",
+        "games": 437,
+        "avg_gold_vs_role": 348.7,
+        "avg_dmg_vs_role": 4561.6
+      },
+      {
+        "position": "top",
+        "champion": "Aurora",
+        "games": 113,
+        "avg_gold_vs_role": 250.1,
+        "avg_dmg_vs_role": 5970.4
+      },
+      {
+        "position": "top",
+        "champion": "Jayce",
+        "games": 376,
+        "avg_gold_vs_role": 792.6,
+        "avg_dmg_vs_role": 4658.2
+      }
+    ]
+  }
+}

@@ -12,20 +12,8 @@ from recommender_engine import RecommenderEngine, normalize_region_code
 from draft_advisor import DraftAdvisor, AdvisorPolicy, ROLES, role_key
 from draft_meta import MetaPolicy
 from pair_reservation import reserve_pairs,concentrated_ban_score,PAIR_SAFETY_VERSION
+from pick_continuation import assess_continuations
 from draft_safety import annotate_lane_support,pick_order_key,LANE_REVIEW_VERSION
-
-# Presets are editable demo rosters, not a live roster service.
-TEAM_PRESETS = {
-    "T1": {'top': 'Doran', 'jng': 'Oner', 'mid': 'Faker', 'bot': 'Peyz', 'sup': 'Keria'},
-    "GEN.G": {'top': 'Kiin', 'jng': 'Canyon', 'mid': 'Chovy', 'bot': 'Ruler', 'sup': 'Lehends'},
-    "GAM": {'top': 'Kiaya', 'jng': 'Levi', 'mid': 'Emo', 'bot': 'Easylove', 'sup': 'Elio'},
-    "BLG": {'top': 'Bin', 'jng': 'Xun', 'mid': 'Knight', 'bot': 'Elk', 'sup': 'ON'},
-    "HLE": {'top': 'Zeus', 'jng': 'Peanut', 'mid': 'Zeka', 'bot': 'Viper', 'sup': 'Delight'},
-    "TES": {'top': '369', 'jng': 'Tian', 'mid': 'Creme', 'bot': 'JackeyLove', 'sup': 'Meiko'},
-    "ĐỘI VÔ DANH": {'top': 'Tân Binh Top', 'jng': 'Tân Binh Rừng', 'mid': 'Tân Binh Mid', 'bot': 'Tân Binh AD', 'sup': 'Tân Binh SP'},
-    "UNDERDOG": {'top': 'Tân Binh Top', 'jng': 'Tân Binh Rừng', 'mid': 'Tân Binh Mid', 'bot': 'Tân Binh AD', 'sup': 'Tân Binh SP'},
-    "CHALLENGER": {'top': 'Ẩn Danh Top', 'jng': 'Ẩn Danh Rừng', 'mid': 'Ẩn Danh Mid', 'bot': 'Ẩn Danh AD', 'sup': 'Ẩn Danh SP'}
-}
 
 LANE_TITLE={'top':'Top','jng':'Rừng','mid':'Mid','bot':'Đường dưới','sup':'Hỗ trợ'}
 
@@ -88,21 +76,18 @@ class DraftState:
                 'history':self.history,'swaps':self.swaps,'complete':self.complete,'used_champions':self.used_champions}
 
 
-def roster_for(name):
-    return dict(TEAM_PRESETS.get(name.upper(),{r:f'{name}_{r}' for r in ROLES}))
-
-
-def pick_candidates(advisor,state,side,roster,region,wishlist=None,only_role=None,pair_safety=False,role_goals=None,protect_options=False,prioritize_team=False):
+def pick_candidates(advisor,state,side,roster,region,wishlist=None,only_role=None,pair_safety=False,role_goals=None,protect_options=False,prioritize_team=False,plan_next=False):
     enemy='red' if side=='blue' else 'blue'
     requested_role=role_key(only_role) if only_role else None
     roles=ROLES if pair_safety else [requested_role] if requested_role else ROLES
     roles=[r for r in roles if r not in state.picks[side]]
+    plan_next = plan_next and (side,'pick') in state.schedule[len(state.history)+1:]
     all_rows=[]
     for role in roles:
         slot=('F' if side==state.first_side else 'S')+str(len(state.picks[side])+1)
         planned=[c for c,r in (role_goals or {}).items() if r==role]
         rows=advisor.recommend_picks(role,state.picks[side],state.picks[enemy],state.unavailable,
-                                    roster.get(role),top_k=10000 if planned or (pair_safety and role in ['bot','sup']) else 5,
+                                    roster.get(role),top_k=10000 if plan_next or planned or (pair_safety and role in ['bot','sup']) else 5,
                                     region=region,seeds=wishlist,draft_slot=slot,
                                     **({'prioritize_team':True} if prioritize_team else {}))
         if role_goals:
@@ -117,20 +102,38 @@ def pick_candidates(advisor,state,side,roster,region,wishlist=None,only_role=Non
     # Keep multiple role assignments for a flex champion; UI specifies each role.
     if pair_safety:
         all_rows=reserve_pairs(all_rows,advisor,state,side,region)
+        if getattr(advisor.policy,'prefer_observed_partner',False):
+            supported_roles={r['role'] for r in all_rows if r['role'] in ('bot','sup')
+                             and r['pair_reservation']['status'] in ('completed_supported','secure_now')}
+            for row in all_rows:
+                if row['role'] in supported_roles:
+                    pair=row['pair_reservation']
+                    if pair['status']=='completed_insufficient_support':
+                        pair['priority_tier']=2
         all_rows=annotate_lane_support(all_rows,advisor.context(region)[0],state.picks[enemy],advisor.policy.min_games)
     # Compare lane sample support when choosing within a requested role, or
     # when every open role has an exposed opponent. A blind role is not treated
     # as automatically better than responding to a revealed lane.
     lane_order=bool(requested_role) or all(role in state.picks[enemy] for role in roles)
+    if plan_next:
+        assess_continuations(all_rows,state,side,advisor.context(region)[0])
     if protect_options and pair_safety:
         for row in all_rows:
             adjusted=concentrated_ban_score(row)
             if adjusted!=row['score']:
                 row['pair_reservation']['protected_score']=round(100*adjusted,2)
+    for row in all_rows:
+        score=row['score']
+        if 'continuation' in row:
+            score=row['continuation']['score']
+            if protect_options and pair_safety and row['score']:
+                score*=concentrated_ban_score(row)/row['score']
+        elif protect_options and pair_safety:
+            score=concentrated_ban_score(row)
+        row['pick_order_score']=score
+
     def ordering(r):
-        if protect_options and pair_safety:
-            return pick_order_key({**r,'score':concentrated_ban_score(r)},lane_order)
-        return pick_order_key(r,lane_order)
+        return pick_order_key({**r,'score':r['pick_order_score']},lane_order)
     all_rows.sort(key=ordering)
     if requested_role:return [r for r in all_rows if r['role']==requested_role][:5]
     result=[]
@@ -263,8 +266,8 @@ def run_pro_tournament_draft_simulation(blue_team_name='T1',red_team_name='GEN.G
     rosters={};roster_sources={}
     for side,explicit in [('blue',blue_roster),('red',red_roster)]:
         observed=snapshot.roster(names[side]) if not explicit else None
-        rosters[side]=explicit or (observed['players'] if observed else roster_for(names[side]))
-        roster_sources[side]=observed or {'kind':'explicit_user_roster' if explicit else 'demo_roster_no_recent_observation'}
+        rosters[side]=explicit or (observed['players'] if observed else {})
+        roster_sources[side]=observed or {'kind':'explicit_user_roster' if explicit else 'no_recent_observation'}
     if ban_strategy not in ['legacy','contextual']:raise ValueError('Invalid ban strategy')
     ban_planner=None
     if ban_strategy!='legacy':
@@ -368,19 +371,12 @@ def _display_summary_and_win_conditions(blue_team_name, red_team_name, blue_pick
     print("\n" + "=" * 95)
     print("📋 BẢNG ĐỘI HÌNH HOÀN THIỆN SAU KHI CẤM/CHỌN (FINAL DRAFT)")
     print("=" * 95)
-    print(f"🔷 PHE XANH ({blue_team_name}):")
-    print(f"   • TOP: {blue_picks['top']} ({blue_roster['top']})")
-    print(f"   • JNG: {blue_picks['jng']} ({blue_roster['jng']})")
-    print(f"   • MID: {blue_picks['mid']} ({blue_roster['mid']})")
-    print(f"   • BOT: {blue_picks['bot']} ({blue_roster['bot']})")
-    print(f"   • SUP: {blue_picks['sup']} ({blue_roster['sup']})")
-
-    print(f"\n🔴 PHE ĐỎ ({red_team_name}):")
-    print(f"   • TOP: {red_picks['top']} ({red_roster['top']})")
-    print(f"   • JNG: {red_picks['jng']} ({red_roster['jng']})")
-    print(f"   • MID: {red_picks['mid']} ({red_roster['mid']})")
-    print(f"   • BOT: {red_picks['bot']} ({red_roster['bot']})")
-    print(f"   • SUP: {red_picks['sup']} ({red_roster['sup']})")
+    for side, name, picks, roster in [('PHE XANH', blue_team_name, blue_picks, blue_roster),
+                                      ('PHE ĐỎ', red_team_name, red_picks, red_roster)]:
+        print(f"{side} ({name}):")
+        for role in ROLES:
+            player = roster.get(role)
+            print(f"   {LANE_TITLE[role]}: {picks[role]}" + (f" ({player})" if player else ""))
 
     for name, champions in [(blue_team_name, blue_final), (red_team_name, red_final)]:
         card = engine.win_condition_engine.analyze_team_win_condition(champions)

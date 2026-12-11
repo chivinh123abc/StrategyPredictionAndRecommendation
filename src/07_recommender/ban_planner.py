@@ -7,6 +7,7 @@ from dataclasses import dataclass,asdict
 from time import perf_counter
 import numpy as np
 from draft_advisor import ROLES
+from draft_meta import team_key
 from ban_pair_availability import supported_pairs,pair_pool_value,candidate_partners,standalone_ban_evidence
 
 CONTEXTUAL_BAN_VERSION='fixed_capacity_standalone_evidence_v5'
@@ -34,6 +35,22 @@ class BanPlanner:
 
     @staticmethod
     def other(side):return 'red' if side=='blue' else 'blue'
+
+    def own_bans(self,state,side):
+        """Observed bans by the actor at this slot against other opponents."""
+        matches=self.snapshot.matches
+        team=self.names[side]
+        opponent=self.names[self.other(side)]
+        teams=matches.teamname.map(team_key)
+        against_opponent=matches.loc[teams.eq(team_key(opponent)),'gameid']
+        slot=len(state.bans[side])+1
+        selected=matches[teams.eq(team_key(team)) & ~matches.gameid.isin(against_opponent)
+                         & matches.firstPick.eq(int(side==state.first_side))]
+        column=f'ban{slot}'
+        selected=selected.dropna(subset=[column]).drop_duplicates('gameid')
+        selected=selected[~selected[column].astype(str).str.strip().str.lower().isin(['','none','null','noban'])]
+        weights=selected.gameid.map(self.snapshot.game_weights)
+        return weights.groupby(selected[column]).sum().to_dict(),float(weights.sum()),selected[column].value_counts().to_dict()
 
     def slot(self,state,side):
         return ('F' if side==state.first_side else 'S')+str(len(state.picks[side])+1)
@@ -165,6 +182,15 @@ class BanPlanner:
                          'ban_partner_availability':partner_context,
                          'ban_evidence':ban_evidence,'review_required':ban_evidence['requires_review'],
                          'fearless_locked_count':len(state.used_champions)})
+        if getattr(getattr(self.advisor,'policy',None),'light_personalization',False) and rows:
+            counts,total,raw_counts=self.own_bans(state,side)
+            games=sum(raw_counts.values())
+            scale=(max(r['contextual_score'] for r in rows)-min(r['contextual_score'] for r in rows))*.1
+            for row in rows:
+                bonus=scale*counts.get(row['champion'],0)/(total+self.snapshot.policy.prior_games)
+                row['contextual_score']+=bonus
+                row['ban_value_breakdown'].update(team_bonus=bonus,team_slot_games=games,
+                    team_slot_bans=raw_counts.get(row['champion'],0),net_priority=row['contextual_score'])
         result=sorted(rows,key=lambda r:(r['ban_evidence']['priority_tier'],-r['contextual_score'],-r['enemy_role_scarcity'],r['champion']))
         self._context_cache[key]=result
         return result

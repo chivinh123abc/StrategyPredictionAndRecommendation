@@ -36,7 +36,8 @@ Mở **http://127.0.0.1:8000**. Giữ cửa sổ chạy mở; Ctrl+C để dừn
 
 ## Cách dùng
 
-1. Chọn giải/khu vực, hai đội và đội chọn trước. Phiên mới mặc định ALL, T1–Gen.G. Sáu lượt cấm đầu tự xét lịch sử series và lượt cấm trên patch; các lượt cấm sau dùng ngữ cảnh bàn draft.
+1. Chọn giải/khu vực, hai đội và đội chọn trước. Phiên mới mặc định ALL, T1–Gen.G. Mọi lượt cấm dùng ngữ cảnh bàn draft. Để chuyển từ một phiên series đã lưu, chọn **Phiên mới**.
+   Trong thiết lập trước lượt đầu, **Xét lượt chọn kế tiếp** bật cách xếp hạng thử nghiệm cho mọi vị trí. Thẻ gợi ý hiển thị đồng đội có thể chọn tiếp, số ván ghép và phương án dự phòng nếu các lượt xen giữa lấy mất lựa chọn đầu.
 2. Mỗi lượt hiện rõ đội nào **Ban 1–5 / Pick 1–5**. Thiết lập ở đầu; **Gợi ý trái, Chọn tay phải**, mỗi khu có nút xác nhận riêng; Hiểu lựa chọn ở dưới. Chọn tay chỉ tìm tướng và xác nhận: hệ thống tự xếp vào đường phổ biến nhất còn trống theo snapshot. Không có dropdown role cho lượt chọn tay. Sau một lượt cả hai khu cập nhật theo trạng thái mới.
 3. Bảng lý do hiển thị số mẫu và các thành phần điểm. Khi có đối thủ phù hợp, bảng **Pro / Rank riêng** cho winrate lịch sử, CI95 và chênh vàng/XP/CS phút 10/15 với số mẫu từng chỉ số. “—” là thiếu dữ liệu.
 4. **Kéo thả tướng trên bảng đội hình** sang đường trống hoặc sang một tướng cùng đội để đổi chỗ; có menu dự phòng cho bàn phím/chạm. Không đổi giữa hai đội hoặc sửa ván lưu cũ. Đây là quyết định flex của người dùng, không phải xác nhận mọi tướng đều phù hợp mọi đường. **Hoàn tác** bỏ lượt ban/pick cuối và các đổi đường phát sinh sau lượt đó.

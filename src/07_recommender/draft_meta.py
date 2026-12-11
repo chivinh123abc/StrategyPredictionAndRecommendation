@@ -16,6 +16,10 @@ def patch_code(value):
     except (ValueError,TypeError):return ''
 
 
+def team_key(name):
+    return re.sub(r'[^a-z0-9]', '', str(name).lower())
+
+
 def region_leagues(region):
     r=region.upper()
     return None if r=='ALL' else {'INTERNATIONAL':['WLDS','MSI','EWC'],
@@ -47,7 +51,11 @@ class DraftMetaSnapshot:
         cutoff=pd.to_datetime(self.policy.as_of,utc=True) if self.policy.as_of else now
         if self.policy.as_of and re.fullmatch(r'\d{4}-\d{2}-\d{2}',self.policy.as_of):
             cutoff+=pd.Timedelta(days=1)-pd.Timedelta(nanoseconds=1)
-        subset=matches[(dates<=cutoff)&dates.notna()].copy()
+        finished=dates
+        if 'gamelength' in matches:
+            durations=pd.to_numeric(matches.gamelength,errors='coerce')
+            finished=dates+pd.to_timedelta(durations.where(durations.gt(0)),unit='s')
+        subset=matches[finished.le(cutoff)].copy()
         leagues=region_leagues(region)
         if leagues is not None:subset=subset[subset.league.str.upper().isin(leagues)]
         if subset.empty:raise ValueError(f'Không có dữ liệu {region} trước thời điểm yêu cầu')
@@ -87,8 +95,9 @@ class DraftMetaSnapshot:
         self._build_role_pairs()
         # Presence is once per game, across both teams and all ban slots.
         presence={};current_presence={};bans={}
+        picks_by_game=p.groupby('gameid',sort=False).champion.agg(set)
         for game,g in self.matches.groupby('gameid',sort=False):
-            picked=set(p[p.gameid.eq(game)].champion)
+            picked=picks_by_game.get(game,set())
             banned={str(v) for col in ['ban1','ban2','ban3','ban4','ban5'] if col in g for v in g[col].dropna()}
             banned={c for c in banned if c.lower() not in ['','noban','none','null']}
             weight=self.game_weights[game]
@@ -125,10 +134,12 @@ class DraftMetaSnapshot:
         self.enemy_pair_counts={};self.enemy_pair_wins={}
         p=self.players
         if 'side' not in p:return
+        p=p[['gameid','side','position','champion','result']]
         for _,g in p.groupby(['gameid','side'],sort=False):
             if len(g)!=5 or g.position.nunique()!=5:continue
-            for a in g.itertuples(index=False):
-                for b in g.itertuples(index=False):
+            records=list(g.itertuples(index=False))
+            for a in records:
+                for b in records:
                     if a.position==b.position:continue
                     key=(a.position,a.champion,b.position,b.champion)
                     weight=self.game_weights[a.gameid]
@@ -203,8 +214,7 @@ class DraftMetaSnapshot:
         return (self.slot_counts.get((slot,champ),0)+c*prior)/(self.slot_totals.get(slot,0)+c)
 
     def roster(self,team):
-        normal=lambda s:re.sub(r'[^a-z0-9]','',str(s).lower())
-        rows=self.players[self.players.teamname.map(normal).eq(normal(team))].copy()
+        rows=self.players[self.players.teamname.map(team_key).eq(team_key(team))].copy()
         if rows.empty:return None
         for game in rows.sort_values(['date','gameid'],ascending=False).gameid.unique():
             g=rows[rows.gameid.eq(game)]

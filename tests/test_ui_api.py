@@ -14,6 +14,16 @@ ROOT=Path(__file__).resolve().parents[1]
 
 
 class DraftApiTests(unittest.TestCase):
+    def test_session_accepts_precise_cutoff_and_preserves_old_dates(self):
+        day='2026-09-17'
+        instant=day+'T10:14:40+00:00'
+        self.assertEqual(api.Settings(as_of=instant).as_of,instant)
+        self.assertEqual(api.Settings(as_of=day).as_of,day)
+        with self.assertRaises(ValueError):
+            api.Settings(as_of=day+'T10:14:40')
+        with self.assertRaises(ValueError):
+            api.Settings(as_of='2026-02-31')
+
     def test_ban_history_is_separate_descriptive_pool_and_filters_unavailable(self):
         response=TestClient(api.app).post('/api/draft/view',json={'session':{'settings':{'as_of':'2026-11-28'}}})
         self.assertEqual(response.status_code,200,response.text)
@@ -263,6 +273,9 @@ class DraftApiTests(unittest.TestCase):
         self.assertEqual(row['pair_reservation']['status'],'secure_now')
         self.assertEqual(row['pair_reservation']['enemy_bans_before_next_own_pick'],2)
         self.assertGreaterEqual(row['pair_reservation']['pair_evidence']['games'],5)
+        self.assertEqual(row['lane_partner_sample']['ally'],'Nautilus')
+        self.assertEqual(row['lane_partner_sample']['games'],row['pair_reservation']['pair_evidence']['games'])
+        self.assertGreaterEqual(row['lane_partner_sample']['anchor_games'],row['lane_partner_sample']['games'])
 
     def test_real_pair_window_mirrors_with_red_first_selection(self):
         output=[]

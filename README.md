@@ -37,7 +37,7 @@ Từ thư mục gốc, chạy `make help` để xem các nhóm lệnh. Máy đã
 
 ## 📌 TRẠNG THÁI HIỆN HÀNH
 
-Dự án đi theo **phạm vi vừa sức môn học** ([docs/PHAM_VI_DO_AN_VUA_SUC.md](docs/PHAM_VI_DO_AN_VUA_SUC.md)): vận dụng Chương 1–6 cùng các mở rộng giải thích được. Phiên Pro Draft mới tự dùng **Theo series** cho sáu lượt cấm đầu mỗi ván và **Contextual** cho các lượt cấm còn lại. Phiên đã lưu tiếp tục dùng chế độ đã ghi. Điểm xếp hạng là điểm ưu tiên thống kê, không phải xác suất thắng hay bằng chứng counter cơ chế.
+Dự án đi theo **phạm vi vừa sức môn học** ([docs/PHAM_VI_DO_AN_VUA_SUC.md](docs/PHAM_VI_DO_AN_VUA_SUC.md)): vận dụng Chương 1–6 cùng các mở rộng giải thích được. Phiên Pro Draft mới tự dùng **Contextual** cho mọi lượt cấm, kể cả sáu lượt mở màn. Phiên đã lưu tiếp tục dùng chế độ đã ghi. Điểm xếp hạng là điểm ưu tiên thống kê, không phải xác suất thắng hay bằng chứng counter cơ chế.
 
 | Hạng mục | Trạng thái hiện hành | Tài liệu & Minh chứng |
 |---|---|---|

@@ -1,0 +1,7 @@
+model,train_r2,test_r2,test_rmse_min,test_mae_min
+Simple Linear Regression (|GoldDiff10|),0.0352,0.0444,5.1851,4.0445
+Multiple Linear Regression (6 features),0.0482,0.0463,5.1797,4.0259
+Polynomial Regression (degree=2),0.0585,0.0343,5.2122,4.0774
+"Ridge Regression (L2, alpha=10.0, deg=2)",0.0585,0.0346,5.2114,4.0759
+"Lasso Regression (L1, alpha=0.15, deg=2)",0.0484,0.0383,5.2014,4.0588
+Baseline (Mean Duration),0.0,-0.0002,5.3046,4.1574

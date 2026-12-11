@@ -1,3 +1,25 @@
+## 10/12/2026 · Tích hợp Hybrid (`Item-Item CF + Content-Based`, Chương 6) vào Pro Draft runtime
+
+- [x] Benchmark 8 biến thể kết hợp `Item-Item CF + Content-Based` trên 129 ván ALL 2026 (`1.229` lượt, `111` tướng); chốt `HIST_HYB60` (`0,60 × Item-Item CF + 0,40 × Content-Based`, lịch sử `date < snapshot.cutoff`): R@1 `22,05%`, R@5 `56,63%`, MRR@5 `34,20%`, Macro@5 `39,09%`, Pha 2 `55,15%`, Bot/Sup `71,55%`, `WLDS` MRR@5 `35,60%`.
+- [x] Tích hợp vào `src/07_recommender/draft_advisor.py`, `src/api/app.py` (`hybrid_cb_item_cf_v1`), `web/src/App.tsx` (build `web/dist` 0 lỗi), thêm test vào `tests/test_course_methods.py`; xác nhận `53/53` unit tests + `35/35` `test_ui_api.py` PASS; đồng bộ sổ kiến thức (`MH-19`) và `reports/course_coverage/REPORT.md`.
+
+## 08/12/2026 · Rà soát & bổ sung kiến thức môn học còn thiếu (Chương 1–6 & 5x)
+
+- [x] Trích xuất đủ 404/404 slide của 8 PDF môn học vào `docs/course_slides_notes/` (8 file chương + 1 file tổng hợp chung `TONG_HOP_TAT_CA_CHUONG.md`).
+- [x] Rà soát toàn bộ dự án theo từng chương và triển khai 4 module độc lập bổ sung đầy đủ các kiến thức phù hợp chưa dùng: `course_methods_audit.py` (Ch 1, 2, 5, 5x), `plot_advanced_course_figures.py` (Ch 3), `course_ml_benchmark.py` (Ch 4 phân loại + hồi quy + CV/GridSearch/Bias-Variance), `collaborative_filtering.py` + `evaluate_cf_vs_cb.py` (Ch 6 User-User CF, Item-Item CF, Hybrid, Masked RMSE).
+- [x] Xuất báo cáo tổng hợp `reports/course_coverage/REPORT.md`, bổ sung `MH-15..MH-19` vào sổ kiến thức, viết & chạy kiểm thử `tests/test_course_methods.py`.
+
+## 07/12/2026 · Hoàn thiện `pick_continuation` (`role_pairs_v2`) & đưa thành chức năng mặc định
+
+- [x] Rà soát và chạy thực nghiệm đối chứng các biến thể cải tiến `pick_continuation.py` trên 129 ván ALL 2026 (1.229 lượt, 111 tướng, độ phủ 92,7%); xác nhận 2 sửa lỗi cấu trúc (`row_anchor_weight` trong `historical_share` và sàn giảm mượt `EXHAUSTED_PARTNER_FACTOR = 0.50`) vượt cả `NO_PLAN` lẫn `v1` trên mọi chỉ số chính (R@1 `22,05%`, R@5 `56,55%`, MRR@5 `34,19%`, Macro5 `38,92%`, ít mẫu `13,33%`, `WLDS` MRR5 `35,52%`).
+- [x] Cập nhật `src/07_recommender/pick_continuation.py`, `src/api/app.py` (`Settings.plan_next = True`, `role_pairs_v2`), `web/src/App.tsx` (luôn bật `plan_next: true`, bỏ hoàn toàn hộp chọn khỏi UI), `web/e2e/draft.spec.ts`, `tests/test_pick_continuation.py`; build `web/dist` (0 lỗi), xác nhận `47/47` recommender tests + `35/35` `test_ui_api.py` PASS; đồng bộ sổ kiến thức, `AI/` và khởi động lại server cổng `8000`.
+
+## 07/12/2026 · Kiểm toán cột điểm & nâng cấp ghép cặp đường dưới + `pick_continuation`
+
+- [x] Kiểm tra trọng số theo năm gần nhất (`season_pairs.py`: `2026: 1.0 → 2025: 0.75 → 2024: 0.5625 → ≤2023 gộp: 0.4219`) và kiểm toán Leave-One-Out 9 thành phần điểm trên 129 ván ALL (1.229 lượt, 111 tướng) — xác nhận giữ đủ 9 thành phần, không xóa gây hồi quy và không thêm cột dư `meta_bot_duo`.
+- [x] Áp dụng 3 cải tiến tổng quát (`draft_advisor.py`: prior ghép cặp `bot ↔ sup` từ kho nhiều mùa ưu tiên năm gần nhất trong `common_pick` + cờ `archive_supported >= 50`; `draft_safety.py`: gỡ bức tường `sparse_candidate` cho tướng có `archive_supported` mà vẫn giữ nhãn `Ít mẫu`; `pick_continuation.py`: `CROSS_LANE_LIFT_EXPONENT = 0.35`, `CURRENT_TURN_WEIGHT = 0.70`).
+- [x] Bổ sung unit tests trong `tests/test_pick_continuation.py`, `tests/test_season_pairs.py` và `tests/test_draft_safety.py`; kiểm chứng `45/45` recommender tests + `35/35` `test_ui_api.py` PASS; đồng bộ sổ kiến thức, `AI/` và khởi động lại server cổng `8000`.
+
 ## 04/12/2026 · Điều hướng web
 
 Auto Draft · Tối ưu kỹ thuật (NV) tại `src/api/app.py::recommend`. Lưu kết quả top 5 của một trạng thái theo advisor, cấu hình, toàn bộ draft và vai trò lọc. API vẫn xác thực phiên trước khi chốt lượt. Ba lần đối chứng trên ván hai trong `tests/fixtures/ban_pair_session.json` cho kết quả trả về giống nhau từng lượt; số lần chấm giảm 40 xuống 20, thời gian xử lý trung vị 20 thao tác sau màn hình đầu giảm 2,73 xuống 2,05 giây. Phép đo cục bộ, không bao gồm độ trễ mạng/giao diện hay đo độ chính xác chiến thuật. Hồi quy ở `tests/test_ui_api.py`.
@@ -753,3 +775,21 @@ Trạng thái:
 - 07/12/2026. Pro Draft mới tự chọn series cho sáu lượt cấm đầu, contextual cho phần còn lại. Đã giản lược thiết lập UI, dọn mã và file kiểm thử tạm; chi tiết trong sổ kiến thức và docs/UI_REACT_TYPESCRIPT.md.
 
 - 07/12/2026. Tổ chức lại mục lục reports/README.md và gom minh chứng BO5, UI, chẩn đoán cũ vào reports/archive/. Đây là thay đổi vị trí tài liệu và xóa trạng thái chạy Playwright tạm; không phát sinh thay đổi kiến thức, phương pháp hoặc số liệu.
+
+- 07/12/2026 · Thử nghiệm xét lượt pick kế tiếp cho mọi vai trò và cả hai phe, dùng MH-10/11 (Chương 5/5x: nhóm, đếm theo vai trò) và mở rộng thống kê tỷ số quan sát/kỳ vọng làm trơn, trung bình nhân. Nơi dùng: src/07_recommender/pick_continuation.py, API Pro Draft và tùy chọn trước ván. Đầu ra: đồng đội khả dụng, số mẫu hai cửa sổ, dự phòng theo lượt xen giữa, điểm hai lượt. Đã có reports/pick_continuation/REPORT.md, replay.csv và results.json. Trên 616 lượt, Top 1 giảm 151 xuống 133, Top 5 giảm 326 xuống 323; giữ thử nghiệm tùy chọn. Chỉ xét một lượt tiếp theo, đo độ khớp lịch sử ở ván đầu, chưa đánh giá lợi thế thắng.
+
+- Pro Draft · Thử nghiệm trọng số mùa theo tuổi 0, 1, 2 và nhóm cũ chung. Vận dụng MH-10/11 (Chương 5/5x) để nhóm và đếm theo vai trò, mở rộng bằng trung bình có trọng số và prior 10 ván. src/07_recommender/season_pairs.py và draft_advisor.py tính tần suất tướng và liên hệ đồng đội từ các ván trước cửa sổ gần đây. Xem reports/season_weighting/REPORT.md để biết cấu hình, phạm vi và quyết định triển khai. Thử nghiệm đo lựa chọn được ghi nhận trên ván đầu; chưa đo lợi thế thắng.
+
+- 07/12/2026 · Đã triển khai điểm hiện diện theo vai trò cho phiên web mới, sửa bố cục thẻ gợi ý và hiển thị mẫu ghép theo đồng đội. Đối chứng theo lượt và theo tướng có trong [báo cáo Fearless](../reports/fearless_role_meta/REPORT.md).
+
+- Pro Draft đã hỗ trợ chọn mốc trước từng ván đến giây, tương thích phiên cũ dùng ngày UTC. Bộ phát lại cập nhật dữ liệu sau mỗi ván đủ điều kiện. [Đối chứng theo thời gian](../reports/rolling_worlds/REPORT.md).
+- Đã triển khai tần suất pick theo vị trí và đồng đội cho phiên Pro mới; đánh giá trên 1.834 lượt. [Đối chứng pick phổ biến](../reports/common_pick/REPORT.md).
+- Đối chiếu thêm phạm vi ALL khi đánh giá pick và cặp. Ghi rõ toàn CSV mùa, ALL của kho Pro sạch và cửa sổ gần trước lượt. Khi đo thứ hạng trên ALL phải nêu cả phạm vi các ván đích, cách chọn ván, kết quả gộp và kết quả theo giải nếu đủ dữ liệu.
+
+### 07/12/2026 · Hồ sơ đội trong Pro Draft
+
+Đã đối chứng giảm cá nhân hóa trên 129 ván ALL, kiểm tra nguồn mẫu cấm độc lập của đội và phiên web mới. [Kết quả và giới hạn](../reports/team_profile/REPORT.md).
+
+### Rà soát chốt dự án · 08/12/2026
+
+Đã rà tên riêng trong luồng xếp hạng và tách đội hình cố định của ca tái hiện ra khỏi mô phỏng vận hành. [Biên bản kiểm tra](../reports/final_review/REPORT.md).

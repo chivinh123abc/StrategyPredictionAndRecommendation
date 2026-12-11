@@ -60,5 +60,12 @@ class DraftSafetyTests(unittest.TestCase):
             self.assertEqual(first_selection_order(5,[side]*5),[side]*5)
         with self.assertRaises(ValueError):first_selection_order(5)
 
+    def test_archive_supported_sparse_candidate_ranks_by_score_while_truly_rare_stays_demoted(self):
+        observed={'games':8,'role':'bot','champion':'A','score':.11,'evidence_status':'observed_candidate','archive_supported':True}
+        arch_sparse={'games':4,'role':'bot','champion':'B','score':.14,'evidence_status':'sparse_candidate','archive_supported':True}
+        truly_rare={'games':1,'role':'bot','champion':'C','score':.20,'evidence_status':'sparse_candidate','archive_supported':False}
+        self.assertLess(pick_order_key(arch_sparse,False),pick_order_key(observed,False))
+        self.assertLess(pick_order_key(observed,False),pick_order_key(truly_rare,False))
+
 
 if __name__=='__main__':unittest.main()

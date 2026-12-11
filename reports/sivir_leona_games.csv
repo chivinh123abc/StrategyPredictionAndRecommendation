@@ -1,0 +1,344 @@
+﻿year,date,league,game,patch,team,Sivir,Leona,opponent,enemy_bot,enemy_sup,result,gameid
+2026,2026-09-17 18:10:25,AL,1,16.17,Anubis Gaming,Shy Carry,B Butcher,JSK Esports,Kai'Sa,Nautilus,Win,LOLTMNT04_188973
+2026,2026-09-11 15:58:39,HLL,2,16.17,Team Phantasma,Evangelyne,Centu,Gamespace Mediterranean College Esports,Kai'Sa,Nautilus,Win,LOLTMNT01_459629
+2026,2026-09-10 17:45:00,ROL,3,16.17,Senshi eSports,Ace,Strongside,The Bandits,Ezreal,Soraka,Win,LOLTMNT04_188542
+2026,2026-09-09 17:36:55,LFL,3,16.17,Skillcamp,Exofeng,Steeelback,Caldya Esport,Ezreal,Rakan,Win,LOLTMNT04_188471
+2026,2026-09-02 17:53:40,TCL,4,16.17,SU Esports,Cimpo,Patch,Bushido Wildcats,Kai'Sa,Nautilus,Win,LOLTMNT04_189159
+2026,2026-09-01 21:51:07,CD,3,16.17,KaBuM! Ilha das Lendas,Kojima,Guigs,Ei Nerd Esports,Zeri,Nautilus,Win,LOLTMNT01_453378
+2026,2026-08-29 18:52:09,CBLOL,2,16.17,LØS,Duduhh,Ackerman,Fluxo W7M,Varus,Nautilus,Win,LOLTMNT01_450750
+2026,2026-08-20 16:05:44,TCL,2,16.16,DIA Ozarox Esports,Jeyrus,Carve,Bushido Wildcats,Vayne,Rakan,Loss,LOLTMNT05_218529
+2026,2026-08-19 17:01:57,LIT,2,16.16,P11 Esports,Gwisin,Nesss,TITANS,Ziggs,Camille,Loss,LOLTMNT05_217449
+2026,2026-08-13 19:53:31,LFL,3,16.15,Solary,Aetinoth,Piero,Vitality.Bee,Ziggs,Nautilus,Win,LOLTMNT04_183134
+2026,2026-08-12 16:07:33,NLC,1,16.15,Rich Gang,Behner,Redstrike,Volda E-Sport,Ziggs,Alistar,Loss,LOLTMNT04_181850
+2026,2026-08-12 01:02:27,LRN,3,16.15,SDM Tigres,Fatorix,VirusFx,Kits Esports,Senna,Shen,Loss,LOLTMNT01_442774
+2026,2026-08-06 17:56:43,ROL,2,16.15,Myth Esports,Fede,Panj,Senshi eSports,Vayne,Rell,Loss,LOLTMNT04_181462
+2026,2026-08-06 17:53:11,LIT,1,16.15,GMBLERS Esports,Rharesh,Darkchri,Zena Esports,Seraphine,Rell,Win,LOLTMNT04_182437
+2026,2026-08-05 20:04:22,CD,1,16.15,Team Solid,bipi,Houndin,7REX,Ezreal,Bard,Loss,LOLTMNT01_438370
+2026,2026-08-04 22:13:38,CD,1,16.15,RMD Gaming,Celo,murilao,7REX,Ezreal,Rell,Loss,LOLTMNT01_435901
+2026,2026-08-03 20:57:36,LRS,2,16.15,Volticons,ianshaka,Shadow,Docta Esports,Viktor,Nautilus,Win,LOLTMNT01_436404
+2026,2026-08-03 20:41:16,CD,1,16.15,Team Solid,bipi,Houndin,INTZ,Tristana,Rell,Loss,LOLTMNT01_436399
+2026,2026-08-02 10:14:23,LCP,2,16.14,CTBC Flying Oyster,Doggo,Kino,Team Secret Whales,Kai'Sa,Nautilus,Loss,LOLTMNT05_213759
+2026,2026-08-01 10:57:56,NL,1,16.14,Crystal Rose,Schow,Wuis,Project Conquerors,Kog'Maw,Nautilus,Loss,LOLTMNT05_213717
+2026,2026-07-28 21:18:06,LPLOL,1,16.14,Hyperion (Portuguese Team),K1ng,ZaFiR,Francesinhas,Vayne,Poppy,Win,LOLTMNT02_441715
+2026,2026-07-28 20:04:19,CD,1,16.14,paiN Gaming Academy,Marvin,Gatovisck,Team Solid,Cassiopeia,Shen,Loss,LOLTMNT02_442575
+2026,2026-07-28 17:06:20,ROL,1,16.14,ZennIT,Druxy,kkero,Dynasty,Syndra,Bard,Win,LOLTMNT05_213377
+2026,2026-07-26 12:42:05,NL,1,16.14,Team High Ground,Tebox,Metha,Galions Sharks,Jhin,Camille,Loss,LOLTMNT05_213221
+2026,2026-07-24 18:55:59,LIT,1,16.14,EKO Esports,Mihai,Corriragazzo,Aeterna Esports,Ziggs,Rell,Win,LOLTMNT02_437786
+2026,2026-07-23 17:47:36,PRM,1,16.14,ROSSMANN Centaurs,Hazel,Infoneral,E WIE EINFACH E-SPORTS,Ezreal,Rell,Loss,LOLTMNT05_214079
+2026,2026-07-23 15:06:34,PRM,1,16.14,Eintracht Frankfurt,Devn,Richu,Berlin International Gaming,Seraphine,Camille,Win,LOLTMNT05_214033
+2026,2026-07-21 19:14:28,ROL,2,16.14,Frites Esports Club,FlickeR,Seal,Senshi eSports,Yunara,Nautilus,Win,LOLTMNT05_208248
+2026,2026-07-20 20:53:16,CD,1,16.14,INTZ,Netuno,konseki,7REX,Ezreal,Alistar,Win,LOLTMNT02_433503
+2026,2026-07-08 22:34:08,LRS,2,16.13,ZEN Esports,TomnaM,Viico,Volticons,Mel,Camille,Win,LOLTMNT01_420988
+2026,2026-06-10 15:50:15,EM,2,16.11,Partizan Sangal,Shy Carry,Erdote,G2 NORD,Senna,Nautilus,Loss,LOLTMNT04_169021
+2026,2026-06-06 17:49:48,ROL,3,16.11,mCon esports,Aliplane,ScienTrist,Frites Esports Club,Yunara,Neeko,Loss,LOLTMNT04_167190
+2026,2026-05-19 22:44:06,CD,4,16.10,INTZ,scuro,konseki,paiN Gaming Academy,Jinx,Yuumi,Win,LOLTMNT02_406291
+2026,2026-05-06 19:26:16,EBL,3,16.09,Lenovo Legion Honvéd,Endless,Mood,SPIKE Syndicate,Corki,Rakan,Win,LOLTMNT04_161139
+2026,2026-04-30 14:15:10,HM,1,16.08,eSuba,raining,Mita,CITA Kaizen,Ezreal,Bard,Loss,LOLTMNT02_395186
+2026,2026-04-30 10:05:10,LJL,1,16.08,Arneb,dresscode,Taiyaki,New Meta,Ezreal,Alistar,Win,LOLTMNT02_394130
+2026,2026-04-28 11:41:19,PCS,1,16.08,SillySilly Gaming,Hermes,En,Equinox Core,Ezreal,Neeko,Win,LOLTMNT02_391258
+2026,2026-04-11 06:24:03,LJL,1,16.07,UTeSports,UT Louis,UT K1ngNoth1ng,Arneb,Yunara,Nautilus,Loss,LOLTMNT01_362553
+2026,2026-04-08 19:32:07,LES,3,16.07,Barça eSports,Legolas,Oscure,Movistar KOI Fénix,Ezreal,Bard,Loss,LOLTMNT01_359599
+2026,2026-04-04 05:57:12,LAS,2,16.06,KT Rolster Academy,Precede,FLOW,Gen.G Scholars,Varus,Nautilus,Loss,LOLTMNT02_377313
+2026,2026-03-29 21:18:01,AL,3,16.06,JSK Esports,Ghisou,Lokmays,NextGeneration Esports,Varus,Braum,Win,LOLTMNT05_183151
+2026,2026-03-02 19:54:26,LPLOL,2,16.04,Vantex Esports,Ace,Tochas,ZeroZone Gaming,Corki,Neeko,Win,LOLTMNT03_351853
+2026,2026-02-28 08:53:29,LCP,4,16.03,Deep Cross Gaming,Feng,ShiauC,Fukuoka SoftBank HAWKS gaming,Varus,Karma,Win,LOLTMNT02_360179
+2026,2026-02-25 16:31:27,HW,1,16.04,EXILE esports,KNEZA,Marco,CITA Kaizen,Ezreal,Braum,Win,LOLTMNT03_347053
+2026,2026-02-23 05:09:30,LCKC,1,16.03,KT Rolster Challengers,FenRir,Effort,T1 Esports Academy,Varus,Bard,Loss,LOLTMNT02_356951
+2026,2026-02-19 18:01:16,ROL,2,16.03,The Bandits,CaviaVampier,AwerpiS,Frites Esports Club,Varus,Alistar,Loss,LOLTMNT02_355525
+2026,2026-02-19 08:59:02,LCK,2,16.03,Kiwoom DRX,Jiwoo,Andil,DN SOOPers,Varus,Rakan,Loss,LOLTMNT02_356399
+2026,2026-02-18 18:03:39,HLL,1,16.03,Howl Esports,SM,Jovian,Gamespace Mediterranean College Esports,Varus,Alistar,Loss,LOLTMNT02_355343
+2026,2026-02-10 06:57:56,LPL,2,16.02,LNG Esports,1xn,MISSING,ThunderTalk Gaming,Aphelios,Thresh,Win,13116-13116_game_2
+2026,2026-02-09 06:59:51,LCKC,3,16.03,Hanwha Life Esports Challengers,Pyeonsik,Bluffing,Nongshim Esports Academy,Varus,Rell,Win,LOLTMNT02_349473
+2026,2026-02-07 19:08:48,LIT,1,16.03,Axolotl,Padawii,Tigrot,Epitomy Esports,Varus,Alistar,Win,LOLTMNT05_176067
+2026,2026-02-07 01:38:59,LJL,1,16.03,Arneb,dresscode,Taiyaki,VelbeliKaizokudan,Varus,Karma,Win,LOLTMNT02_348783
+2026,2026-02-05 15:26:20,TCL,2,16.02,SU Esports,Grave,Carry,S2G Esports,Zeri,Rell,Loss,LOLTMNT04_152675
+2026,2026-02-03 23:57:28,CBLOL,4,16.02,paiN Gaming,Trigger,Kuri,Leviatan,Ezreal,Alistar,Loss,LOLTMNT01_335992
+2026,2026-02-03 18:08:24,ROL,1,16.02,Frites Esports Club,FlickeR,Seal,The Bandits,Vayne,Braum,Win,LOLTMNT01_335935
+2026,2026-02-03 16:56:17,CCWS,2,16.02,E WIE EINFACH E-SPORTS,Noz2k,Wildenbruch,G2 NORD,Kog'Maw,Braum,Loss,LOLTMNT04_152588
+2026,2026-02-01 19:01:36,LIT,1,16.02,Epitomy Esports,EPT Deckard,EPT Aledice,4 Employed e 1 Budino,Varus,Alistar,Win,LOLTMNT04_152462
+2026,2026-01-31 19:05:50,LIT,1,16.02,4 Employed e 1 Budino,xHikama,CloudStrikee,Macko Academy,Varus,Neeko,Win,LOLTMNT04_152349
+2026,2026-01-31 16:09:50,CBLOL,1,16.02,Vivo Keyd Stars,Morttheus,Kaiwing,RED Canids,Varus,Bard,Loss,LOLTMNT01_333622
+2026,2026-01-31 15:16:37,HW,1,16.02,SPAXFAMILY,Ludas Matyi,Tyrant,Diversion Gaming,Varus,Karma,Win,LOLTMNT01_333561
+2026,2026-01-29 07:14:30,LCP,2,16.02,MVK Esports,Shogun,Elio,Deep Cross Gaming,Varus,Alistar,Win,LOLTMNT01_331080
+2026,2026-01-29 06:48:57,LCKC,3,16.02,Gen.G Global Academy,MUDAI,Lumos,HANJIN BRION Challengers,Corki,Nami,Loss,LOLTMNT01_332065
+2026,2026-01-27 09:09:53,LCKC,2,16.02,KT Rolster Challengers,FenRir,Effort,BNK FEARX Youth,Corki,Rell,Win,LOLTMNT01_326464
+2026,2026-01-23 12:14:49,LPL,3,16.01,EDward Gaming,Leave,Parukia,ThunderTalk Gaming,Varus,Nautilus,Win,13082-13082_game_3
+2026,2026-01-21 12:06:46,LCK,2,16.01,Kiwoom DRX,Jiwoo,Andil,DN SOOPers,Aphelios,Neeko,Loss,LOLTMNT03_338532
+2026,2026-01-16 19:46:47,LIT,1,16.01,EKO Esports,Toti,S1D,Colossal Gaming,Corki,Bard,Loss,LOLTMNT05_172150
+2026,2026-01-15 20:21:01,ROL,1,16.01,Once Upon A Team,Floris56,Praxmax,The Bandits,Corki,Alistar,Loss,LOLTMNT01_320332
+2026,2026-01-15 06:03:02,LCKC,2,16.01,T1 Esports Academy,Cypher,Cloud,HANJIN BRION Challengers,Varus,Rell,Loss,LOLTMNT03_337254
+2026,2026-01-14 11:17:57,LPL,3,16.01,Invictus Gaming,Photic,Jwei,Weibo Gaming,Zeri,Neeko,Loss,13060-13060_game_3
+2025,2025-12-28 09:07:31,DCup,1,15.24,Oh My God,Starry,Moham,LNG Esports,Varus,Poppy,Win,LOLTMNT03_331477
+2025,2025-12-20 07:54:08,DCup,2,15.24,LGD Gaming,Shaoye,Ycx,Ninjas in Pyjamas,Corki,Rakan,Win,LOLTMNT03_330395
+2025,2025-11-01 09:23:46,WLDs,3,15.20,Gen.G,Ruler,Duro,KT Rolster,Ashe,Lulu,Loss,LOLTMNT01_303258
+2025,2025-10-25 11:08:09,WLDs,2,15.20,T1,Gumayusi,Keria,Movistar KOI,Vayne,Braum,Win,LOLTMNT01_301778
+2025,2025-10-25 08:18:57,LAS,3,15.20,Hanwha Life Esports Academy,Eclipse,Hailstone,DN SOOPers Academy,Ezreal,Braum,Loss,LOLTMNT01_301764
+2025,2025-10-19 05:49:52,LAS,2,15.20,Hanwha Life Esports Academy,Eclipse,Hailstone,Dplus Kia Academy,Kai'Sa,Rell,Win,LOLTMNT01_299601
+2025,2025-10-12 21:59:59,LTA N,3,15.19,Luminosity Gaming,Tactical,Zeyzal,Disguised,Yunara,Rell,Loss,LOLTMNT03_307499
+2025,2025-10-05 16:56:52,NLC,2,15.19,KAOS e-sport,reje,SniIIer,Lund Esports Organization,Tristana,Nautilus,Loss,LOLTMNT06_143406
+2025,2025-09-23 09:04:40,LCKC,2,15.17,DN SOOPers Challengers,Slayer,Quantum,BNK FEARX Youth,Corki,Pantheon,Win,LOLTMNT01_290696
+2025,2025-09-17 16:58:30,LFL,2,15.17,Project Conquerors,Avarice,Abagnale,Team BDS Academy,Lucian,Braum,Loss,LOLTMNT04_129656
+2025,2025-09-17 11:05:12,LCK,4,15.17,Dplus Kia,Aiming,BeryL,BNK FEARX,Ezreal,Nautilus,Win,LOLTMNT01_290125
+2025,2025-09-15 10:12:30,LPL,2,15.17,Bilibili Gaming,Elk,ON,Top Esports,Ezreal,Karma,Loss,12809-12809_game_2
+2025,2025-09-14 10:30:24,LCP,2,15.17,GAM Esports,Artemis,Elio,Team Secret Whales,Kai'Sa,Nautilus,Loss,LOLTMNT01_288621
+2025,2025-09-14 10:15:22,HLL,2,15.17,Gamespace Mediterranean College Esports,Nikiyas,Centu,Team Phantasma,Kai'Sa,Nautilus,Loss,LOLTMNT01_289065
+2025,2025-09-12 10:06:47,LPL,2,15.17,Anyone's Legend,Hope,Kael,Ninjas in Pyjamas,Senna,Braum,Win,12806-12806_game_2
+2025,2025-09-10 10:07:08,LCK,3,15.17,T1,Gumayusi,Keria,Dplus Kia,Lucian,Braum,Win,LOLTMNT01_286647
+2025,2025-09-01 08:15:04,LCKC,4,15.17,DN SOOPers Challengers,Slayer,Quantum,Gen.G Global Academy,Jinx,Nautilus,Win,LOLTMNT01_280132
+2025,2025-08-31 09:20:15,LCK,2,15.16,Kiwoom DRX,Teddy,Andil,HANJIN BRION,Zeri,Nautilus,Win,LOLTMNT03_294951
+2025,2025-08-29 12:12:25,LCK,2,15.16,Hanwha Life Esports,Viper,Delight,Nongshim RedForce,Varus,Elise,Win,LOLTMNT03_294428
+2025,2025-08-28 06:48:46,LCKC,3,15.16,Kiwoom DRX Challengers,LazyFeel,Pleata,T1 Esports Academy,Kai'Sa,Nautilus,Loss,LOLTMNT03_294088
+2025,2025-08-27 10:38:50,PCS,3,15.16,Deep Cross Gaming,Feng,ShiauC,CTBC Flying Oyster Academy,Ezreal,Bard,Win,LOLTMNT03_291559
+2025,2025-08-24 22:42:54,LTA N,4,15.16,LYON,Hena,Lyonz,100 Thieves,Ziggs,Nautilus,Loss,LOLTMNT03_289350
+2025,2025-08-23 08:01:17,LPL,2,15.16,LNG Esports,fishone,OvO,ThunderTalk Gaming,Smolder,Rell,Win,12633-12633_game_2
+2025,2025-08-21 18:03:24,HC,2,15.16,Ethereal Enigmas,Basraket,Nade,Priority,Aphelios,Rakan,Win,LOLTMNT03_285750
+2025,2025-08-20 09:07:29,LCK,2,15.16,Kiwoom DRX,Teddy,Andil,DN SOOPers,Kai'Sa,Rell,Win,LOLTMNT03_284115
+2025,2025-08-19 23:31:17,LRS,5,15.16,Lechuga Gaming,Lyg,Pyl,Seven Dark,Varus,Renata Glasc,Loss,LOLTMNT03_282980
+2025,2025-08-19 16:00:19,HM,3,15.16,Nightbirds,Strode,Peto,Entropiq,Corki,Nautilus,Loss,LOLTMNT03_282847
+2025,2025-08-13 20:06:43,LRS,2,15.15,Sicar Esports,Warangelus,Shu Hari,Maze Gaming,Kai'Sa,Nautilus,Win,LOLTMNT02_301859
+2025,2025-08-12 14:14:10,HM,1,15.15,Entropiq,Yen,denyk,EXILE esports,Varus,Alistar,Win,LOLTMNT02_301322
+2025,2025-08-11 10:03:44,LPL,2,15.15,Ninjas in Pyjamas,Leave,Niket,Ultra Prime,Aphelios,Nautilus,Win,12608-12608_game_2
+2025,2025-08-09 11:09:03,LFL2,1,15.15,Project Conquerors,Avarice,Abagnale,Skillcamp,Varus,Nautilus,Loss,LOLTMNT05_146651
+2025,2025-08-07 10:11:39,LPL,2,15.15,LGD Gaming,Shaoye,Ycx,LNG Esports,Jinx,Nautilus,Loss,12599-12599_game_2
+2025,2025-08-02 10:24:29,LCK,3,15.14,BNK FEARX,Diable,Kellin,Kiwoom DRX,Zeri,Lulu,Loss,LOLTMNT01_273370
+2025,2025-08-01 16:59:06,NLC,2,15.14,Lundqvist Lightside,Goldenpenny,Don Ponk,KAOS e-sport,Varus,Renata Glasc,Win,LOLTMNT04_127404
+2025,2025-07-31 19:43:56,HC,3,15.14,Andromeda Gaming,Necro,Swissking,Ethereal Enigmas,Kai'Sa,Nautilus,Win,LOLTMNT01_273124
+2025,2025-07-31 18:01:51,ROL,2,15.14,Senshi eSports,choego,Mahonix,mCon esports,Jhin,Rell,Loss,LOLTMNT01_273097
+2025,2025-07-31 11:20:55,LCK,2,15.14,Nongshim RedForce,Trigger,Lehends,Hanwha Life Esports,Kai'Sa,Bard,Loss,LOLTMNT01_273023
+2025,2025-07-29 18:53:40,ROL,3,15.14,Jörmungang,Rayming,Polychiki,Aurora,Vayne,Nautilus,Win,LOLTMNT01_270977
+2025,2025-07-28 09:54:10,LCKC,3,15.14,Gen.G Global Academy,About,Namgung,KT Rolster Challengers,Zeri,Rell,Loss,LOLTMNT01_269902
+2025,2025-07-28 09:14:07,LPL,1,15.14,LGD Gaming,Shaoye,Ycx,EDward Gaming,Kai'Sa,Nautilus,Loss,12578-12578_game_1
+2025,2025-07-27 04:07:24,LCKC,1,15.14,Kiwoom DRX Challengers,LazyFeel,Pleata,T1 Esports Academy,Xayah,Rakan,Win,LOLTMNT01_269486
+2025,2025-07-25 18:48:33,EBL,3,15.14,BeFive,bakisa,Coli,Crvena zvezda Esports,Jinx,Alistar,Loss,LOLTMNT04_125306
+2025,2025-07-25 10:54:38,LJL,3,15.14,QT DIG∞,Yuhi,Hetel,VARREL YOUTH,Zeri,Nautilus,Win,LOLTMNT01_266776
+2025,2025-07-21 10:05:42,LPL,2,15.14,Ultra Prime,Baiye,Xiaoxia,ThunderTalk Gaming,Senna,Nautilus,Loss,12563-12563_game_2
+2025,2025-07-21 09:00:50,LCKC,2,15.14,Nongshim Esports Academy,Trigger,Crack,Dplus Kia Challengers,Corki,Rell,Win,LOLTMNT01_262361
+2025,2025-07-20 10:08:13,LPL,2,15.14,ThunderTalk Gaming,1xn,Feather,EDward Gaming,Kai'Sa,Nautilus,Loss,12561-12561_game_2
+2025,2025-07-19 10:13:38,LPL,2,15.14,Weibo Gaming,Light,Crisp,FunPlus Phoenix,Lucian,Taric,Loss,12559-12559_game_2
+2025,2025-07-19 10:03:15,LJL,2,15.14,QT DIG∞,Yuhi,Hetel,REJECT,Kai'Sa,Rell,Loss,LOLTMNT01_259784
+2025,2025-07-18 07:59:43,Asia Master,2,15.13,EDG Youth Team,linn,Jerry,Anyone's Legend.Young,Varus,Nautilus,Win,LOLTMNT03_275275
+2025,2025-07-15 21:48:27,AL,3,15.13,FN Esports,Jalleba,sas,Dragons Esports,Varus,Rakan,Win,LOLTMNT06_128243
+2025,2025-07-15 16:11:53,AL,1,15.13,BAAM Esports,Aeru,marlon,One More Esports,Miss Fortune,Nautilus,Win,LOLTMNT06_128197
+2025,2025-06-23 07:16:07,Asia Master,1,15.12,Bilibili Gaming Junior,Free,TheHank,QT DIG∞,Ziggs,Nautilus,Win,LOLTMNT02_280896
+2025,2025-06-07 17:49:22,LEC,4,15.10,Karmine Corp,Caliste,Targamas,Movistar KOI,Ezreal,Poppy,Win,LOLTMNT06_122396
+2025,2025-06-06 15:00:35,EM,1,15.11,Zero Tenacity,Woolite,Jactroll,Team Phantasma,Varus,Alistar,Win,LOLTMNT04_117389
+2025,2025-06-04 20:01:53,LRS,2,15.11,Maze Gaming,Lac,Gastruks,Farenvehn,Ezreal,Neeko,Loss,LOLTMNT01_248271
+2025,2025-05-30 16:42:23,LVP SL,1,15.10,GIANTX iTero,Aetinoth,Lospa,Barça eSports,Varus,Rell,Loss,LOLTMNT03_252258
+2025,2025-05-24 10:57:44,LFL2,1,15.10,Karmine Corp Blue Stars,Hazel,Nsurr,Skillcamp,Varus,Rell,Win,LOLTMNT06_120615
+2025,2025-05-23 17:09:15,AL,2,15.09,Fog Esports,Aklass,B Butcher,Geekay Esports,Corki,Braum,Loss,LOLTMNT05_132263
+2025,2025-05-16 16:11:10,TCL,2,15.09,Misa Esports,Neon,Batuuu,BoostGate Esports,Jhin,Nautilus,Win,LOLTMNT05_133017
+2025,2025-05-11 12:19:55,LFL2,1,15.09,Project Conquerors,Avarice,Abagnale,IziDream,Varus,Braum,Win,LOLTMNT05_131728
+2025,2025-05-07 19:24:20,EBL,2,15.09,Lenovo Legion Honvéd,Doma,Lagolinas,BeFive,Varus,Nautilus,Loss,LOLTMNT05_131395
+2025,2025-04-22 15:03:56,HM,2,15.08,eSuba,Vespa,FGG,BRUTE,Varus,Neeko,Win,LOLTMNT01_228438
+2025,2025-04-03 20:07:33,ROL,3,15.06,Myth Esports,Space,Baul,Jörmungang,Jinx,Milio,Loss,LOLTMNT02_244046
+2025,2025-03-19 17:53:06,EM,3,15.05,ZennIT,Afriibi,J3rkie,Macko Esports,Varus,Nautilus,Win,LOLTMNT04_103310
+2025,2025-03-18 19:28:38,NEXO,1,15.05,Falke Esports,Ace,Pinkmin,PRINCIPALITY,Samira,Nautilus,Win,LOLTMNT01_217604
+2025,2025-03-06 12:22:15,LJL,3,15.04,VARREL YOUTH,raki,SaKi,Yang Yang Gaming,Varus,Braum,Win,LOLTMNT03_207473
+2025,2025-03-03 18:53:34,PRM,3,15.04,Austrian Force willhaben,Vaynedeta,HungryPanda,Berlin International Gaming,Varus,Renata Glasc,Loss,LOLTMNT06_107226
+2025,2025-02-26 11:00:57,LPL,3,15.04,Bilibili Gaming,Elk,ON,Top Esports,Varus,Poppy,Loss,11770-11770_game_3
+2025,2025-02-24 18:28:28,NEXO,1,15.03,Fractious eSports,FRAC Radar,Malala,Guinea Pink,Varus,Bard,Loss,LOLTMNT02_224255
+2025,2025-02-22 13:03:43,LFL2,1,15.03,Project Conquerors,Avarice,Abagnale,IziDream,Varus,Rakan,Win,LOLTMNT05_113207
+2025,2025-02-20 21:18:03,ROL,3,15.03,mCon esports,choego,Mahonix,Once Upon A Team,Zeri,Maokai,Win,LOLTMNT05_114127
+2025,2025-02-18 20:58:14,AL,3,15.03,Fog Esports,Aklass,Biskoo,Nigma Galaxy,Jhin,Janna,Win,LOLTMNT05_112683
+2025,2025-02-16 18:34:17,AL,3,15.03,BAAM Esports,Nawaf,Goliath,Anubis Gaming,Mel,Poppy,Win,LOLTMNT05_111638
+2025,2025-02-14 20:15:30,AL,2,15.03,Fox Gaming,Fede,Nova,BAAM Esports,Varus,Poppy,Win,LOLTMNT05_112342
+2025,2025-02-06 17:04:42,LFL,1,15.02,Gentle Mates,Comp,Erdote,Solary,Ezreal,Rakan,Win,LOLTMNT04_96204
+2025,2025-01-24 06:59:29,LCKC,3,15.01,DN SOOPers Challengers,Slayer,Quantum,Hanwha Life Esports Challengers,Ziggs,Rell,Loss,LOLTMNT03_189997
+2025,2025-01-14 12:11:52,LPL,4,15.01,FunPlus Phoenix,bat,Jwei,Royal Never Give Up,Tristana,Alistar,Loss,11717-11717_game_4
+2024,2024-09-30 19:09:27,PRMP,1,14.18,Entropy x Teufel,Effortless,Staargazing,Austrian Force willhaben,Jhin,Nautilus,Loss,LOLTMNT02_172852
+2024,2024-09-14 07:46:15,WLDs,3,14.16,KT Rolster,Deft,BeryL,T1,Ziggs,Bard,Loss,LOLTMNT03_146797
+2024,2024-08-11 01:08:36,NACL,2,14.15,PepeTinkyWinky,Puppeh,Tyson,L’art de la Guerre,Miss Fortune,Nautilus,Win,LOLTMNT02_153690
+2024,2024-08-10 22:18:24,LCS,2,14.15,Shopify Rebellion,Bvoy,Zeyzal,100 Thieves,Ziggs,Rakan,Win,LOLTMNT02_153605
+2024,2024-08-02 17:06:29,EM,3,14.13,NORD Esports,ECSTASSY,Romeo,Misa Esports,Kai'Sa,Nautilus,Loss,LOLTMNT06_67533
+2024,2024-07-20 18:04:05,LFL,3,14.13,Vitality.Bee,Jopa,Stend,GameWard,Zeri,Nautilus,Loss,LOLTMNT06_65162
+2024,2024-07-09 10:05:57,LPL,2,14.13,Oh My God,Starry,ppgod,Royal Never Give Up,Ziggs,Nautilus,Win,11274-11274_game_2
+2024,2024-07-07 01:43:20,NACL,3,14.13,Gentle Hearts Gaming,Devin,Clyde,PepePo,Lucian,Braum,Win,LOLTMNT03_111182
+2024,2024-06-30 14:45:41,VCS,3,14.12,MGN Blue Esports,Sty1e,TQ,GAM Esports,Ezreal,Poppy,Loss,LOLTMNT02_130124
+2024,2024-06-30 09:10:49,PCS,1,14.12,West Point Esports,Lilv,Cha9,CTBC Flying Oyster,Senna,Nautilus,Loss,LOLTMNT02_127952
+2024,2024-06-27 18:03:03,LFL,1,14.12,Vitality.Bee,Jopa,Stend,Karmine Corp Blue,Zeri,Rell,Loss,LOLTMNT05_56331
+2024,2024-06-25 22:38:23,CBLOLA,1,14.12,KaBuM! Academy,RAV3N,Krastyel,Flamengo Academy,Zeri,Nautilus,Win,LOLTMNT02_120819
+2024,2024-06-21 14:07:27,VCS,2,14.12,MGN Vikings Esports,Shogun,Bie,Team Whales,Ashe,Braum,Win,LOLTMNT02_111774
+2024,2024-06-10 23:03:57,CBLOLA,1,14.11,FURIA Youth,Aikawa,Manel,LØS Academy,Varus,Nautilus,Win,LOLTMNT01_118461
+2024,2024-06-07 17:03:36,EBL,1,14.10,Crvena zvezda Esports,Avarice,Nikola,Lupus Esports,Ziggs,Nautilus,Win,LOLTMNT06_42199
+2024,2024-06-07 09:20:05,LPL,1,14.10,JD Gaming,Ruler,MISSING,ThunderTalk Gaming,Jhin,Nautilus,Win,11140-11140_game_1
+2024,2024-04-20 19:11:03,EM,1,14.07,Guasones,Syzyfek,Farfetch,Papara SuperMassive,Varus,Nautilus,Win,LOLTMNT06_31270
+2024,2024-03-24 19:40:48,LFL2,4,14.05,Esprit Shōnen,Lucker,Raxxo,MHSC Esport,Kai'Sa,Nautilus,Loss,LOLTMNT04_33048
+2023,2023-10-27 09:46:51,WLDs,2,13.19,LNG Esports,GALA,Hang,KT Rolster,Kai'Sa,Nautilus,Loss,ESPORTSTMNT03_3222000
+2023,2023-10-22 10:06:38,WLDs,1,13.19,Weibo Gaming,Light,Crisp,KT Rolster,Kai'Sa,Nautilus,Loss,ESPORTSTMNT03_3220452
+2023,2023-09-16 18:01:29,ESLOL,3,13.17,Rift Sloths,ardaffler,Grisen,Pertinax Esports,Varus,Nautilus,Win,ESPORTSTMNT04_2696745
+2023,2023-08-07 20:58:48,CBLOLA,1,13.14,paiN Gaming Academy,kksh,Griba,Liberty Academy,Senna,Tahm Kench,Win,ESPORTSTMNT01_3412377
+2023,2023-07-27 14:14:48,HM,1,13.14,Entropiq,Khantos,denyk,eSuba,Varus,Alistar,Win,ESPORTSTMNT01_3401300
+2023,2023-06-28 17:59:33,NEXO,4,13.12,Dango,JSaito,Kandar,BOOBA,Varus,Nautilus,Loss,ESPORTSTMNT02_3213265
+2023,2023-03-17 09:07:55,LJL,2,13.04,Crest Gaming Act,Honey,Primo,Burning Core Toyama,Xayah,Rakan,Win,ESPORTSTMNT03_3131433
+2023,2023-03-03 18:12:44,LFL,1,13.03,Aegis,Shiganari,Hantera,Team BDS Academy,Xayah,Karma,Win,ESPORTSTMNT02_3169592
+2023,2023-02-28 18:08:18,ESLOL,1,13.03,KRC Genk Esports,Orion,KINGPIN,Team 7AM,Draven,Nautilus,Win,ESPORTSTMNT02_3168664
+2023,2023-02-23 23:21:45,LMF,1,13.03,River Plate Gaming,TomnaM,Keishao,Pampas,Caitlyn,Lux,Loss,ESPORTSTMNT02_3160785
+2023,2023-02-16 18:30:15,LFL,1,13.01,Team GO,Jezu,kamilius,IziDream,Kai'Sa,Nautilus,Win,ESPORTSTMNT04_2668028
+2023,2023-02-14 21:04:53,ESLOL,1,13.01,ZennIT,Aliplane,Mahonix,KRC Genk Esports,Varus,Tahm Kench,Loss,ESPORTSTMNT04_2663989
+2023,2023-02-14 20:02:47,LVP SL,1,13.01,Giants,Attila,Stend,Team Heretics Academy,Zeri,Tahm Kench,Loss,ESPORTSTMNT01_3314837
+2023,2023-02-10 10:42:35,LJL,1,13.01,Burning Core Toyama,Yuhi,Raina,QT DIG∞,Varus,Caitlyn,Loss,ESPORTSTMNT01_3308956
+2023,2023-01-23 17:17:56,NEXO,1,13.01,UCAM Esports Academy,Lisbd,Mega,ECORP,Varus,Amumu,Loss,ESPORTSTMNT01_3294542
+2022,2022-11-04 15:23:02,USP,1,12.20,Illuminar Gaming,svns,minemaciek,Gentlemen's Gaming,Miss Fortune,Galio,Win,ESPORTSTMNT04_2560199
+2022,2022-10-06 19:20:17,PRMP,1,12.18,Team Fragster,YellowMoonkey,Tockimo,TeamOrangeGaming,Kai'Sa,Amumu,Loss,ESPORTSTMNT02_3055143
+2022,2022-09-19 17:40:54,PGN,2,12.16,DREN Esports,Berto,S1D,Samsung Morning Stars,Kai'Sa,Rakan,Loss,ESPORTSTMNT03_2972514
+2022,2022-09-15 12:08:22,ASCI,1,12.16,MAX,Xiaguang,XinMo,Nongshim Esports Academy,Aphelios,Alistar,Loss,9446-9446_game_1
+2022,2022-09-14 15:33:18,NLC,1,12.16,Team Singularity,Zpikee,Pehrson,Nativz,Seraphine,Alistar,Win,ESPORTSTMNT03_2972075
+2022,2022-09-03 08:52:18,PCS,1,12.14,PSG Talon,Unified,Kaiwing,Beyond Gaming,Zeri,Rakan,Loss,ESPORTSTMNT01_3096874
+2022,2022-09-02 17:50:46,LEC,3,12.15,Misfits Gaming,Neon,Mersa,Fnatic,Zeri,Nautilus,Loss,ESPORTSTMNT05_3090648
+2022,2022-09-02 12:27:50,WLDs,5,12.15,Royal Never Give Up,GALA,Ming,EDward Gaming,Zeri,Lulu,Loss,9378-9378_game_5
+2022,2022-09-02 10:55:51,PCS,3,12.14,PSG Talon,Unified,Kaiwing,Deep Cross Gaming,Zeri,Yuumi,Loss,ESPORTSTMNT01_3086787
+2022,2022-09-01 10:18:46,LPL,2,12.15,Top Esports,JackeyLove,Mark,JD Gaming,Zeri,Lulu,Win,9362-9362_game_2
+2022,2022-08-28 10:14:56,LPL,2,12.15,Top Esports,JackeyLove,Mark,EDward Gaming,Zeri,Lulu,Win,9361-9361_game_2
+2022,2022-08-28 08:43:20,LDL,4,12.14,FunPlus Phoenix Blaze,Xingye,Lele,EDG Youth Team,Zeri,Karma,Win,9377-9377_game_4
+2022,2022-08-27 21:29:45,LCS,3,12.15,Team Liquid,Hans Sama,CoreJJ,100 Thieves,Lucian,Nami,Win,ESPORTSTMNT02_2972775
+2022,2022-08-25 14:25:44,EUM,1,12.15,KRC Genk Esports,Orion,Moopz,Crvena zvezda Esports,Kai'Sa,Rakan,Win,ESPORTSTMNT05_3090374
+2022,2022-08-25 10:56:52,PCS,3,12.14,Beyond Gaming,Wako,Kino,Deep Cross Gaming,Zeri,Lulu,Win,ESPORTSTMNT01_3096081
+2022,2022-08-25 09:51:45,PCS,2,12.14,Beyond Gaming,Wako,Kino,Deep Cross Gaming,Zeri,Lulu,Win,ESPORTSTMNT01_3096073
+2022,2022-08-25 07:47:33,LJLA,2,12.15,Sengoku Gaming Academy,Moyashi,chilioil,V3 Esports Academy,Zeri,Lulu,Win,ESPORTSTMNT02_2972340
+2022,2022-08-24 16:34:19,EUM,1,12.15,GameWard,Innaxe,kamilius,BISONS ECLUB,Zeri,Rakan,Win,ESPORTSTMNT05_3090334
+2022,2022-08-22 09:37:02,LCKC,3,12.14,Nongshim Esports Academy,Jiwoo,Peter,T1 Esports Academy,Kalista,Amumu,Win,ESPORTSTMNT04_2471896
+2022,2022-08-21 18:04:02,CBLOL,3,12.14,paiN Gaming,Trigo,Damage,LOUD,Aphelios,Rakan,Win,ESPORTSTMNT04_2451799
+2022,2022-08-20 22:33:29,LCS,4,12.15,Team Liquid,Hans Sama,CoreJJ,FlyQuest,Vayne,Alistar,Win,ESPORTSTMNT02_2971451
+2022,2022-08-20 19:32:26,LCS,1,12.15,Team Liquid,Hans Sama,CoreJJ,FlyQuest,Aphelios,Alistar,Loss,ESPORTSTMNT02_2971426
+2022,2022-08-18 13:39:17,VCS,3,12.14,SBTC Esports,Celebrity,Palette,CERBERUS Esports,Zeri,Rakan,Loss,ESPORTSTMNT01_3095217
+2022,2022-08-18 11:50:10,VCS,1,12.14,SBTC Esports,Celebrity,Palette,CERBERUS Esports,Zeri,Braum,Win,ESPORTSTMNT01_3095210
+2022,2022-08-18 08:54:15,PCS,1,12.14,Beyond Gaming,Wako,Kino,J Team,Zeri,Alistar,Win,ESPORTSTMNT01_3085339
+2022,2022-08-17 14:36:42,TAL,2,12.14,NASR eSports Turkey Academy,Grave,monkaS,Beşiktaş Academy,Aphelios,Rakan,Win,ESPORTSTMNT04_2471680
+2022,2022-08-14 18:42:58,LEC,1,12.14,Misfits Gaming,Neon,Mersa,Fnatic,Zeri,Renata Glasc,Loss,ESPORTSTMNT04_2471479
+2022,2022-08-14 11:40:15,TCL,1,12.14,Beşiktaş Esports,Bini,Parus,Fenerbahçe Esports,Zeri,Rakan,Loss,ESPORTSTMNT04_2451334
+2022,2022-08-13 19:20:42,CBLOL,4,12.14,FURIA,Netuno,RedBert,paiN Gaming,Twitch,Lulu,Loss,ESPORTSTMNT04_2471358
+2022,2022-08-13 17:47:17,EBL,4,12.13,Valiance,Paladin,Postkassen,Crvena zvezda Esports,Zeri,Lulu,Loss,ESPORTSTMNT06_2542337
+2022,2022-08-12 10:42:04,LJL,1,12.14,Fukuoka SoftBank HAWKS gaming,Marble,Raina,DetonatioN FocusMe,Kog'Maw,Lulu,Loss,ESPORTSTMNT01_3083711
+2022,2022-08-12 09:45:58,VCS,1,12.14,Saigon Buffalo,Shogun,Taki,SBTC Esports,Zeri,Nautilus,Win,ESPORTSTMNT01_3093869
+2022,2022-08-11 16:36:09,PRM,2,12.13,SK Gaming Prime,Gadget,Seal,FC Schalke 04 Esports,Aphelios,Lulu,Loss,ESPORTSTMNT03_2930916
+2022,2022-08-09 17:27:00,PRM,3,12.13,FC Schalke 04 Esports,TakeSet,Lilipp,Berlin International Gaming,Zeri,Tahm Kench,Win,ESPORTSTMNT03_2920800
+2022,2022-08-08 11:22:33,LCO,1,12.14,Pentanet.GG,Praedyth,Rogue,PEACE,Aphelios,Alistar,Win,ESPORTSTMNT01_3092439
+2022,2022-08-07 21:33:52,LCS,1,12.14,Team Liquid,Hans Sama,CoreJJ,Evil Geniuses,Xayah,Rakan,Win,ESPORTSTMNT01_3092235
+2022,2022-08-07 19:11:45,LCS,1,12.14,FlyQuest,Johnsun,aphromoo,Counter Logic Gaming,Twitch,Lulu,Loss,ESPORTSTMNT01_3092158
+2022,2022-08-07 16:59:46,PGN,1,12.13,aNc Outplayed,Lindgarde,HungryPanda,Macko Esports,Ziggs,Amumu,Loss,ESPORTSTMNT03_2930608
+2022,2022-08-06 11:06:59,LDL,2,12.13,Oh My God Academy,2y1,Fzz,LGD Gaming Young Team,Twitch,Lulu,Loss,9271-9271_game_2
+2022,2022-08-05 15:19:54,LEC,1,12.14,Misfits Gaming,Neon,Mersa,Astralis,Draven,Pyke,Win,ESPORTSTMNT04_2450123
+2022,2022-08-04 19:28:49,PRM,5,12.13,FC Schalke 04 Esports,TakeSet,Lilipp,Eintracht Spandau,Aphelios,Lulu,Win,ESPORTSTMNT03_2886421
+2022,2022-08-04 10:48:22,PCS,1,12.13,PSG Talon,Unified,Kaiwing,Meta Falcon Team,Aphelios,Trundle,Win,ESPORTSTMNT03_2896154
+2022,2022-08-04 08:41:22,LCK,2,12.13,HANJIN BRION,Hena,Delight,KT Rolster,Zeri,Karma,Win,ESPORTSTMNT06_2532062
+2022,2022-08-04 07:47:35,PCS,1,12.13,Meta Falcon Team,Whale,1ssue,J Team,Aphelios,Rakan,Loss,ESPORTSTMNT03_2896130
+2022,2022-08-03 17:31:11,LFL,3,12.13,Vitality.Bee,Jeskla,Jactroll,Misfits Premier,Draven,Renata Glasc,Win,ESPORTSTMNT06_2542006
+2022,2022-08-03 11:03:56,LPL,3,12.14,ThunderTalk Gaming,Kepler,yaoyao,LGD Gaming,Senna,Tahm Kench,Win,9327-9327_game_3
+2022,2022-08-02 17:41:16,PRM,3,12.13,MOUZ NXT,Peco,Saviour,Berlin International Gaming,Jinx,Nautilus,Win,ESPORTSTMNT03_2885933
+2022,2022-08-01 15:48:09,ESLOL,1,12.13,mCon esports,Kadaver,KINGPIN,Team 7AM,Swain,Nautilus,Win,ESPORTSTMNT06_2541762
+2022,2022-08-01 10:09:14,LCKC,1,12.13,Kiwoom DRX Challengers,Pleata,Piero,T1 Esports Academy,Aphelios,Alistar,Loss,ESPORTSTMNT06_2531748
+2022,2022-07-31 19:47:25,CBLOL,1,12.13,KaBuM! Esports,DudsTheBoy,scuro,RED Canids,Zeri,Nautilus,Loss,ESPORTSTMNT06_2531704
+2022,2022-07-31 18:58:42,ESLOL,4,12.13,The Agency,Dragdar,Rychly,KRC Genk Esports,Jinx,Karma,Loss,ESPORTSTMNT06_2541699
+2022,2022-07-31 06:09:16,LDL,1,12.13,Team Pinnacle,Shark,ziyou,Bilibili Gaming Junior,Aphelios,Rakan,Loss,9237-9237_game_1
+2022,2022-07-30 13:59:31,LEC,1,12.13,Misfits Gaming,Neon,Mersa,SK Gaming,Zeri,Alistar,Win,ESPORTSTMNT06_2541470
+2022,2022-07-30 09:50:19,LCK,3,12.13,Liiv SANDBOX,Prince,Kael,Kiwoom DRX,Vayne,Nautilus,Win,ESPORTSTMNT06_2531452
+2022,2022-07-27 19:00:05,LFL,1,12.13,Misfits Premier,Woolite,Vander,Karmine Corp,Zeri,Nautilus,Loss,ESPORTSTMNT06_2541064
+2022,2022-07-25 18:00:43,HM,1,12.13,Dynamo Eclot,Reedfoo,Smarty,eSuba,Vayne,Nautilus,Win,ESPORTSTMNT03_2882359
+2022,2022-07-25 09:09:55,LPL,1,12.13,Royal Never Give Up,GALA,Ming,Rare Atom,Zeri,Rakan,Win,9309-9309_game_1
+2022,2022-07-24 07:16:08,LDL,2,12.13,Rare Atom Period,Eisley,bkr,Team WE Academy,Samira,Alistar,Loss,9202-9202_game_2
+2022,2022-04-05 19:39:29,EUM,1,12.05,Barça eSports,Deadly,Lucky,Entropiq,Ezreal,Nautilus,Win,ESPORTSTMNT06_2260514
+2021,2021-10-19 16:38:52,PRM,2,11.20,Unicorns of Love Sexy Edition,jinjo,Dreamer Ace,MOUZ NXT,Karthus,Amumu,Win,ESPORTSTMNT03_2290314
+2021,2021-10-10 19:39:43,PRM,3,11.19,GamerLegion,Hjarnan,Visdom,PENTA 1860,Tristana,Amumu,Win,ESPORTSTMNT02_2260686
+2021,2021-10-04 15:25:09,PRM,1,11.19,MOUZ NXT,Gadget,kamilius,GamerLegion,Jhin,Amumu,Win,ESPORTSTMNT02_2240113
+2021,2021-08-13 07:27:39,LDL,1,11.15,Young Miracles,Shaoye,Plume,Royal Club,Varus,Nautilus,Loss,7916-11150
+2021,2021-08-12 06:13:52,LDL,1,11.15,Team Pinnacle,Eisley,Fzz,Joy Dream,Jinx,Tahm Kench,Win,7909-11138
+2021,2021-08-07 19:54:55,PGN,4,11.15,Macko Esports,Bushy,Click,aNc Outplayed,Ezreal,Braum,Win,ESPORTSTMNT03_2075113
+2021,2021-08-05 12:07:08,LDL,1,11.14,Team Pinnacle,Eisley,Fzz,LGD Gaming Young Team,Ziggs,Alistar,Win,7878-11089
+2021,2021-08-03 08:46:01,LDL,1,11.14,Team Pinnacle,Eisley,Fzz,Suning-S,Ziggs,Trundle,Win,8089-11059
+2021,2021-07-25 08:56:47,PCS,1,11.14,J Team,Lilv,Woody,Machi Esports,Varus,Braum,Loss,ESPORTSTMNT02_2076323
+2021,2021-07-24 09:26:24,LPL,1,11.13,JD Gaming,LokeN,LvMao,Royal Never Give Up,Varus,Alistar,Loss,7996-10965
+2021,2021-07-22 17:56:23,LVP SL,1,11.14,Giants,Attila,Kasing,S2V Esports,Vayne,Nautilus,Win,ESPORTSTMNT02_2065327
+2021,2021-07-21 09:41:21,LCO,1,11.14,ORDER,Puma,Beats,PEACE,Ezreal,Karma,Win,ESPORTSTMNT05_2070585
+2021,2021-07-19 11:58:20,LDL,4,11.13,Douyu DYD,imp,Myuumi,EDG Youth Team,Varus,Nautilus,Loss,8080-10925
+2021,2021-07-19 11:05:24,LDL,3,11.13,Douyu DYD,imp,Myuumi,EDG Youth Team,Varus,Nautilus,Loss,8080-10923
+2021,2021-07-17 06:31:37,LDL,1,11.13,bilibili Team Model,BTMhanbaowang,BTMmingjiao,EDG Youth Team,Varus,Alistar,Loss,8068-10890
+2021,2021-06-30 15:15:20,GLL,1,11.12,Team Refuse,Gosberg,Hide,Team Phantasma,Aphelios,Thresh,Loss,ESPORTSTMNT03_2007342
+2021,2021-06-22 15:26:12,PRM,1,11.12,EURONICS Gaming,Tazaku,Pandar,SK Gaming Prime,Ezreal,Braum,Loss,ESPORTSTMNT03_2003233
+2021,2021-06-04 23:46:16,LHE,1,11.11,Dark Horse,Perro,Pyl,Furious Gaming Chile,Varus,Alistar,Loss,ESPORTSTMNT02_1922957
+2021,2021-06-03 21:49:28,LCSA,1,11.11,Team Liquid Academy,Yeon,Eyla,CLG Academy,Kai'Sa,Nautilus,Win,ESPORTSTMNT02_1922222
+2021,2021-05-28 00:48:10,LHE,1,11.10,Dark Horse,Perro,Pyl,Cruzados Esports,Tristana,Nautilus,Win,ESPORTSTMNT01/2004844
+2021,2021-03-20 22:55:25,LCS,4,11.05,Team Liquid,Tactical,CoreJJ,TSM,Xayah,Nautilus,Win,ESPORTSTMNT02/1735103
+2021,2021-03-12 20:50:50,LMF,1,11.04,Stone Movistar,Crus,Nekhazten,River Plate Gaming,Kai'Sa,Alistar,Win,ESPORTSTMNT01/1896882
+2021,2021-02-28 20:25:18,CBLOL,1,11.04,LOUD,DudsTheBoy,Ceos,INTZ,Ezreal,Nautilus,Win,ESPORTSTMNT01/1890980
+2021,2021-02-23 21:09:42,PRM,1,11.03,PENTA 1860,Fun K3y,Leon,E WIE EINFACH E-SPORTS,Jhin,Alistar,Loss,ESPORTSTMNT03/1756507
+2021,2021-02-19 00:12:05,LMF,1,11.03,Undead Gaming,Nothing,Genthix,Boca Juniors Gaming,Xayah,Rakan,Win,ESPORTSTMNT03/1763980
+2021,2021-02-14 10:48:24,OTBLX,1,11.03,Team Echo Zulu Tribe,Jhinsane,Boomin,Team 7AM Academy,Jhin,Thresh,Win,EUW1/5094013201
+2021,2021-02-06 08:07:57,LDL,1,11.02,Top Esports Challenger,JiaQi,Niket,Team WE Academy,Kai'Sa,Rell,Loss,7078-9574
+2020,2020-08-08 19:09:00,HM,3,10.15,SINNERS Esports,PiOk,VaSKED,Team Sampi,Caitlyn,Nautilus,Loss,ESPORTSTMNT02/1404067
+2020,2020-07-17 09:12:00,LDL,1,10.13,Legend Esport Gaming,Able,XJM,Invictus Gaming Young,Ezreal,Bard,Win,6427-8407
+2020,2020-07-16 06:49:38,CK,1,10.13,OZ Gaming,Pilot,Motive,HANJIN BRION,Ezreal,Bard,Loss,ESPORTSTMNT03/1415383
+2020,2020-07-05 10:54:40,PCS,1,10.13,J Team,Lilv,Woody,Hong Kong Attitude,Varus,Nautilus,Win,ESPORTSTMNT03/1411888
+2020,2020-06-20 10:31:46,TCL,1,10.12,Galakticos,Luger,Nikola,Papara SuperMassive,Ezreal,Nautilus,Loss,ESPORTSTMNT05/1520153
+2019,2019-12-21 07:48:00,DCup,1,9.23,Oh My God,Smlz,COLD,Young Miracles,Kai'Sa,Nautilus,Win,5632-7187
+2019,2019-11-13 23:22:00,NASG,1,9.22,Team Infernal Drake,EvanRL,Gweiss,Team Mountain Drake,Kai'Sa,Nautilus,Loss,ESPORTSTMNT01/1220386
+2019,2019-08-11 13:47:55,LCL,1,9.15,RoX,Pooh,Vata,Gambit Esports,Kai'Sa,Nautilus,Loss,ESPORTSTMNT05/1210238
+2019,2019-07-31 18:50:53,UKLC,1,9.14,NVision Esports,Spark,PropaPandah,Diabolus Esports,Ezreal,Braum,Win,ESPORTSTMNT01/1154426
+2019,2019-07-24 19:54:49,UKLC,1,9.14,NVision Esports,Spark,PropaPandah,Barrage,Xayah,Braum,Win,ESPORTSTMNT01/1161270
+2019,2019-06-17 17:08:09,PGN,1,9.11,Racoon,Rharesh,Darkchri,Dropz Esports,Xayah,Yuumi,Win,ESPORTSTMNT01/1134789
+2019,2019-06-15 18:04:00,CBLOL,1,9.11,Flamengo MDL,Reven,brTT,KaBuM! Esports,Xayah,Braum,Loss,ESPORTSTMNT01/1144542
+2019,2019-04-07 17:02:22,PGN,4,9.06,Campus Party Sparks,Endz,Cospect,Samsung Morning Stars,Xayah,Rakan,Win,ESPORTSTMNT05/1110599
+2019,2019-03-26 00:11:46,LHE,2,9.05,Hafnet eSports,Gatocrack,Schneizel,Azules Esports,Vayne,Galio,Win,ESPORTSTMNT01/1074624
+2019,2019-01-27 01:59:02,LCS,1,9.01,Clutch Gaming,Piglet,Vulcan,Echo Fox,Xayah,Rakan,Win,ESPORTSTMNT02/992686
+2018,2018-10-30 17:35:55,UL,1,8.20,Piast Gliwice Esports,choego,Zaremba,Illuminar Gaming,Ezreal,Rakan,Loss,ESPORTSTMNT05/960577
+2016,2016-07-22 14:37:24,LMS,2,6.14,Midnight Sun Esports,CorGi,Kaiwing,Flash Wolves,Jhin,Thresh,Loss,TRTW/770059
+2016,2016-07-17 14:01:11,LMS,2,6.13,Flash Wolves,NL,SwordArt,J Team,Twitch,Braum,Loss,TRTW/750380
+2016,2016-07-17 09:52:22,LMS,2,6.13,Midnight Sun Esports,CorGi,Kaiwing,Team Mist,Jhin,Alistar,Win,TRTW/750333
+2016,2016-07-14 08:44:44,LJLCS,1,6.14,Cyclone,mai,Sir1000,RPG-KINGDOM,Ashe,Braum,Loss,JP1/126042637
+2016,2016-06-29 04:31:23,DCup,1,,Newbee,Happy,Mor,Snake Esports,Ezreal,Bard,Loss,1050-983
+2016,2016-06-21 08:41:28,OPL,2,6.11,Tainted Minds,Lost,Rosey,Legacy Esports,Lucian,Braum,Win,TRSA1/1410320
+2016,2016-03-15 09:42:06,CK,2,6.04,SQUARE,Hdel,Troy,Ever8 Winners,Corki,Braum,Win,TRKR1/1000573
+2015,2015-07-29 11:14:12,OGN,1,5.13,Incredible Miracle,Roar,Ignar,SBENU Korea,Corki,Annie,Win,TRKR1/720384
+2015,2015-07-09 12:16:29,LMS,2,5.12,Midnight Sun Esports,Stitch,Chunx,Hong Kong Esports,Ezreal,Gragas,Loss,TRTW/300084
+2015,2015-07-03 11:54:24,LMS,2,5.11,ahq eSports Club,An,Albis,Midnight Sun Esports,Graves,Nautilus,Win,TRTW/290436
+2015,2015-06-12 15:48:13,EU LCS,1,5.10,Fnatic,Rekkles,YellOwStaR,Giants Gaming,Lulu,Nautilus,Win,TRLH3/1001180159
+2015,2015-05-27 00:45:03,NA CS,1,5.09,Also Known As,Ethil,JJayel,Renegades,Urgot,Nautilus,Loss,FRA1TMNT1/620123
+2015,2015-05-26 15:28:07,EU CS,1,5.09,Black Ravens,BR Bunto,Jactroll,Les Touristes,Jinx,Morgana,Loss,FRA1TMNT1/610088
+2015,2015-05-15 09:39:50,OGN,1,5.08,Rebels Anarchy,Sangyoon,SnowFlower,Incredible Miracle,Corki,Alistar,Loss,TRKR1/610026
+2015,2015-05-10 01:13:43,MSI,1,5.07,ahq eSports Club,An,Albis,EDward Gaming,Kalista,Thresh,Loss,TRLH1/1001140312
+2015,2015-05-09 22:01:00,MSI,3,5.07,Fnatic,Steeelback,YellOwStaR,SK Telecom T1,Ezreal,Alistar,Loss,TRLH1/1001140305
+2015,2015-04-12 22:48:34,NA LCS,3,5.06,Team Impulse,Apollo,Adrian,TSM,Lucian,Thresh,Loss,TRLH1/1001110096
+2015,2015-04-05 22:13:17,NA LCS,4,5.06,Team Impulse,Apollo,Adrian,Gravity,Graves,Morgana,Win,TRLH1/1001100017
+2015,2015-04-05 20:12:02,NA LCS,2,5.06,Team Impulse,Apollo,Adrian,Gravity,Lucian,Janna,Loss,TRLH1/1001100015
+2015,2015-03-28 09:00:31,OGN,2,5.05,Incredible Miracle,Sonstar,TusiN,NaJin e-mFire,Lucian,Thresh,Loss,TRKR1/540109
+2015,2015-03-27 16:45:16,EU LCS,1,5.05,Giants Gaming,Adryh,Rydle,Copenhagen Wolves,Graves,Annie,Win,TRLH3/1001090170
+2015,2015-03-21 10:03:36,OGN,1,5.04,ROX Tigers,PraY,GorillA,CJ Entus,Kog'Maw,Nami,Win,TRKR1/530145
+2015,2015-03-19 00:45:16,NA CS,1,5.04,Team Fusion,Nien,Trance,CLG Black,Tristana,Alistar,Win,FRA1TMNT1/530133
+2015,2015-03-18 01:11:46,NA CS,1,5.04,Team Dragon Knights,Knight,Smoothie,Final Five,Graves,Braum,Win,FRA1TMNT1/540112
+2015,2015-03-18 00:30:09,NA CS,1,5.04,Team Fusion,Nien,Trance,CLG Black,Graves,Lulu,Win,FRA1TMNT1/540110
+2015,2015-03-06 10:57:49,LMS,1,5.03,Logitech G Snipers,RD,Ysera,Midnight Sun Esports,Kalista,Annie,Win,TRTW/120281
+2015,2015-03-01 11:41:45,LMS,1,5.03,Taipei Assassins,GuGer,Chieh,Logitech G Snipers,Ezreal,Annie,Win,TRTW/130114
+2015,2015-02-15 12:56:37,LMS,1,5.02,Midnight Sun Esports,CorGi,Chunx,Logitech G Snipers,Draven,Annie,Loss,TRTW/110129
+2015,2015-02-15 12:49:55,TCL,1,5.02,Beşiktaş Esports,Nardeus,Dumbledoge,Big Plays Incorporated,Kalista,Janna,Win,TREU/1000610201
+2015,2015-02-14 21:08:35,NA LCS,1,5.02,Team Impulse,Apollo,Adrian,Winterfox,Graves,Morgana,Loss,TRLH1/1001030105
+2015,2015-02-14 13:18:48,LMS,1,5.02,Midnight Sun Esports,CorGi,Chunx,ahq eSports Club,Kalista,Annie,Win,TRTW/100102
+2015,2015-02-12 19:40:47,EU LCS,1,5.02,MeetYourMakers,MrRallez,Nisbeth,Fnatic,Corki,Janna,Loss,TRLH3/1001020167
+2015,2015-02-07 21:06:34,NA LCS,1,5.02,Team 8,Maplestreet,Dodo,Cloud9,Graves,Annie,Loss,TRLH1/1001020027
+2015,2015-02-01 12:49:02,TCL,1,5.01,ATLAS eSports Team,A Ciyansan,A Terap1st,Beşiktaş Esports,Corki,Annie,Loss,TREU/1000580241
+2015,2015-01-31 22:20:42,NA LCS,1,5.01,Team Liquid,Piglet,Xpecial,Cloud9,Kalista,Annie,Loss,TRLH1/1001000029
+2015,2015-01-30 21:36:32,EU LCS,1,5.01,MeetYourMakers,MrRallez,Nisbeth,Copenhagen Wolves,Caitlyn,Annie,Win,TRLH3/1001010139
+2015,2015-01-29 18:57:55,EU LCS,1,5.01,Fnatic,Steeelback,YellOwStaR,Team ROCCAT,Tristana,Thresh,Win,TRLH3/1001010047
+2015,2015-01-24 12:59:14,TCL,1,5.01,HWA Gaming,Zeitnot,Uthenera,Team Turquality,Graves,Nami,Win,TREU/1000580078
+2015,2015-01-23 20:29:56,EU LCS,1,5.01,H2k-Gaming,Hjarnan,Voidle,Fnatic,Corki,Annie,Loss,TRLH3/10253
+2015,2015-01-23 11:41:41,OGN,2,4.21,NaJin e-mFire,Ohq,Cain,Jin Air Green Wings,Corki,Annie,Loss,TRKR1/440328
+2015,2015-01-22 21:55:55,EU LCS,1,5.01,Unicorns of Love,Vardags,Hylissang,Gambit Gaming,Graves,Annie,Win,TRLH3/10208
+2015,2015-01-09 08:10:11,OGN,1,4.21,Incredible Miracle,Sonstar,TusiN,ROX Tigers,Corki,Thresh,Loss,TRKR1/450067
+2014,2014-04-11 20:50:55,EU CS,3,4.05,Cloud9 Eclipse,Hjarnan,Voidle,Ninjas in Pyjamas,Draven,Thresh,Loss,TRLH3/1000160054
+2014,2014-04-11 18:32:44,EU CS,1,4.05,Cloud9 Eclipse,Hjarnan,Voidle,Ninjas in Pyjamas,Lucian,Thresh,Win,TRLH3/1000160043
+2014,2014-04-10 19:42:47,EU CS,2,4.05,Reason Gaming,P1noy,BarneyD,Ninjas in Pyjamas,Lucian,Morgana,Loss,TRLH3/1000150065
+2014,2014-04-10 17:47:36,EU CS,3,4.05,Cloud9 Eclipse,Hjarnan,Voidle,Denial eSports.Europe,Twitch,Thresh,Win,TRLH3/1000150056
+2014,2014-04-02 20:17:59,EU LCS,1,4.04,Gambit Gaming,Genja,Edward,Fnatic,Lucian,Morgana,Loss,TRLH3/1000130225
+2014,2014-04-01 18:22:06,EU LCS,1,4.04,Millenium,Creaton,Jree,SUPA HOT CREW,Caitlyn,Thresh,Win,TRLH3/1000140157
+2014,2014-03-23 19:01:22,NA LCS,1,4.03,TSM,WildTurtle,Xpecial,Dignitas,Quinn,Annie,Win,TRLH1/1000120065
+2014,2014-03-09 19:57:02,NA LCS,1,,Counter Logic Gaming,Doublelift,aphromoo,Team Coast,Lucian,Morgana,Win,TRLH1/1000100113
+2014,2014-03-09 00:00:05,NA LCS,1,,XDG Gaming,Zuna,Sheep,Team Coast,Lucian,Thresh,Win,TRLH1/1000110108
+2014,2014-02-27 19:55:57,EU LCS,1,,Millenium,Creaton,Jree,Gambit Gaming,Lucian,Annie,Loss,TRLH3/1000100014
+2014,2014-02-20 20:31:51,EU LCS,1,,Fnatic,Rekkles,YellOwStaR,SUPA HOT CREW,Draven,Morgana,Loss,TRLH3/1000080018
+2014,2014-02-16 21:17:36,NA LCS,1,,Dignitas,Imaqtpie,KiWiKiD,Cloud9,Caitlyn,Thresh,Loss,TRLH1/1000070277
+2014,2014-02-16 00:11:55,NA CS,1,,COGnitive Gaming,nothinghere,Zaineking,compLexity.Red,Caitlyn,Annie,Win,TRNA1/90053
+2014,2014-02-15 19:58:55,NA LCS,1,,Counter Logic Gaming,Doublelift,aphromoo,Cloud9,Draven,Thresh,Win,TRLH1/1000060290
+2014,2014-02-09 23:01:10,NA LCS,1,,XDG Gaming,Xmithie,BloodWater,Dignitas,Lucian,Annie,Win,TRLH1/1000060257
+2014,2014-02-09 21:56:40,NA LCS,1,,Cloud9,Sneaky,LemonNation,Team Coast,Lucian,Annie,Win,TRLH1/1000060250
+2014,2014-01-26 00:00:06,NA CS,1,,Dadslammers,Mabrey,Nisker,Cloud9 Tempest,Caitlyn,Annie,Win,TRNA1/60012
+2014,2014-01-24 20:29:50,EU LCS,1,,SUPA HOT CREW,MrRallez,Migxa,Fnatic,Caitlyn,Nunu & Willump,Loss,TRLH3/30050
+2014,2014-01-19 22:53:41,NA LCS,1,,TSM,WildTurtle,Xpecial,Team Curse,Lucian,Annie,Win,TRLH1/1000050232
+2014,2014-01-18 00:40:58,NA LCS,1,,TSM,WildTurtle,Xpecial,Evil Geniuses,Caitlyn,Thresh,Win,TRLH1/1000050100

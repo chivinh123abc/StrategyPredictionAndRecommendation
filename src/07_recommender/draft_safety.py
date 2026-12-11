@@ -8,7 +8,8 @@ def pick_order_key(row,compare_lanes):
     """Sample coverage only breaks a tie in the underlying unrounded scores."""
     lane=row.get('lane_review',{})
     sparse_lane=bool(compare_lanes and lane.get('opponent') and lane.get('requires_review'))
-    return (not row.get('user_preference'),row.get('evidence_status')=='sparse_candidate',
+    sparse_rank=row.get('evidence_status')=='sparse_candidate' and not row.get('archive_supported',False)
+    return (not row.get('user_preference'),sparse_rank,
             row.get('pair_reservation',{}).get('priority_tier',1),-row['score'],
             sparse_lane,-row['games'],row['champion'],row['role'])
 

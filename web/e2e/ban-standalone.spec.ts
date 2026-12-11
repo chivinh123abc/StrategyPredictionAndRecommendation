@@ -28,7 +28,7 @@ test('supplied game two auto picks a supported ban and history explains the demo
   const warning = page.getByTestId('ban-evidence-review')
   await expect(warning).toContainText('20/21')
   await expect(warning).toContainText('0 mẫu')
-  await expect(page.getByTestId('configuration')).toContainText('Contextual v5')
+  await expect(page.getByTestId('configuration')).toContainText('Theo ngữ cảnh (Contextual)')
   await mkdir(artifacts, {recursive: true})
   await writeFile(`${artifacts}/corrected-prefix.json`, JSON.stringify(afterAuto, null, 2), 'utf8')
   await page.screenshot({path: `${artifacts}/standalone-warning.png`, fullPage: true})

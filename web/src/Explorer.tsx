@@ -61,7 +61,7 @@ export default function Explorer() {
       <label>Mùa giải<select value={season} onChange={e=>{setSeason(e.target.value);setPage(1)}}><option value="">Tất cả mùa</option>{data?.seasons.map(s=><option key={s}>{s}</option>)}</select></label>
       <label>Tìm đội<input type="search" value={team} onChange={e=>{setTeam(e.target.value);setPage(1)}} placeholder="Tên đội tuyển"/></label></div></header>
     {error ? <p role="alert">{error} <button onClick={()=>setRetry(retry+1)}>Thử lại</button></p> : busy ? <p role="status">Đang tổng hợp dữ liệu…</p> : data && <>
-      <div className="explore-stats">{[['Ván đấu',format(data.games)],['Đội tham dự',format(data.teams)],['Patch',data.patches],['Ngày đấu gần nhất',data.through || '—']].map(([label,value])=><div key={label}><small>{label}</small><strong>{value}</strong></div>)}</div>
+      <div className="explore-stats">{[['Ván đấu',format(data.games)],['Đội tham dự',format(data.teams)],['Patch',data.patches],['Ngày đấu gần nhất',data.through || '-']].map(([label,value])=><div key={label}><small>{label}</small><strong>{value}</strong></div>)}</div>
       <div className="explore-grid"><section className="panel"><h2>Tướng được chọn nhiều nhất</h2>
         {data.leaders.picks.map(([name,n])=><div className="explore-bar" key={name}><ChampionPortrait name={name} image={icons.get(name)} small/><div><strong>{name}</strong><div className="bar-track"><i style={{width:(100*n/data.games)+'%'}}/></div></div><span>{format(n)} ván<small>{(100*n/data.games).toLocaleString('vi-VN',{maximumFractionDigits:1})}%</small></span></div>)}
         {!data.leaders.picks.length && <p>Chưa có quan sát trong bộ lọc này.</p>}</section>

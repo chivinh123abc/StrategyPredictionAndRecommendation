@@ -1,6 +1,0 @@
-test_contextual_ban_public_advice_exposes_blocked_partner_and_retains_base (test_ui_api.DraftApiTests.test_contextual_ban_public_advice_exposes_blocked_partner_and_retains_base) ... ok
-
-----------------------------------------------------------------------
-Ran 1 test in 19.885s
-
-OK

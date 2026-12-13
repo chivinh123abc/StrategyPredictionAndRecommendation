@@ -22,7 +22,7 @@ from analysis_data import load_clean_tables
 from draft_advisor import DraftAdvisor,AdvisorPolicy,ROLES,CONTENT_MODEL_VERSION
 from historical_recommender import evidence
 from draft_meta import MetaPolicy,region_leagues
-from season_pairs import archive_scope, archive_files
+from season_pairs import archive_scope, archive_files, snapshot_counts, multi_season_counts
 from simulate_draft_match import DraftState,draft_schedule as draft_schedule,pick_candidates,needs_tactical_review
 from ban_planner import BanPlanner,CONTEXTUAL_BAN_VERSION
 from pair_reservation import PAIR_SAFETY_VERSION
@@ -198,7 +198,14 @@ def advisor_for(region,as_of,weighted_seasons=False,pick_meta='presence',light_p
                          archive_decay=.75 if weighted_seasons else None,pick_meta=pick_meta,light_personalization=light_personalization),
                          meta_policy=MetaPolicy(as_of=as_of,lookback_days=lookback_days),
                          matchup_explanations=explanations_for_server())
-    advisor.context(region)
+    snapshot,_,_=advisor.context(region)
+    advisor.history.stats(region)
+    advisor._cf_for(region)
+    if advisor.policy.season_pairs:
+        if advisor.policy.archive_decay is not None:
+            multi_season_counts(snapshot,advisor.policy.archive_decay)
+        else:
+            snapshot_counts(snapshot)
     return advisor
 
 
@@ -253,6 +260,8 @@ def states_for(session):
 
 def context(settings):
     advisor=advisor_for(settings.region,settings.as_of,light_personalization=settings.light_personalization,lookback_days=settings.lookback_days)
+    if settings.weighted_seasons or settings.pick_meta!='presence':
+        advisor_for(settings.region,settings.as_of,settings.weighted_seasons,settings.pick_meta,settings.light_personalization,settings.lookback_days)
     snapshot=advisor.context(settings.region)[0]
     names={'blue':settings.blue_team,'red':settings.red_team};rosters={}
     for side,name in names.items():
@@ -609,9 +618,12 @@ def champion_history(name: str, year: str = '', patch: str = '', region: Region 
 
 @app.get('/api/library/{item}')
 def library_item(item:Literal['gold','lanes','roc','report']):
-    path = ROOT/'reports'/{
-        'gold':'figures/fig2_gold_diff_distribution_kde.png','lanes':'figures/fig3_lane_economy_boxplot.png',
-        'roc':'figures/fig6_roc_auc_comparison.png','report':'final_report/BAO_CAO_CUOI_KY_PTIT.docx'}[item]
+    path = {
+        'gold':ROOT/'reports/figures/fig2_gold_diff_distribution_kde.png',
+        'lanes':ROOT/'reports/figures/fig3_lane_economy_boxplot.png',
+        'roc':ROOT/'reports/figures/fig6_roc_auc_comparison.png',
+        'report':ROOT/'docs/BAO_CAO_DO_AN_CUOI_KY.docx',
+    }[item]
     if not path.is_file():
         raise HTTPException(404,'Tệp minh chứng chưa có trong bản dữ liệu này.')
     return FileResponse(path,filename=path.name if item=='report' else None)

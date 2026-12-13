@@ -608,3 +608,7 @@ Phiên Pro Draft mới giảm 25% hai hệ số cá nhân hóa và xét nhẹ th
 ### Rà soát chốt dự án · 08/12/2026
 
 Bản rà chốt dự án dùng hồ sơ đội hình quan sát được cho CLI, đồng bộ định danh đội trong thống kê cấm. Kết quả đánh giá riêng của phiên web hiện hành được lưu theo lượt. [Biên bản kiểm tra](../reports/final_review/REPORT.md).
+
+### 13/12/2026 · NV · Bản thử giao diện
+
+Nhánh preview/ui-accessibility áp dụng Inter cục bộ, màu tương phản, liên kết bỏ qua điều hướng và bố cục thích ứng tại web/src. Pro Draft chỉ hiển thị các ván Fearless đã hoàn tất trong lịch sử. Theo [tiêu chí UI và nguồn WCAG 2.2](../docs/UI_REACT_TYPESCRIPT.md), build đạt, 16 kịch bản Playwright đạt tính cả lần chạy lại. axe-core kiểm tra trạng thái ban đầu của tám trang ở 390 và 1440 CSS px. Lịch trực tiếp có lúc thiếu phản hồi PandaScore. Phạm vi kiểm tra tự động chưa bao phủ trình đọc màn hình và mọi trạng thái. Thay đổi trình bày, không phát sinh thay đổi phương pháp chấm điểm.

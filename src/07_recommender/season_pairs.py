@@ -3,12 +3,43 @@ from functools import lru_cache
 from itertools import combinations
 from collections import Counter
 from pathlib import Path
+import pickle
 
 import numpy as np
 import pandas as pd
 
 RAW = Path(__file__).resolve().parents[2] / 'data/raw'
+CACHE_FILE = Path(__file__).resolve().parents[2] / 'data/processed/.season_pairs_cache.pkl'
 ROLES = ['top','jng','mid','bot','sup']
+_DISK_CACHE = None
+
+
+def _load_disk_cache():
+    global _DISK_CACHE
+    if _DISK_CACHE is not None:
+        return _DISK_CACHE
+    if CACHE_FILE.is_file():
+        try:
+            with CACHE_FILE.open('rb') as f:
+                data = pickle.load(f)
+            if isinstance(data, dict):
+                _DISK_CACHE = data
+                return _DISK_CACHE
+        except Exception:
+            pass
+    _DISK_CACHE = {}
+    return _DISK_CACHE
+
+
+def _save_disk_cache(cache):
+    try:
+        CACHE_FILE.parent.mkdir(parents=True, exist_ok=True)
+        tmp = CACHE_FILE.with_suffix('.pkl.tmp')
+        with tmp.open('wb') as f:
+            pickle.dump(cache, f, protocol=pickle.HIGHEST_PROTOCOL)
+        tmp.replace(CACHE_FILE)
+    except Exception:
+        pass
 
 
 def archive_scope(snapshot):
@@ -22,6 +53,12 @@ def archive_scope(snapshot):
 def season_counts(path, stop, version, major):
     if version is None:
         return {}, {}, 0
+    use_disk = Path(path).resolve().parent == RAW.resolve()
+    disk_key = (Path(path).name, str(stop), int(version), major)
+    if use_disk:
+        cache = _load_disk_cache()
+        if disk_key in cache:
+            return cache[disk_key]
     cols = ['date','gameid','side','position','champion','patch','gamelength','result']
     data = pd.read_csv(path,usecols=cols,dtype={'patch':str})
     dates = pd.to_datetime(data.date,utc=True,errors='coerce')
@@ -39,7 +76,12 @@ def season_counts(path, stop, version, major):
     for r,a in combinations(ROLES,2):
         for (c,b),n in teams.groupby([r,a]).size().items():
             pairs[r,c,a,b] = pairs[a,b,r,c] = int(n)
-    return singles,pairs,len(teams)
+    result = (singles,pairs,len(teams))
+    if use_disk:
+        cache = _load_disk_cache()
+        cache[disk_key] = result
+        _save_disk_cache(cache)
+    return result
 
 
 def snapshot_counts(snapshot):

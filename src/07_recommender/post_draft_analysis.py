@@ -498,7 +498,7 @@ def _fit_expanding_logistic(players_df: pd.DataFrame, cutoff: Any, min_games: in
     """Fit an L2 LogisticRegression on strictly chronological expanding features (< cutoff).
 
     All weights (Blue-side intercept, 5-lane matchup, 10-champion WR, duo synergy) are
-    learned directly from historical Pro match outcomes — zero hand-tuned weights or clamps.
+    learned directly from historical Pro match outcomes without hand-tuned weights or clamps.
     """
     cache_key = (str(cutoff), int(len(players_df)))
     if cache_key in _FIT_LR_CACHE:
@@ -632,7 +632,7 @@ def _current_snapshot_win_estimate(
 
     Features are extracted on the active Ban/Pick window (60/120/180 days, date < cutoff),
     and scored by an L2 LogisticRegression fitted on chronological historical Pro games
-    before cutoff — zero hand-picked weights and zero manual probability clamping.
+    before cutoff without hand-picked weights or manual probability clamping.
     """
     prior_g = TEMPO_PRIOR_GAMES
     window_games = int(snapshot.metadata().get("history_games", 0))
@@ -716,10 +716,13 @@ def _current_snapshot_win_estimate(
         },
         "notice": (
             f"Dự báo bằng Hồi quy Logistic học trực tiếp trên {trained_n:,} ván Pro trước mốc phiên "
-            f"(trích xuất đặc trưng từ cửa sổ {lookback} ngày gần nhất — không dùng trọng số gán tay). "
-            f"Chỉ mang tính tham khảo trước trận."
+            f"(trích đặc trưng từ cửa sổ {lookback} ngày gần nhất, trọng số học từ dữ liệu). "
+            f"Chỉ dùng tham khảo trước trận."
         ).replace(",", "."),
     }
+
+
+_POST_DRAFT_CACHE: dict[tuple[Any, ...], dict[str, Any]] = {}
 
 
 def analyze_completed_draft(
@@ -736,6 +739,21 @@ def analyze_completed_draft(
     red_picks = dict(state.picks.get("red") or {})
     if not all(blue_picks.get(r) and red_picks.get(r) for r in ROLES):
         return None
+
+    cache_key = (
+        id(advisor),
+        id(snapshot),
+        str(getattr(snapshot, "cutoff", "")),
+        int(getattr(snapshot, "lookback_days", 60) or 60),
+        str(region),
+        str(names.get("blue", "Blue")),
+        str(names.get("red", "Red")),
+        tuple((r, blue_picks[r]) for r in ROLES),
+        tuple((r, red_picks[r]) for r in ROLES),
+    )
+    cached = _POST_DRAFT_CACHE.get(cache_key)
+    if cached is not None:
+        return json.loads(json.dumps(cached))
 
     ml_ref = predict_reference_win_probability(blue_picks, red_picks, region=region)
     tempo_table = _champion_tempo_table(advisor.history.players, getattr(snapshot, "cutoff", None))
@@ -785,12 +803,12 @@ def analyze_completed_draft(
         diff_gd = b_gd - r_gd
         if diff_gd >= 150:
             notes.append(
-                f"{b_name} có chỉ số đi đường 15 phút đầu tốt hơn ({b_gd:+.0f}g so với {r_gd:+.0f}g) — "
+                f"{b_name} đi đường 15 phút đầu tốt hơn ({b_gd:+.0f}g so với {r_gd:+.0f}g), "
                 f"nên chủ động ép nhịp sớm để lăn cầu tuyết."
             )
         elif diff_gd <= -150:
             notes.append(
-                f"{r_name} có chỉ số đi đường 15 phút đầu tốt hơn ({r_gd:+.0f}g so với {b_gd:+.0f}g) — "
+                f"{r_name} đi đường 15 phút đầu tốt hơn ({r_gd:+.0f}g so với {b_gd:+.0f}g), "
                 f"nên chủ động ép nhịp sớm để lăn cầu tuyết."
             )
         else:
@@ -800,13 +818,13 @@ def analyze_completed_draft(
 
     if blue_late_share - red_late_share >= 0.018:
         notes.append(
-            f"Ở mốc trận dài (≥35 phút), đội hình {b_name} chiếm ưu thế tương đối "
-            f"({blue_late_share:.1%} so với {red_late_share:.1%}) — có lợi thế nếu kéo dài trận đấu."
+            f"Ở mốc trận dài (≥35 phút), đội hình {b_name} chiếm ưu thế hơn "
+            f"({blue_late_share:.1%} so với {red_late_share:.1%}), thuận lợi nếu kéo dài ván đấu."
         )
     elif red_late_share - blue_late_share >= 0.018:
         notes.append(
-            f"Ở mốc trận dài (≥35 phút), đội hình {r_name} chiếm ưu thế tương đối "
-            f"({red_late_share:.1%} so với {blue_late_share:.1%}) — có lợi thế nếu kéo dài trận đấu."
+            f"Ở mốc trận dài (≥35 phút), đội hình {r_name} chiếm ưu thế hơn "
+            f"({red_late_share:.1%} so với {blue_late_share:.1%}), thuận lợi nếu kéo dài ván đấu."
         )
     else:
         notes.append(
@@ -839,7 +857,7 @@ def analyze_completed_draft(
     if lane_highlights:
         notes.append("Nhịp độ cá nhân từng đường: " + "; ".join(lane_highlights) + ".")
 
-    return {
+    result = {
         "version": POST_DRAFT_VERSION,
         "win_probability": win_prob,
         "sides": {
@@ -853,3 +871,7 @@ def analyze_completed_draft(
             "chỉ mang tính tham khảo chiến thuật và không làm thay đổi thứ tự gợi ý Ban/Pick."
         ),
     }
+    if len(_POST_DRAFT_CACHE) >= 128:
+        _POST_DRAFT_CACHE.clear()
+    _POST_DRAFT_CACHE[cache_key] = result
+    return json.loads(json.dumps(result))

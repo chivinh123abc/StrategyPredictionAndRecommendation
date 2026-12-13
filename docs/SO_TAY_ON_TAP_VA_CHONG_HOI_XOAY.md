@@ -2,10 +2,27 @@
 
 > **Mục đích:** Giúp bạn **hiểu tận gốc bằng tiếng Việt đời thường** mọi thuật ngữ chuyên môn có mặt trong [BAO_CAO_DO_AN_CUOI_KY.docx](file:///d:/Chivinh/2026_MonHoc/Nhập%20môn%20khoa%20học%20dữ%20liệu/Project/docs/BAO_CAO_DO_AN_CUOI_KY.docx) và trên Web App — không cần xóa kiến thức hay trong báo cáo, mà **biến chúng thành vũ khí của chính mình**.
 >
-> **Cách học nhanh trong 1 ngày:** Đọc mỗi mục theo đúng 3 nhịp:
-> 1. **Hiểu trong 1 câu đời thường** (để não nắm bản chất, không học vẹt).
-> 2. **Dùng ở đâu trong đồ án & con số thật**.
-> 3. **Nếu thầy hỏi xoáy thì trả lời sao?** (nói gọn trong 15–20 giây).
+> **Cách học nhanh trong 1 ngày:**
+> - **File nộp báo cáo chính thức:** [BAO_CAO_DO_AN_CUOI_KY.docx](file:///d:/Chivinh/2026_MonHoc/Nhập%20môn%20khoa%20học%20dữ%20liệu/Project/docs/BAO_CAO_DO_AN_CUOI_KY.docx) (điền Tên/MSSV ở bìa).
+> - **Bộ 3 file học để đi bảo vệ:** (1) [BAO_CAO_DO_AN_CUOI_KY.md](file:///d:/Chivinh/2026_MonHoc/Nhập%20môn%20khoa%20học%20dữ%20liệu/Project/docs/BAO_CAO_DO_AN_CUOI_KY.md) → (2) File Sổ tay này → (3) [SLIDE_THUYET_TRINH_VA_QA_1_NGUOI.md](file:///d:/Chivinh/2026_MonHoc/Nhập%20môn%20khoa%20học%20dữ%20liệu/Project/docs/SLIDE_THUYET_TRINH_VA_QA_1_NGUOI.md).
+> - Đọc mỗi mục bên dưới theo đúng 3 nhịp: **(1) Hiểu trong 1 câu đời thường** → **(2) Dùng ở đâu & con số thật** → **(3) Nếu thầy hỏi xoáy thì trả lời sao (15–20 giây)**.
+
+---
+
+## TÓM TẮT 12 CON SỐ SỐNG CÒN CẦN THUỘC LÒNG TRƯỚC KHI VÀO PHÒNG
+
+1. **Dữ liệu sạch:** `3.000` ván Pro chuẩn hóa 6 giải lớn (`2.431` đủ phút 10, bỏ không điền `0` vào `569` ván thiếu) + **kho lưu trữ lịch sử `103.164` ván Pro (`2014–2026`, `2.485` đội, `284` patch)**, `1.009` ván Rank phút 10 (giữ `525` vàng âm), **`4.455` ván kèo Rank (`44.550` lượt đối đầu trên 4 máy chủ `KR, NA1, EUW1, VN2`, `2.448` cặp `≥ 5` ván = `61,74%`)**, `173` tướng, `76` đội chính.
+2. **Chương 2 (Chuẩn bị dữ liệu):** Lấy mẫu phân tầng giảm sai lệch **18 lần** (`0,0430 → 0,0024`); điền khuyết **MICE tốt nhất (`322,9` vàng)** vs kNN (`458,8`), Mean (`932,4`).
+3. **Kiểm định 1 (Lợi thế Phe Xanh):** Pro **`53,83%`** (`p = 0,00027`) **trái ngược hoàn toàn** với Rank **`45,49%`** (`p = 0,0376`).
+4. **Kiểm định 2 (Snowball `≥ +1.000` vàng):** Tỷ lệ thắng hòa (`Pro 77,08%` vs `Rank 80,37%`, `p = 0,115`), nhưng Pro kéo dài hơn **`+6,6` phút** (`31,5` vs `25,0` phút).
+5. **Kiểm định 3 (Mục tiêu Rank `1.009` ván):** Không ăn gì `32,61%` → Ăn cả Sâu Hư Không & Rồng 1 tăng lên **`75,27%`**.
+6. **Học máy Phút 0 vs Phút 10:** Phút 0 chỉ đạt **`55,17%`** (thấp hơn nền `56,50%`, AUC `0,5628`); Phút 10 đạt **`67,61%`** (`SVM Linear`, Log-Loss `0,5995`, `Bagging/XGBoost` AUC **`0,7413`**).
+7. **Bẫy Naive Bayes:** `Log-Loss` vọt lên **`0,9393`** do Vàng–Kinh nghiệm–Lính tương quan mạnh, vi phạm giả định độc lập.
+8. **Bias–Variance & Hồi quy & K-Means:** Cây quyết định tối ưu ở **`depth = 4`**; Hồi quy thời lượng `RMSE = 5,18` phút (`R² = 0,0463`, Lasso L1 sửa Overfitting của Đa thức bậc 2); `K-Means (k=4) + PCA` giữ **`66,68%`** phương sai trên `6.000` đội hình.
+9. **Chương 6 (299 ván / 2.990 truy vấn):** Mô hình Lai **Hybrid (`60% Item-Item CF + 40% CB`)** đạt **#1 `MRR@10 = 0,2607`**, `Macro Recall = 49,30%` vượt `Popularity` (`44,20%`) `+5,1%`.
+10. **4 vòng cải tiến Pro Draft (`129` ván 2026 / `1.229` lượt):** `Top-5` tăng **`54,60% → 56,63%`**, `Ghép cặp Đường dưới` tăng **`66,95% → 71,55%`**, `Trung bình đều theo tướng` tăng **`37,99% → 39,09%`**.
+11. **Phân tích sau Cấm/Chọn:** Hồi quy Logistic học trực tiếp trên `2.800` ván Pro (không gán tay, không `clip`), tổng ưu thế sớm/late hai đội chuẩn hóa đúng `100%`, cửa sổ lịch sử linh hoạt `60 / 120 / 180` ngày (`128 / 594 / 923` ván).
+12. **Giới hạn Cold-Start CKTG 2026 (`110` ván):** `95,9%` Bot chuẩn, `95,0%` Hỗ trợ chuẩn, chỉ `2,64%` (`29/1.100`) lựa chọn lệch vai trò → dùng `Human-in-the-loop` (`+ Mục tiêu` / Chọn tay) bù cho giai đoạn `1–3` ván đầu.
 
 ---
 
@@ -226,6 +243,31 @@ Nếu thầy chỉ bất kỳ tên nào trong bảng Bước 4, nhớ đúng 1 c
 ### 30. Tương quan ≠ Nhân quả (`Correlation ≠ Causation`)
 - **Hiểu đời thường:** Thấy các trận ăn cả Rồng 1 + 3 Sâu Hư Không thắng tới `75,27%` **không** có nghĩa là cứ liều mạng ăn Rồng/Sâu là tự động thắng 75%. Rất có thể vì **đội đó vốn đánh mạnh hơn từ đầu** nên vừa dễ ăn mục tiêu, vừa dễ thắng trận.
 - **Lá chắn vàng:** Chủ động nói câu *"đây là mối liên hệ thống kê quan sát được, không khẳng định quan hệ nhân quả tuyệt đối"* ngay khi trình bày Kiểm định 3 và tỷ lệ thắng kèo sẽ ghi điểm tư duy khoa học cực cao với giảng viên!
+
+---
+
+## PHẦN 6 — CÂU HỎI THỰC TẾ VỀ DỮ LIỆU, LOGIC GỢI Ý & HIỆU NĂNG WEB
+
+### 31. Tại sao trong dự án có tới 2 tập dữ liệu Rank (`1.009` ván và `4.455` ván)?
+- **Hiểu đời thường:** Hai tập phục vụ hai câu hỏi có **cấu trúc cột khác nhau**, không trộn lẫn và không bỏ phí trận nào:
+  - Tập **`1.009` ván** (`lol_live_data.db`, `KR: 459`, `VN2: 550`) lưu thông số **cấp cả trận ở phút 10** kèm *thời lượng trận, Sâu Hư Không, Rồng đầu tiên* → dùng cho **3 Kiểm định giả thuyết**.
+  - Tập **`4.455` ván đóng băng (`44.550` lượt đối đầu)** (`ranked_evidence_report_20261212.db`, `KR: 1.294`, `NA1: 1.248`, `EUW1: 1.137`, `VN2: 776`) lưu chi tiết **kèo 1v1 từng đường** ở phút 10 và phút 15 (`2.448` cặp đạt `n ≥ 5`, độ phủ `61,74%`) → dùng cho **Trang Tra cứu Xếp hạng**, khung **"Hiểu lựa chọn"** và **Bảng 5 đường sau Cấm/Chọn**.
+- **Thầy hỏi xoáy:** *"Dữ liệu Rank `4.455` ván có cộng vào điểm gợi ý Ban/Pick Đấu giải không?"*
+  - **Đáp:** *"Dạ không ạ. Ở Bước 3 em đã chứng minh Đấu giải và Xếp hạng có quy luật trái chiều (Phe Xanh `53,83%` vs `45,49%`, thời lượng lệch `6,6` phút), nên dữ liệu Rank chỉ hiển thị song song để tham khảo kèo 1v1, tuyệt đối không làm méo điểm gợi ý Đấu giải."*
+
+### 32. Làm sao kiểm chứng hệ thống không bị "hardcode" (gán cứng theo tên tướng)?
+- **Hiểu đời thường:** Mọi công thức (từ trọng số thời gian `21` ngày, làm trơn `n/(n+10)`, nhìn trước 1 lượt `70/30` cho tới Hồi quy Logistic sau Ban/Pick) đều viết **tổng quát 100% cho cả `173` vị tướng**, không có dòng `if champion == ...` nào.
+- **Ví dụ thực tế:** Khi `Karma` bị đối thủ lấy mất, hệ thống tự động gợi ý `Ezreal + Leona` không phải vì gán tay, mà vì trong dữ liệu Pro thật đây là cặp `#1` năm 2025 (`449` ván), `#3` năm 2026 (`239` ván, `56,1%` WR) và ở CKTG 2026 các đội hàng đầu như `Gen.G (Ruler + Duro)`, `BLG (Viper + ON)` đánh thắng tới `3/4` ván (`12/15` ván trong 180 ngày gần nhất).
+
+### 33. Hệ thống tối ưu hiệu năng Web thế nào trên dữ liệu lớn (`13` năm CSV + `44.550` dòng Rank)?
+- **Hiểu đời thường:** Có 3 kỹ thuật kỹ thuật phần mềm thuần túy giúp Web chạy mượt (`~0,2–0,6` giây/lượt) mà **không thay đổi bất kỳ điểm số hay bỏ bớt 1 vị tướng nào**:
+  1. **Bộ đệm đĩa có kiểm tra phiên bản (`.season_pairs_cache.pkl`):** Đếm sẵn tần suất cặp tướng từ 13 file CSV (`2014–2026`, `~913 MB`) và tự tính lại nếu file CSV gốc thay đổi — đưa lượt chuyển từ Ban 6 → Pick 1 từ `~23 giây` xuống `~0,5 giây`.
+  2. **Tra cứu theo chỉ mục (`groupby.indices`):** Thay vì cắt sẵn `13.442` bảng con cho toàn bộ `44.550` dòng Rank ngay lúc Pick 1 (`~5,2 giây`), hệ thống lập mục lục đủ `100%` `13.442` cặp (`~15 ms`) rồi chỉ rút đúng những cặp có tướng trên bàn ra tính.
+  3. **Cache bảng tổng kết ván đã chốt xong:** Các lượt Ban/Pick ở Ván 2–5 **vẫn tính mới 100% theo luật Fearless**, chỉ lưu đệm bảng tổng kết 10 tướng của các ván cũ đã đấu xong để không tốn công tính lặp vô ích trên mỗi cú click.
+
+### 34. Hạn chế thực tế của bộ gợi ý cấm 1 bước (`Ashe + Seraphine` ở Ván 5) & Hướng mở rộng
+- **Hiểu đời thường:** Trong `60` ngày (`128` ván), `Ashe` phụ thuộc tới **`20/21` ván (`95,2%`)** vào `Seraphine` (nền `18,8%`, chỉ `3` lượt cấm), còn `Seraphine` có nền tới **`41,4%`** (`29` lượt cấm). Nếu cấm `Seraphine` ngay B1 thì `Ashe` rớt rất sâu (tiết kiệm được 1 lượt cấm). Nhưng bộ cấm hiện tại chỉ tối ưu từng lượt đơn lẻ (`làm yếu địch − tự hại bể tướng mình`), nên ở Ván 5 đôi khi chọn cấm `Ashe` ở B1 rồi vẫn cấm `Seraphine` ở B2.
+- **Hướng phát triển (rất ghi điểm khi bảo vệ):** Bổ sung **nhìn trước chuỗi cấm đa lượt (`multi-ban lookahead`)** xét độ phụ thuộc bất đối xứng giữa 2 tướng trong cặp — để tự động ưu tiên cấm "tướng trụ cột" vô hiệu hóa cả cặp trong 1 lượt cấm duy nhất.
 
 ---
 

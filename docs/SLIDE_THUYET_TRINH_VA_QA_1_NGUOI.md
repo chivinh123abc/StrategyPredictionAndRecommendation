@@ -47,9 +47,9 @@
 ### Slide 4 — Nền móng Dữ liệu & 4 "Cạm bẫy" thực tế đã gỡ *(1 phút)*
 - **Trên slide:**
   - **4 nguồn dữ liệu sạch:**
-    - `Oracle's Elixir (Pro)`: **`3.000` ván sạch** SQLite (`2.431` đủ phút 10, 6 giải lớn `LPL/LCK/LCP/EWC/WLDs/MSI`, `30.000` dòng tuyển thủ, `76` đội) + kho mở rộng `19.992` ván (`2025–2026`) và `9.947` ván lịch sử đội (`2014–2026`).
+    - `Oracle's Elixir (Pro)`: **`3.000` ván sạch** SQLite (`2.431` đủ phút 10, 6 giải lớn `LPL/LCK/LCP/EWC/WLDs/MSI`, `30.000` dòng tuyển thủ, `76` đội) + kho lưu trữ lịch sử `13` mùa (`2014–2026`): **`103.164` ván đấu**, **`2.485` đội tuyển**, **`284` patch**.
     - `Riot Match-v5 API (Rank 10p)`: **`1.009` ván sạch** (`KR`, `VN2`).
-    - `Snapshot Kèo Rank`: **`2.029` ván / `20.290` quan sát có hướng**.
+    - `Snapshot Kèo Rank`: **`4.455` ván / `44.550` quan sát có hướng** (`KR: 1.294`, `NA1: 1.248`, `EUW1: 1.137`, `VN2: 776`).
     - `Data Dragon 16.20.1` (`173` tướng) & `PandaScore API` (lịch đấu + `76/76` logo).
   - **4 bẫy dữ liệu đã phát hiện & xử lý:**
     1. *10 dòng tuyển thủ ≠ 10 trận đấu* → tách bảng cấp ván, cấp phút 10, cấp tuyển thủ.
@@ -196,8 +196,8 @@
   - Hình ảnh minh họa dự phòng trên slide: [fig_story_4_ui_prodraft_latest.png](../reports/figures/fig_story_4_ui_prodraft_latest.png) *(Pro Draft chốt)* · [fig_story_5_post_draft_analysis.png](../reports/figures/fig_story_5_post_draft_analysis.png) *(Phân tích sau Cấm/Chọn)* · [lane-audit.png](../reports/general_draft_20261128/browser/lane-audit.png) *(Hiểu lựa chọn)* · [rank-desktop.png](../reports/general_draft_20261128/browser/rank-desktop.png) *(Rank Workspace)*
   - 8 không gian làm việc trên Web (`FastAPI` + `React/TypeScript/Vite`, **`88/88` tests PASS**, build `0` lỗi):
     1. **Pro Draft (Fearless BO5)** — Bàn 20 lượt, giải thích 9 thành phần điểm (`CB+CF`), xét lượt kế tiếp, `+ Mục tiêu`, chọn tay kéo-thả.
-    2. **Rank Workspace** — Tra cứu `2.029` ván Rank, xếp theo cận dưới Wilson 95%, xuất CSV/JSON.
-    3. **Khám phá đấu giải (`19.992` ván)**, **Tướng (`173`)**, **Đội tuyển (`76` logo / `9.947` ván)**, **Lịch thi đấu PandaScore** & **Thư viện Báo cáo**.
+    2. **Rank Workspace** — Tra cứu `4.455` ván Rank (`44.550` lượt đối đầu), xếp theo cận dưới Wilson 95%, xuất CSV/JSON.
+    3. **Khám phá đấu giải (`103.164` ván · `2.485` đội · `284` patch)**, **Tướng (`173`)**, **Đội tuyển (`76` logo)**, **Lịch thi đấu PandaScore** & **Thư viện Báo cáo**.
 - **Lời thoại:** *(Chuyển sang trình duyệt thực hiện Kịch bản Demo 3 phút ở Phần II bên dưới).*
 - *Chuyển sang Slide 14:* "Sau phần Demo, em xin tổng kết ngắn gọn độ phủ giáo trình và những giới hạn trung thực của đồ án."
 
@@ -221,8 +221,9 @@
   - **Giới hạn 2 — Cold-Start / Dịch chuyển Meta sớm (`1–3` trận đầu):**
     - Mô hình thuần thống kê không thể phân biệt chắc ở `n = 1..3` giữa meta mới sắp bùng nổ với bài dị đánh 1 lần rồi bỏ.
     - *Minh chứng Worlds 2026 (`110` ván / `1.100` pick):* **`95,9%`** Bot là ADC chuẩn, **`95,0%`** Sup là Hỗ trợ chuẩn, chỉ **`2,64%`** (`29/1.100`) là chọn lệch vai trò phụ → giữ ngưỡng `min_games = 5` là đánh đổi có chủ đích để bảo vệ ~95% luồng chuẩn, kết hợp **Human-in-the-loop** (`+ Mục tiêu` & Chọn tay) cho HLV.
-  - **Giới hạn 3 — Chưa có BO5 Game-Tree Planner:** Chờ evaluator đủ tin cậy trước khi tìm kiếm sâu nhiều ván.
-  - **3 Hướng phát triển:** (1) Tín hiệu meta sớm từ Rank Cao thủ/Thách đấu; (2) Cửa sổ đo gia tốc ngắn hạn `7` ngày / `15–20` ván; (3) Mã hóa Patch Notes buff/nerf.
+  - **Giới hạn 3 — Cấm 1 bước với cặp phụ thuộc bất đối xứng:** Bộ cấm tối ưu từng lượt đơn lẻ đôi khi tốn 2 lượt cấm ở Ván 5 (ví dụ `Ashe` phụ thuộc `20/21` ván vào `Seraphine`, nhưng B1 có thể cấm `Ashe` rồi B2 vẫn cấm `Seraphine` thay vì cấm `Seraphine` trước để tiết kiệm 1 lượt cấm).
+  - **Giới hạn 4 — Chưa có BO5 Game-Tree Planner:** Chờ evaluator đủ tin cậy trước khi tìm kiếm sâu nhiều ván.
+  - **4 Hướng phát triển:** (1) Nhìn trước chuỗi cấm đa lượt (*multi-ban lookahead*) cho cặp phụ thuộc bất đối xứng; (2) Tín hiệu meta sớm từ Rank Cao thủ/Thách đấu; (3) Cửa sổ đo gia tốc ngắn hạn `7` ngày / `15–20` ván; (4) Mã hóa Patch Notes buff/nerf.
 - **Lời thoại:**
   > "Về giới hạn, em nhìn nhận rất rõ 3 điểm. Thứ nhất, tương quan quan sát không đồng nghĩa nhân quả. Thứ hai là bài toán Cold-Start khi có bài đánh dị như Camille Hỗ trợ hay Mel Đường dưới mới xuất hiện 1–3 ván: số liệu toàn giải Worlds 2026 cho thấy 95% lượt chọn vẫn là tướng chuẩn và chỉ 2,64% là lệch vai trò, nên hệ thống chủ động giữ ngưỡng 5 trận để không phá vỡ 95% luồng chính, đồng thời mở sẵn nút `+ Mục tiêu` và Chọn tay để HLV can thiệp ngay từ ván đầu. Về tương lai, việc kéo tín hiệu tăng tốc sớm từ Rank Cao thủ và mã hóa Patch Notes sẽ giúp rút ngắn độ trễ này."
 
@@ -253,7 +254,7 @@
 2. **Tab 2 — Rank Workspace (30 giây):**
    - Chọn vị trí `bot`, bật sắp xếp theo **Cận dưới Wilson 95%** (giải thích nhanh tại sao `Corki 124/226` đứng trên `Anivia 4/6` dù WR thô thấp hơn — tránh bẫy cỡ mẫu nhỏ).
 3. **Tab 3 — Khám phá & Hồ sơ Đội/Tướng (30 giây):**
-   - Lướt nhanh trang Đội tuyển (`76/76` logo, lịch sử tuyển thủ) và Khám phá `19.992` ván để khẳng định quy mô kho dữ liệu thật.
+   - Lướt nhanh trang Đội tuyển (`76/76` logo, lịch sử tuyển thủ) và Khám phá **`103.164` ván (`2014–2026`)** để khẳng định quy mô kho dữ liệu thật.
 
 ### Phương án dự phòng (nếu máy chiếu hoặc mạng trục trặc)
 - Hệ thống chạy **100% cục bộ (`localhost:8000`) không cần Internet** (trừ trang Lịch thi đấu PandaScore). Nếu vì lý do nào đó không bật kịp server, mở ngay file Word [docs/BAO_CAO_DO_AN_CUOI_KY.docx](BAO_CAO_DO_AN_CUOI_KY.docx) kèm các hình 300 DPI trong `reports/figures/` và `reports/champion_scope/` để minh họa trực tiếp.

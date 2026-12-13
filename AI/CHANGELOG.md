@@ -1061,3 +1061,7 @@ Giảm hệ số hồ sơ tuyển thủ, bổ sung điểm cấm theo lịch s�
 ### Rà soát chốt dự án · 08/12/2026
 
 CLI dùng hồ sơ trống khi thiếu đội hình. Hồ sơ cấm và truy vấn đội hình dùng cùng khóa tên đội. Báo cáo so sánh lấy tiêu đề đội theo series. [Biên bản kiểm tra](../reports/final_review/REPORT.md).
+
+### 13/12/2026 · NV · Bản thử giao diện
+
+Nhánh preview/ui-accessibility áp dụng Inter cục bộ, màu tương phản, liên kết bỏ qua điều hướng và bố cục thích ứng tại web/src. Pro Draft chỉ hiển thị các ván Fearless đã hoàn tất trong lịch sử. Theo [tiêu chí UI và nguồn WCAG 2.2](../docs/UI_REACT_TYPESCRIPT.md), build đạt, 16 kịch bản Playwright đạt tính cả lần chạy lại. axe-core kiểm tra trạng thái ban đầu của tám trang ở 390 và 1440 CSS px. Lịch trực tiếp có lúc thiếu phản hồi PandaScore. Phạm vi kiểm tra tự động chưa bao phủ trình đọc màn hình và mọi trạng thái. Thay đổi trình bày, không phát sinh thay đổi phương pháp chấm điểm.

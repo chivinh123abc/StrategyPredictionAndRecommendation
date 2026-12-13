@@ -34,9 +34,9 @@ function Library(){
 function Home({data}:{data:Summary}){
   const leaders=[...data.champions].filter(c=>c.picks>0).sort((a,b)=>b.picks-a.picks||a.label.localeCompare(b.label)).slice(0,8)
   const match=data.latest
-  return <main className="portal"><header className="portal-hero"><div><span className="portal-kicker">DRAFT LAB / LMHT</span><h1>Lịch sử thi đấu<br/>và bàn cấm chọn.</h1><p>Khám phá tướng, đội tuyển và từng ván đấu. Dùng chính dữ liệu đó để chuẩn bị cho lượt draft tiếp theo.</p>
-    <div className="portal-tools"><a className="portal-link" href="#explore">Khám phá dữ liệu →</a><a href="#schedule">Lịch thi đấu →</a><a href="#pro">Mở bàn draft →</a></div></div>
-    <div className="hero-lineup"><h2>Được chọn nhiều nhất</h2><div>{leaders.map(c=><a href={'#champions/'+encodeURIComponent(c.name)} key={c.name}><img src={c.image} alt=""/><strong>{c.label}</strong><small>{fmt(c.picks)} ván · Thắng {rate(c.wins,c.picks)}</small></a>)}</div></div></header>
+  return <main className="portal"><header className="portal-hero"><div><span className="portal-kicker">LIÊN MINH HUYỀN THOẠI</span><h1>Phân tích giải đấu<br/>và cấm chọn</h1><p>Tra cứu đội hình, so sánh các kèo đấu và thử cấm chọn theo thể thức Fearless BO5.</p>
+    <div className="portal-tools"><a className="portal-link" href="#pro">Mở bàn draft →</a><a href="#explore">Khám phá dữ liệu</a></div></div>
+    <div className="hero-lineup"><h2>Tướng được chọn nhiều nhất</h2><div>{leaders.map(c=><a href={'#champions/'+encodeURIComponent(c.name)} key={c.name}><img src={c.image} alt=""/><strong>{c.label}</strong><small>{fmt(c.picks)} ván <span>Thắng {rate(c.wins,c.picks)}</span></small></a>)}</div></div></header>
     <div className="explore-stats">{[[data.games,'Ván đấu giải'],[data.teams.length,'Đội tuyển'],[data.leagues,'Giải đấu'],[data.champions.length,'Tướng trong danh mục']].map(([n,label])=><div key={label}><strong>{fmt(Number(n))}</strong><small>{label}</small></div>)}</div>
     <div className="portal-cards">{([['teams','Hồ sơ đội tuyển','Xem đội đã chơi ở giải nào và thường chọn những tướng nào.'],['rank','Tra kèo Rank','So sánh số trận, tỷ lệ thắng và chênh vàng theo vị trí.'],['library','Thư viện phân tích','Xem biểu đồ, cách xử lý dữ liệu và tải báo cáo.']] as const).map(([id,title,desc])=><a href={'#'+id} key={id}><h2>{title} ↗</h2><p>{desc}</p></a>)}</div>
     {match&&<div className="portal-recent"><span>Ván mới nhất trong kho · {match.league} · {match.date}</span><a href="#explore">{match.sides.blue.team} gặp {match.sides.red.team} →</a></div>}</main>

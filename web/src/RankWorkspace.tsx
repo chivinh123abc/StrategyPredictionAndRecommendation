@@ -6,8 +6,8 @@ import type { RankCatalog, RankFilters, RankResult, RankRow, Role } from './type
 const ROLE: Record<Role, string> = {top: 'Top', jng: 'Rừng', mid: 'Mid', bot: 'Đường dưới', sup: 'Hỗ trợ'}
 const defaults: RankFilters = {role: 'top', platform: 'ALL', patch: 'ALL', queue: null, tier_floor: null, champion: null, opponent: null, min_games: 5, sort: 'games', limit: 30}
 const percent = (value: number) => `${(value * 100).toFixed(1)}%`
-const number = (value: unknown) => typeof value === 'number' ? `${value > 0 ? '+' : ''}${Math.round(value).toLocaleString('vi-VN')}` : '—'
-const shortDate = (value: string | null) => value ? new Date(value).toLocaleDateString('vi-VN') : '—'
+const number = (value: unknown) => typeof value === 'number' ? `${value > 0 ? '+' : ''}${Math.round(value).toLocaleString('vi-VN')}` : '-'
+const shortDate = (value: string | null) => value ? new Date(value).toLocaleDateString('vi-VN') : '-'
 const key = (row: RankRow) => `${row.champion_id}:${row.opponent_id ?? 'all'}:${row.queue}:${row.tier_floor}`
 
 function saveFile(name: string, data: string, type: string) {
@@ -32,7 +32,7 @@ function Details({row, images}: {row: RankRow; images: Map<string, string>}) {
     <p className="micro">Wilson CI95: {percent(row.ci95_wilson[0])}–{percent(row.ci95_wilson[1])}. Đây là tỷ lệ thắng lịch sử của đội có tướng này.</p>
     {row.games < 5 && <p className="warning" data-testid="rank-sparse-warning">Chỉ có {row.games} trận, dưới ngưỡng hiển thị làm việc 5 trận. Không kết luận kèo tốt từ winrate cao.</p>}
     <div className="rank-table-scroll"><table className="source-table"><thead><tr><th>Chỉ số</th><th>Trung bình</th><th>n / CI95</th></tr></thead><tbody>{metrics.map(([metric, label]) => <tr key={metric}><td>{label}</td><td>{number(row[`${metric}_mean`])}</td><td><span>n={String(row[`${metric}_n`] ?? 0)}</span><small>{number(row[`${metric}_mean_ci95_low`])} … {number(row[`${metric}_mean_ci95_high`])}</small></td></tr>)}</tbody></table></div>
-    <p className="micro">Chênh lệch = người chọn tướng trừ người đối diện cùng role. “—” là chưa có đủ phép đo để tính. CI trung bình dùng Student-t theo các trận quan sát.</p>
+    <p className="micro">Chênh lệch = người chọn tướng trừ đối thủ cùng vị trí. "-" nghĩa là chưa đủ phép đo. CI trung bình tính bằng Student-t theo các ván quan sát.</p>
     <details><summary>Nguồn của hàng này</summary><p>Máy chủ: {row.platforms.join(', ')}.</p><p>Patch: {row.patches.join(', ')}.</p><p>Queue: {row.queue} · Ngưỡng bậc: {row.tier_floor}+ tại lúc kiểm tra gần trận, chưa xác minh rank lịch sử chính xác.</p></details>
   </aside>
 }
@@ -85,7 +85,7 @@ export default function RankWorkspace() {
     saveFile('draft-lab-rank.csv', '\ufeff' + lines.join('\r\n'), 'text/csv;charset=utf-8')
   }
   return <div className="app rank-app">
-    <header className="topbar"><a className="brand" href="#"><span>DRAFT<span className="brand-light">LAB</span><small>RANK WORKSPACE</small></span></a><div className="header-note">Solo Queue <span className="dot">·</span> Thống kê đối đầu</div><div className="header-actions"><button className="quiet" disabled={!result || busy} onClick={exportCsv}>↓ CSV</button><button className="outline" disabled={!result || busy} onClick={exportJson}>↓ Xuất bảng JSON</button></div></header>
+    <header className="topbar"><div className="header-note">Solo Queue <span className="dot">·</span> Thống kê đối đầu</div><div className="header-actions"><button className="quiet" disabled={!result || busy} onClick={exportCsv}>↓ CSV</button><button className="outline" disabled={!result || busy} onClick={exportJson}>↓ Xuất bảng JSON</button></div></header>
     <div className="page-title"><div><span className="eyebrow">BẰNG CHỨNG TỪ XẾP HẠNG ĐƠN</span><h1>Hiểu kèo trước khi chọn.</h1><p>Chọn đối thủ cùng vị trí để tìm lựa chọn có dữ liệu, hoặc xem tổng quan tướng theo role.</p></div>{catalog && <div className="data-stamp" data-testid="rank-source"><span className="status-dot" />{catalog.sources.rank_games.toLocaleString('vi-VN')} trận Rank<small>{shortDate(catalog.played_from)} – {shortDate(catalog.played_through)} · Snapshot cố định</small></div>}</div>
     <p className="rank-notice">Kết quả quan sát của cả đội, không phải dự đoán thắng hay counter đã xác nhận. Ngưỡng mẫu chỉ dùng lọc hiển thị; Pro và Rank giữ nguồn riêng.</p>
     {error && <div className="error-banner" role="alert"><span>{error}</span><button onClick={() => { if (catalog) setRetry(value => value + 1); else setReload(value => value + 1) }}>Thử lại</button><button onClick={() => setReload(value => value + 1)}>Tải lại snapshot</button></div>}

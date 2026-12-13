@@ -793,3 +793,7 @@ Trạng thái:
 ### Rà soát chốt dự án · 08/12/2026
 
 Đã rà tên riêng trong luồng xếp hạng và tách đội hình cố định của ca tái hiện ra khỏi mô phỏng vận hành. [Biên bản kiểm tra](../reports/final_review/REPORT.md).
+
+### 13/12/2026 · NV · Bản thử giao diện
+
+Nhánh preview/ui-accessibility áp dụng Inter cục bộ, màu tương phản, liên kết bỏ qua điều hướng và bố cục thích ứng tại web/src. Pro Draft chỉ hiển thị các ván Fearless đã hoàn tất trong lịch sử. Theo [tiêu chí UI và nguồn WCAG 2.2](../docs/UI_REACT_TYPESCRIPT.md), build đạt, 16 kịch bản Playwright đạt tính cả lần chạy lại. axe-core kiểm tra trạng thái ban đầu của tám trang ở 390 và 1440 CSS px. Lịch trực tiếp có lúc thiếu phản hồi PandaScore. Phạm vi kiểm tra tự động chưa bao phủ trình đọc màn hình và mọi trạng thái. Thay đổi trình bày, không phát sinh thay đổi phương pháp chấm điểm.

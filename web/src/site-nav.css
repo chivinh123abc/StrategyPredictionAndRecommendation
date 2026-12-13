@@ -1,6 +1,6 @@
 .site-nav {
-  background: linear-gradient(110deg, #152334, #101a27 60%);
-  border-bottom: 1px solid #354455;
+  background: #0f1218;
+  border-bottom: 1px solid #303e52;
 }
 .site-nav-inner {
   max-width: 1700px;
@@ -19,29 +19,29 @@
   color: #f3f5f8;
   text-decoration: none;
   white-space: nowrap;
-  font: 700 24px/1 'Barlow Condensed', sans-serif;
-  letter-spacing: .02em;
+  font: 700 1.25rem/1 'Inter Variable', 'Segoe UI', sans-serif;
+  letter-spacing: .03em;
   text-transform: uppercase;
 }
-.site-brand b { color: #e2c490; }
+.site-brand b { color: #efbe69; }
 .site-mark {
-  width: 32px; height: 32px; margin-right: 6px;
+  width: 30px; height: 30px; margin-right: 6px;
   display: inline-flex; align-items: center; justify-content: center; gap: 2px;
-  background: #e2c490; border-radius: 8px;
+  background: #efbe69; border-radius: 4px;
 }
-.site-mark i { background: #172435; width: 4px; height: 11px; transform: skew(-15deg); }
+.site-mark i { background: #0f1218; width: 4px; height: 11px; transform: skew(-15deg); }
 .site-mark i:nth-child(2) { height: 18px; }
 .site-links { display: flex; align-items: stretch; align-self: stretch; gap: 2px; }
 .site-links a {
   display: flex; align-items: center; position: relative;
   padding: 0 clamp(8px, .85vw, 16px);
-  color: #bdcad7; font-size: 13px; font-weight: 500; text-decoration: none;
+  color: #a9b2c3; font-size: 0.875rem; font-weight: 500; text-decoration: none;
 }
-.site-links a:hover { background: #203042; color: white; }
-.site-links a[aria-current] { color: #f0d29f; background: #1e2a38; }
+.site-links a:hover { background: #181c26; color: #f1f3f7; }
+.site-links a[aria-current] { color: #e5be73; background: #151922; }
 .site-links a[aria-current]::after {
-  content: ''; position: absolute; inset: auto 10px 0; height: 3px;
-  background: #e2c490; border-radius: 3px 3px 0 0;
+  content: ''; position: absolute; inset: auto 10px 0; height: 2px;
+  background: #efbe69; border-radius: 2px 2px 0 0;
 }
 .site-nav :focus-visible { outline: 2px solid #eed09a; outline-offset: -3px; }
 button.site-nav-toggle { display: none; }

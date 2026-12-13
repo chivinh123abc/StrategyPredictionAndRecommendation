@@ -59,23 +59,27 @@ class HistoricalRecommender:
         region=region.upper()
         if region in self._regions: return self._regions[region]
         p=self.region_players(region)[['gameid','position','champion','side','result','playername']].copy()
-        base={(r,c):(int(g.result.sum()),len(g)) for (r,c),g in p.groupby(['position','champion'])}
-        player={(n,r,c):(int(g.result.sum()),len(g)) for (n,r,c),g in p.groupby(['playername','position','champion'])}
+        def _agg_dict(frame, keys, col):
+            if frame.empty:
+                return {}
+            grouped = frame.groupby(keys, sort=False)[col].agg(['sum', 'size'])
+            return {k: (int(w), int(n)) for k, (w, n) in zip(grouped.index, grouped.itertuples(index=False, name=None))}
+
+        base = _agg_dict(p, ['position', 'champion'], 'result')
+        player = _agg_dict(p, ['playername', 'position', 'champion'], 'result')
         # Vectorized joins avoid repeatedly constructing wide per-game records.
         lane_counts=p.groupby(['gameid','position']).agg(n=('side','size'),sides=('side','nunique'))
         valid=lane_counts.index[(lane_counts.n==2)&(lane_counts.sides==2)]
         lanes=p[pd.MultiIndex.from_frame(p[['gameid','position']]).isin(valid)]
         opponents=lanes.merge(lanes,on=['gameid','position'],suffixes=('_a','_b'))
         opponents=opponents[opponents.side_a!=opponents.side_b]
-        matchup={(r,c,o):(int(g.result_a.sum()),len(g)) for (r,c,o),g in
-                 opponents.groupby(['position','champion_a','champion_b'])}
+        matchup = _agg_dict(opponents, ['position', 'champion_a', 'champion_b'], 'result_a')
         team_counts=p.groupby(['gameid','side']).agg(n=('position','size'),roles=('position','nunique'))
         valid=team_counts.index[(team_counts.n==5)&(team_counts.roles==5)]
         teams=p[pd.MultiIndex.from_frame(p[['gameid','side']]).isin(valid)]
         teammates=teams.merge(teams,on=['gameid','side'],suffixes=('_a','_b'))
         teammates=teammates[teammates.position_a!=teammates.position_b]
-        pairs={(r,c,a):(int(g.result_a.sum()),len(g)) for (r,c,a),g in
-               teammates.groupby(['position_a','champion_a','champion_b'])}
+        pairs = _agg_dict(teammates, ['position_a', 'champion_a', 'champion_b'], 'result_a')
         result=(base,player,matchup,pairs)
         self._regions[region]=result
         return result

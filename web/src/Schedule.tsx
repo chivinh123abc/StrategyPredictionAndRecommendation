@@ -38,7 +38,7 @@ function MatchCard({match:m,focusRef}:{match:Fixture;focusRef?:React.Ref<HTMLEle
       {(finished || live) && !m.scores && ' · Chờ cập nhật tỷ số'}</footer>
   </article>
   {m.games?.length ? <details className="fixture-games"><summary>Xem {m.games.length} ván</summary>
-    <ul>{m.games.map(g=><li key={g.id}><strong>Ván {g.number??'—'}</strong>
+    <ul>{m.games.map(g=><li key={g.id}><strong>Ván {g.number??'-'}</strong>
       <span>{g.winner?g.winner+' thắng':'Chưa có tên đội thắng'}{g.forfeit?' · Xử thắng':''}</span>
       {g.start&&<small>{when(g.start)}</small>}</li>)}</ul></details>:null}</div>
 }

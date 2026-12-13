@@ -17,7 +17,7 @@ from ranked_matchups import METRICS,write_json
 from historical_recommender import evidence
 
 CATALOG=ROOT/'data/raw/riot_matchups_study/champion_16.20.1.json'
-RANK_DB=ROOT/'data/database/ranked_evidence_report.db'
+RANK_DB=ROOT/'data/database/ranked_evidence_report_20261212.db'
 
 
 def pro_observations(matches,players,catalog):
@@ -101,20 +101,22 @@ def available_before(rows,cutoff):
 
 class SourceView:
     def __init__(self,rows,min_games=5):
-        self.rows=rows;self.min_games=min_games;self.cache={}
-        self.groups={k:g for k,g in rows.groupby(['role','champion','opponent'])} if len(rows) else {}
+        self.rows=rows.reset_index(drop=True) if len(rows) else rows
+        self.min_games=min_games;self.cache={}
+        self._indices=self.rows.groupby(['role','champion','opponent'],sort=False).indices if len(self.rows) else {}
 
     def lookup(self,role,champion,opponent):
         key=(role,champion,opponent)
         if key not in self.cache:
-            group=self.groups.get(key)
-            if group is None:
+            idx=self._indices.get(key)
+            if idx is None or len(idx)==0:
                 row={**evidence(0,0),'gold_ahead_15_games':0,'evidence_status':'missing','early_status':'missing'}
                 for metric in METRICS:
                     row.update({f'{metric}_n':0,f'{metric}_mean':None,
                         f'{metric}_mean_ci95_low':None,f'{metric}_mean_ci95_high':None})
                 row.update(patches='[]',platforms='[]')
             else:
+                group=self.rows.iloc[idx]
                 row=aggregate(group,self.min_games,pooled=True).iloc[0].to_dict()
                 row['ci95_wilson']=[row['win_ci95_low'],row['win_ci95_high']]
             self.cache[key]=json.loads(json.dumps(row,default=lambda x:x.item() if hasattr(x,'item') else str(x)))

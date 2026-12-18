@@ -1,25 +1,17 @@
 {
-  "name": "draft-lab-ui",
-  "version": "0.1.0",
+  "name": "phishlens-demo",
   "private": true,
-  "type": "module",
   "scripts": {
-    "dev": "vite --host 127.0.0.1",
-    "build": "tsc --noEmit && vite build",
-    "preview": "vite preview --host 127.0.0.1",
-    "test:e2e": "playwright test"
-  },
-  "dependencies": {
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "build": "node build-fonts.mjs && tailwindcss -i style.css -o public/app.css --content ./public/index.html,./app.js --minify && esbuild app.js --bundle --minify --outfile=public/app.js",
+    "test": "node smoke.mjs"
   },
   "devDependencies": {
-    "@playwright/test": "^1.65.1",
-    "@types/node": "^26.6.6",
-    "@types/react": "^19.3.0",
-    "@types/react-dom": "^19.3.0",
-    "@vitejs/plugin-react": "^6.3.0",
-    "typescript": "^7.0.2",
-    "vite": "^8.3.8"
+    "tailwindcss": "3.4.17",
+    "lucide": "0.468.0",
+    "playwright-core": "1.55.0",
+    "esbuild": "0.25.12",
+    "@fontsource-variable/inter": "5.2.8",
+    "clsx": "2.1.1",
+    "tailwind-merge": "2.6.0"
   }
 }

@@ -1,0 +1,2 @@
+# Preserve the exact bytes in SHA256.json across platforms.
+* -text

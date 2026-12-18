@@ -319,47 +319,40 @@ class DeckBuilder:
             s1, 1, SP1,
             "PhishLens",
             "Introduce the team and the research question.",
-            "Good morning. I’m Lương Chí Vinh, presenting with Phạm Minh Khang and Dư Hoàng Phi. Our team built PhishLens for Introduction to Data Science at PTIT. We wanted to know what a high phishing detection score actually measures. Does the model recognize risky links, or does it recognize how the researchers collected those links? We started by checking the original URLs in PhiUSIIL and comparing their formats. We then tested several classifiers and investigated the cases they missed. Finally, we built a local application that gives separate scores for a host and a page path. I’ll start with the data.",
+            "Good morning. I’m Lương Chí Vinh, presenting with Phạm Minh Khang and Dư Hoàng Phi. Our project, PhishLens, uses machine learning to flag links that may lead to phishing websites. We wanted to find out when a model can pick out a phishing link and when the way we collected the data makes the task look easier than it is. Before we look at any scores, let’s try the task ourselves with two examples from our dataset.",
             "Course report N23DCAT034.pdf, pages 1–2. The speaking order is a presentation plan.",
         )
 
-        # --- SLIDE 02: RESEARCH QUESTION & END-TO-END WORKFLOW ---
+        # --- SLIDE 02: Audience vote. Reveal the historical labels on slide 4. ---
+        question = "Which link would you flag as phishing?"
         s2 = self.new_content_slide(
-            2, SP1, "01 / RESEARCH QUESTION & PIPELINE",
-            "Can a host score tell us whether a specific page is safe?",
-            "How many phishing URLs can the model detect when they look like legitimate homepages?",
-            "Project overview · Phase 0-8 (PhiUSIIL UCI 967) → Multi-source Expansion → PhishLens v2.1 Local Demo",
+            2, SP1, "01 / RESEARCH QUESTION",
+            question,
+            "Can a model detect phishing when the URL looks like a legitimate homepage?",
+            "PhiUSIIL (UCI 967), data rows 2 and 333",
         )
-        self.add_card(s2, 0.73, 1.88, 5.75, 1.50, fill=C_WHITE, border=C_NAVY, accent_top=C_VIOLET)
-        self.textbox(s2, 0.96, 2.02, 5.30, 0.42, "https://www.example.com", size=18.5, color=C_INDIGO, bold=True, font="Segoe UI Black")
-        self.textbox(s2, 0.96, 2.48, 2.50, 0.36, "Homepage (Host only)", size=13.5, color=C_MUTED, bold=True)
-        self.textbox(s2, 3.60, 2.48, 2.65, 0.36, "Host score 5.86/100", size=13.5, color=C_TEAL, bold=True, align=PP_ALIGN.RIGHT)
-        self.textbox(s2, 0.96, 2.88, 5.30, 0.38, "A low host score cannot verify every page on that host.", size=11.5, color=C_MUTED)
-
-        self.add_card(s2, 6.84, 1.88, 5.77, 1.50, fill=C_WHITE, border=C_NAVY, accent_top=C_CRIMSON)
-        self.textbox(s2, 7.07, 2.02, 5.30, 0.42, "https://www.example.com/docs", size=18.5, color=C_INDIGO, bold=True, font="Segoe UI Black")
-        self.textbox(s2, 7.07, 2.48, 2.50, 0.36, "Specific Page (+ Path)", size=13.5, color=C_MUTED, bold=True)
-        self.textbox(s2, 9.65, 2.48, 2.75, 0.36, "Path review 28.64/100", size=13.5, color=C_CRIMSON, bold=True, align=PP_ALIGN.RIGHT)
-        self.textbox(s2, 7.07, 2.88, 5.30, 0.38, "The path gets a separate risk score.", size=11.5, color=C_MUTED)
-
-        for j, (title, stat, detail, color) in enumerate([
-            ("Data audit", "235,795 URLs", "Raw labels", C_INDIGO),
-            ("Group split", "231,747 URLs", "No shared groups", C_ROYAL),
-            ("Validation", "19 URL features", "99.75% F1", C_VIOLET),
-            ("Test", "99.71% F1", "49 misses", C_CRIMSON),
-            ("SQLite", "5 neighbors", "per query", C_TEAL),
-            ("PhishLens", "Host and path", "separate scores", C_TEAL),
-        ]):
-            x = 0.95 + j * 1.92
-            self.add_card(s2, x, 3.88, 1.8, 1.61, fill=C_ICE, border=color)
-            self.textbox(s2, x, 4.01, 1.8, .36, title, 14, color, True, align=PP_ALIGN.CENTER)
-            self.textbox(s2, x, 4.54, 1.8, .73, stat + "\n" + detail, 11, align=PP_ALIGN.CENTER)
+        self.textbox(s2, 0.75, 1.86, 11.84, 0.48,
+                     "When these URLs were collected, one was labeled legitimate and the other phishing.",
+                     17, C_NAVY)
+        # Give both choices the same color and weight so the design does not suggest an answer.
+        for x, letter, url in [(0.74, "A", "https://www.uni-mainz[.]de"),
+                               (6.83, "B", "https://www.faewood[.]com")]:
+            self.add_card(s2, x, 2.63, 5.76, 1.79, border=C_INDIGO, accent_top=C_VIOLET)
+            self.add_card(s2, x+2.53, 2.93, .70, .50, fill=C_LIME, border=C_INDIGO, radius=.25)
+            self.textbox(s2, x+2.53, 2.93, .70, .50, letter, 19, C_INDIGO, True,
+                         font="Segoe UI Black", align=PP_ALIGN.CENTER)
+            self.textbox(s2, x+.08, 3.57, 5.60, .57, url, 19.5, C_INDIGO, True,
+                         font="Segoe UI Black", align=PP_ALIGN.CENTER)
+        self.textbox(s2, .73, 4.65, 11.88, .53, "A, B, or too little information to decide?",
+                     19, C_INDIGO, True, align=PP_ALIGN.CENTER)
+        self.textbox(s2, .73, 5.35, 11.88, .43,
+                     "PhiUSIIL (UCI 967) · Rows 2 and 333. The addresses are shown with [.] to prevent clicks.",
+                     12, C_MUTED, align=PP_ALIGN.CENTER)
         self.attach_note(
-            s2, 2, SP1,
-            "Can a host score tell us whether a specific page is safe?",
-            "Point to the shared host and then to /docs.",
-            "Both links use the same host. The first points to its homepage, and the second adds the path /docs. In our demo, the host score stays at 5.86 out of 100 for both links. The second link also gets a path score of 28.64, which falls in the review band. These reserved examples illustrate what the application does. They do not establish the safety of a real page. The workflow below shows how we moved from auditing the dataset to testing a model, querying mistakes in SQLite and building the demo. The benchmark and the demo use different models.",
-            "Report, Table 6. Demo examples in src/demo_server.py and web/smoke.mjs.",
+            s2, 2, SP1, question,
+            "Ask for a show of hands. Pause before discussing the shared format. Reveal the labels on slide 4.",
+            "Imagine that someone sends you one of these links. Which would you flag as phishing, A or B? Raise your hand for A, then for B. Who would want more information first? Both addresses start with HTTPS and www, and both point to a homepage. Those clues alone cannot tell us which one the dataset marked as phishing. Our research asks how often a model detects phishing when the two classes share this format. To test that, we needed a dataset that preserved both the original URL and its label.",
+            "PhiUSIIL_Phishing_URL_Dataset.csv, data rows 2 and 333, counted after the header. Labels describe archived observations. No live website assessment was made.",
         )
 
         # --- SLIDE 03: DATA SEARCH & COLLECTION (PHASE 0) ---
@@ -404,7 +397,7 @@ class DeckBuilder:
         # --- SLIDE 04: RAW OBSERVATIONS & TARGET LEAKAGE (PHASE 1) ---
         s4 = self.new_content_slide(
             4, SP1, "02 / RAW OBSERVATIONS & LEAKAGE AUDIT (PHASE 1)",
-            "Which fields could reveal the label?",
+            "PhiUSIIL labeled A legitimate and B phishing",
             "URLSimilarityIndex reached 100 for every legitimate record. Its reference list was unclear, so we excluded it.",
             "Phase 1 Data Quality Audit · src/phase1_audit.py · reports/figures/fig04_leakage_and_derived_features.png",
         )
@@ -413,19 +406,19 @@ class DeckBuilder:
             headers=["Row", "URL (row 1 follows the header)", "URLLength", "IsHTTPS", "URLSimilarityIndex", "Raw Label → Target"],
             rows=[
                 ["1", "https://www.southbankmosaics[.]com", "31", "1", "100.00", "1 Legit → target = 0"],
-                ["2", "https://www.uni-mainz[.]de", "23", "1", "100.00", "1 Legit → target = 0"],
+                ["2", "A   ·   https://www.uni-mainz[.]de", "23", "1", "100.00", "1 Legit → target = 0"],
                 ["12", "http://www.teramill[.]com", "22", "0", "82.64", "0 Phish → target = 1"],
-                ["333", "https://www.faewood[.]com", "23", "1", "90.08", "0 Phish → target = 1"],
+                ["333", "B   ·   https://www.faewood[.]com", "23", "1", "90.08", "0 Phish → target = 1"],
             ],
             col_widths=[0.65, 4.10, 1.15, 0.95, 1.75, 2.20],
             font_size=10.2,
-            highlight_rows={3: "FCE7F3"},
+            highlight_rows={1: "DEF8EF", 3: "FCE7F3"},
             highlight_cells={(0, 4): ("E0F2FE", C_TEAL), (1, 4): ("E0F2FE", C_TEAL), (3, 5): ("FCE7F3", C_CRIMSON)},
             right_align_cols={0, 2, 3, 4},
         )
         self.add_picture_fit(s4, FIGS / "fig04_leakage_and_derived_features.png", 0.73, 3.66, 7.65, 2.18, frame_border=C_NAVY, pad=0.05)
         self.add_card(s4, 8.55, 3.66, 4.06, 2.18, fill=C_ICE, border=C_CRIMSON, border_pt=1.6)
-        self.textbox(s4, 8.75, 3.74, 3.68, 0.34, "Two risks and one label change", size=12.5, color=C_CRIMSON, bold=True)
+        self.textbox(s4, 8.75, 3.74, 3.68, 0.34, "Which fields could reveal the label?", size=12.5, color=C_CRIMSON, bold=True)
         self.textbox(
             s4, 8.75, 4.10, 3.68, 1.66,
             "1. The similarity index alone had an AUC of 0.9961. Its source needs verification.\n2. The prefix mw occurs in 36,286 of 100,945 phishing filenames (35.95%) and no legitimate ones.\n3. We set the model target to 1 for phishing.",
@@ -433,9 +426,9 @@ class DeckBuilder:
         )
         self.attach_note(
             s4, 4, SP1,
-            "Which fields could reveal the label?",
-            "Compare CSV rows 2 and 333. Row 1 is the first observation after the header.",
-            "Rows 2 and 333 have a recorded length of 23 and the same HTTPS flag, but their labels differ. We also checked two fields that could make classification artificially easy. Every legitimate URL had a similarity index of 100. Another 786 phishing URLs also had that value. We could not verify the reference list used to compute the index, so we excluded it. The filename prefix mw appeared in 36,286 of the 100,945 phishing records and in no legitimate records. We excluded filenames as well. Separately, we changed the target encoding so that one means phishing.",
+            "PhiUSIIL labeled A legitimate and B phishing",
+            "Reveal the answer using rows 2 and 333, then explain how a field can give away the label.",
+            "The answer in PhiUSIIL is B. Row 333 was labeled phishing and row 2, link A, was labeled legitimate. These labels describe observations at collection time. We cannot infer the status of either site today. Both rows have the same HTTPS flag and a recorded length of 23. We also checked two fields that could make classification artificially easy. Every legitimate URL had a similarity index of 100. Another 786 phishing URLs also had that value. We could not verify the reference list used to compute the index, so we excluded it. The filename prefix mw appeared in 36,286 of the 100,945 phishing records and in no legitimate records. We excluded filenames as well. Separately, we changed the target encoding so that one means phishing.",
             "Raw PhiUSIIL CSV, data rows 1, 2, 12 and 333, counted after the header, plus a full count of FILENAME starting with mw. reports/logs/phase1_audit_summary.json.",
         )
 
@@ -670,8 +663,8 @@ class DeckBuilder:
         # --- SLIDE 11: DARK HIGHLIGHT — ERROR ANALYSIS & 3D BIAS PROOF (PHASE 6 & 8) ---
         s11 = self.new_content_slide(
             11, SP2, "06 / ERROR ANALYSIS AND BIAS CHECKS (PHASE 8)",
-            "43 of 49 misses (87.76%) were https://www. phishing homepages",
-            "The 119 phishing homepages made up 0.86% of phishing test cases. Recall was 63.87% in this group (95% interval 53.51–73.11%).",
+            "The model detected 76 of 119 phishing homepages",
+            "Recall fell from 99.65% overall to 63.87% for the homepage format in our opening question (95% interval 53.51–73.11%).",
             "Phase 8 Controlled Bias Study · src/phase8_bias_study.py · 10,000 cluster-bootstrap resamples across 103 domains",
             dark=True,
         )
@@ -699,14 +692,14 @@ class DeckBuilder:
         self.textbox(s11, 7.56, 4.44, 4.86, 0.30, "What the overall F1 score hides", size=11.8, color=C_CRIMSON, bold=True)
         self.textbox(
             s11, 7.56, 4.74, 4.86, 0.94,
-            "• The model missed 43 of the 119 phishing URLs that matched the homepage format.\n• A format rule reached 99.57% F1 overall while missing all 119.",
+            "• The model missed 43 of these 119 URLs. They account for 87.76% of all 49 misses.\n• A format rule reached 99.57% F1 overall while missing all 119.",
             size=10.1, color=C_NAVY, line_spacing=1.22,
         )
         self.attach_note(
             s11, 11, SP2,
-            "43 of 49 misses (87.76%) were https://www. phishing homepages",
+            "The model detected 76 of 119 phishing homepages",
             "Contrast recall on the 119 matching homepages with recall on all other phishing URLs.",
-            "Of the 1,038 phishing homepages in the raw data, 744 remained after cleaning. The test split contained 119. Our URL model detected 76 and missed 43, so recall for this group was 63.87 percent. We estimated an interval of 53.51 to 73.11 percent by resampling 103 domain groups. On the other 13,731 phishing URLs, recall was 99.96 percent. The format rule made the problem especially clear. It labeled every matching homepage legitimate, missed all 119 phishing homepages and still reached 99.57 percent overall F1. The shared format is observable. We did not establish the attack technique for every case.",
+            "Remember the two links we voted on? We looked for phishing URLs with the same HTTPS and www homepage format. Of the 1,038 phishing homepages in the raw data, 744 remained after cleaning. The test split contained 119. Our URL model detected 76 and missed 43, so recall for this group was 63.87 percent. We estimated an interval of 53.51 to 73.11 percent by resampling 103 domain groups. On the other 13,731 phishing URLs, recall was 99.96 percent. The format rule made the problem especially clear. It labeled every matching homepage legitimate, missed all 119 phishing homepages and still reached 99.57 percent overall F1. The shared format is observable. We did not establish the attack technique for every case.",
             "reports/logs/phase8_bias_study.json, 10,000 bootstrap repetitions. SQL test_scores. Report, Figure 5 and Table 9.",
         )
 
@@ -729,7 +722,7 @@ class DeckBuilder:
             ],
             col_widths=[2.85, 1.20, 3.65, 4.18],
             font_size=9.7,
-            highlight_rows={3: "FCE7F3"},
+            highlight_rows={1: "DEF8EF", 3: "FCE7F3"},
             right_align_cols={1},
         )
         self.add_picture_fit(s12, DOC_FIGS / "Figure-3-flow.png", 0.73, 4.14, 6.25, 1.72, frame_border=C_NAVY, pad=0.04)
@@ -955,7 +948,7 @@ class DeckBuilder:
         # --- SLIDE 18: LIVE PHISHLENS WEB DEMO WALKTHROUGH ---
         s18 = self.new_content_slide(
             18, SP3, "10 / LIVE WEB APPLICATION DEMO (PHISHLENS v2.1)",
-            "One URL produces separate host and path scores",
+            "How does PhishLens flag a link for review?",
             "For a link with a path, the browser sends the origin and 18 numeric features to the local server without visiting the page.",
             "PhishLens Local Demo (PhishLens.cmd → http://127.0.0.1:8765) · DEMO.md · Real UI screenshots",
         )
@@ -975,9 +968,9 @@ class DeckBuilder:
         )
         self.attach_note(
             s18, 18, SP3,
-            "One URL produces separate host and path scores",
+            "How does PhishLens flag a link for review?",
             "Use the two reserved example addresses in the local demo.",
-            "For the first example, the host score is 5.86 out of 100. The path /docs receives 28.64 and goes to review. Removing the path leaves the host score unchanged. In the second example, the subdomain scores 78.59 and the path scores 32.72. The interface therefore shows a high-risk host and a path that needs review. The table shows two decimals and the screen rounds to one. The application compares unrounded values with the cutoffs. In the browser workflow, the browser sends the origin and 18 numeric features to the local server. We checked that it omitted the raw path and query text and made no request to the destination.",
+            "The opening examples were homepages. What happens when a link points to a specific page? For the first example, the host score is 5.86 out of 100. The path /docs receives 28.64 and goes to review. Removing the path leaves the host score unchanged. In the second example, the subdomain scores 78.59 and the path scores 32.72. The interface therefore shows a high-risk host and a path that needs review. The table shows two decimals and the screen rounds to one. The application compares unrounded values with the cutoffs. In the browser workflow, the browser sends the origin and 18 numeric features to the local server. We checked that it omitted the raw path and query text and made no request to the destination.",
             "web/app.js (source), web/public/app.js (served), web/smoke.mjs, src/demo_server.py and reports/logs/scope_study.json. Synthetic examples, not independently labeled websites.",
         )
 

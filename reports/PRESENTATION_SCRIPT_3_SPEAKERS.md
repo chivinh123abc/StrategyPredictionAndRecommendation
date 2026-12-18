@@ -1,24 +1,24 @@
 # PhishLens presentation script
 
-Team N23DCAT034 · 21 slides · 2081 words. Estimated duration is 15.9 minutes at 131 words per minute, excluding the demo and questions.
+Team N23DCAT034 · 21 slides · 2113 words. Estimated duration is 16.1 minutes at 131 words per minute, excluding the demo and questions.
 
 The speaking order is a plan. The workload shares appear on page 2 of the course report.
 
 ## SPEAKER 1 · LƯƠNG CHÍ VINH
 
 ### Slide 01 · PhishLens
-Approx. 46 seconds. Introduce the team and the research question.
+Approx. 35 seconds. Introduce the team and the research question.
 
-Good morning. I’m Lương Chí Vinh, presenting with Phạm Minh Khang and Dư Hoàng Phi. Our team built PhishLens for Introduction to Data Science at PTIT. We wanted to know what a high phishing detection score actually measures. Does the model recognize risky links, or does it recognize how the researchers collected those links? We started by checking the original URLs in PhiUSIIL and comparing their formats. We then tested several classifiers and investigated the cases they missed. Finally, we built a local application that gives separate scores for a host and a page path. I’ll start with the data.
+Good morning. I’m Lương Chí Vinh, presenting with Phạm Minh Khang and Dư Hoàng Phi. Our project, PhishLens, uses machine learning to flag links that may lead to phishing websites. We wanted to find out when a model can pick out a phishing link and when the way we collected the data makes the task look easier than it is. Before we look at any scores, let’s try the task ourselves with two examples from our dataset.
 
 *Evidence*  Course report N23DCAT034.pdf, pages 1–2. The speaking order is a presentation plan.
 
-### Slide 02 · Can a host score tell us whether a specific page is safe?
-Approx. 45 seconds. Point to the shared host and then to /docs.
+### Slide 02 · Which link would you flag as phishing?
+Approx. 41 seconds. Ask for a show of hands. Pause before discussing the shared format. Reveal the labels on slide 4.
 
-Both links use the same host. The first points to its homepage, and the second adds the path /docs. In our demo, the host score stays at 5.86 out of 100 for both links. The second link also gets a path score of 28.64, which falls in the review band. These reserved examples illustrate what the application does. They do not establish the safety of a real page. The workflow below shows how we moved from auditing the dataset to testing a model, querying mistakes in SQLite and building the demo. The benchmark and the demo use different models.
+Imagine that someone sends you one of these links. Which would you flag as phishing, A or B? Raise your hand for A, then for B. Who would want more information first? Both addresses start with HTTPS and www, and both point to a homepage. Those clues alone cannot tell us which one the dataset marked as phishing. Our research asks how often a model detects phishing when the two classes share this format. To test that, we needed a dataset that preserved both the original URL and its label.
 
-*Evidence*  Report, Table 6. Demo examples in src/demo_server.py and web/smoke.mjs.
+*Evidence*  PhiUSIIL_Phishing_URL_Dataset.csv, data rows 2 and 333, counted after the header. Labels describe archived observations. No live website assessment was made.
 
 ### Slide 03 · Why we chose PhiUSIIL (UCI 967) as our core benchmark
 Approx. 45 seconds. Compare the three UCI entries with the selected dataset.
@@ -27,10 +27,10 @@ We looked for labeled examples with the original URL string. The other two UCI d
 
 *Evidence*  UCI datasets 967, 327 and 379. src/download_data.py and data/raw/phiusiil_uci_967.zip.
 
-### Slide 04 · Which fields could reveal the label?
-Approx. 44 seconds. Compare CSV rows 2 and 333. Row 1 is the first observation after the header.
+### Slide 04 · PhiUSIIL labeled A legitimate and B phishing
+Approx. 57 seconds. Reveal the answer using rows 2 and 333, then explain how a field can give away the label.
 
-Rows 2 and 333 have a recorded length of 23 and the same HTTPS flag, but their labels differ. We also checked two fields that could make classification artificially easy. Every legitimate URL had a similarity index of 100. Another 786 phishing URLs also had that value. We could not verify the reference list used to compute the index, so we excluded it. The filename prefix mw appeared in 36,286 of the 100,945 phishing records and in no legitimate records. We excluded filenames as well. Separately, we changed the target encoding so that one means phishing.
+The answer in PhiUSIIL is B. Row 333 was labeled phishing and row 2, link A, was labeled legitimate. These labels describe observations at collection time. We cannot infer the status of either site today. Both rows have the same HTTPS flag and a recorded length of 23. We also checked two fields that could make classification artificially easy. Every legitimate URL had a similarity index of 100. Another 786 phishing URLs also had that value. We could not verify the reference list used to compute the index, so we excluded it. The filename prefix mw appeared in 36,286 of the 100,945 phishing records and in no legitimate records. We excluded filenames as well. Separately, we changed the target encoding so that one means phishing.
 
 *Evidence*  Raw PhiUSIIL CSV, data rows 1, 2, 12 and 333, counted after the header, plus a full count of FILENAME starting with mw. reports/logs/phase1_audit_summary.json.
 
@@ -78,10 +78,10 @@ The test set contained 33,110 URLs from 24,331 approximate domain groups. With w
 
 *Evidence*  reports/logs/phase6_test_evaluation.json, test_at_val_best_f1. SQLite test_scores, model url19. The reported metrics are rounded.
 
-### Slide 11 · 43 of 49 misses (87.76%) were https://www. phishing homepages
-Approx. 45 seconds. Contrast recall on the 119 matching homepages with recall on all other phishing URLs.
+### Slide 11 · The model detected 76 of 119 phishing homepages
+Approx. 55 seconds. Contrast recall on the 119 matching homepages with recall on all other phishing URLs.
 
-Of the 1,038 phishing homepages in the raw data, 744 remained after cleaning. The test split contained 119. Our URL model detected 76 and missed 43, so recall for this group was 63.87 percent. We estimated an interval of 53.51 to 73.11 percent by resampling 103 domain groups. On the other 13,731 phishing URLs, recall was 99.96 percent. The format rule made the problem especially clear. It labeled every matching homepage legitimate, missed all 119 phishing homepages and still reached 99.57 percent overall F1. The shared format is observable. We did not establish the attack technique for every case.
+Remember the two links we voted on? We looked for phishing URLs with the same HTTPS and www homepage format. Of the 1,038 phishing homepages in the raw data, 744 remained after cleaning. The test split contained 119. Our URL model detected 76 and missed 43, so recall for this group was 63.87 percent. We estimated an interval of 53.51 to 73.11 percent by resampling 103 domain groups. On the other 13,731 phishing URLs, recall was 99.96 percent. The format rule made the problem especially clear. It labeled every matching homepage legitimate, missed all 119 phishing homepages and still reached 99.57 percent overall F1. The shared format is observable. We did not establish the attack technique for every case.
 
 *Evidence*  reports/logs/phase8_bias_study.json, 10,000 bootstrap repetitions. SQL test_scores. Report, Figure 5 and Table 9.
 
@@ -129,10 +129,10 @@ Across 49,904 host test cases, F1 was 81.42 percent. It ranged from 60.33 percen
 
 *Evidence*  reports/logs/scope_study.json and scope_audit.json, observed_homepages. src/audit_scopes.py. Test results were reviewed during development.
 
-### Slide 18 · One URL produces separate host and path scores
-Approx. 50 seconds. Use the two reserved example addresses in the local demo.
+### Slide 18 · How does PhishLens flag a link for review?
+Approx. 57 seconds. Use the two reserved example addresses in the local demo.
 
-For the first example, the host score is 5.86 out of 100. The path /docs receives 28.64 and goes to review. Removing the path leaves the host score unchanged. In the second example, the subdomain scores 78.59 and the path scores 32.72. The interface therefore shows a high-risk host and a path that needs review. The table shows two decimals and the screen rounds to one. The application compares unrounded values with the cutoffs. In the browser workflow, the browser sends the origin and 18 numeric features to the local server. We checked that it omitted the raw path and query text and made no request to the destination.
+The opening examples were homepages. What happens when a link points to a specific page? For the first example, the host score is 5.86 out of 100. The path /docs receives 28.64 and goes to review. Removing the path leaves the host score unchanged. In the second example, the subdomain scores 78.59 and the path scores 32.72. The interface therefore shows a high-risk host and a path that needs review. The table shows two decimals and the screen rounds to one. The application compares unrounded values with the cutoffs. In the browser workflow, the browser sends the origin and 18 numeric features to the local server. We checked that it omitted the raw path and query text and made no request to the destination.
 
 *Evidence*  web/app.js (source), web/public/app.js (served), web/smoke.mjs, src/demo_server.py and reports/logs/scope_study.json. Synthetic examples, not independently labeled websites.
 

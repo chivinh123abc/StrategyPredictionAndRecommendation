@@ -13,7 +13,7 @@ INCLUDE = (
     "web/style.css", "web/app.js", "web/public/index.html",
 )
 PATTERNS = ("src/*.py","tests/test_*.py","sql/*.sql","notebooks/*.ipynb",
-            "reports/*.md","reports/figures/*.png","reports/logs/*.json","reports/popular_domains*.csv",
+            "reports/*.md","reports/figures/*.png","reports/slide_assets/*.png","reports/logs/*.json","reports/popular_domains*.csv",
             "web/*.mjs","web/*.py")
 
 
@@ -26,6 +26,7 @@ def main():
         paths["licenses/"+license_name] = ROOT/"web/node_modules"/license_name
     if any(k.startswith(("data/demo/","data/raw/",".venv/")) for k in paths):
         raise RuntimeError("Private or raw data in submission")
+    paths.pop("reports/slide_assets/chart_pipeline_flow.png", None)
     out = ROOT / "PhishLens-final.zip"
     files = {}
     with ZipFile(out.with_suffix(".building"),"w",compression=ZIP_DEFLATED) as z:

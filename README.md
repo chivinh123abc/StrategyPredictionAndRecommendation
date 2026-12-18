@@ -97,12 +97,13 @@ Chương 6 dùng cosine trên 17 biến URL để gợi ý năm hồ sơ train t
    ```bash
    python -m unittest discover -s tests -v
    npm --prefix web test
-   python src/presentation.py
+   python src/build_slide_visuals.py
+   python src/build_final_presentation.py
    python web/package_demo.py
    python web/package_final.py
    ```
 
-   Kiểm thử giao diện cần Chrome. `presentation.py` tạo PowerPoint, bản PDF đi kèm là bản trình chiếu dự phòng. Gói chạy nhanh và gói nộp đã có giao diện dựng sẵn, không cần cài Node.js để chạy ứng dụng.
+   Kiểm thử giao diện cần Chrome. `build_final_presentation.py` tạo PowerPoint và kịch bản thuyết trình 3 người (`reports/PRESENTATION_SCRIPT_3_SPEAKERS.md`), bản PDF đi kèm là bản trình chiếu dự phòng. Gói chạy nhanh và gói nộp đã có giao diện dựng sẵn, không cần cài Node.js để chạy ứng dụng.
 
 4. Mở các notebook trong `notebooks/` bằng JupyterLab để xem trực tiếp bảng biểu và hình ảnh:
    ```bash

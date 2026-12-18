@@ -1,8 +1,10 @@
 # PhishLens · Phishing Website Detection Using Machine Learning
 
-**Analysis of data leakage and collection bias** · [Demo setup](DEMO.md) · [Research report](reports/final_report.md) · [Verification files](reports/evidence/PhishLens-evidence.zip)
+**Analysis of data leakage and collection bias** · [Demo setup](DEMO.md) · [Research report](reports/final_report.md) · [Verification files](reports/evidence/N23DCAT034-evidence.zip)
 
 This repository includes the trained models, the built web interface and the SQLite databases. PhishLens runs locally and scores the hostname and path separately. It does not open the submitted website.
+
+[English course report (PDF)](reports/N23DCAT034.pdf) · [Word](reports/N23DCAT034.docx)
 
 ## Run PhishLens on Windows
 
@@ -18,7 +20,7 @@ py -3.13 -m venv .venv
 
 On other platforms, use a Python 3.13 virtual environment, install requirements-demo.txt and run python src/demo_server.py. Open the loopback address printed by the server.
 
-To verify the reported results, extract the [evidence archive](reports/evidence/PhishLens-evidence.zip) and run python verify.py in its folder. The checker runs offline. For training from raw data, follow [DEMO.md](DEMO.md).
+To verify the reported results, extract the [evidence archive](reports/evidence/N23DCAT034-evidence.zip) and run python verify.py in its folder. The checker runs offline. For training from raw data, follow [DEMO.md](DEMO.md).
 
 **Bản nộp ngày 18/12/2026** · [Đánh giá cuối kỳ](reports/release_review.md) · [Báo cáo](reports/final_report.md) · [Slide PowerPoint](reports/PhishLens.pptx) · [Slide PDF](reports/PhishLens.pdf)
 
